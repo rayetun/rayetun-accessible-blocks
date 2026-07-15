@@ -1,0 +1,150 @@
+<?php
+/**
+ * Query Grid block front-end render.
+ *
+ * A11y contract (see docs/acr/query-grid.md):
+ * - Filters are real <button>s in a labelled group, with aria-pressed for the
+ *   active one — never bare clickable spans (3.3.2, 4.1.2).
+ * - Results are a semantic list; filtering shows/hides items client-side and
+ *   the new count is announced via a live region without moving focus (4.1.3).
+ * - Each item's title is a real link; the featured image is decorative here
+ *   (the title is the accessible link text), so its alt is empty.
+ *
+ * @package AbleBlocks
+ *
+ * @var array    $attributes Block attributes.
+ * @var string   $content    Unused.
+ * @var WP_Block $block      Block instance.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$ableblocks_post_type = ! empty( $attributes['postType'] ) ? sanitize_key( $attributes['postType'] ) : 'post';
+$ableblocks_number    = isset( $attributes['numberOfItems'] ) ? absint( $attributes['numberOfItems'] ) : 9;
+$ableblocks_columns   = isset( $attributes['columns'] ) ? max( 1, min( 4, absint( $attributes['columns'] ) ) ) : 3;
+$ableblocks_taxonomy  = ! empty( $attributes['filterTaxonomy'] ) ? sanitize_key( $attributes['filterTaxonomy'] ) : 'category';
+$ableblocks_filters   = ! empty( $attributes['showFilters'] );
+$ableblocks_show_img  = ! empty( $attributes['showFeaturedImage'] );
+$ableblocks_show_date = ! empty( $attributes['showDate'] );
+$ableblocks_show_exc  = ! empty( $attributes['showExcerpt'] );
+
+$ableblocks_query = new WP_Query(
+	array(
+		'post_type'           => $ableblocks_post_type,
+		'posts_per_page'      => $ableblocks_number,
+		'post_status'         => 'publish',
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+	)
+);
+
+if ( ! $ableblocks_query->have_posts() ) {
+	return '';
+}
+
+// Collect the terms that actually appear across the results, so filter
+// buttons never point at an empty set.
+$ableblocks_terms      = array();
+$ableblocks_post_terms = array();
+if ( $ableblocks_filters && taxonomy_exists( $ableblocks_taxonomy ) ) {
+	foreach ( $ableblocks_query->posts as $ableblocks_p ) {
+		$ableblocks_got = get_the_terms( $ableblocks_p->ID, $ableblocks_taxonomy );
+		$ableblocks_slugs = array();
+		if ( $ableblocks_got && ! is_wp_error( $ableblocks_got ) ) {
+			foreach ( $ableblocks_got as $ableblocks_t ) {
+				$ableblocks_slugs[]                      = $ableblocks_t->slug;
+				$ableblocks_terms[ $ableblocks_t->slug ] = $ableblocks_t->name;
+			}
+		}
+		$ableblocks_post_terms[ $ableblocks_p->ID ] = $ableblocks_slugs;
+	}
+}
+$ableblocks_has_filters = $ableblocks_filters && ! empty( $ableblocks_terms );
+
+$ableblocks_wrapper = get_block_wrapper_attributes(
+	array( 'class' => 'ableblocks-query-grid has-' . $ableblocks_columns . '-columns' )
+);
+?>
+<div
+	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
+	data-wp-interactive="ableblocks/query-grid"
+	<?php
+	echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Function returns an escaped data attribute.
+		array(
+			'active' => '',
+			/* translators: %d: number of matching posts. */
+			'resultsTemplate' => __( '%d results', 'ableblocks' ),
+		)
+	);
+	?>
+>
+	<div class="ableblocks-query-grid__live" aria-live="polite" aria-atomic="true"></div>
+
+	<?php if ( $ableblocks_has_filters ) : ?>
+		<div
+			class="ableblocks-query-grid__filters"
+			role="group"
+			aria-label="<?php echo esc_attr( get_taxonomy( $ableblocks_taxonomy )->labels->name ); ?>"
+		>
+			<button
+				type="button"
+				class="ableblocks-query-grid__filter"
+				data-term=""
+				aria-pressed="true"
+				data-wp-on--click="actions.filter"
+			>
+				<?php esc_html_e( 'All', 'ableblocks' ); ?>
+			</button>
+			<?php foreach ( $ableblocks_terms as $ableblocks_slug => $ableblocks_name ) : ?>
+				<button
+					type="button"
+					class="ableblocks-query-grid__filter"
+					data-term="<?php echo esc_attr( $ableblocks_slug ); ?>"
+					aria-pressed="false"
+					data-wp-on--click="actions.filter"
+				>
+					<?php echo esc_html( $ableblocks_name ); ?>
+				</button>
+			<?php endforeach; ?>
+		</div>
+	<?php endif; ?>
+
+	<ul class="ableblocks-query-grid__list" role="list">
+		<?php
+		while ( $ableblocks_query->have_posts() ) :
+			$ableblocks_query->the_post();
+			$ableblocks_id    = get_the_ID();
+			$ableblocks_slugs = isset( $ableblocks_post_terms[ $ableblocks_id ] )
+				? implode( ' ', $ableblocks_post_terms[ $ableblocks_id ] )
+				: '';
+			?>
+			<li
+				class="ableblocks-query-grid__item"
+				data-terms="<?php echo esc_attr( $ableblocks_slugs ); ?>"
+			>
+				<?php if ( $ableblocks_show_img && has_post_thumbnail() ) : ?>
+					<a class="ableblocks-query-grid__image" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+						<?php the_post_thumbnail( 'medium', array( 'alt' => '' ) ); ?>
+					</a>
+				<?php endif; ?>
+				<h3 class="ableblocks-query-grid__title">
+					<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+				</h3>
+				<?php if ( $ableblocks_show_date ) : ?>
+					<p class="ableblocks-query-grid__date">
+						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
+							<?php echo esc_html( get_the_date() ); ?>
+						</time>
+					</p>
+				<?php endif; ?>
+				<?php if ( $ableblocks_show_exc ) : ?>
+					<p class="ableblocks-query-grid__excerpt"><?php echo esc_html( get_the_excerpt() ); ?></p>
+				<?php endif; ?>
+			</li>
+		<?php endwhile; ?>
+	</ul>
+</div>
+<?php
+wp_reset_postdata();

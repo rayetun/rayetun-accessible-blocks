@@ -23,8 +23,9 @@ Every block ships keyboard-operable and screen-reader-correct, built against WCA
 * 🎠 **Slider** — an accessible carousel: real prev/next and dot controls, a genuine pause button, auto-advance that pauses on hover and on focus and never runs under reduced motion, and slide changes announced to screen readers without stealing focus.
 * 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens. Tables done right, not layout divs.
 * 💳 **Pricing Table** — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never color alone.
+* 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Fills the gap core leaves — front-end filtering, done accessibly.
 
-More data and content blocks are on the way.
+That's the full launch line-up of interactive and content blocks.
 
 **Built in — the in-editor accessibility checker:**
 
@@ -58,6 +59,7 @@ This plugin does not connect to any external services. No data is sent anywhere.
 == Changelog ==
 
 = 0.1.0 =
+* New: Query Grid block — post grid with accessible filter buttons (aria-pressed), result counts announced to screen readers, and a semantic list.
 * New: Pricing Table block (with Pricing Plan) — accessible monthly/annual radio toggle, announced price switching, and recommended plan marked with a text badge.
 * New: Data Table block — accessible sortable table with caption, header scopes, aria-sort announcements, row headers, and a focusable responsive scroll region.
 * New: In-editor accessibility checker — an "Accessibility" panel on every AbleBlocks block that flags interactive-setup issues as you build (now including data-table caption/header checks and slider control-colour contrast).

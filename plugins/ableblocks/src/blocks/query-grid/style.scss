@@ -1,0 +1,127 @@
+/**
+ * Query Grid — front-end styles.
+ *
+ * A11y constraints encoded here:
+ * - Filter buttons have a visible focus indicator and a clear pressed state
+ *   (filled with a fixed contrast-safe pair, not currentColor) (2.4.7, 1.4.11).
+ * - Hidden items are display:none so the `hidden` attribute wins over the grid
+ *   display, keeping filtered-out items out of the accessibility tree.
+ * - The result grid is a real list; each item's title is a real link.
+ */
+
+.wp-block-ableblocks-query-grid {
+	// Fixed, contrast-safe accent for the pressed filter (≈16:1); a
+	// currentColor fill on an element whose color is also set would collide.
+	--ableblocks-accent-bg: #1e1e1e;
+	--ableblocks-accent-fg: #fff;
+
+	.ableblocks-query-grid__live {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	// Filters -------------------------------------------------------------
+	.ableblocks-query-grid__filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-block-end: 1.5rem;
+	}
+
+	.ableblocks-query-grid__filter {
+		min-block-size: 24px;
+		padding: 0.4rem 0.9rem;
+		border: 1px solid currentcolor;
+		border-radius: 999px;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+
+		&[aria-pressed="true"] {
+			background: var(--ableblocks-accent-bg);
+			color: var(--ableblocks-accent-fg);
+			border-color: var(--ableblocks-accent-bg);
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	// Grid ----------------------------------------------------------------
+	.ableblocks-query-grid__list {
+		display: grid;
+		gap: var(--wp--style--block-gap, 1.5rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		grid-template-columns: 1fr;
+	}
+
+	&.has-2-columns .ableblocks-query-grid__list {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	&.has-3-columns .ableblocks-query-grid__list {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	&.has-4-columns .ableblocks-query-grid__list {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.ableblocks-query-grid__item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+
+		// The `hidden` attribute must beat the flex display above.
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.ableblocks-query-grid__image img {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		border-radius: 6px;
+	}
+
+	.ableblocks-query-grid__title {
+		margin: 0.25rem 0 0;
+		font-size: 1.125rem;
+
+		a:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	.ableblocks-query-grid__date {
+		margin: 0;
+		font-size: 0.8125rem;
+		opacity: 0.75;
+	}
+
+	.ableblocks-query-grid__excerpt {
+		margin: 0.25rem 0 0;
+	}
+}
+
+// Collapse to a single column on narrow screens (1.4.10 reflow).
+@media (max-width: 600px) {
+
+	.wp-block-ableblocks-query-grid .ableblocks-query-grid__list {
+		grid-template-columns: 1fr !important;
+	}
+}

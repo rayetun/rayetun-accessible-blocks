@@ -1,0 +1,12 @@
+/**
+ * Query Grid — editor styles. The preview is a ServerSideRender of the real
+ * markup, so the front-end styles apply; the filter buttons are inert in the
+ * editor (a preview), so soften them slightly to signal that.
+ */
+
+.wp-block-ableblocks-query-grid {
+
+	.ableblocks-query-grid__filter {
+		cursor: default;
+	}
+}
