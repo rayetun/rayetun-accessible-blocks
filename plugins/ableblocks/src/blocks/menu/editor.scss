@@ -1,0 +1,23 @@
+/**
+ * Menu — editor styles. In the canvas the menu is laid out horizontally and
+ * all submenus are shown expanded so authors can edit nested items directly.
+ */
+
+.wp-block-ableblocks-menu {
+
+	.ableblocks-menu__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		align-items: flex-start;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ableblocks-menu__item-row {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+}

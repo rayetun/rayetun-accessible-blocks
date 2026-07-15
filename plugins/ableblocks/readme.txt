@@ -1,6 +1,6 @@
 === AbleBlocks – Accessible Blocks for the Block Editor ===
 Contributors:      rayetun
-Tags:              accessibility, blocks, modal, popup, wcag
+Tags:              accessibility, blocks, menu, modal, wcag
 Requires at least: 6.7
 Tested up to:      7.0
 Requires PHP:      7.4
@@ -18,9 +18,10 @@ Every block ships keyboard-operable and screen-reader-correct, built against WCA
 
 **Blocks:**
 
+* 🧭 **Menu** — a keyboard-operable navigation menu with dropdown submenus (APG Disclosure Navigation pattern) and a real mobile toggle. Never hover-only: submenus open with Enter or Space, close with Escape, and the current page is marked with `aria-current`.
 * 🪟 **Modal** — built on the native `<dialog>` element: focus handled correctly, Escape always closes, focus returns to the trigger, background made inert. No focus-trap hacks.
 
-More on the way: an accessible Mega Menu and Slider are next.
+More on the way: an accessible Slider is next.
 
 **Why AbleBlocks:**
 
@@ -50,4 +51,5 @@ This plugin does not connect to any external services. No data is sent anywhere.
 == Changelog ==
 
 = 0.1.0 =
+* New: Menu block (with Menu Item) — accessible dropdown navigation, keyboard-operable submenus, mobile toggle, aria-current, click or hover to open.
 * New: Modal block — native dialog semantics, Escape to close, focus return, backdrop dismiss (optional), reduced-motion support.

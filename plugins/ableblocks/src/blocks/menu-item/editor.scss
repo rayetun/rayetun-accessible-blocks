@@ -1,0 +1,30 @@
+/**
+ * Menu Item — editor-only styles. The front-end look lives in the parent
+ * menu block's stylesheet; here we just make the nested structure legible
+ * while authoring.
+ */
+
+.wp-block-ableblocks-menu-item {
+	list-style: none;
+
+	.ableblocks-menu__item-row {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	.ableblocks-menu__submenu-indicator {
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border-inline-end: 2px solid currentcolor;
+		border-block-end: 2px solid currentcolor;
+		transform: rotate(45deg);
+		opacity: 0.6;
+	}
+
+	.ableblocks-menu__submenu {
+		margin-inline-start: 1rem;
+		padding-inline-start: 0.75rem;
+		border-inline-start: 1px dashed currentcolor;
+	}
+}
