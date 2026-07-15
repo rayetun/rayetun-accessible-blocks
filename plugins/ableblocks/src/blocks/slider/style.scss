@@ -166,20 +166,23 @@
 		background: transparent;
 		cursor: pointer;
 
+		// Dots share the control set's dominant color (the button fill), so the
+		// Light/Dark control style governs the whole control group — arrows,
+		// pause, and pagination — as one coherent, contrast-safe unit.
 		&::before {
 			content: "";
 			inline-size: 0.6rem;
 			block-size: 0.6rem;
 			border-radius: 50%;
-			border: 1px solid currentcolor;
+			border: 1px solid var(--ableblocks-slider-control-bg);
 		}
 
 		&[aria-current="true"]::before {
-			background: currentcolor;
+			background: var(--ableblocks-slider-control-bg);
 		}
 
 		&:focus-visible {
-			outline: 2px solid currentcolor;
+			outline: 2px solid var(--ableblocks-slider-control-bg);
 			outline-offset: 2px;
 			border-radius: 50%;
 		}
