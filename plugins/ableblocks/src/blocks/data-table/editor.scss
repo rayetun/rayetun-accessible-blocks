@@ -1,0 +1,50 @@
+/**
+ * Data Table — editor styles for the grid-editing UI.
+ */
+
+.wp-block-ableblocks-data-table {
+
+	.ableblocks-data-table__editor-scroll {
+		overflow-x: auto;
+		margin-block-start: 0.5rem;
+	}
+
+	.ableblocks-data-table__editor {
+		border-collapse: collapse;
+
+		th,
+		td {
+			padding: 0.25rem;
+			border: 1px solid rgba(0, 0, 0, 0.15);
+			vertical-align: middle;
+		}
+
+		th {
+			display: table-cell;
+		}
+	}
+
+	.ableblocks-data-table__editor-input {
+		inline-size: 100%;
+		min-inline-size: 6rem;
+		padding: 0.25rem 0.4rem;
+		border: 1px solid transparent;
+		background: transparent;
+		font: inherit;
+
+		&:focus {
+			border-color: var(--wp-admin-theme-color, #3858e9);
+			outline: none;
+		}
+	}
+
+	.ableblocks-data-table__editor-add {
+		text-align: center;
+		white-space: nowrap;
+	}
+
+	// Header inputs read as headers: a little heavier.
+	thead .ableblocks-data-table__editor-input {
+		font-weight: 700;
+	}
+}

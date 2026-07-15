@@ -12,7 +12,7 @@ function ids( blockName, context ) {
 }
 
 describe( 'CHECKED_BLOCKS', () => {
-	it( 'covers all four interactive blocks that can be misconfigured', () => {
+	it( 'covers the interactive blocks that can be misconfigured', () => {
 		expect( CHECKED_BLOCKS.sort() ).toEqual(
 			[
 				'ableblocks/menu',
@@ -20,6 +20,7 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/modal',
 				'ableblocks/slide',
 				'ableblocks/slider',
+				'ableblocks/data-table',
 			].sort()
 		);
 	} );
@@ -229,5 +230,48 @@ describe( 'slider control-colour contrast', () => {
 				innerBlockCount: 3,
 			} )
 		).toContain( 'slider-control-contrast' );
+	} );
+} );
+
+describe( 'data-table checks', () => {
+	const good = {
+		caption: 'Quarterly results',
+		columns: [ 'Quarter', 'Revenue' ],
+		rows: [ [ 'Q1', '100' ] ],
+	};
+
+	it( 'passes a captioned table with columns and rows', () => {
+		expect( ids( 'ableblocks/data-table', { attributes: good } ) ).toEqual(
+			[]
+		);
+	} );
+
+	it( 'errors when there are no columns or no rows', () => {
+		expect(
+			ids( 'ableblocks/data-table', {
+				attributes: { caption: 'x', columns: [], rows: [] },
+			} )
+		).toContain( 'datatable-empty' );
+		expect(
+			ids( 'ableblocks/data-table', {
+				attributes: { caption: 'x', columns: [ 'A' ], rows: [] },
+			} )
+		).toContain( 'datatable-empty' );
+	} );
+
+	it( 'warns when the caption is missing', () => {
+		expect(
+			ids( 'ableblocks/data-table', {
+				attributes: { ...good, caption: '' },
+			} )
+		).toContain( 'datatable-no-caption' );
+	} );
+
+	it( 'warns when any column header is blank', () => {
+		expect(
+			ids( 'ableblocks/data-table', {
+				attributes: { ...good, columns: [ 'Quarter', '' ] },
+			} )
+		).toContain( 'datatable-empty-header' );
 	} );
 } );

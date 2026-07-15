@@ -166,6 +166,47 @@ export const CHECKS = [
 			return null !== ratio && ratio < NON_TEXT_CONTRAST_MIN;
 		},
 	},
+
+	// --- Data table ------------------------------------------------------
+	{
+		id: 'datatable-empty',
+		block: 'ableblocks/data-table',
+		level: 'error',
+		title: __( 'Table has no columns or rows', 'ableblocks' ),
+		message: __(
+			'Add at least one column and one row — an empty table conveys nothing to any reader.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) =>
+			! Array.isArray( attributes.columns ) ||
+			attributes.columns.length === 0 ||
+			! Array.isArray( attributes.rows ) ||
+			attributes.rows.length === 0,
+	},
+	{
+		id: 'datatable-no-caption',
+		block: 'ableblocks/data-table',
+		level: 'warning',
+		title: __( 'Table has no caption', 'ableblocks' ),
+		message: __(
+			'Add a caption describing the table. It orients screen-reader users and gives the responsive scroll region an accessible name.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => isBlank( attributes.caption ),
+	},
+	{
+		id: 'datatable-empty-header',
+		block: 'ableblocks/data-table',
+		level: 'warning',
+		title: __( 'A column header is empty', 'ableblocks' ),
+		message: __(
+			'Every column needs a header — screen readers announce the header with each cell, so a blank one leaves cells unlabelled.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) =>
+			Array.isArray( attributes.columns ) &&
+			attributes.columns.some( ( label ) => isBlank( label ) ),
+	},
 ];
 
 /**

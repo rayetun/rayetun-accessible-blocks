@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/data-table",
+	"version": "0.1.0",
+	"title": "Data Table",
+	"category": "ableblocks",
+	"icon": "editor-table",
+	"description": "An accessible, optionally sortable data table — real headers with scope, a caption, sort changes announced to screen readers, and a focusable responsive scroll region. Built to WCAG 2.2 AA.",
+	"keywords": [ "table", "data", "sortable", "grid", "accessible" ],
+	"textdomain": "ableblocks",
+	"attributes": {
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "array",
+			"default": [ "Column 1", "Column 2", "Column 3" ]
+		},
+		"rows": {
+			"type": "array",
+			"default": [
+				[ "", "", "" ],
+				[ "", "", "" ]
+			]
+		},
+		"sortable": {
+			"type": "boolean",
+			"default": true
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

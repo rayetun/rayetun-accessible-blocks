@@ -1,0 +1,111 @@
+/**
+ * Data Table — front-end styles.
+ *
+ * A11y constraints encoded here:
+ * - The scroll region shows a visible focus ring (it's tabbable for keyboard
+ *   users who need to scroll it horizontally) (2.4.7, 1.4.10).
+ * - Sort buttons fill the header cell and expose a visible focus indicator;
+ *   the sort direction is shown by an arrow that is also conveyed via aria-sort.
+ * - No transitions under prefers-reduced-motion.
+ */
+
+.wp-block-ableblocks-data-table {
+
+	.ableblocks-data-table__live {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.ableblocks-data-table__scroll {
+		overflow-x: auto;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	table {
+		inline-size: 100%;
+		border-collapse: collapse;
+	}
+
+	caption {
+		padding-block-end: 0.5rem;
+		font-weight: 600;
+		text-align: start;
+	}
+
+	th,
+	td {
+		padding: 0.5rem 0.75rem;
+		border: 1px solid rgba(0, 0, 0, 0.15);
+		text-align: start;
+		vertical-align: top;
+	}
+
+	thead th {
+		background: rgba(0, 0, 0, 0.04);
+		font-weight: 700;
+	}
+
+	// Sort button fills the header cell so the whole header is the target.
+	.ableblocks-data-table__sort {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.4rem;
+		inline-size: 100%;
+		min-block-size: 24px;
+		margin: -0.5rem -0.75rem;
+		padding: 0.5rem 0.75rem;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-weight: 700;
+		text-align: start;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: -2px;
+		}
+	}
+
+	// Neutral arrow by default; points up/down for the active sort column.
+	.ableblocks-data-table__sort-icon {
+		flex: 0 0 auto;
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border-inline-end: 2px solid currentcolor;
+		border-block-end: 2px solid currentcolor;
+		transform: rotate(45deg);
+		opacity: 0.4;
+		transition: transform 150ms ease, opacity 150ms ease;
+	}
+
+	th[aria-sort="ascending"] .ableblocks-data-table__sort-icon {
+		opacity: 1;
+		transform: rotate(-135deg);
+	}
+
+	th[aria-sort="descending"] .ableblocks-data-table__sort-icon {
+		opacity: 1;
+		transform: rotate(45deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-ableblocks-data-table .ableblocks-data-table__sort-icon {
+		transition: none;
+	}
+}
