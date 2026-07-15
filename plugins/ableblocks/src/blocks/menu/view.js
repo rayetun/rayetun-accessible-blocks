@@ -8,15 +8,6 @@ import { store, getContext, getElement } from '@wordpress/interactivity';
  * The `trigger` value ('click' | 'hover') cascades from the root to every item.
  */
 store( 'ableblocks/menu', {
-	state: {
-		get isSubmenuOpen() {
-			return getContext().isSubmenuOpen;
-		},
-		get isSubmenuHidden() {
-			return ! getContext().isSubmenuOpen;
-		},
-	},
-
 	actions: {
 		toggleMobile() {
 			const context = getContext();

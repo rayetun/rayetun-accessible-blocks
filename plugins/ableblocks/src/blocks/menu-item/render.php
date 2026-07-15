@@ -77,7 +77,7 @@ if ( $ableblocks_has_submenu ) {
 					aria-expanded="false"
 					<?php /* translators: %s: menu item label. */ ?>
 					aria-label="<?php echo esc_attr( sprintf( __( 'Show submenu for %s', 'ableblocks' ), wp_strip_all_tags( $ableblocks_label ) ) ); ?>"
-					data-wp-bind--aria-expanded="state.isSubmenuOpen"
+					data-wp-bind--aria-expanded="context.isSubmenuOpen"
 					data-wp-on--click="actions.toggleSubmenu"
 				>
 					<span class="ableblocks-menu__chevron" aria-hidden="true"></span>
@@ -108,7 +108,7 @@ if ( $ableblocks_has_submenu ) {
 			class="ableblocks-menu__submenu"
 			role="list"
 			hidden
-			data-wp-bind--hidden="state.isSubmenuHidden"
+			data-wp-bind--hidden="!context.isSubmenuOpen"
 		>
 			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered child menu-items, sanitized by core on save. ?>
 		</ul>
