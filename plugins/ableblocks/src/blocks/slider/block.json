@@ -33,6 +33,11 @@
 		"loop": {
 			"type": "boolean",
 			"default": true
+		},
+		"controlStyle": {
+			"type": "string",
+			"default": "light",
+			"enum": [ "light", "dark" ]
 		}
 	},
 	"supports": {

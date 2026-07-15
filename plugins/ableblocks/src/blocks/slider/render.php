@@ -40,7 +40,13 @@ $ableblocks_dots      = ! isset( $attributes['showDots'] ) || $attributes['showD
 $ableblocks_loop      = ! isset( $attributes['loop'] ) || $attributes['loop'];
 $ableblocks_multi     = $ableblocks_count > 1;
 
-$ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => 'ableblocks-slider' ) );
+$ableblocks_control_style = ( isset( $attributes['controlStyle'] ) && 'dark' === $attributes['controlStyle'] )
+	? 'is-controls-dark'
+	: 'is-controls-light';
+
+$ableblocks_wrapper = get_block_wrapper_attributes(
+	array( 'class' => 'ableblocks-slider ' . $ableblocks_control_style )
+);
 ?>
 <div
 	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>

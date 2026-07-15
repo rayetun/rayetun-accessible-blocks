@@ -27,6 +27,7 @@ politely via a live region and never move focus.
 | Criterion | Level | Status | Notes |
 |---|---|---|---|
 | 1.3.1 Info and Relationships | A | Supports (design) | Carousel/slide groups, real `<button>` controls, live region. |
+| 1.4.3 Contrast (Minimum) | AA | Supports (design) | Control buttons carry their own bg/fg pair (not inherited from slide colors), so the icon can't lose contrast against its button. The Light/Dark control-style choice only ever selects between two contrast-safe pairings. |
 | 2.1.1 Keyboard | A | Supports (design) | Prev/next, dots, and pause are native buttons (Enter/Space); Arrow Left/Right + Home/End also navigate when a control has focus. Verified operable. |
 | 2.2.2 Pause, Stop, Hide | A | Supports (design) | Opt-in auto-advance exposes a visible pause button and auto-pauses on hover and focus. |
 | 2.3.3 Animation from Interactions | AAA (our default) | Supports (design) | Auto-advance never starts under `prefers-reduced-motion`; transitions disabled. |
@@ -41,5 +42,6 @@ politely via a live region and never move focus.
 - Slide changes are a hard cut (no crossfade); a reduced-motion-aware fade is a candidate enhancement.
 - Touch-swipe is not implemented in v0.1 (buttons cover all navigation); if added it will always keep the button alternative (2.5.7).
 - Thumbnail navigation and multi-slide-per-view layouts are Pro items.
+- Control colors are a constrained Light/Dark choice (contrast-safe by construction). Free brand-color control theming is deferred until the in-editor accessibility checker can warn on low contrast — a Pro-facing enhancement rather than an unguarded footgun.
 
 "Supports (design)" flips to "Supports" once the screen-reader pass (gate 7) signs off.

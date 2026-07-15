@@ -9,6 +9,7 @@ import {
 	TextControl,
 	ToggleControl,
 	RangeControl,
+	RadioControl,
 } from '@wordpress/components';
 
 const ALLOWED_BLOCKS = [ 'ableblocks/slide' ];
@@ -18,8 +19,15 @@ const TEMPLATE = [
 ];
 
 export default function Edit( { attributes, setAttributes } ) {
-	const { ariaLabel, autoplay, intervalMs, showArrows, showDots, loop } =
-		attributes;
+	const {
+		ariaLabel,
+		autoplay,
+		intervalMs,
+		showArrows,
+		showDots,
+		loop,
+		controlStyle,
+	} = attributes;
 
 	const blockProps = useBlockProps( { className: 'ableblocks-slider' } );
 	const innerBlocksProps = useInnerBlocksProps(
@@ -103,6 +111,27 @@ export default function Edit( { attributes, setAttributes } ) {
 						checked={ loop }
 						onChange={ ( value ) =>
 							setAttributes( { loop: value } )
+						}
+					/>
+					<RadioControl
+						label={ __( 'Control buttons', 'ableblocks' ) }
+						help={ __(
+							'Arrows and the pause button. Both options keep a contrast-safe icon — pick whichever suits your slide colors.',
+							'ableblocks'
+						) }
+						selected={ controlStyle }
+						options={ [
+							{
+								label: __( 'Light', 'ableblocks' ),
+								value: 'light',
+							},
+							{
+								label: __( 'Dark', 'ableblocks' ),
+								value: 'dark',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { controlStyle: value } )
 						}
 					/>
 				</PanelBody>

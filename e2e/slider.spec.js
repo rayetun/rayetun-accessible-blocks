@@ -79,6 +79,21 @@ test.describe( 'Slider block', () => {
 		await expect( toggle ).toHaveAttribute( 'aria-label', /start/i );
 	} );
 
+	test( 'control icon stays legible against its own button background', async ( {
+		page,
+	} ) => {
+		// Guards the "white icon on white button" regression: the control's
+		// foreground (which the icon inherits via currentColor) must differ
+		// from its own background regardless of the slider's text/background.
+		const colors = await page
+			.locator( '.ableblocks-slider__toggle' )
+			.evaluate( ( el ) => {
+				const s = window.getComputedStyle( el );
+				return { bg: s.backgroundColor, fg: s.color };
+			} );
+		expect( colors.fg ).not.toBe( colors.bg );
+	} );
+
 	test( 'carousel and slides expose APG roles', async ( { page } ) => {
 		const carousel = page.locator( '.wp-block-ableblocks-slider' );
 		await expect( carousel ).toHaveAttribute(

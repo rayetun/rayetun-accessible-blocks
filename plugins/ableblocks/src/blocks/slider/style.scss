@@ -16,6 +16,21 @@
 .wp-block-ableblocks-slider {
 	position: relative;
 
+	// Control buttons (arrows, play/pause) carry their OWN background/foreground
+	// pair so they stay legible no matter what color or background the author
+	// sets on the slider itself. Icons use currentcolor, so they follow --fg
+	// automatically. Exposed as custom properties for optional theming — but
+	// the defaults are a contrast-safe pairing on their own.
+	--ableblocks-slider-control-bg: #fff;
+	--ableblocks-slider-control-fg: #1e1e1e;
+
+	// Dark control style — the inverse, contrast-safe pairing. Chosen in the
+	// inspector; both options guarantee a legible icon by construction.
+	&.is-controls-dark {
+		--ableblocks-slider-control-bg: #1e1e1e;
+		--ableblocks-slider-control-fg: #fff;
+	}
+
 	// Visually-hidden live region (self-contained so it never depends on the
 	// theme shipping a .screen-reader-text rule).
 	.ableblocks-slider__live {
@@ -58,10 +73,15 @@
 		inline-size: 44px;
 		block-size: 44px;
 		padding: 0;
-		border: 1px solid currentcolor;
+		border: 1px solid rgba(0, 0, 0, 0.15);
 		border-radius: 50%;
-		background: var(--wp--preset--color--background, #fff);
-		color: inherit;
+		// Own bg/fg pair — never inherits the slider's text/background color,
+		// so the icon can't disappear against the button (the white-on-white
+		// bug when the author sets a dark slider with white text).
+		background: var(--ableblocks-slider-control-bg);
+		color: var(--ableblocks-slider-control-fg);
+		// A soft shadow keeps the button distinct from any slide background.
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 		cursor: pointer;
 
 		&:focus-visible {
