@@ -11,7 +11,7 @@ APG **Disclosure Navigation Menu** (not a menubar). Top-level links and submenu-
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Chrome (Windows) · ☐ VoiceOver + Safari (macOS) · ☐ VoiceOver + iOS (mobile toggle) |
+| Screen readers | ◑ NVDA (Windows): submenu disclosure fully confirmed — toggle announces "collapsed", flips to "expanded" on activate, submenu items read, and returns to "collapsed" with focus back on the toggle after Escape. Pending a focused re-check: `aria-current` ("current page" on the self-link, heard on Tab not say-all) and the "Main" navigation landmark name. · ☐ VoiceOver + Safari (macOS) · ☐ VoiceOver + iOS (mobile toggle) |
 | Keyboard-only | ☑ Desktop (Playwright, WP 7.0): submenu toggle updates aria-expanded, Escape closes + returns focus to toggle · ☑ Mobile toggle controls the list · ☐ Manual Tab-order sweep |
 | Automated | ☑ axe-core (scoped, 0 violations, closed + open) · ☑ Plugin Check (0 errors, 0 warnings) |
 | Responsive | ☑ 782px mobile breakpoint (toggle appears, list hides) · ☐ 320px reflow · ☐ 200% zoom |
