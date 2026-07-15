@@ -107,6 +107,13 @@
 		border-radius: 6px;
 		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 
+		// The `hidden` attribute must win over display:flex above — without
+		// this the equal-specificity display rule leaves closed submenus
+		// visible (source order). This restores the disclosure's hidden state.
+		&[hidden] {
+			display: none;
+		}
+
 		.ableblocks-menu__link {
 			display: block;
 			inline-size: 100%;

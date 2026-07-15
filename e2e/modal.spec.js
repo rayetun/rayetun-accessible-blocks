@@ -22,11 +22,18 @@ test.describe( 'Modal block', () => {
 	test( 'axe: no violations with the dialog closed and open', async ( {
 		page,
 	} ) => {
-		let results = await new AxeBuilder( { page } ).analyze();
+		// Scope to our block so the scan isn't polluted by theme/other-plugin
+		// markup elsewhere on the page.
+		const scan = () =>
+			new AxeBuilder( { page } )
+				.include( '.wp-block-ableblocks-modal' )
+				.analyze();
+
+		let results = await scan();
 		expect( results.violations ).toEqual( [] );
 
 		await page.getByRole( 'button', { name: /open/i } ).click();
-		results = await new AxeBuilder( { page } ).analyze();
+		results = await scan();
 		expect( results.violations ).toEqual( [] );
 	} );
 

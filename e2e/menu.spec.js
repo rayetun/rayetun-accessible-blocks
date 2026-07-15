@@ -22,14 +22,21 @@ test.describe( 'Menu block', () => {
 	test( 'axe: no violations with a submenu closed and open', async ( {
 		page,
 	} ) => {
-		let results = await new AxeBuilder( { page } ).analyze();
+		// Scope to our block so the scan isn't polluted by theme/other-plugin
+		// markup elsewhere on the page.
+		const scan = () =>
+			new AxeBuilder( { page } )
+				.include( '.wp-block-ableblocks-menu' )
+				.analyze();
+
+		let results = await scan();
 		expect( results.violations ).toEqual( [] );
 
 		await page
 			.locator( '.ableblocks-menu__submenu-toggle' )
 			.first()
 			.click();
-		results = await new AxeBuilder( { page } ).analyze();
+		results = await scan();
 		expect( results.violations ).toEqual( [] );
 	} );
 
