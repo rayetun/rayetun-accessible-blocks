@@ -7,7 +7,7 @@
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Chrome (Windows) · ☐ VoiceOver + Safari (macOS) |
+| Screen readers | ☑ NVDA (Windows): dialog name + role announced on open, content read, "Close dialog" labelled, heading exposed, focus returned to trigger with the "opens dialog" hint. Background-inert-during-open not yet explicitly exercised in browse mode (native `<dialog>` showModal provides it) — confirm next run. · ☐ VoiceOver + Safari (macOS) |
 | Keyboard-only | ☑ Front end (Playwright, WP 7.0): Enter opens, Escape closes, focus returns to trigger · ☐ Editor |
 | Automated | ☑ axe-core (scoped, 0 violations, closed + open) · ☑ Plugin Check (0 errors, 0 warnings) |
 
