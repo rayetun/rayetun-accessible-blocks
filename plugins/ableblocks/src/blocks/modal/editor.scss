@@ -1,0 +1,25 @@
+/**
+ * Modal — editor-only styles: the labelled frame that shows modal content
+ * inline (the dialog itself never opens inside the editor canvas).
+ */
+
+.ableblocks-modal {
+
+	&__editor-frame {
+		margin-block-start: 0.75rem;
+		border: 1px dashed currentcolor;
+		border-radius: 8px;
+		padding: 1rem;
+		opacity: 0.9;
+	}
+
+	&__editor-label {
+		display: inline-block;
+		margin-block-end: 0.5rem;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		opacity: 0.7;
+	}
+}

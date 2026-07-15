@@ -1,0 +1,53 @@
+=== AbleBlocks – Accessible Blocks for the Block Editor ===
+Contributors:      rayetun
+Tags:              accessibility, blocks, modal, popup, wcag
+Requires at least: 6.7
+Tested up to:      7.0
+Requires PHP:      7.4
+Stable tag:        0.1.0
+License:           GPL-2.0-or-later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+
+Interactive blocks built accessible-by-default to WCAG 2.2 AA — keyboard-operable, screen-reader-correct, and fast.
+
+== Description ==
+
+AbleBlocks builds the interactive blocks that page builders get wrong — accessible where they fail, fast where they bloat.
+
+Every block ships keyboard-operable and screen-reader-correct, built against WCAG 2.2 Level AA, with a published Accessibility Conformance Report per block.
+
+**Blocks:**
+
+* 🪟 **Modal** — built on the native `<dialog>` element: focus handled correctly, Escape always closes, focus returns to the trigger, background made inert. No focus-trap hacks.
+
+More on the way: an accessible Mega Menu and Slider are next.
+
+**Why AbleBlocks:**
+
+* ♿ **Accessible-by-default** — WCAG 2.2 AA is the definition of done, not an add-on. `prefers-reduced-motion` respected everywhere.
+* ⚡ **Performance-first** — built on the WordPress Interactivity API. No jQuery, no framework runtime; scripts load only on pages that use the blocks.
+* 📋 **Provable** — each block has a published conformance report you can hand to your compliance team.
+* 🧭 **Honest** — accessible blocks help your site *toward* WCAG conformance; no plugin can make a site "compliant" by itself.
+
+== Frequently Asked Questions ==
+
+= Does this plugin make my site ADA / EAA compliant? =
+
+No plugin can. Most of WCAG conformance comes from your content and design decisions (alt text, contrast choices, headings). AbleBlocks handles the part a plugin *can* own: correct markup, keyboard operability, focus management, and accessible defaults for the interactive components on your pages.
+
+= Which WCAG version do you target? =
+
+WCAG 2.2 Level AA — the version cited by EN 301 549 (European Accessibility Act) as it converges on 2.2, and a superset of the WCAG 2.1 AA cited by ADA Title II rules.
+
+= Does it work with my theme? =
+
+Yes. Blocks inherit your theme's colors, spacing, and typography via theme.json/global styles before adding their own controls. Block themes and classic themes are both supported.
+
+== External Services ==
+
+This plugin does not connect to any external services. No data is sent anywhere.
+
+== Changelog ==
+
+= 0.1.0 =
+* New: Modal block — native dialog semantics, Escape to close, focus return, backdrop dismiss (optional), reduced-motion support.

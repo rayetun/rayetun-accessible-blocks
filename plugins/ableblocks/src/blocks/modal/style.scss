@@ -1,0 +1,96 @@
+/**
+ * Modal — front-end styles.
+ *
+ * A11y constraints encoded here:
+ * - Focus indicators are never removed; 2px outline + offset (2.4.7, 1.4.11).
+ * - Close button hit area 44×44px (≥ the 24px minimum of 2.5.8).
+ * - Transitions collapse to none under prefers-reduced-motion.
+ */
+
+.ableblocks-modal {
+
+	&__trigger {
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	&__dialog {
+		border: none;
+		border-radius: 8px;
+		padding: 0;
+		max-inline-size: min(40rem, calc(100vw - 2rem));
+		max-block-size: calc(100vh - 4rem);
+		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+
+		&::backdrop {
+			background: rgba(0, 0, 0, 0.55);
+		}
+
+		&[open] {
+			animation: ableblocks-modal-in 150ms ease-out;
+		}
+	}
+
+	&__frame {
+		position: relative;
+		padding: 2rem;
+	}
+
+	&__content > :first-child {
+		margin-block-start: 0;
+	}
+
+	&__content > :last-child {
+		margin-block-end: 0;
+	}
+
+	&__close {
+		position: absolute;
+		inset-block-start: 0.5rem;
+		inset-inline-end: 0.5rem;
+		inline-size: 44px;
+		block-size: 44px;
+		display: grid;
+		place-items: center;
+		border: none;
+		border-radius: 4px;
+		background: transparent;
+		color: inherit;
+		font-size: 1.25rem;
+		line-height: 1;
+		cursor: pointer;
+
+		&:hover {
+			background: rgba(0, 0, 0, 0.08);
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+}
+
+@keyframes ableblocks-modal-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.ableblocks-modal__dialog[open] {
+		animation: none;
+	}
+}

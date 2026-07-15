@@ -1,0 +1,20 @@
+# Architecture Decision Records
+
+One file per decision, numbered, never deleted (superseded ADRs get a note pointing forward).
+
+| # | Decision | Status |
+|---|---|---|
+| [001](001-conditional-display-caching.md) | Conditional Display × page caching strategy | **TODO — ship-blocker before the extension is coded** (pitch §7) |
+| [002](002-commerce-platform.md) | Commerce/licensing platform for Pro | **TODO — Freemius is the default unless argued otherwise** (pitch §2) |
+| 003 | Modal uses native `<dialog>`; markup/attribute schema is public API from 0.1.0 | Accepted 2026-07 — recorded in `src/blocks/modal/render.php` header and the deprecation policy (pitch §7) |
+
+## Template
+
+```md
+# ADR-NNN: Title
+Status: Proposed | Accepted | Superseded by ADR-MMM · Date: YYYY-MM-DD
+
+## Context
+## Decision
+## Consequences
+```

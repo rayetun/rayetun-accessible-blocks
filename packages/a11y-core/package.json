@@ -1,0 +1,14 @@
+{
+	"name": "@ableblocks/a11y-core",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Shared accessibility primitives for AbleBlocks: live-region announcer, roving tabindex, disclosure, reduced-motion, focusables.",
+	"license": "GPL-2.0-or-later",
+	"type": "module",
+	"main": "src/index.js",
+	"module": "src/index.js",
+	"sideEffects": false,
+	"scripts": {
+		"test": "wp-scripts test-unit-js --config jest.config.cjs"
+	}
+}

@@ -1,0 +1,20 @@
+{
+	"name": "ableblocks",
+	"version": "0.1.0",
+	"private": true,
+	"description": "AbleBlocks — interactive blocks built accessible-by-default to WCAG 2.2 AA.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules",
+		"start": "wp-scripts start --experimental-modules",
+		"plugin-zip": "wp-scripts plugin-zip"
+	},
+	"dependencies": {
+		"@ableblocks/a11y-core": "*",
+		"@wordpress/block-editor": "^16.0.0",
+		"@wordpress/blocks": "^15.24.0",
+		"@wordpress/components": "^37.0.0",
+		"@wordpress/i18n": "^6.24.0",
+		"@wordpress/interactivity": "^6.51.0"
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"name": "ableblocks-monorepo",
+	"version": "0.1.0",
+	"private": true,
+	"description": "AbleBlocks — accessible-first interactive blocks for the WordPress block editor (monorepo).",
+	"license": "GPL-2.0-or-later",
+	"workspaces": [
+		"plugins/*",
+		"packages/*"
+	],
+	"scripts": {
+		"build": "npm run build -w ableblocks",
+		"start": "npm run start -w ableblocks",
+		"lint:js": "wp-scripts lint-js plugins/ableblocks/src packages/a11y-core/src",
+		"lint:css": "wp-scripts lint-style \"plugins/ableblocks/src/**/*.scss\"",
+		"test:unit": "npm run test -w @ableblocks/a11y-core",
+		"plugin-zip": "npm run plugin-zip -w ableblocks"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^33.0.0"
+	}
+}
