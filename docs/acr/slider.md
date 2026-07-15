@@ -27,7 +27,7 @@ politely via a live region and never move focus.
 | Criterion | Level | Status | Notes |
 |---|---|---|---|
 | 1.3.1 Info and Relationships | A | Supports | Carousel/slide groups, real `<button>` controls, live region. |
-| 1.4.3 Contrast (Minimum) | AA | Supports | Control buttons carry their own bg/fg pair (not inherited from slide colors), so the icon can't lose contrast against its button. Pagination dots share the same control color, so arrows, pause, and dots move together as one set. The Light/Dark control-style choice only ever selects between two contrast-safe pairings. |
+| 1.4.3 Contrast (Minimum) | AA | Supports | Control buttons carry their own bg/fg pair (not inherited from slide colors), so the icon can't lose contrast against its button. Pagination dots share the same control color, so arrows, pause, and dots move together as one set. Light/Dark presets are contrast-safe by construction; optional custom control colors are guarded by the in-editor checker, which flags any pairing below the 3:1 minimum for UI components (1.4.11). |
 | 2.1.1 Keyboard | A | Supports | Prev/next, dots, and pause are native buttons (Enter/Space); Arrow Left/Right + Home/End also navigate when a control has focus. Verified operable. |
 | 2.2.2 Pause, Stop, Hide | A | Supports | Opt-in auto-advance exposes a visible pause button and auto-pauses on hover and focus. |
 | 2.3.3 Animation from Interactions | AAA (our default) | Supports | Auto-advance never starts under `prefers-reduced-motion`; transitions disabled. |
@@ -42,6 +42,6 @@ politely via a live region and never move focus.
 - Slide changes are a hard cut (no crossfade); a reduced-motion-aware fade is a candidate enhancement.
 - Touch-swipe is not implemented in v0.1 (buttons cover all navigation); if added it will always keep the button alternative (2.5.7).
 - Thumbnail navigation and multi-slide-per-view layouts are Pro items.
-- Control colors are a constrained Light/Dark choice (contrast-safe by construction). Free brand-color control theming is deferred until the in-editor accessibility checker can warn on low contrast — a Pro-facing enhancement rather than an unguarded footgun.
+- Control colors: Light/Dark presets plus optional free custom colors (button background + icon). Custom pairings are guarded by the in-editor checker's contrast check (WCAG 1.4.11, 3:1) so a low-contrast combination is flagged as an error while authoring. Dot-vs-slider-background contrast still depends on the slider background the author chooses (general content contrast, out of this block's control).
 
 All conformance rows above are verified (automated + keyboard via Playwright + NVDA/Firefox screen-reader pass). Any deviation found in future testing (e.g. VoiceOver, RTL) is recorded here as "Partially supports" with a linked remediation issue.

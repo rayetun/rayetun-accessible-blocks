@@ -15,7 +15,35 @@
 
 import { __ } from '@wordpress/i18n';
 
+import { contrastRatio, NON_TEXT_CONTRAST_MIN } from './contrast';
+
 const isBlank = ( value ) => ! String( value ?? '' ).trim();
+
+// Light/Dark control-style presets. Keep these values in sync with the
+// `--ableblocks-slider-control-*` defaults in blocks/slider/style.scss.
+const CONTROL_PRESETS = {
+	light: { bg: '#ffffff', fg: '#1e1e1e' },
+	dark: { bg: '#1e1e1e', fg: '#ffffff' },
+};
+
+/**
+ * Effective slider control colors: custom overrides when set, otherwise the
+ * Light/Dark preset. Mirrors how blocks/slider/render.php + style.scss resolve
+ * them at render time.
+ *
+ * @param {Object} attributes Slider block attributes.
+ * @return {{bg:string, fg:string}} Effective background and icon colors.
+ */
+export function resolveControlColors( attributes ) {
+	const preset =
+		CONTROL_PRESETS[
+			'dark' === attributes.controlStyle ? 'dark' : 'light'
+		];
+	return {
+		bg: attributes.controlBackground || preset.bg,
+		fg: attributes.controlColor || preset.fg,
+	};
+}
 
 export const CHECKS = [
 	// --- Menu ------------------------------------------------------------
@@ -121,6 +149,22 @@ export const CHECKS = [
 		run: ( { attributes } ) =>
 			true === attributes.autoplay &&
 			Number( attributes.intervalMs ) < 4000,
+	},
+	{
+		id: 'slider-control-contrast',
+		block: 'ableblocks/slider',
+		level: 'error',
+		title: __( 'Control colors have low contrast', 'ableblocks' ),
+		message: __(
+			'The control icon and its button background don’t meet the 3:1 minimum for interface components (WCAG 1.4.11), so the arrows and pause button may be hard to see. Choose a stronger pairing, or switch back to the Light/Dark preset.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => {
+			const { bg, fg } = resolveControlColors( attributes );
+			const ratio = contrastRatio( fg, bg );
+			// null = a color we can't parse; don't raise a false alarm.
+			return null !== ratio && ratio < NON_TEXT_CONTRAST_MIN;
+		},
 	},
 ];
 

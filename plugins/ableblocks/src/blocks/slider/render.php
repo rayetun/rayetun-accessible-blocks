@@ -44,6 +44,39 @@ $ableblocks_control_style = ( isset( $attributes['controlStyle'] ) && 'dark' ===
 	? 'is-controls-dark'
 	: 'is-controls-light';
 
+/**
+ * Only allow well-formed CSS color values through to the inline style, so a
+ * stored attribute can never inject arbitrary CSS. Accepts #hex (3/4/6/8) and
+ * rgb()/rgba(); anything else becomes '' (falls back to the preset class).
+ *
+ * @param string $value Candidate color.
+ * @return string Safe color, or ''.
+ */
+$ableblocks_safe_color = static function ( $value ) {
+	$value = is_string( $value ) ? trim( $value ) : '';
+	if ( '' === $value ) {
+		return '';
+	}
+	if ( preg_match( '/^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $value ) ) {
+		return $value;
+	}
+	if ( preg_match( '/^rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*(,\s*[\d.]+\s*)?\)$/', $value ) ) {
+		return $value;
+	}
+	return '';
+};
+
+$ableblocks_ctrl_bg = $ableblocks_safe_color( isset( $attributes['controlBackground'] ) ? $attributes['controlBackground'] : '' );
+$ableblocks_ctrl_fg = $ableblocks_safe_color( isset( $attributes['controlColor'] ) ? $attributes['controlColor'] : '' );
+
+$ableblocks_style_parts = array();
+if ( '' !== $ableblocks_ctrl_bg ) {
+	$ableblocks_style_parts[] = '--ableblocks-slider-control-bg:' . $ableblocks_ctrl_bg;
+}
+if ( '' !== $ableblocks_ctrl_fg ) {
+	$ableblocks_style_parts[] = '--ableblocks-slider-control-fg:' . $ableblocks_ctrl_fg;
+}
+
 // Pre-translated live-region announcements, one per slide ("Slide 2 of 3").
 // Built server-side so the phrasing is translatable; the view module just
 // indexes into this by the current slide (WCAG 4.1.3).
@@ -57,9 +90,14 @@ for ( $ableblocks_n = 0; $ableblocks_n < $ableblocks_count; $ableblocks_n++ ) {
 	);
 }
 
-$ableblocks_wrapper = get_block_wrapper_attributes(
-	array( 'class' => 'ableblocks-slider ' . $ableblocks_control_style )
+$ableblocks_wrapper_args = array(
+	'class' => 'ableblocks-slider ' . $ableblocks_control_style,
 );
+if ( ! empty( $ableblocks_style_parts ) ) {
+	$ableblocks_wrapper_args['style'] = implode( ';', $ableblocks_style_parts ) . ';';
+}
+
+$ableblocks_wrapper = get_block_wrapper_attributes( $ableblocks_wrapper_args );
 ?>
 <div
 	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>

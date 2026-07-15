@@ -3,6 +3,7 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 	InspectorControls,
+	PanelColorSettings,
 } from '@wordpress/block-editor';
 import {
 	PanelBody,
@@ -27,6 +28,8 @@ export default function Edit( { attributes, setAttributes } ) {
 		showDots,
 		loop,
 		controlStyle,
+		controlBackground,
+		controlColor,
 	} = attributes;
 
 	const blockProps = useBlockProps( { className: 'ableblocks-slider' } );
@@ -135,6 +138,33 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				</PanelBody>
+				<PanelColorSettings
+					title={ __( 'Control colors (optional)', 'ableblocks' ) }
+					initialOpen={ false }
+					colorSettings={ [
+						{
+							value: controlBackground,
+							onChange: ( value ) =>
+								setAttributes( {
+									controlBackground: value || '',
+								} ),
+							label: __( 'Button background', 'ableblocks' ),
+						},
+						{
+							value: controlColor,
+							onChange: ( value ) =>
+								setAttributes( { controlColor: value || '' } ),
+							label: __( 'Icon color', 'ableblocks' ),
+						},
+					] }
+				>
+					<p className="ableblocks-slider__color-help">
+						{ __(
+							'Overrides the Light/Dark preset for the arrows, pause button, and dots. Leave empty to keep the preset. The Accessibility panel flags a pairing that falls below the 3:1 contrast minimum.',
+							'ableblocks'
+						) }
+					</p>
+				</PanelColorSettings>
 			</InspectorControls>
 
 			<div { ...blockProps }>

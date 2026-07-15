@@ -38,6 +38,14 @@
 			"type": "string",
 			"default": "light",
 			"enum": [ "light", "dark" ]
+		},
+		"controlBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"controlColor": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {
