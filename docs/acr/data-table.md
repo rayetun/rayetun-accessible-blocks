@@ -1,5 +1,5 @@
 # Accessibility Conformance Report — Data Table block
-**Block:** `ableblocks/data-table` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passed on WP 7.0; screen-reader pass (gate 7) still pending
+**Block:** `ableblocks/data-table` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Remaining manual spot-checks (not blockers): 320px reflow, 200% zoom, VoiceOver.
 
 > Covers the block's generated markup and behavior. Site-level conformance also depends on the data the author enters (meaningful headers, sensible cell content).
 
@@ -11,7 +11,7 @@ A real HTML `<table>`: `<caption>`, `<th scope="col">` column headers, and optio
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (Windows) · ☐ VoiceOver + Safari (macOS) |
+| Screen readers | ☑ NVDA + Firefox (Windows): headers announced with column position + sort-button role; `aria-sort` read as "sorted ascending"; live region announces "Sorted by {column}, ascending" on each sort. · ☐ VoiceOver + Safari (macOS) |
 | Keyboard-only | ☑ Desktop (Playwright, WP 7.0): sort buttons operable; sort state + row order update · ☐ Manual Tab/scroll-region sweep |
 | Automated | ☑ axe-core (scoped, 0 violations) · ☑ Plugin Check (0 errors, 0 warnings) |
 | SSR correctness | ☑ real table, `<caption>`, 3 `<th scope="col">`, 3 `<th scope="row">`, `aria-sort="none"` on sortable columns, labelled `role="region"` |
@@ -36,4 +36,4 @@ A real HTML `<table>`: `<caption>`, `<th scope="col">` column headers, and optio
 - Sortable is a table-level toggle (all columns or none); per-column control and filtering are candidates / Pro items.
 - Sort compares cell text (numeric-aware); it does not parse dates or currency formatting yet.
 
-"Supports (design)" flips to "Supports" once the screen-reader pass (gate 7) signs off. The checker adds `datatable-empty`, `datatable-no-caption`, and `datatable-empty-header` to guide authors toward accessible tables while building.
+Rows above are verified (automated + keyboard + NVDA/Firefox screen-reader pass). 1.4.10 Reflow stays "Supports (design)" until the 320px/200%-zoom manual spot-check runs. The checker adds `datatable-empty`, `datatable-no-caption`, and `datatable-empty-header` to guide authors toward accessible tables while building.
