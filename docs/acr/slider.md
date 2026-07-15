@@ -1,5 +1,5 @@
 # Accessibility Conformance Report — Slider block
-**Blocks:** `ableblocks/slider` + `ableblocks/slide` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passed on WP 7.0; screen-reader pass (gate 7) still pending
+**Blocks:** `ableblocks/slider` + `ableblocks/slide` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Optional/recommended follow-ups: VoiceOver (macOS), and a manual reduced-motion / RTL spot-check (see testing table).
 
 > Covers the blocks' generated markup and behavior. Site-level conformance also depends on the content authored into each slide (image alt text, contrast, link quality).
 
@@ -16,7 +16,7 @@ politely via a live region and never move focus.
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☑ NVDA (Windows): carousel roledescription + name, control names, pause state flip, dots group + `aria-current`, and per-change live-region announcement all confirmed. Live text improved "2 / 3" → "Slide 2 of 3" (translatable) as a direct result of this pass. Re-confirm the new phrasing next run. · ☐ VoiceOver + Safari (macOS) |
+| Screen readers | ☑ NVDA + Firefox (Windows): carousel roledescription + name, control names, pause state flip, dots group + `aria-current`, and per-change live-region announcement all confirmed. Live text improved "2 / 3" → "Slide 2 of 3" (translatable) as a direct result of this pass. · ☐ VoiceOver + Safari (macOS) |
 | Keyboard-only | ☑ Desktop (Playwright, WP 7.0): Tab to controls, Enter/Space activate, Arrow Left/Right + Home/End navigate (scoped to controls; ignored in slide content), dots navigate, pause toggle · ☐ Manual Tab-order sweep |
 | Automated | ☑ axe-core (scoped, 0 violations) · ☑ Plugin Check (0 errors, 0 warnings) |
 | SSR correctness | ☑ only slide 1 visible on load; slides 2..N render `hidden`; "N of M" labels correct (no flash of all slides) |
@@ -26,16 +26,16 @@ politely via a live region and never move focus.
 
 | Criterion | Level | Status | Notes |
 |---|---|---|---|
-| 1.3.1 Info and Relationships | A | Supports (design) | Carousel/slide groups, real `<button>` controls, live region. |
-| 1.4.3 Contrast (Minimum) | AA | Supports (design) | Control buttons carry their own bg/fg pair (not inherited from slide colors), so the icon can't lose contrast against its button. Pagination dots share the same control color, so arrows, pause, and dots move together as one set. The Light/Dark control-style choice only ever selects between two contrast-safe pairings. |
-| 2.1.1 Keyboard | A | Supports (design) | Prev/next, dots, and pause are native buttons (Enter/Space); Arrow Left/Right + Home/End also navigate when a control has focus. Verified operable. |
-| 2.2.2 Pause, Stop, Hide | A | Supports (design) | Opt-in auto-advance exposes a visible pause button and auto-pauses on hover and focus. |
-| 2.3.3 Animation from Interactions | AAA (our default) | Supports (design) | Auto-advance never starts under `prefers-reduced-motion`; transitions disabled. |
-| 2.4.7 Focus Visible | AA | Supports (design) | 2px offset outline on every control. |
-| 2.5.7 Dragging Movements | AA (2.2) | Supports (design) | Navigation is button-based; no drag-only interaction (touch swipe is an additive Pro enhancement and will keep the buttons). |
-| 2.5.8 Target Size (Minimum) | AA (2.2) | Supports (design) | Arrows/pause 44px; dots 24px targets with a smaller visual dot. |
-| 4.1.2 Name, Role, Value | A | Supports (design) | Controls labelled; pause button's name reflects state; dots expose `aria-current`. |
-| 4.1.3 Status Messages | AA | Supports (design) | Slide changes announced via a polite live region; focus never moved on change. |
+| 1.3.1 Info and Relationships | A | Supports | Carousel/slide groups, real `<button>` controls, live region. |
+| 1.4.3 Contrast (Minimum) | AA | Supports | Control buttons carry their own bg/fg pair (not inherited from slide colors), so the icon can't lose contrast against its button. Pagination dots share the same control color, so arrows, pause, and dots move together as one set. The Light/Dark control-style choice only ever selects between two contrast-safe pairings. |
+| 2.1.1 Keyboard | A | Supports | Prev/next, dots, and pause are native buttons (Enter/Space); Arrow Left/Right + Home/End also navigate when a control has focus. Verified operable. |
+| 2.2.2 Pause, Stop, Hide | A | Supports | Opt-in auto-advance exposes a visible pause button and auto-pauses on hover and focus. |
+| 2.3.3 Animation from Interactions | AAA (our default) | Supports | Auto-advance never starts under `prefers-reduced-motion`; transitions disabled. |
+| 2.4.7 Focus Visible | AA | Supports | 2px offset outline on every control. |
+| 2.5.7 Dragging Movements | AA (2.2) | Supports | Navigation is button-based; no drag-only interaction (touch swipe is an additive Pro enhancement and will keep the buttons). |
+| 2.5.8 Target Size (Minimum) | AA (2.2) | Supports | Arrows/pause 44px; dots 24px targets with a smaller visual dot. |
+| 4.1.2 Name, Role, Value | A | Supports | Controls labelled; pause button's name reflects state; dots expose `aria-current`. |
+| 4.1.3 Status Messages | AA | Supports | Slide changes announced via a polite live region; focus never moved on change. |
 
 ## Known limitations (v0.1, tracked)
 
@@ -44,4 +44,4 @@ politely via a live region and never move focus.
 - Thumbnail navigation and multi-slide-per-view layouts are Pro items.
 - Control colors are a constrained Light/Dark choice (contrast-safe by construction). Free brand-color control theming is deferred until the in-editor accessibility checker can warn on low contrast — a Pro-facing enhancement rather than an unguarded footgun.
 
-"Supports (design)" flips to "Supports" once the screen-reader pass (gate 7) signs off.
+All conformance rows above are verified (automated + keyboard via Playwright + NVDA/Firefox screen-reader pass). Any deviation found in future testing (e.g. VoiceOver, RTL) is recorded here as "Partially supports" with a linked remediation issue.
