@@ -1,5 +1,5 @@
 # Accessibility Conformance Report — Menu block
-**Blocks:** `ableblocks/menu` + `ableblocks/menu-item` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** DRAFT — pending gates 6–7 (manual keyboard pass, screen-reader pass)
+**Blocks:** `ableblocks/menu` + `ableblocks/menu-item` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passed on WP 7.0; screen-reader pass (gate 7) still pending
 
 > Covers the blocks' generated markup and behavior. Site-level conformance also depends on content decisions outside the block's control (link text quality, color contrast of chosen palette, menu depth).
 
@@ -7,15 +7,16 @@
 
 APG **Disclosure Navigation Menu** (not a menubar). Top-level links and submenu-toggle buttons are all in the natural tab order; submenus are disclosures toggled by a dedicated button. This is the pattern the APG recommends for site navigation — arrow-key roving (the menubar pattern) is intentionally *not* used, as it is discouraged for website nav and surprises users. Escape and click/hover behaviors follow the disclosure guidance.
 
-## Testing environment (to be completed at gate 7)
+## Testing environment
 
 | Layer | Tested with |
 |---|---|
 | Screen readers | ☐ NVDA + Chrome (Windows) · ☐ VoiceOver + Safari (macOS) · ☐ VoiceOver + iOS (mobile toggle) |
-| Keyboard-only | ☐ Desktop (Tab / Enter / Space / Escape) · ☐ Mobile toggle |
-| Automated | ☐ axe-core · ☐ Plugin Check |
-| Responsive | ☐ 782px mobile breakpoint · ☐ 320px reflow · ☐ 200% zoom |
+| Keyboard-only | ☑ Desktop (Playwright, WP 7.0): submenu toggle updates aria-expanded, Escape closes + returns focus to toggle · ☑ Mobile toggle controls the list · ☐ Manual Tab-order sweep |
+| Automated | ☑ axe-core (scoped, 0 violations, closed + open) · ☑ Plugin Check (0 errors, 0 warnings) |
+| Responsive | ☑ 782px mobile breakpoint (toggle appears, list hides) · ☐ 320px reflow · ☐ 200% zoom |
 | Direction | ☐ RTL (submenu side, chevron direction) |
+| SSR correctness | ☑ submenu renders `hidden` + `aria-expanded="false"` server-side (no expanded-on-load flash) |
 
 ## Conformance table
 

@@ -1,15 +1,15 @@
 # Accessibility Conformance Report — Modal block
-**Block:** `ableblocks/modal` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** DRAFT — pending gates 6–7 (manual keyboard pass, screen-reader pass)
+**Block:** `ableblocks/modal` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passed on WP 7.0; screen-reader pass (gate 7) still pending
 
 > This report covers the block's generated markup and behavior. Site-level conformance also depends on content and design decisions outside the block's control (e.g. the contrast of colors the site owner selects).
 
-## Testing environment (to be completed at gate 7)
+## Testing environment
 
 | Layer | Tested with |
 |---|---|
 | Screen readers | ☐ NVDA + Chrome (Windows) · ☐ VoiceOver + Safari (macOS) |
-| Keyboard-only | ☐ Front end · ☐ Editor |
-| Automated | ☐ axe-core · ☐ Plugin Check |
+| Keyboard-only | ☑ Front end (Playwright, WP 7.0): Enter opens, Escape closes, focus returns to trigger · ☐ Editor |
+| Automated | ☑ axe-core (scoped, 0 violations, closed + open) · ☑ Plugin Check (0 errors, 0 warnings) |
 
 ## Conformance table
 
