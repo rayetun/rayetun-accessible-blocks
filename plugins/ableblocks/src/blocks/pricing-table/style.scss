@@ -1,0 +1,151 @@
+/**
+ * Pricing Table — front-end styles (also cover the pricing-plan children,
+ * which only ever render inside a table).
+ *
+ * A11y constraints encoded here:
+ * - The billing radios are visually a segmented toggle but stay real radios;
+ *   the selected option and keyboard focus are both clearly indicated
+ *   (2.4.7, 1.4.11) — focus is shown on the label via :focus-within.
+ * - data-billing on the wrapper selects which price is shown; the hidden one
+ *   is display:none so assistive tech only sees the active price.
+ * - The recommended plan is marked with a text badge, not color alone (1.4.1).
+ */
+
+.wp-block-ableblocks-pricing-table {
+
+	.ableblocks-pricing-table__live {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	// Billing toggle -------------------------------------------------------
+	.ableblocks-pricing-table__billing {
+		margin: 0 auto 1.5rem;
+		padding: 0;
+		border: 0;
+		inline-size: fit-content;
+	}
+
+	.ableblocks-pricing-table__legend {
+		padding: 0;
+		margin-block-end: 0.5rem;
+		text-align: center;
+		font-weight: 600;
+	}
+
+	.ableblocks-pricing-table__toggle {
+		display: inline-flex;
+		border: 1px solid currentcolor;
+		border-radius: 999px;
+		overflow: hidden;
+	}
+
+	.ableblocks-pricing-table__option {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 24px;
+		cursor: pointer;
+
+		// Visually hide the native radio, keep it operable + focusable.
+		input {
+			position: absolute;
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		span {
+			display: block;
+			padding: 0.4rem 1rem;
+		}
+
+		// Selected segment.
+		input:checked + span {
+			background: currentcolor;
+		}
+
+		input:checked + span {
+			color: var(--wp--preset--color--background, #fff);
+		}
+
+		// Keyboard focus indicator on the segment.
+		input:focus-visible + span {
+			outline: 2px solid currentcolor;
+			outline-offset: -4px;
+		}
+	}
+
+	// Plans ---------------------------------------------------------------
+	.ableblocks-pricing-table__plans {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--wp--style--block-gap, 1.5rem);
+		align-items: stretch;
+	}
+
+	// data-billing decides which price shows; the other is removed from flow
+	// (and from the accessibility tree).
+	&[data-billing="monthly"] .ableblocks-pricing-plan__price--annual,
+	&[data-billing="annual"] .ableblocks-pricing-plan__price--monthly {
+		display: none;
+	}
+}
+
+.ableblocks-pricing-plan {
+	flex: 1 1 14rem;
+	display: flex;
+	flex-direction: column;
+	padding: 1.5rem;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 8px;
+
+	&.is-featured {
+		border-width: 2px;
+		border-color: currentcolor;
+	}
+
+	.ableblocks-pricing-plan__badge {
+		align-self: flex-start;
+		margin: 0 0 0.75rem;
+		padding: 0.15rem 0.6rem;
+		border-radius: 999px;
+		background: currentcolor;
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+
+		// The badge text needs to read against the currentcolor fill.
+		color: var(--wp--preset--color--background, #fff);
+	}
+
+	.ableblocks-pricing-plan__name {
+		margin: 0 0 0.5rem;
+	}
+
+	.ableblocks-pricing-plan__price {
+		margin: 0 0 1rem;
+		font-size: 1.5rem;
+		font-weight: 700;
+	}
+
+	.ableblocks-pricing-plan__features {
+		flex: 1 1 auto;
+		margin-block-end: 1.5rem;
+	}
+
+	.ableblocks-pricing-plan__cta {
+		align-self: start;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+}

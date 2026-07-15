@@ -1,0 +1,42 @@
+/**
+ * Pricing Plan — editor styles. Shows both prices (the toggle is front-end
+ * only) plus a CTA preview so authors see the whole card while editing.
+ */
+
+.wp-block-ableblocks-pricing-plan {
+	flex: 1 1 14rem;
+	padding: 1.25rem;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 8px;
+
+	&.is-featured {
+		border-width: 2px;
+		border-color: currentcolor;
+	}
+
+	.ableblocks-pricing-plan__badge {
+		display: inline-block;
+		margin: 0 0 0.5rem;
+		padding: 0.1rem 0.5rem;
+		border: 1px solid currentcolor;
+		border-radius: 999px;
+		font-size: 0.7rem;
+		font-weight: 700;
+		text-transform: uppercase;
+	}
+
+	.ableblocks-pricing-plan__editor-prices {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		margin: 0.25rem 0 1rem;
+		font-size: 0.8125rem;
+		color: #757575;
+	}
+
+	.ableblocks-pricing-plan__cta-preview {
+		margin-block-start: 1rem;
+		font-weight: 600;
+		opacity: 0.7;
+	}
+}

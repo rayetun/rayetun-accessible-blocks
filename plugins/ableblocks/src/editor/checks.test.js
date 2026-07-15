@@ -21,6 +21,8 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/slide',
 				'ableblocks/slider',
 				'ableblocks/data-table',
+				'ableblocks/pricing-table',
+				'ableblocks/pricing-plan',
 			].sort()
 		);
 	} );
@@ -273,5 +275,52 @@ describe( 'data-table checks', () => {
 				attributes: { ...good, columns: [ 'Quarter', '' ] },
 			} )
 		).toContain( 'datatable-empty-header' );
+	} );
+} );
+
+describe( 'pricing checks', () => {
+	it( 'errors when the pricing table has no plans', () => {
+		expect(
+			ids( 'ableblocks/pricing-table', {
+				attributes: {},
+				innerBlockCount: 0,
+			} )
+		).toEqual( [ 'pricingtable-empty' ] );
+		expect(
+			ids( 'ableblocks/pricing-table', {
+				attributes: {},
+				innerBlockCount: 2,
+			} )
+		).toEqual( [] );
+	} );
+
+	it( 'warns on a plan with no name or no price', () => {
+		expect(
+			ids( 'ableblocks/pricing-plan', {
+				attributes: { name: '', priceMonthly: '$9', priceAnnual: '' },
+			} )
+		).toEqual( [ 'pricingplan-no-name' ] );
+
+		expect(
+			ids( 'ableblocks/pricing-plan', {
+				attributes: {
+					name: 'Pro',
+					priceMonthly: '',
+					priceAnnual: '',
+				},
+			} )
+		).toEqual( [ 'pricingplan-no-price' ] );
+	} );
+
+	it( 'passes a fully-configured plan', () => {
+		expect(
+			ids( 'ableblocks/pricing-plan', {
+				attributes: {
+					name: 'Pro',
+					priceMonthly: '$19',
+					priceAnnual: '$190',
+				},
+			} )
+		).toEqual( [] );
 	} );
 } );

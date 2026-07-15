@@ -207,6 +207,43 @@ export const CHECKS = [
 			Array.isArray( attributes.columns ) &&
 			attributes.columns.some( ( label ) => isBlank( label ) ),
 	},
+
+	// --- Pricing table / plan --------------------------------------------
+	{
+		id: 'pricingtable-empty',
+		block: 'ableblocks/pricing-table',
+		level: 'error',
+		title: __( 'Pricing table has no plans', 'ableblocks' ),
+		message: __(
+			'Add at least one Pricing Plan — an empty pricing table shows nothing to compare.',
+			'ableblocks'
+		),
+		run: ( { innerBlockCount } ) => innerBlockCount === 0,
+	},
+	{
+		id: 'pricingplan-no-name',
+		block: 'ableblocks/pricing-plan',
+		level: 'warning',
+		title: __( 'Plan has no name', 'ableblocks' ),
+		message: __(
+			'Give the plan a name so its heading, and any screen-reader summary, identify it.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => isBlank( attributes.name ),
+	},
+	{
+		id: 'pricingplan-no-price',
+		block: 'ableblocks/pricing-plan',
+		level: 'warning',
+		title: __( 'Plan has no price', 'ableblocks' ),
+		message: __(
+			'Add a monthly and/or annual price. With both blank, the plan shows an empty price where readers expect a figure.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) =>
+			isBlank( attributes.priceMonthly ) &&
+			isBlank( attributes.priceAnnual ),
+	},
 ];
 
 /**

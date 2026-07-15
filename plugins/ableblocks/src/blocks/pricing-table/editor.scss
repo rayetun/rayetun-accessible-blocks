@@ -1,0 +1,38 @@
+/**
+ * Pricing Table — editor styles. The billing toggle is a static, aria-hidden
+ * preview in the editor (the real one is on the front end); plans lay out
+ * horizontally so authors can edit them side by side.
+ */
+
+.wp-block-ableblocks-pricing-table {
+
+	.ableblocks-pricing-table__billing {
+		display: inline-flex;
+		margin-block-end: 0.5rem;
+		border: 1px solid currentcolor;
+		border-radius: 999px;
+		overflow: hidden;
+	}
+
+	.ableblocks-pricing-table__option {
+		padding: 0.3rem 0.9rem;
+
+		&.is-selected {
+			background: currentcolor;
+			color: var(--wp--preset--color--background, #fff);
+		}
+	}
+
+	.ableblocks-pricing-table__editor-note {
+		margin: 0 0 1rem;
+		font-size: 0.75rem;
+		color: #757575;
+	}
+
+	.ableblocks-pricing-table__plans {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		align-items: stretch;
+	}
+}
