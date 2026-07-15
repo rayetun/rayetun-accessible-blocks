@@ -13,7 +13,7 @@
 		"start": "npm run start -w ableblocks",
 		"lint:js": "wp-scripts lint-js plugins/ableblocks/src packages/a11y-core/src",
 		"lint:css": "wp-scripts lint-style \"plugins/ableblocks/src/**/*.scss\"",
-		"test:unit": "npm run test -w @ableblocks/a11y-core",
+		"test:unit": "npm run test -w @ableblocks/a11y-core && npm run test -w ableblocks",
 		"plugin-zip": "npm run plugin-zip -w ableblocks"
 	},
 	"engines": {

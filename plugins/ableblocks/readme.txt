@@ -24,6 +24,10 @@ Every block ships keyboard-operable and screen-reader-correct, built against WCA
 
 That completes the launch set of interactive blocks. Data and content blocks are next.
 
+**Built in — the in-editor accessibility checker:**
+
+Every AbleBlocks block gets an "Accessibility" panel that checks its setup *as you build* and shows a clear all-clear when it's right. It flags the interactive pitfalls only the block author can fix — an empty menu, a dialog that only the Escape key can close, a menu item that links nowhere, a slide with no content, auto-advance set too fast. It deliberately stays in its lane (interactive configuration), so it complements full-content checkers like Block Accessibility Checks rather than duplicating them.
+
 **Why AbleBlocks:**
 
 * ♿ **Accessible-by-default** — WCAG 2.2 AA is the definition of done, not an add-on. `prefers-reduced-motion` respected everywhere.
@@ -52,6 +56,8 @@ This plugin does not connect to any external services. No data is sent anywhere.
 == Changelog ==
 
 = 0.1.0 =
+* New: In-editor accessibility checker — an "Accessibility" panel on every AbleBlocks block that flags interactive-setup issues as you build.
+* New: Slider block (with Slide) — accessible carousel, keyboard + arrow-key controls, pause button, hover/focus auto-pause, reduced-motion, live-region announcements.
 * New: Menu block (with Menu Item) — accessible dropdown navigation, keyboard-operable submenus, mobile toggle, aria-current, click or hover to open.
 * New: Modal block — native dialog semantics, Escape to close, focus return, backdrop dismiss (optional), reduced-motion support.
 * New: Slider block (with Slide) — accessible carousel, prev/next and dot controls, pause button, auto-advance that pauses on hover/focus and respects reduced motion, slide changes announced politely.

@@ -1,0 +1,170 @@
+import { runChecks, CHECKED_BLOCKS } from './checks';
+
+/**
+ * Convenience: return the set of triggered check ids for a block/context.
+ *
+ * @param {string} blockName Block type name.
+ * @param {Object} context   Check context ({ attributes, innerBlockCount }).
+ * @return {string[]} Triggered check ids.
+ */
+function ids( blockName, context ) {
+	return runChecks( blockName, context ).map( ( c ) => c.id );
+}
+
+describe( 'CHECKED_BLOCKS', () => {
+	it( 'covers all four interactive blocks that can be misconfigured', () => {
+		expect( CHECKED_BLOCKS.sort() ).toEqual(
+			[
+				'ableblocks/menu',
+				'ableblocks/menu-item',
+				'ableblocks/modal',
+				'ableblocks/slide',
+				'ableblocks/slider',
+			].sort()
+		);
+	} );
+} );
+
+describe( 'menu checks', () => {
+	it( 'flags an empty menu as an error', () => {
+		expect(
+			ids( 'ableblocks/menu', {
+				attributes: { ariaLabel: 'Main' },
+				innerBlockCount: 0,
+			} )
+		).toContain( 'menu-empty' );
+	} );
+
+	it( 'passes a labelled menu with items', () => {
+		expect(
+			ids( 'ableblocks/menu', {
+				attributes: { ariaLabel: 'Main' },
+				innerBlockCount: 3,
+			} )
+		).toEqual( [] );
+	} );
+
+	it( 'warns when the accessible label is blank', () => {
+		expect(
+			ids( 'ableblocks/menu', {
+				attributes: { ariaLabel: '   ' },
+				innerBlockCount: 2,
+			} )
+		).toEqual( [ 'menu-no-label' ] );
+	} );
+} );
+
+describe( 'menu-item checks', () => {
+	it( 'errors on an empty label', () => {
+		expect(
+			ids( 'ableblocks/menu-item', {
+				attributes: { label: '', url: '/x' },
+				innerBlockCount: 0,
+			} )
+		).toContain( 'menuitem-empty-label' );
+	} );
+
+	it( 'warns when it has neither a link nor a submenu', () => {
+		expect(
+			ids( 'ableblocks/menu-item', {
+				attributes: { label: 'Dead', url: '' },
+				innerBlockCount: 0,
+			} )
+		).toEqual( [ 'menuitem-dead' ] );
+	} );
+
+	it( 'passes a normal link', () => {
+		expect(
+			ids( 'ableblocks/menu-item', {
+				attributes: { label: 'Home', url: '/' },
+				innerBlockCount: 0,
+			} )
+		).toEqual( [] );
+	} );
+
+	it( 'passes a submenu parent with children even without a URL', () => {
+		expect(
+			ids( 'ableblocks/menu-item', {
+				attributes: { label: 'About', url: '' },
+				innerBlockCount: 2,
+			} )
+		).toEqual( [] );
+	} );
+} );
+
+describe( 'modal checks', () => {
+	it( 'warns when both close affordances are off', () => {
+		expect(
+			ids( 'ableblocks/modal', {
+				attributes: {
+					triggerText: 'Open',
+					dialogTitle: 'Hi',
+					showCloseButton: false,
+					closeOnBackdrop: false,
+				},
+				innerBlockCount: 1,
+			} )
+		).toContain( 'modal-close-only-escape' );
+	} );
+
+	it( 'does not warn when the close button is on', () => {
+		expect(
+			ids( 'ableblocks/modal', {
+				attributes: {
+					triggerText: 'Open',
+					dialogTitle: 'Hi',
+					showCloseButton: true,
+					closeOnBackdrop: false,
+				},
+				innerBlockCount: 1,
+			} )
+		).not.toContain( 'modal-close-only-escape' );
+	} );
+
+	it( 'warns about a generic name only when title and trigger are both blank', () => {
+		expect(
+			ids( 'ableblocks/modal', {
+				attributes: { triggerText: '', dialogTitle: '' },
+				innerBlockCount: 1,
+			} )
+		).toContain( 'modal-generic-name' );
+
+		expect(
+			ids( 'ableblocks/modal', {
+				attributes: { triggerText: 'Sign up', dialogTitle: '' },
+				innerBlockCount: 1,
+			} )
+		).not.toContain( 'modal-generic-name' );
+	} );
+} );
+
+describe( 'slide and slider checks', () => {
+	it( 'warns on an empty slide', () => {
+		expect(
+			ids( 'ableblocks/slide', { attributes: {}, innerBlockCount: 0 } )
+		).toEqual( [ 'slide-empty' ] );
+	} );
+
+	it( 'warns on fast autoplay but not on slow or disabled autoplay', () => {
+		expect(
+			ids( 'ableblocks/slider', {
+				attributes: { autoplay: true, intervalMs: 2000 },
+				innerBlockCount: 3,
+			} )
+		).toEqual( [ 'slider-fast-autoplay' ] );
+
+		expect(
+			ids( 'ableblocks/slider', {
+				attributes: { autoplay: true, intervalMs: 5000 },
+				innerBlockCount: 3,
+			} )
+		).toEqual( [] );
+
+		expect(
+			ids( 'ableblocks/slider', {
+				attributes: { autoplay: false, intervalMs: 1000 },
+				innerBlockCount: 3,
+			} )
+		).toEqual( [] );
+	} );
+} );

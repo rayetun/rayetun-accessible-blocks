@@ -39,6 +39,42 @@ final class AbleBlocks {
 	private function __construct() {
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_checker' ) );
+	}
+
+	/**
+	 * Enqueue the in-editor accessibility checker (editor only).
+	 *
+	 * @return void
+	 */
+	public function enqueue_editor_checker() {
+		$asset_path = ABLEBLOCKS_DIR . 'build/index.asset.php';
+
+		if ( ! file_exists( $asset_path ) ) {
+			return;
+		}
+
+		$asset = require $asset_path;
+
+		wp_enqueue_script(
+			'ableblocks-editor',
+			ABLEBLOCKS_URL . 'build/index.js',
+			$asset['dependencies'],
+			$asset['version'],
+			true
+		);
+
+		wp_set_script_translations( 'ableblocks-editor', 'ableblocks' );
+
+		$style_path = ABLEBLOCKS_DIR . 'build/index.css';
+		if ( file_exists( $style_path ) ) {
+			wp_enqueue_style(
+				'ableblocks-editor',
+				ABLEBLOCKS_URL . 'build/index.css',
+				array( 'wp-components' ),
+				$asset['version']
+			);
+		}
 	}
 
 	/**

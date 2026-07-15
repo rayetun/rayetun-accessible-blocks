@@ -1,0 +1,35 @@
+/**
+ * In-editor accessibility checker panel styles.
+ */
+
+.ableblocks-a11y-panel {
+
+	&__ok {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin: 0;
+		color: #007a3d; // WCAG-AA green on white.
+		font-weight: 600;
+
+		&::before {
+			content: "✓";
+			font-size: 1.1em;
+			line-height: 1;
+		}
+	}
+
+	&__notice {
+		margin: 0 0 0.5rem;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__message {
+		display: block;
+		margin-block-start: 0.25rem;
+		font-weight: 400;
+	}
+}
