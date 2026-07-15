@@ -1,0 +1,174 @@
+/**
+ * Slider — front-end styles.
+ *
+ * A11y constraints encoded here:
+ * - Every control has a visible focus indicator, never removed (2.4.7, 1.4.11).
+ * - Arrow targets are 44px; dot targets are ≥24px with a smaller visual dot
+ *   inside (2.5.8).
+ * - The `hidden` attribute must win over any slide display rule (2.5.7 keeps
+ *   non-current slides out of the flow and the accessibility tree).
+ * - No transitions under prefers-reduced-motion.
+ */
+
+/* stylelint-disable no-descending-specificity -- control rules read clearer
+   grouped by element than reordered for source-order specificity. */
+
+.wp-block-ableblocks-slider {
+	position: relative;
+
+	// Visually-hidden live region (self-contained so it never depends on the
+	// theme shipping a .screen-reader-text rule).
+	.ableblocks-slider__live {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.ableblocks-slider__viewport {
+		overflow: hidden;
+	}
+
+	.ableblocks-slider__slide {
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.ableblocks-slider__slide-inner > :first-child {
+		margin-block-start: 0;
+	}
+
+	.ableblocks-slider__slide-inner > :last-child {
+		margin-block-end: 0;
+	}
+
+	// Controls -------------------------------------------------------------
+	.ableblocks-slider__arrow,
+	.ableblocks-slider__toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 44px;
+		block-size: 44px;
+		padding: 0;
+		border: 1px solid currentcolor;
+		border-radius: 50%;
+		background: var(--wp--preset--color--background, #fff);
+		color: inherit;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	.ableblocks-slider__arrows {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.5rem;
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline: 0.5rem;
+		transform: translateY(-50%);
+		pointer-events: none;
+
+		.ableblocks-slider__arrow {
+			pointer-events: auto;
+		}
+	}
+
+	.ableblocks-slider__arrow-icon {
+		inline-size: 0.6rem;
+		block-size: 0.6rem;
+		border-inline-start: 2px solid currentcolor;
+		border-block-start: 2px solid currentcolor;
+	}
+
+	.ableblocks-slider__prev .ableblocks-slider__arrow-icon {
+		transform: rotate(-45deg);
+		margin-inline-start: 0.2rem;
+	}
+
+	.ableblocks-slider__next .ableblocks-slider__arrow-icon {
+		transform: rotate(135deg);
+		margin-inline-end: 0.2rem;
+	}
+
+	.ableblocks-slider__toggle {
+		position: absolute;
+		inset-block-start: 0.5rem;
+		inset-inline-end: 0.5rem;
+	}
+
+	// Play triangle / pause bars, swapped by data-playing.
+	.ableblocks-slider__toggle-icon {
+		inline-size: 0.7rem;
+		block-size: 0.7rem;
+	}
+
+	.ableblocks-slider__toggle[data-playing="true"] .ableblocks-slider__toggle-icon {
+		border-inline-start: 3px double currentcolor;
+		border-inline-end: 3px double currentcolor;
+		inline-size: 0.5rem;
+	}
+
+	.ableblocks-slider__toggle[data-playing="false"] .ableblocks-slider__toggle-icon {
+		inline-size: 0;
+		block-size: 0;
+		border-block: 0.35rem solid transparent;
+		border-inline-start: 0.6rem solid currentcolor;
+	}
+
+	// Dots -----------------------------------------------------------------
+	.ableblocks-slider__dots {
+		display: flex;
+		justify-content: center;
+		gap: 0.25rem;
+		margin-block-start: 0.75rem;
+	}
+
+	.ableblocks-slider__dot {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 24px;
+		block-size: 24px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+
+		&::before {
+			content: "";
+			inline-size: 0.6rem;
+			block-size: 0.6rem;
+			border-radius: 50%;
+			border: 1px solid currentcolor;
+		}
+
+		&[aria-current="true"]::before {
+			background: currentcolor;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+			border-radius: 50%;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-ableblocks-slider * {
+		transition: none !important;
+	}
+}

@@ -1,0 +1,57 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/slider",
+	"version": "0.1.0",
+	"title": "Slider",
+	"category": "ableblocks",
+	"icon": "slides",
+	"description": "An accessible carousel: keyboard-operable controls, a real pause button, auto-pause on hover and focus, and reduced-motion respected. Built to WCAG 2.2 AA.",
+	"keywords": [ "slider", "carousel", "slideshow", "gallery", "accessible" ],
+	"textdomain": "ableblocks",
+	"attributes": {
+		"ariaLabel": {
+			"type": "string",
+			"default": "Carousel"
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": false
+		},
+		"intervalMs": {
+			"type": "number",
+			"default": 5000
+		},
+		"showArrows": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDots": {
+			"type": "boolean",
+			"default": true
+		},
+		"loop": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

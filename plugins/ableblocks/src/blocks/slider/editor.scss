@@ -1,0 +1,13 @@
+/**
+ * Slider — editor styles. Slides are shown stacked (not one-at-a-time) so all
+ * content is editable; the front-end carousel behavior is preview-only.
+ */
+
+.wp-block-ableblocks-slider {
+
+	.ableblocks-slider__editor-slides {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+}

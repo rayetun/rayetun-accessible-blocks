@@ -1,0 +1,15 @@
+/**
+ * Slide — editor-only styles. On the front end the parent slider controls
+ * slide visibility; in the editor every slide is shown stacked so all
+ * content is editable.
+ */
+
+.wp-block-ableblocks-slide {
+	padding: 1rem;
+	border: 1px dashed currentcolor;
+	border-radius: 6px;
+
+	& + & {
+		margin-block-start: 0.5rem;
+	}
+}

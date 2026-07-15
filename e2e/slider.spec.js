@@ -1,0 +1,95 @@
+/**
+ * Slider block — gate 5 e2e (development-workflow.md §3).
+ *
+ * Requires a wp-env / LocalWP page at WP_SLIDER_TEST_PATH (default
+ * /slider-test/) containing an ableblocks/slider with 3 slides, arrows,
+ * dots, and autoplay on (with a long interval so it doesn't advance mid-test).
+ * Specs skip when the page 404s rather than fail.
+ */
+const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+
+const PAGE_PATH = process.env.WP_SLIDER_TEST_PATH || '/slider-test/';
+
+test.describe( 'Slider block', () => {
+	test.beforeEach( async ( { page } ) => {
+		const response = await page.goto( PAGE_PATH );
+		test.skip(
+			! response || response.status() === 404,
+			`Seed a page at ${ PAGE_PATH } containing the slider block first.`
+		);
+	} );
+
+	test( 'axe: no violations', async ( { page } ) => {
+		const results = await new AxeBuilder( { page } )
+			.include( '.wp-block-ableblocks-slider' )
+			.analyze();
+		expect( results.violations ).toEqual( [] );
+	} );
+
+	test( 'only the first slide is visible on load', async ( { page } ) => {
+		const slides = page.locator( '.ableblocks-slider__slide' );
+		await expect( slides ).toHaveCount( 3 );
+		await expect( slides.nth( 0 ) ).toBeVisible();
+		await expect( slides.nth( 1 ) ).toBeHidden();
+		await expect( slides.nth( 2 ) ).toBeHidden();
+	} );
+
+	test( 'Next / Previous advance and loop', async ( { page } ) => {
+		const slides = page.locator( '.ableblocks-slider__slide' );
+
+		await page.getByRole( 'button', { name: 'Next slide' } ).click();
+		await expect( slides.nth( 1 ) ).toBeVisible();
+		await expect( slides.nth( 0 ) ).toBeHidden();
+
+		// Previous from slide 1 wraps to the last slide (loop on).
+		await page.getByRole( 'button', { name: 'Previous slide' } ).click();
+		await expect( slides.nth( 0 ) ).toBeVisible();
+		await page.getByRole( 'button', { name: 'Previous slide' } ).click();
+		await expect( slides.nth( 2 ) ).toBeVisible();
+	} );
+
+	test( 'dots reflect and control the current slide', async ( { page } ) => {
+		const dots = page.locator( '.ableblocks-slider__dot' );
+		await expect( dots.nth( 0 ) ).toHaveAttribute( 'aria-current', 'true' );
+
+		await dots.nth( 2 ).click();
+		await expect(
+			page.locator( '.ableblocks-slider__slide' ).nth( 2 )
+		).toBeVisible();
+		await expect( dots.nth( 2 ) ).toHaveAttribute( 'aria-current', 'true' );
+		await expect( dots.nth( 0 ) ).not.toHaveAttribute( 'aria-current' );
+	} );
+
+	test( 'live region announces the current slide', async ( { page } ) => {
+		const live = page.locator( '.ableblocks-slider__live' );
+		await page.getByRole( 'button', { name: 'Next slide' } ).click();
+		await expect( live ).toHaveText( '2 / 3' );
+	} );
+
+	test( 'pause button toggles play state and accessible name', async ( {
+		page,
+	} ) => {
+		const toggle = page.locator( '.ableblocks-slider__toggle' );
+		await expect( toggle ).toHaveAttribute( 'data-playing', 'true' );
+		await expect( toggle ).toHaveAttribute(
+			'aria-label',
+			/pause/i
+		);
+
+		await toggle.click();
+		await expect( toggle ).toHaveAttribute( 'data-playing', 'false' );
+		await expect( toggle ).toHaveAttribute( 'aria-label', /start/i );
+	} );
+
+	test( 'carousel and slides expose APG roles', async ( { page } ) => {
+		const carousel = page.locator( '.wp-block-ableblocks-slider' );
+		await expect( carousel ).toHaveAttribute(
+			'aria-roledescription',
+			'carousel'
+		);
+		await expect(
+			page.locator( '.ableblocks-slider__slide' ).first()
+		).toHaveAttribute( 'aria-roledescription', 'slide' );
+	} );
+} );

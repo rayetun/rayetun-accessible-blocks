@@ -1,0 +1,45 @@
+# Accessibility Conformance Report — Slider block
+**Blocks:** `ableblocks/slider` + `ableblocks/slide` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passed on WP 7.0; screen-reader pass (gate 7) still pending
+
+> Covers the blocks' generated markup and behavior. Site-level conformance also depends on the content authored into each slide (image alt text, contrast, link quality).
+
+## Design pattern
+
+APG **Carousel**. The carousel is a labelled `group` with
+`aria-roledescription="carousel"`; each slide is a `group` with
+`aria-roledescription="slide"` and an "N of M" label. Auto-advance is opt-in and
+always exposes a real pause/play button; it pauses on hover and on focus, and it
+never starts for visitors who prefer reduced motion. Slide changes are announced
+politely via a live region and never move focus.
+
+## Testing environment
+
+| Layer | Tested with |
+|---|---|
+| Screen readers | ☐ NVDA + Chrome (Windows) · ☐ VoiceOver + Safari (macOS) |
+| Keyboard-only | ☑ Desktop (Playwright, WP 7.0): next/prev advance + loop, dots navigate, pause toggle · ☐ Manual Tab-order sweep |
+| Automated | ☑ axe-core (scoped, 0 violations) · ☑ Plugin Check (0 errors, 0 warnings) |
+| SSR correctness | ☑ only slide 1 visible on load; slides 2..N render `hidden`; "N of M" labels correct (no flash of all slides) |
+| Motion | ☐ manual reduced-motion check (auto-advance suppressed) · ☑ auto-advance is opt-in with a pause control |
+
+## Conformance table
+
+| Criterion | Level | Status | Notes |
+|---|---|---|---|
+| 1.3.1 Info and Relationships | A | Supports (design) | Carousel/slide groups, real `<button>` controls, live region. |
+| 2.1.1 Keyboard | A | Supports (design) | Prev/next, dots, and pause are native buttons; verified operable. |
+| 2.2.2 Pause, Stop, Hide | A | Supports (design) | Opt-in auto-advance exposes a visible pause button and auto-pauses on hover and focus. |
+| 2.3.3 Animation from Interactions | AAA (our default) | Supports (design) | Auto-advance never starts under `prefers-reduced-motion`; transitions disabled. |
+| 2.4.7 Focus Visible | AA | Supports (design) | 2px offset outline on every control. |
+| 2.5.7 Dragging Movements | AA (2.2) | Supports (design) | Navigation is button-based; no drag-only interaction (touch swipe is an additive Pro enhancement and will keep the buttons). |
+| 2.5.8 Target Size (Minimum) | AA (2.2) | Supports (design) | Arrows/pause 44px; dots 24px targets with a smaller visual dot. |
+| 4.1.2 Name, Role, Value | A | Supports (design) | Controls labelled; pause button's name reflects state; dots expose `aria-current`. |
+| 4.1.3 Status Messages | AA | Supports (design) | Slide changes announced via a polite live region; focus never moved on change. |
+
+## Known limitations (v0.1, tracked)
+
+- Slide changes are a hard cut (no crossfade); a reduced-motion-aware fade is a candidate enhancement.
+- Touch-swipe is not implemented in v0.1 (buttons cover all navigation); if added it will always keep the button alternative (2.5.7).
+- Thumbnail navigation and multi-slide-per-view layouts are Pro items.
+
+"Supports (design)" flips to "Supports" once the screen-reader pass (gate 7) signs off.
