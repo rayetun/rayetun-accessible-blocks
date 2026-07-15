@@ -1,0 +1,10 @@
+# Normalize all text files to LF in the repo (WordPress.org SVN and PHP/JS
+# tooling expect LF). Prevents CRLF churn on Windows checkouts.
+* text=auto eol=lf
+
+# Binary assets — never touch.
+*.png binary
+*.jpg binary
+*.gif binary
+*.woff binary
+*.woff2 binary
