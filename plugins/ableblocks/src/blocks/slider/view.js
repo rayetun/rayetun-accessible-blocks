@@ -52,10 +52,16 @@ function showSlide( root, context, index ) {
 		}
 	} );
 
-	// Announce politely without moving focus (WCAG 4.1.3, 2.5.7).
+	// Announce politely without moving focus (WCAG 4.1.3, 2.5.7). The
+	// phrasing is pre-translated server-side (context.announceLabels); fall
+	// back to a bare position only if that is somehow unavailable.
 	const live = root.querySelector( '.ableblocks-slider__live' );
 	if ( live ) {
-		live.textContent = `${ next + 1 } / ${ count }`;
+		const labels = context.announceLabels;
+		live.textContent =
+			Array.isArray( labels ) && labels[ next ]
+				? labels[ next ]
+				: `${ next + 1 } / ${ count }`;
 	}
 
 	context.current = next;

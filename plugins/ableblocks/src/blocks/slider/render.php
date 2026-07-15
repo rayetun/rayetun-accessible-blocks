@@ -44,6 +44,19 @@ $ableblocks_control_style = ( isset( $attributes['controlStyle'] ) && 'dark' ===
 	? 'is-controls-dark'
 	: 'is-controls-light';
 
+// Pre-translated live-region announcements, one per slide ("Slide 2 of 3").
+// Built server-side so the phrasing is translatable; the view module just
+// indexes into this by the current slide (WCAG 4.1.3).
+$ableblocks_announce = array();
+for ( $ableblocks_n = 0; $ableblocks_n < $ableblocks_count; $ableblocks_n++ ) {
+	$ableblocks_announce[] = sprintf(
+		/* translators: 1: current slide number, 2: total number of slides. */
+		__( 'Slide %1$d of %2$d', 'ableblocks' ),
+		$ableblocks_n + 1,
+		$ableblocks_count
+	);
+}
+
 $ableblocks_wrapper = get_block_wrapper_attributes(
 	array( 'class' => 'ableblocks-slider ' . $ableblocks_control_style )
 );
@@ -63,13 +76,14 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 	<?php
 	echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Function returns an escaped data attribute.
 		array(
-			'current'    => 0,
-			'count'      => $ableblocks_count,
-			'playing'    => (bool) $ableblocks_autoplay,
-			'intervalMs' => $ableblocks_interval,
-			'loop'       => (bool) $ableblocks_loop,
-			'hovered'    => false,
-			'focused'    => false,
+			'current'        => 0,
+			'count'          => $ableblocks_count,
+			'playing'        => (bool) $ableblocks_autoplay,
+			'intervalMs'     => $ableblocks_interval,
+			'loop'           => (bool) $ableblocks_loop,
+			'hovered'        => false,
+			'focused'        => false,
+			'announceLabels' => $ableblocks_announce,
 		)
 	);
 	?>

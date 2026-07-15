@@ -61,10 +61,12 @@ test.describe( 'Slider block', () => {
 		await expect( dots.nth( 0 ) ).not.toHaveAttribute( 'aria-current' );
 	} );
 
-	test( 'live region announces the current slide', async ( { page } ) => {
+	test( 'live region announces the current slide as a full phrase', async ( {
+		page,
+	} ) => {
 		const live = page.locator( '.ableblocks-slider__live' );
 		await page.getByRole( 'button', { name: 'Next slide' } ).click();
-		await expect( live ).toHaveText( '2 / 3' );
+		await expect( live ).toHaveText( 'Slide 2 of 3' );
 	} );
 
 	test( 'pause button toggles play state and accessible name', async ( {

@@ -16,7 +16,7 @@ politely via a live region and never move focus.
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Chrome (Windows) · ☐ VoiceOver + Safari (macOS) |
+| Screen readers | ☑ NVDA (Windows): carousel roledescription + name, control names, pause state flip, dots group + `aria-current`, and per-change live-region announcement all confirmed. Live text improved "2 / 3" → "Slide 2 of 3" (translatable) as a direct result of this pass. Re-confirm the new phrasing next run. · ☐ VoiceOver + Safari (macOS) |
 | Keyboard-only | ☑ Desktop (Playwright, WP 7.0): Tab to controls, Enter/Space activate, Arrow Left/Right + Home/End navigate (scoped to controls; ignored in slide content), dots navigate, pause toggle · ☐ Manual Tab-order sweep |
 | Automated | ☑ axe-core (scoped, 0 violations) · ☑ Plugin Check (0 errors, 0 warnings) |
 | SSR correctness | ☑ only slide 1 visible on load; slides 2..N render `hidden`; "N of M" labels correct (no flash of all slides) |
