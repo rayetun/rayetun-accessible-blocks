@@ -123,6 +123,42 @@ store( 'ableblocks/slider', {
 			showSlide( rootOf( ref ), context, index );
 		},
 
+		// Arrow-key navigation, scoped to the slider's own controls so it
+		// never hijacks arrow keys used for scrolling or caret movement in
+		// slide content. Left/Right = prev/next (mirrored in RTL), Home/End =
+		// first/last.
+		onKeydown( event ) {
+			const controls =
+				'.ableblocks-slider__arrow, .ableblocks-slider__dot, .ableblocks-slider__toggle';
+			if ( ! event.target.closest( controls ) ) {
+				return;
+			}
+
+			const context = getContext();
+			const root = rootOf( event.target );
+			const rtl = window.getComputedStyle( root ).direction === 'rtl';
+			const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+			const backward = rtl ? 'ArrowRight' : 'ArrowLeft';
+
+			switch ( event.key ) {
+				case forward:
+					showSlide( root, context, context.current + 1 );
+					break;
+				case backward:
+					showSlide( root, context, context.current - 1 );
+					break;
+				case 'Home':
+					showSlide( root, context, 0 );
+					break;
+				case 'End':
+					showSlide( root, context, context.count - 1 );
+					break;
+				default:
+					return;
+			}
+			event.preventDefault();
+		},
+
 		togglePlay() {
 			const context = getContext();
 			const root = rootOf( getElement().ref );

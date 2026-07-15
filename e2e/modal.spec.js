@@ -60,9 +60,7 @@ test.describe( 'Modal block', () => {
 
 	test( 'close button dismisses the dialog', async ( { page } ) => {
 		await page.locator( '.ableblocks-modal__trigger' ).click();
-		await page
-			.getByRole( 'button', { name: /close dialog/i } )
-			.click();
+		await page.getByRole( 'button', { name: /close dialog/i } ).click();
 		await expect(
 			page.locator( '.ableblocks-modal__dialog' )
 		).not.toHaveAttribute( 'open', '' );

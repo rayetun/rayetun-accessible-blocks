@@ -49,6 +49,7 @@ $ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => 'ableblock
 	aria-label="<?php echo esc_attr( $ableblocks_label ); ?>"
 	data-wp-interactive="ableblocks/slider"
 	data-wp-init="callbacks.init"
+	data-wp-on--keydown="actions.onKeydown"
 	data-wp-on--mouseenter="actions.pause"
 	data-wp-on--mouseleave="actions.resume"
 	data-wp-on--focusin="actions.pause"

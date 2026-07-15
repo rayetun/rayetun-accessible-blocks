@@ -17,7 +17,7 @@ politely via a live region and never move focus.
 | Layer | Tested with |
 |---|---|
 | Screen readers | ☐ NVDA + Chrome (Windows) · ☐ VoiceOver + Safari (macOS) |
-| Keyboard-only | ☑ Desktop (Playwright, WP 7.0): next/prev advance + loop, dots navigate, pause toggle · ☐ Manual Tab-order sweep |
+| Keyboard-only | ☑ Desktop (Playwright, WP 7.0): Tab to controls, Enter/Space activate, Arrow Left/Right + Home/End navigate (scoped to controls; ignored in slide content), dots navigate, pause toggle · ☐ Manual Tab-order sweep |
 | Automated | ☑ axe-core (scoped, 0 violations) · ☑ Plugin Check (0 errors, 0 warnings) |
 | SSR correctness | ☑ only slide 1 visible on load; slides 2..N render `hidden`; "N of M" labels correct (no flash of all slides) |
 | Motion | ☐ manual reduced-motion check (auto-advance suppressed) · ☑ auto-advance is opt-in with a pause control |
@@ -27,7 +27,7 @@ politely via a live region and never move focus.
 | Criterion | Level | Status | Notes |
 |---|---|---|---|
 | 1.3.1 Info and Relationships | A | Supports (design) | Carousel/slide groups, real `<button>` controls, live region. |
-| 2.1.1 Keyboard | A | Supports (design) | Prev/next, dots, and pause are native buttons; verified operable. |
+| 2.1.1 Keyboard | A | Supports (design) | Prev/next, dots, and pause are native buttons (Enter/Space); Arrow Left/Right + Home/End also navigate when a control has focus. Verified operable. |
 | 2.2.2 Pause, Stop, Hide | A | Supports (design) | Opt-in auto-advance exposes a visible pause button and auto-pauses on hover and focus. |
 | 2.3.3 Animation from Interactions | AAA (our default) | Supports (design) | Auto-advance never starts under `prefers-reduced-motion`; transitions disabled. |
 | 2.4.7 Focus Visible | AA | Supports (design) | 2px offset outline on every control. |

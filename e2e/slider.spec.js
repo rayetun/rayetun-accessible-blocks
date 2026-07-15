@@ -72,10 +72,7 @@ test.describe( 'Slider block', () => {
 	} ) => {
 		const toggle = page.locator( '.ableblocks-slider__toggle' );
 		await expect( toggle ).toHaveAttribute( 'data-playing', 'true' );
-		await expect( toggle ).toHaveAttribute(
-			'aria-label',
-			/pause/i
-		);
+		await expect( toggle ).toHaveAttribute( 'aria-label', /pause/i );
 
 		await toggle.click();
 		await expect( toggle ).toHaveAttribute( 'data-playing', 'false' );
@@ -91,5 +88,49 @@ test.describe( 'Slider block', () => {
 		await expect(
 			page.locator( '.ableblocks-slider__slide' ).first()
 		).toHaveAttribute( 'aria-roledescription', 'slide' );
+	} );
+
+	// Keyboard operation — exercised with real key events, not synthetic
+	// clicks, so activation and arrow-key navigation are both covered.
+	const slides = ( page ) => page.locator( '.ableblocks-slider__slide' );
+
+	test( 'Enter and Space activate the Next control', async ( { page } ) => {
+		const next = page.getByRole( 'button', { name: 'Next slide' } );
+		await next.focus();
+		await expect( next ).toBeFocused();
+
+		await page.keyboard.press( 'Enter' );
+		await expect( slides( page ).nth( 1 ) ).toBeVisible();
+
+		await page.keyboard.press( 'Space' );
+		await expect( slides( page ).nth( 2 ) ).toBeVisible();
+	} );
+
+	test( 'Arrow keys navigate when a control is focused', async ( {
+		page,
+	} ) => {
+		await page.getByRole( 'button', { name: 'Next slide' } ).focus();
+
+		await page.keyboard.press( 'ArrowRight' );
+		await expect( slides( page ).nth( 1 ) ).toBeVisible();
+
+		await page.keyboard.press( 'ArrowLeft' );
+		await expect( slides( page ).nth( 0 ) ).toBeVisible();
+
+		await page.keyboard.press( 'End' );
+		await expect( slides( page ).nth( 2 ) ).toBeVisible();
+
+		await page.keyboard.press( 'Home' );
+		await expect( slides( page ).nth( 0 ) ).toBeVisible();
+	} );
+
+	test( 'arrow keys are ignored when focus is in slide content', async ( {
+		page,
+	} ) => {
+		// Pressing an arrow while a slide link has focus must NOT change slide
+		// (the handler is scoped to the controls, not slide content).
+		await page.locator( '.ableblocks-slider__slide a' ).first().focus();
+		await page.keyboard.press( 'ArrowRight' );
+		await expect( slides( page ).nth( 0 ) ).toBeVisible();
 	} );
 } );
