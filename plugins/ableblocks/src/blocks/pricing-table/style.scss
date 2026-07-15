@@ -12,6 +12,13 @@
  */
 
 .wp-block-ableblocks-pricing-table {
+	// The selected toggle segment and the "recommended" badge are filled with
+	// this pairing. It is a fixed, contrast-safe pair (≈16:1) rather than
+	// currentColor — `background: currentColor` on an element whose own color
+	// is also set resolves to that same color (white on white). Inherits into
+	// the plan children, so both surfaces share one accent.
+	--ableblocks-accent-bg: #1e1e1e;
+	--ableblocks-accent-fg: #ffffff;
 
 	.ableblocks-pricing-table__live {
 		position: absolute;
@@ -65,13 +72,11 @@
 			padding: 0.4rem 1rem;
 		}
 
-		// Selected segment.
+		// Selected segment — filled with the accent pair so the label stays
+		// legible (the previous currentColor fill was white-on-white).
 		input:checked + span {
-			background: currentcolor;
-		}
-
-		input:checked + span {
-			color: var(--wp--preset--color--background, #fff);
+			background: var(--ableblocks-accent-bg);
+			color: var(--ableblocks-accent-fg);
 		}
 
 		// Keyboard focus indicator on the segment.
@@ -115,14 +120,14 @@
 		margin: 0 0 0.75rem;
 		padding: 0.15rem 0.6rem;
 		border-radius: 999px;
-		background: currentcolor;
+		// Filled with the accent pair (inherited from the table) so the badge
+		// text is always legible against its fill.
+		background: var(--ableblocks-accent-bg);
+		color: var(--ableblocks-accent-fg);
 		font-size: 0.75rem;
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
-
-		// The badge text needs to read against the currentcolor fill.
-		color: var(--wp--preset--color--background, #fff);
 	}
 
 	.ableblocks-pricing-plan__name {

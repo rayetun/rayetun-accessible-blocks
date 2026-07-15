@@ -101,4 +101,28 @@ test.describe( 'Pricing Table block', () => {
 			page.locator( '.ableblocks-pricing-plan__badge' )
 		).toHaveText( 'Most popular' );
 	} );
+
+	test( 'the badge and selected toggle segment are legible (fill ≠ text)', async ( {
+		page,
+	} ) => {
+		// Guards the white-on-white regression: a filled surface must not paint
+		// its text the same color as its background.
+		const badge = await page
+			.locator( '.ableblocks-pricing-plan__badge' )
+			.evaluate( ( el ) => {
+				const s = window.getComputedStyle( el );
+				return { bg: s.backgroundColor, fg: s.color };
+			} );
+		expect( badge.fg ).not.toBe( badge.bg );
+
+		const segment = await page
+			.locator(
+				'.ableblocks-pricing-table__option input:checked + span'
+			)
+			.evaluate( ( el ) => {
+				const s = window.getComputedStyle( el );
+				return { bg: s.backgroundColor, fg: s.color };
+			} );
+		expect( segment.fg ).not.toBe( segment.bg );
+	} );
 } );
