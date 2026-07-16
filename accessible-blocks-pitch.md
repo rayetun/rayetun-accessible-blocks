@@ -34,12 +34,15 @@ Every block in the free tier is 100% WCAG 2.2 AA conformant. We never ship a fre
 
 | Free (WordPress.org) | Pro (paid) |
 |---|---|
-| All Tier 1 blocks, fully accessible, full styling controls | Advanced layouts & presets (mega menu builder canvas, multi-column panels, slider layouts) |
+| All Tier 1 blocks, fully accessible, full styling controls | Slider thumbnails/syncing, data-table CSV import + large-data mode, modal exit-intent/scheduling, pricing comparison mode |
+| **Mega menu builder** (moved free, Jul 2026) | — |
 | Conditional Display: login state, user role (basic) | Conditional Display: date/time windows, custom meta, URL params, WooCommerce conditions, condition groups (AND/OR) |
 | Motion: **all of it** — entrance animations, scroll/parallax, sticky; reduced-motion always respected | Motion: timeline sequencing, per-breakpoint control |
-| A11y checker for our blocks (core checks) | A11y checker: site-wide dashboard, contrast fix suggestions, report export |
-| Query filters: category/tag filter | Query filters: multi-facet, live search, custom taxonomy/meta facets |
-| Community support (forums) | Priority support, yearly a11y review of updates, early access |
+| A11y checker **incl. site-wide dashboard + contrast fix suggestions** (moved free, Jul 2026) | Signed/versioned ACR + VPAT-style export, audit history, yearly specialist review — *proposed, pending the §0 decision in [the free-tier plan](docs/plans/free-tier-expansion.md)* |
+| Query filters: **multi-facet, live search, custom taxonomy facets** (moved free, Jul 2026) | — |
+| Community support (forums) | Priority support, early access |
+
+> **⚠ The Pro tier needs a decision.** Three rounds of moves (Motion, then mega menu / checker dashboard / query facets) have left Pro as "advanced conditions plus support" — real, but no longer differentiated — while **[ADR-002](docs/decisions/README.md) (commerce platform) is still unwritten**, so nothing is sellable yet. The recommendation on the table is to rebuild Pro around the **compliance deliverable** (per-block ACRs, audit history, specialist review) rather than features: it sells to the buyer the EAA/ADA pressure actually creates, and it's *more* consistent with "accessibility is never the paywall" — selling assurance, not gating access. See [docs/plans/free-tier-expansion.md](docs/plans/free-tier-expansion.md) §0.
 
 **Pricing anchor (validate before launch):** 1-site ≈ $59/yr · unlimited ≈ $149/yr · agency/lifetime tier optional. Kadence Pro tops out near $219/yr (bundle $499), GutenKit Pro starts ~$60/yr — we price mid-field and win on the compliance story, not on being cheapest.
 
