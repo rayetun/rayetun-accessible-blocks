@@ -237,19 +237,21 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					{ showFeaturedImage && 'auto' !== imageRatio && (
-						<FocalPointPicker
-							__nextHasNoMarginBottom
-							label={ __( 'Focal point', 'ableblocks' ) }
-							help={ __(
-								'Sets the point every image is cropped around — drag it up to keep faces in frame. Arrow keys nudge it.',
-								'ableblocks'
-							) }
-							url={ previewUrl }
-							value={ focalPoint }
-							onChange={ ( value ) =>
-								setAttributes( { focalPoint: value } )
-							}
-						/>
+						<div className="ableblocks-focal-control">
+							<FocalPointPicker
+								__nextHasNoMarginBottom
+								label={ __( 'Focal point', 'ableblocks' ) }
+								help={ __(
+									'Sets the point every image is cropped around — drag it up to keep faces in frame. Arrow keys nudge it.',
+									'ableblocks'
+								) }
+								url={ previewUrl }
+								value={ focalPoint }
+								onChange={ ( value ) =>
+									setAttributes( { focalPoint: value } )
+								}
+							/>
+						</div>
 					) }
 					<ToggleControl
 						__nextHasNoMarginBottom

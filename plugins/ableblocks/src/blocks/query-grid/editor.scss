@@ -10,3 +10,15 @@
 		cursor: default;
 	}
 }
+
+/**
+ * Inspector sidebar (rendered outside the block, so this can't be nested).
+ *
+ * FocalPointPicker opts into normalised margins via __nextHasNoMarginBottom,
+ * which leaves its help text flush against the control below it. Restore the
+ * gap the panel would otherwise provide — 24px matches the spacing WordPress
+ * uses between inspector controls.
+ */
+.ableblocks-focal-control {
+	margin-block-end: 24px;
+}
