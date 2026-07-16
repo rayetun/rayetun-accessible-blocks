@@ -167,6 +167,28 @@
 		block-size: auto;
 	}
 
+	// Stand-in for posts with no featured image, so one gap doesn't break the
+	// row the uniform crops just bought us. Purely decorative — it is
+	// aria-hidden in the markup and never announced.
+	.ableblocks-query-grid__image.is-placeholder {
+		display: grid;
+		place-items: center;
+		background: rgba(0, 0, 0, 0.05);
+	}
+
+	.ableblocks-query-grid__image.is-placeholder svg {
+		inline-size: 2rem;
+		block-size: 2rem;
+		fill: currentcolor;
+		opacity: 0.25;
+	}
+
+	// "Original" shape sets no aspect-ratio, so give the placeholder its own
+	// or it would collapse to nothing.
+	&.is-ratio-auto .ableblocks-query-grid__image.is-placeholder {
+		aspect-ratio: 3 / 2;
+	}
+
 	&.has-hover .ableblocks-query-grid__item:hover .ableblocks-query-grid__image img,
 	&.has-hover .ableblocks-query-grid__item:focus-within .ableblocks-query-grid__image img {
 		transform: scale(1.045);

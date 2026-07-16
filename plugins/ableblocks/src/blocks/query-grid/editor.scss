@@ -22,3 +22,20 @@
 .ableblocks-focal-control {
 	margin-block-end: 24px;
 }
+
+// Custom-placeholder picker: same 24px rhythm, with room for the thumbnail.
+.ableblocks-fallback-control {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	margin-block-end: 24px;
+}
+
+.ableblocks-fallback-control__preview {
+	inline-size: 100%;
+	block-size: auto;
+	max-block-size: 120px;
+	object-fit: cover;
+	border-radius: 4px;
+}

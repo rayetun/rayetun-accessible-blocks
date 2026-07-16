@@ -35,6 +35,8 @@ $ableblocks_show_badge = ! empty( $attributes['showCategoryBadge'] );
 $ableblocks_card_style = ( isset( $attributes['cardStyle'] ) && 'plain' === $attributes['cardStyle'] ) ? 'plain' : 'boxed';
 $ableblocks_ratio      = in_array( ( $attributes['imageRatio'] ?? '' ), array( 'square', 'portrait', 'auto' ), true ) ? $attributes['imageRatio'] : 'landscape';
 $ableblocks_hover      = ! isset( $attributes['hoverEffect'] ) || $attributes['hoverEffect'];
+$ableblocks_fallback   = ( isset( $attributes['imageFallback'] ) && 'none' === $attributes['imageFallback'] ) ? 'none' : 'placeholder';
+$ableblocks_fb_id      = isset( $attributes['fallbackImageId'] ) ? absint( $attributes['fallbackImageId'] ) : 0;
 
 $ableblocks_query = new WP_Query(
 	array(
@@ -152,11 +154,40 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 				class="ableblocks-query-grid__item"
 				data-terms="<?php echo esc_attr( $ableblocks_slugs ); ?>"
 			>
-				<?php if ( $ableblocks_show_img && has_post_thumbnail() ) : ?>
-					<a class="ableblocks-query-grid__image" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-						<?php the_post_thumbnail( 'large', array( 'alt' => '' ) ); ?>
-					</a>
-				<?php endif; ?>
+				<?php
+				/*
+				 * Image, or its stand-in. Every variant is decorative: the
+				 * title link carries the meaning, so the image area is
+				 * aria-hidden and out of the tab order. A placeholder must
+				 * never announce itself — it represents nothing.
+				 */
+				if ( $ableblocks_show_img ) :
+					if ( has_post_thumbnail() ) :
+						?>
+						<a class="ableblocks-query-grid__image" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+							<?php the_post_thumbnail( 'large', array( 'alt' => '' ) ); ?>
+						</a>
+						<?php
+					elseif ( 'placeholder' === $ableblocks_fallback ) :
+						if ( $ableblocks_fb_id && wp_attachment_is_image( $ableblocks_fb_id ) ) :
+							?>
+							<a class="ableblocks-query-grid__image" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+								<?php echo wp_get_attachment_image( $ableblocks_fb_id, 'large', false, array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core helper returns escaped markup. ?>
+							</a>
+							<?php
+						else :
+							?>
+							<a class="ableblocks-query-grid__image is-placeholder" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+								<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+									<path d="M19 5v14H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" />
+									<path d="m14.14 11.86-3 3.87L9 13.14 6 17h12l-3.86-5.14z" />
+								</svg>
+							</a>
+							<?php
+						endif;
+					endif;
+				endif;
+				?>
 
 				<div class="ableblocks-query-grid__body">
 					<?php

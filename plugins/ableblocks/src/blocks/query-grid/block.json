@@ -71,6 +71,19 @@
 		"focalPoint": {
 			"type": "object",
 			"default": { "x": 0.5, "y": 0.5 }
+		},
+		"imageFallback": {
+			"type": "string",
+			"default": "placeholder",
+			"enum": [ "placeholder", "none" ]
+		},
+		"fallbackImageId": {
+			"type": "number",
+			"default": 0
+		},
+		"fallbackImageUrl": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {

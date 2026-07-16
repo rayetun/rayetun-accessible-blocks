@@ -1,11 +1,17 @@
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
+import {
+	useBlockProps,
+	InspectorControls,
+	MediaUpload,
+	MediaUploadCheck,
+} from '@wordpress/block-editor';
 import {
 	PanelBody,
 	SelectControl,
 	RangeControl,
 	ToggleControl,
 	FocalPointPicker,
+	Button,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
@@ -28,6 +34,9 @@ export default function Edit( { attributes, setAttributes } ) {
 		imageRatio,
 		hoverEffect,
 		focalPoint,
+		imageFallback,
+		fallbackImageId,
+		fallbackImageUrl,
 	} = attributes;
 
 	const blockProps = useBlockProps();
@@ -251,6 +260,91 @@ export default function Edit( { attributes, setAttributes } ) {
 									setAttributes( { focalPoint: value } )
 								}
 							/>
+						</div>
+					) }
+					{ showFeaturedImage && (
+						<SelectControl
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __(
+								'When a post has no image',
+								'ableblocks'
+							) }
+							help={ __(
+								'A placeholder keeps every card the same shape. It is decorative either way — screen readers never announce it.',
+								'ableblocks'
+							) }
+							value={ imageFallback }
+							options={ [
+								{
+									label: __(
+										'Show a placeholder',
+										'ableblocks'
+									),
+									value: 'placeholder',
+								},
+								{
+									label: __( 'Skip the image', 'ableblocks' ),
+									value: 'none',
+								},
+							] }
+							onChange={ ( value ) =>
+								setAttributes( { imageFallback: value } )
+							}
+						/>
+					) }
+					{ showFeaturedImage && 'placeholder' === imageFallback && (
+						<div className="ableblocks-fallback-control">
+							{ fallbackImageUrl && (
+								<img
+									className="ableblocks-fallback-control__preview"
+									src={ fallbackImageUrl }
+									alt=""
+								/>
+							) }
+							<MediaUploadCheck>
+								<MediaUpload
+									allowedTypes={ [ 'image' ] }
+									value={ fallbackImageId }
+									onSelect={ ( media ) =>
+										setAttributes( {
+											fallbackImageId: media.id,
+											fallbackImageUrl: media.url,
+										} )
+									}
+									render={ ( { open } ) => (
+										<Button
+											variant="secondary"
+											size="compact"
+											onClick={ open }
+										>
+											{ fallbackImageId
+												? __(
+														'Replace placeholder image',
+														'ableblocks'
+												  )
+												: __(
+														'Use a custom placeholder image',
+														'ableblocks'
+												  ) }
+										</Button>
+									) }
+								/>
+							</MediaUploadCheck>
+							{ !! fallbackImageId && (
+								<Button
+									variant="link"
+									size="compact"
+									onClick={ () =>
+										setAttributes( {
+											fallbackImageId: 0,
+											fallbackImageUrl: '',
+										} )
+									}
+								>
+									{ __( 'Use the default', 'ableblocks' ) }
+								</Button>
+							) }
 						</div>
 					) }
 					<ToggleControl
