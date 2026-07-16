@@ -15,9 +15,54 @@
 
 import { __ } from '@wordpress/i18n';
 
-import { contrastRatio, NON_TEXT_CONTRAST_MIN } from './contrast';
+import {
+	contrastRatio,
+	NON_TEXT_CONTRAST_MIN,
+	TEXT_CONTRAST_MIN,
+} from './contrast';
 
 const isBlank = ( value ) => ! String( value ?? '' ).trim();
+
+// The mega panel's own default surface. Keep in sync with the
+// `--ableblocks-mega-bg` fallback in blocks/mega-menu/style.scss.
+const MEGA_PANEL_DEFAULT_BG = '#ffffff';
+
+/**
+ * Effective mega-panel text/background colours, as far as attributes can tell.
+ *
+ * Block supports write custom colours to `style.color.*` as real values, but
+ * palette choices arrive as slugs (`textColor: 'accent-2'`) and gradients as
+ * CSS strings — neither resolvable to a colour without the theme's palette,
+ * which isn't available to a pure function. Those return null so the check
+ * stays silent: a contrast tool that cries wolf gets ignored, and a wrong
+ * "fails" on a theme colour is worse than no answer.
+ *
+ * @param {Object} attributes Mega menu block attributes.
+ * @return {{text: ?string, background: ?string}} Resolvable colours, or nulls.
+ */
+export function resolvePanelColors( attributes ) {
+	const none = { text: null, background: null };
+	const style = attributes?.style?.color ?? {};
+
+	// Palette slug or gradient anywhere in the pair → not resolvable here.
+	if (
+		attributes?.backgroundColor ||
+		attributes?.textColor ||
+		style.gradient
+	) {
+		return none;
+	}
+
+	// Text left to inherit from the theme is likewise unknowable.
+	if ( ! style.text ) {
+		return none;
+	}
+
+	return {
+		text: style.text,
+		background: style.background || MEGA_PANEL_DEFAULT_BG,
+	};
+}
 
 // Light/Dark control-style presets. Keep these values in sync with the
 // `--ableblocks-slider-control-*` defaults in blocks/slider/style.scss.
@@ -46,9 +91,49 @@ export function resolveControlColors( attributes ) {
 }
 
 export const CHECKS = [
-	// Menu / menu-item checks were removed with those blocks (ADR-006 — the
-	// mega menu now extends core Navigation). Equivalent rules return with
-	// `ableblocks/mega-menu`.
+	// --- Mega Menu -------------------------------------------------------
+	// (These replace the old menu / menu-item checks, which went with those
+	// blocks in ADR-006.)
+	{
+		id: 'megamenu-no-label',
+		block: 'ableblocks/mega-menu',
+		level: 'error',
+		title: __( 'Mega menu item has no label', 'ableblocks' ),
+		message: __(
+			'Without a label the toggle is announced only as “button”, and the item is skipped entirely on the front end. Add the text that should appear in the navigation.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => isBlank( attributes.label ),
+	},
+	{
+		id: 'megamenu-empty',
+		block: 'ableblocks/mega-menu',
+		level: 'error',
+		title: __( 'Mega menu panel is empty', 'ableblocks' ),
+		message: __(
+			'This item opens a panel with nothing in it. Add the links, columns or images the panel should hold — or use a plain navigation link instead.',
+			'ableblocks'
+		),
+		run: ( { innerBlockCount } ) => 0 === innerBlockCount,
+	},
+	{
+		id: 'megamenu-panel-contrast',
+		block: 'ableblocks/mega-menu',
+		level: 'error',
+		title: __( 'Panel text is hard to read', 'ableblocks' ),
+		message: __(
+			'The panel’s text and background colours fall below the 4.5:1 minimum for body text (WCAG 1.4.3). Darken the text or lighten the background.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => {
+			const { text, background } = resolvePanelColors( attributes );
+			if ( ! text || ! background ) {
+				return false;
+			}
+			const ratio = contrastRatio( text, background );
+			return null !== ratio && ratio < TEXT_CONTRAST_MIN;
+		},
+	},
 
 	// --- Modal -----------------------------------------------------------
 	{

@@ -1,0 +1,202 @@
+/**
+ * Mega Menu — front-end styles.
+ *
+ * The panel escapes its <li> to span the nav or the viewport. That's a
+ * containing-block problem, not a semantics one: the <li> stays the DOM parent
+ * (so focus order, Escape and focusout all still work), and only the paint
+ * position moves.
+ */
+
+.wp-block-navigation .ableblocks-mega-menu {
+	// The panel positions against this item for content/nav widths.
+	position: relative;
+
+	// Full/wide panels position against the nav instead, so they can span it.
+	&.is-panel-wide,
+	&.is-panel-full {
+		position: static;
+	}
+}
+
+.ableblocks-mega-menu__toggle {
+	display: flex;
+	align-items: center;
+	gap: 0.25em;
+	background: none;
+	border: none;
+	// Inherit the nav's own type and colour rather than inventing our own.
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+
+	// WCAG 2.5.8 target size. Nav items are often tight; this is the floor.
+	min-block-size: 24px;
+	min-inline-size: 24px;
+
+	&.is-icon-only {
+		padding-inline: 0.25em;
+	}
+
+	// 2.4.11 / 2.4.13: never rely on the theme removing the outline.
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+}
+
+.ableblocks-mega-menu__icon {
+	display: flex;
+	align-items: center;
+	transition: transform 0.15s ease;
+
+	.ableblocks-mega-menu.is-open & {
+		transform: rotate(180deg);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.ableblocks-mega-menu__badge {
+	// A fixed pair, never `background: currentColor`. When the surrounding
+	// colour is also inherited, currentColor resolves both to the same value
+	// and the badge disappears into itself — that bug has shipped twice here.
+	background: var(--ableblocks-accent-bg, #1e1e1e);
+	color: var(--ableblocks-accent-fg, #fff);
+	border-radius: 999px;
+	font-size: 0.6875em;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	padding: 0.25em 0.5em;
+	margin-inline-start: 0.5em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.ableblocks-mega-menu__panel {
+	position: absolute;
+	z-index: 20;
+	inset-block-start: 100%;
+	background: var(--ableblocks-mega-bg, #fff);
+	color: var(--ableblocks-mega-fg, inherit);
+	box-shadow: 0 12px 32px rgb(0 0 0 / 12%), 0 2px 8px rgb(0 0 0 / 8%);
+	border-radius: 8px;
+	padding: 24px;
+	min-inline-size: 260px;
+
+	// [hidden] is only a default in the UA sheet: any explicit `display` at
+	// equal specificity beats it, and the panel would stay visible while
+	// aria-expanded said otherwise. Belt and braces.
+	&[hidden] {
+		display: none;
+	}
+
+	.is-panel-content & {
+		inline-size: max-content;
+		max-inline-size: min(var(--ableblocks-mega-max-width, 720px), 92vw);
+	}
+
+	.is-align-start & {
+		inset-inline-start: 0;
+	}
+
+	.is-align-center & {
+		inset-inline-start: 50%;
+		transform: translateX(-50%);
+	}
+
+	.is-align-end & {
+		inset-inline-end: 0;
+	}
+
+	.is-panel-nav &,
+	.is-panel-wide & {
+		inset-inline: 0;
+		inline-size: 100%;
+		max-inline-size: var(--ableblocks-mega-max-width, none);
+	}
+
+	.is-panel-full & {
+		inset-inline: 0;
+		inline-size: 100vw;
+		max-inline-size: 100vw;
+		border-radius: 0;
+	}
+}
+
+/*
+ * Entrance. Animated with opacity/transform only, and only while the panel is
+ * open — never a transition that could leave content stranded invisible.
+ *
+ * The animation is carried by a custom property rather than declared on a
+ * compound selector, and it is only ever DEFINED inside `no-preference`. An
+ * override like `@media (prefers-reduced-motion: reduce) { … animation: none }`
+ * reads as though it wins, but loses on specificity to
+ * `.ableblocks-mega-menu.is-anim-fade .ableblocks-mega-menu__panel` — which
+ * silently breaks 2.3.3, the exact thing we claim to honour. Here reduced
+ * motion means the property is never set, so there is no war to lose.
+ */
+.ableblocks-mega-menu__panel:not([hidden]) {
+	animation: var(--ableblocks-mega-anim, none);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.ableblocks-mega-menu.is-anim-fade {
+		--ableblocks-mega-anim: ableblocks-mega-fade 0.16s ease-out;
+	}
+
+	.ableblocks-mega-menu.is-anim-slide {
+		--ableblocks-mega-anim: ableblocks-mega-slide 0.18s ease-out;
+	}
+}
+
+@keyframes ableblocks-mega-fade {
+
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes ableblocks-mega-slide {
+
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+
+/*
+ * Mobile / nav overlay. A full-width absolutely-positioned flyout is nonsense
+ * on a phone and a 2.4.11 trap under a sticky header, so below the breakpoint
+ * the panel becomes an ordinary in-flow expanding section. The disclosure
+ * semantics do not change — only the layout does.
+ */
+@media (max-width: 781px) {
+
+	.wp-block-navigation .ableblocks-mega-menu .ableblocks-mega-menu__panel {
+		position: static;
+		inline-size: auto;
+		max-inline-size: none;
+		box-shadow: none;
+		border-radius: 0;
+		padding-inline: 0;
+		transform: none;
+		--ableblocks-mega-anim: none;
+	}
+}
+
+// Inside core's mobile overlay the same applies at any viewport width.
+.wp-block-navigation__responsive-container.is-menu-open {
+
+	.ableblocks-mega-menu__panel {
+		position: static;
+		inline-size: auto;
+		max-inline-size: none;
+		box-shadow: none;
+		transform: none;
+		--ableblocks-mega-anim: none;
+	}
+}

@@ -1,4 +1,9 @@
-import { runChecks, CHECKED_BLOCKS, resolveControlColors } from './checks';
+import {
+	runChecks,
+	CHECKED_BLOCKS,
+	resolveControlColors,
+	resolvePanelColors,
+} from './checks';
 
 /**
  * Convenience: return the set of triggered check ids for a block/context.
@@ -15,6 +20,7 @@ describe( 'CHECKED_BLOCKS', () => {
 	it( 'covers the interactive blocks that can be misconfigured', () => {
 		expect( CHECKED_BLOCKS.sort() ).toEqual(
 			[
+				'ableblocks/mega-menu',
 				'ableblocks/modal',
 				'ableblocks/slide',
 				'ableblocks/slider',
@@ -23,6 +29,124 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/pricing-plan',
 			].sort()
 		);
+	} );
+} );
+
+describe( 'mega-menu checks', () => {
+	const good = { label: 'Products', style: {} };
+
+	it( 'passes a labelled item with content', () => {
+		expect(
+			ids( 'ableblocks/mega-menu', {
+				attributes: good,
+				innerBlockCount: 1,
+			} )
+		).toEqual( [] );
+	} );
+
+	it( 'errors on a missing label', () => {
+		expect(
+			ids( 'ableblocks/mega-menu', {
+				attributes: { ...good, label: '   ' },
+				innerBlockCount: 1,
+			} )
+		).toContain( 'megamenu-no-label' );
+	} );
+
+	it( 'errors on an empty panel', () => {
+		expect(
+			ids( 'ableblocks/mega-menu', {
+				attributes: good,
+				innerBlockCount: 0,
+			} )
+		).toContain( 'megamenu-empty' );
+	} );
+
+	it( 'flags panel text below 4.5:1 against the panel background', () => {
+		expect(
+			ids( 'ableblocks/mega-menu', {
+				attributes: {
+					...good,
+					style: {
+						color: { text: '#bbbbbb', background: '#ffffff' },
+					},
+				},
+				innerBlockCount: 1,
+			} )
+		).toContain( 'megamenu-panel-contrast' );
+	} );
+
+	it( 'passes a legible pairing', () => {
+		expect(
+			ids( 'ableblocks/mega-menu', {
+				attributes: {
+					...good,
+					style: {
+						color: { text: '#1e1e1e', background: '#ffffff' },
+					},
+				},
+				innerBlockCount: 1,
+			} )
+		).not.toContain( 'megamenu-panel-contrast' );
+	} );
+
+	it( 'checks custom text against the panel’s own default background', () => {
+		// No background set: the panel is white by default, so light grey text
+		// is unreadable and we can say so without knowing the theme.
+		expect(
+			ids( 'ableblocks/mega-menu', {
+				attributes: { ...good, style: { color: { text: '#dddddd' } } },
+				innerBlockCount: 1,
+			} )
+		).toContain( 'megamenu-panel-contrast' );
+	} );
+} );
+
+describe( 'resolvePanelColors', () => {
+	it( 'resolves custom colours', () => {
+		expect(
+			resolvePanelColors( {
+				style: { color: { text: '#111111', background: '#eeeeee' } },
+			} )
+		).toEqual( { text: '#111111', background: '#eeeeee' } );
+	} );
+
+	it( 'falls back to the panel default background', () => {
+		expect(
+			resolvePanelColors( { style: { color: { text: '#111111' } } } )
+		).toEqual( { text: '#111111', background: '#ffffff' } );
+	} );
+
+	it( 'stays silent on palette slugs, gradients and inherited text', () => {
+		const none = { text: null, background: null };
+		// Slugs can't be resolved without the theme palette.
+		expect(
+			resolvePanelColors( {
+				textColor: 'accent-2',
+				style: { color: { background: '#fff' } },
+			} )
+		).toEqual( none );
+		expect(
+			resolvePanelColors( {
+				backgroundColor: 'base',
+				style: { color: { text: '#fff' } },
+			} )
+		).toEqual( none );
+		expect(
+			resolvePanelColors( {
+				style: {
+					color: {
+						text: '#fff',
+						gradient: 'linear-gradient(#000,#fff)',
+					},
+				},
+			} )
+		).toEqual( none );
+		// Text left to inherit is unknowable.
+		expect( resolvePanelColors( { style: { color: {} } } ) ).toEqual(
+			none
+		);
+		expect( resolvePanelColors( {} ) ).toEqual( none );
 	} );
 } );
 

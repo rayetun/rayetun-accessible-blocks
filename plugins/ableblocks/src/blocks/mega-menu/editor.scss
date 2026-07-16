@@ -1,0 +1,36 @@
+/**
+ * Mega Menu — editor canvas only.
+ *
+ * The panel is revealed by selection (see edit.js), so it needs to sit above
+ * neighbouring items and stay reachable while authoring.
+ */
+
+.wp-block-navigation .ableblocks-mega-menu {
+	position: relative;
+
+	.ableblocks-mega-menu__panel {
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline-start: 0;
+		z-index: 30;
+		min-inline-size: 320px;
+		max-inline-size: min(720px, 90vw);
+		padding: 24px;
+		background: #fff;
+		color: #1e1e1e;
+		border: 1px solid #e0e0e0;
+		border-radius: 8px;
+		box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+	}
+
+	&.is-panel-full .ableblocks-mega-menu__panel,
+	&.is-panel-wide .ableblocks-mega-menu__panel {
+		inline-size: max(100%, 600px);
+	}
+}
+
+.ableblocks-mega-menu__toggle {
+	display: flex;
+	align-items: center;
+	gap: 0.25em;
+}

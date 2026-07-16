@@ -87,3 +87,12 @@ export function contrastRatio( colorA, colorB ) {
 
 /** WCAG 1.4.11 non-text (UI component / graphical object) contrast minimum. */
 export const NON_TEXT_CONTRAST_MIN = 3;
+
+/**
+ * WCAG 1.4.3 minimum for normal-size body text at Level AA.
+ *
+ * Large text (>=24px, or >=18.66px bold) is allowed 3:1, but we can't know the
+ * rendered size from attributes alone, so the checks apply the stricter figure.
+ * Over-reporting a real threshold beats quietly passing unreadable text.
+ */
+export const TEXT_CONTRAST_MIN = 4.5;
