@@ -31,6 +31,8 @@ That's the full launch line-up of interactive and content blocks.
 
 * 👁️ **Conditional Display** — show or hide *any* block (ours or WordPress's own) by login state or user role. Hidden blocks are removed **on the server**, so screen readers, search engines and feeds all see the same page a visitor does — not content hidden with CSS that assistive tech still reads out.
 
+* ✨ **Motion** — entrance animations, parallax and sticky on any block. Every effect is skipped entirely for visitors who ask their system for reduced motion, and the code only loads on pages that actually use it.
+
 *A note on Conditional Display:* it controls **presentation, not access**. Hidden text still exists in the post, so it can surface in site search or an export. It's stronger than CSS-hiding and weaker than a membership plugin — please don't use it to protect genuinely private content.
 
 **Built in — the in-editor accessibility checker:**
@@ -65,6 +67,7 @@ This plugin does not connect to any external services. No data is sent anywhere.
 == Changelog ==
 
 = 0.1.0 =
+* New: Motion — entrance animations, parallax and sticky on any block; all skipped under prefers-reduced-motion, assets loaded only where used.
 * New: Conditional Display — show/hide any block by login state or user role, removed server-side so assistive tech and crawlers see the true page.
 * New: Query Grid block — post grid with accessible filter buttons (aria-pressed), result counts announced to screen readers, and a semantic list.
 * New: Pricing Table block (with Pricing Plan) — accessible monthly/annual radio toggle, announced price switching, and recommended plan marked with a text badge.

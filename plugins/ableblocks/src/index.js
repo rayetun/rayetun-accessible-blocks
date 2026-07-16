@@ -16,10 +16,14 @@ import { __ } from '@wordpress/i18n';
 
 import { runChecks, CHECKED_BLOCKS } from './editor/checks';
 import { registerVisibilityExtension } from './editor/visibility-panel';
+import { registerMotionExtension } from './editor/motion-panel';
 import './index.scss';
 
 // Conditional Display: a Visibility panel on every block (see ADR-001).
 registerVisibilityExtension();
+
+// Motion: entrance animations, parallax and sticky on every block.
+registerMotionExtension();
 
 /**
  * The Accessibility inspector panel. Rendered only for blocks the checker

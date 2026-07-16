@@ -36,7 +36,7 @@ Every block in the free tier is 100% WCAG 2.2 AA conformant. We never ship a fre
 |---|---|
 | All Tier 1 blocks, fully accessible, full styling controls | Advanced layouts & presets (mega menu builder canvas, multi-column panels, slider layouts) |
 | Conditional Display: login state, user role (basic) | Conditional Display: date/time windows, custom meta, URL params, WooCommerce conditions, condition groups (AND/OR) |
-| Motion: entrance animations, reduced-motion always respected | Motion: scroll effects, parallax, sticky, timeline sequencing |
+| Motion: **all of it** — entrance animations, scroll/parallax, sticky; reduced-motion always respected | Motion: timeline sequencing, per-breakpoint control |
 | A11y checker for our blocks (core checks) | A11y checker: site-wide dashboard, contrast fix suggestions, report export |
 | Query filters: category/tag filter | Query filters: multi-facet, live search, custom taxonomy/meta facets |
 | Community support (forums) | Priority support, yearly a11y review of updates, early access |
@@ -110,7 +110,7 @@ Filter for inclusion: **interactive + accessibility win + not owned or roadmappe
 
 **A. Conditional Display / Visibility logic** — *Revised:* device/viewport condition **dropped** (core 7.0 owns it). Conditions: login state, role (free); date/time windows, meta, URL params, Woo purchase state, AND/OR groups (Pro). Server-rendered — see the caching strategy in §7, which is a hard prerequisite before this ships. Hidden content must be absent from REST, feeds, and search too (§7 security).
 
-**B. Motion / Animation controls** — entrance/scroll/parallax/sticky with `prefers-reduced-motion` respected by default, pause on anything looping, **plus a user-facing reduced-motion site toggle** (new in v2). Basic entrance = free; scroll/parallax/sticky = Pro.
+**B. Motion / Animation controls** — entrance/scroll/parallax/sticky with `prefers-reduced-motion` respected by default, pause on anything looping, **plus a user-facing reduced-motion site toggle** (new in v2). **All of it is free** (revised Jul 2026, superseding the earlier "scroll/parallax/sticky = Pro" split): motion effects are commodity — every builder ships them — so charging for them buys little, while giving away *accessible* motion is directly on-message for "free where they charge," strengthens the funnel, and means more sites get parallax that actually honours reduced-motion. Pro keeps timeline sequencing and per-breakpoint control. Two accessibility wins competitors miss ship with it: entrance animations are **armed by JavaScript** (so a script failure leaves content *visible*, never stranded invisible), and sticky **reserves its own height as scroll-padding** so keyboard focus never lands behind it (2.4.11 — the classic sticky-header failure).
 
 **C. In-editor Accessibility Check — reframed.** Not "nobody else does this" (Block Accessibility Checks does, well). Our scope: **checks only the block author can do** — validating *interactive state*, not static content. Does your menu have a keyboard path to every item? Does the modal have a focusable close control? Does the slider have a pause control while auto-advance is on? Contrast checks against our blocks' actual computed styles. Where possible, register into Block Accessibility Checks' developer API so users with both get one unified panel; our checker also runs standalone.
 

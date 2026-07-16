@@ -40,6 +40,9 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-visibility.php';
 		AbleBlocks_Visibility::get_instance();
 
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-motion.php';
+		AbleBlocks_Motion::get_instance();
+
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_checker' ) );

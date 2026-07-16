@@ -1,0 +1,76 @@
+/**
+ * Motion extension — front-end styles.
+ *
+ * The hidden start state hangs off `.is-armed`, which only JavaScript adds
+ * (see view.js). Without JS the class never lands and the content is simply
+ * visible — the alternative, hiding in CSS and revealing with JS, loses the
+ * content entirely when the script doesn't run.
+ */
+
+.ableblocks-motion {
+
+	&.is-armed {
+		opacity: 0;
+		transition:
+			opacity var(--ableblocks-motion-duration, 600ms) ease var(--ableblocks-motion-delay, 0ms),
+			transform var(--ableblocks-motion-duration, 600ms) ease var(--ableblocks-motion-delay, 0ms);
+		will-change: opacity, transform;
+	}
+
+	&.is-armed[data-ableblocks-animation="fade-up"] {
+		transform: translateY(24px);
+	}
+
+	&.is-armed[data-ableblocks-animation="fade-down"] {
+		transform: translateY(-24px);
+	}
+
+	&.is-armed[data-ableblocks-animation="fade-left"] {
+		transform: translateX(24px);
+	}
+
+	&.is-armed[data-ableblocks-animation="fade-right"] {
+		transform: translateX(-24px);
+	}
+
+	&.is-armed[data-ableblocks-animation="zoom"] {
+		transform: scale(0.96);
+	}
+
+	&.is-armed.is-revealed {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+// Directional entrances follow reading direction.
+[dir="rtl"] .ableblocks-motion.is-armed[data-ableblocks-animation="fade-left"] {
+	transform: translateX(-24px);
+}
+
+[dir="rtl"] .ableblocks-motion.is-armed[data-ableblocks-animation="fade-right"] {
+	transform: translateX(24px);
+}
+
+// Sticky is positioning, not animation — it stays on under reduced motion.
+// view.js reserves its height as scroll-padding so focus never lands behind it.
+.ableblocks-motion--sticky {
+	position: sticky;
+	inset-block-start: var(--ableblocks-sticky-offset, 0px);
+	z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	// Belt and braces: view.js already skips arming and parallax, but if an
+	// effect ever slips through, it resolves to the finished state.
+	.ableblocks-motion.is-armed {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.ableblocks-motion {
+		translate: none !important;
+	}
+}
