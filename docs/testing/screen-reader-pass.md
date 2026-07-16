@@ -86,19 +86,58 @@ background truly sealed off?).
 | S6 | Activate the **Pause** button | Its name flips to "**Start** automatic slide rotation" | | |
 | S7 | (Optional) OS Settings → reduced motion ON, reload | Auto-advance does not start; pause button reads "Start…" | | |
 
-**Listen especially for S4:** the live text is currently **"2 / 3"**. Judge
-whether that reads clearly through the SR, or whether it should be a full phrase
-like **"Slide 2 of 3"** (a candidate improvement — flag it either way). Also note:
-that string is not yet translatable — capture it as an i18n follow-up.
+**Listen especially for S4** — the live region should read a full phrase,
+**"Slide 2 of 3"**. (It first read a terse "2 / 3"; the NVDA pass caught that and
+it was changed to a translatable phrase. Confirm the new wording sounds right.)
+
+**Result (NVDA + Firefox):** ✅ passed. Carousel roledescription + name, control
+names, pause state flip, dots `aria-current`, and the per-change live region all
+announced correctly.
 
 ---
 
-## 5. Reporting back
+## 5. Pricing Table — http://inclusio-dev.local/pricing-test/
+
+| # | Action | Expected announcement (intent) | ✓/✗ | Notes |
+|---|--------|-------------------------------|-----|-------|
+| P1 | Navigate to the block | A **group** named **"Subscription plans"** | | |
+| P2 | `Tab` to the billing control | A **radio group** named **"Billing period"**; "Monthly, radio button, checked" (1 of 2) | | |
+| P3 | Press `↓` / `→` to move to Annual | "Annual, radio button, checked" — native radio behavior | | |
+| P4 | Listen right after P3 | The live region announces **"Showing annual prices"**, and focus does **not** move | | |
+| P5 | Browse-read a plan card | Plan name as a **heading**; only **one** price is read (the inactive one is not in the accessibility tree) | | |
+| P6 | Read the Pro plan | The text **"Most popular"** is announced — the recommendation is not colour-only | | |
+| P7 | `Tab` to a plan's button | "Choose Pro, link" (accessible name = visible text) | | |
+
+**Listen especially for:** P4 (is the switch announced without stealing focus?)
+and P5 (do you hear **only** the active price, never both?). P6 is the 1.4.1
+"never colour alone" check — the badge must be spoken, not just seen.
+
+---
+
+## 6. Query Grid — http://inclusio-dev.local/qg-test/
+
+| # | Action | Expected announcement (intent) | ✓/✗ | Notes |
+|---|--------|-------------------------------|-----|-------|
+| Q1 | Navigate to the filters | A **group** named **"Categories"** | | |
+| Q2 | `Tab` across the filter buttons | "All, button, **pressed**", then "AB News, button, not pressed", etc. | | |
+| Q3 | Activate a category filter | The live region announces **"N results"**, and focus stays on the button | | |
+| Q4 | Re-read the filter buttons | The **pressed** state has moved to the one you chose; "All" is no longer pressed | | |
+| Q5 | Browse-read the results | Announced as a **list with N items**; each card's title is a **heading** and a **link** | | |
+| Q6 | Read the card with no featured image | The **placeholder is silent** — no "image", no "graphic", no link announced for it | | |
+| Q7 | Read a card with an image | Same: the image is decorative, so you hear the **title link once**, not twice | | |
+
+**Listen especially for Q3** (is the count announced without focus moving?) and
+**Q6/Q7** — the image area is deliberately decorative (`aria-hidden`, empty alt)
+so the title link carries the meaning. If you hear a stray "graphic", "link", or
+"placeholder" per card, that's a defect worth flagging.
+
+---
+
+## 7. Reporting back
 
 For each block, tell me:
 - Any ✗ rows, with the pasted Speech Viewer line.
 - Which SR + browser combos you ran.
-- Your judgment call on S4 ("2 / 3" vs "Slide 2 of 3").
 
 I'll then: (a) fix anything that announced wrong, re-verify, and (b) update the
 `docs/acr/*.md` "Screen readers" rows and flip each block's status to verified
