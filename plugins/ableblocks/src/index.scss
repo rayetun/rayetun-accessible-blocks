@@ -33,3 +33,40 @@
 		font-weight: 400;
 	}
 }
+
+/**
+ * Conditional Display (ADR-001).
+ */
+
+.ableblocks-visibility__roles {
+	margin-block-end: 12px;
+}
+
+.ableblocks-visibility__hint {
+	margin: 0;
+	font-size: 0.75rem;
+	color: #757575; // WCAG-AA on the white inspector.
+}
+
+// Editor-canvas marker for a block that only some visitors will see, so a
+// rule set once stays obvious without opening the sidebar.
+.ableblocks-is-conditional {
+	position: relative;
+	outline: 1px dashed #757575;
+	outline-offset: 2px;
+
+	&::after {
+		content: attr(data-ableblocks-visibility);
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		z-index: 1;
+		padding: 1px 6px;
+		background: #1e1e1e;
+		color: #fff;
+		font-size: 10px;
+		line-height: 1.6;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+}

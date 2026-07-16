@@ -37,9 +37,36 @@ final class AbleBlocks {
 	 * Wire hooks.
 	 */
 	private function __construct() {
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-visibility.php';
+		AbleBlocks_Visibility::get_instance();
+
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_checker' ) );
+	}
+
+	/**
+	 * Role options for the editor's Visibility panel.
+	 *
+	 * Localised because the block editor has no REST route that lists roles.
+	 *
+	 * @return array List of { value, label } role options.
+	 */
+	private function get_role_options() {
+		$options = array();
+
+		if ( ! function_exists( 'wp_roles' ) ) {
+			return $options;
+		}
+
+		foreach ( wp_roles()->get_names() as $ableblocks_slug => $ableblocks_name ) {
+			$options[] = array(
+				'value' => $ableblocks_slug,
+				'label' => translate_user_role( $ableblocks_name ),
+			);
+		}
+
+		return $options;
 	}
 
 	/**
@@ -65,6 +92,15 @@ final class AbleBlocks {
 		);
 
 		wp_set_script_translations( 'ableblocks-editor', 'ableblocks' );
+
+		// Roles for the Visibility panel (no REST route lists them).
+		wp_add_inline_script(
+			'ableblocks-editor',
+			'window.ableblocksEditorData = ' . wp_json_encode(
+				array( 'roles' => $this->get_role_options() )
+			) . ';',
+			'before'
+		);
 
 		$style_path = ABLEBLOCKS_DIR . 'build/index.css';
 		if ( file_exists( $style_path ) ) {

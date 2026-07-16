@@ -27,6 +27,12 @@ Every block ships keyboard-operable and screen-reader-correct, built against WCA
 
 That's the full launch line-up of interactive and content blocks.
 
+**Works on every block:**
+
+* 👁️ **Conditional Display** — show or hide *any* block (ours or WordPress's own) by login state or user role. Hidden blocks are removed **on the server**, so screen readers, search engines and feeds all see the same page a visitor does — not content hidden with CSS that assistive tech still reads out.
+
+*A note on Conditional Display:* it controls **presentation, not access**. Hidden text still exists in the post, so it can surface in site search or an export. It's stronger than CSS-hiding and weaker than a membership plugin — please don't use it to protect genuinely private content.
+
 **Built in — the in-editor accessibility checker:**
 
 Every AbleBlocks block gets an "Accessibility" panel that checks its setup *as you build* and shows a clear all-clear when it's right. It flags the interactive pitfalls only the block author can fix — an empty menu, a dialog that only the Escape key can close, a menu item that links nowhere, a slide with no content, auto-advance set too fast. It deliberately stays in its lane (interactive configuration), so it complements full-content checkers like Block Accessibility Checks rather than duplicating them.
@@ -59,6 +65,7 @@ This plugin does not connect to any external services. No data is sent anywhere.
 == Changelog ==
 
 = 0.1.0 =
+* New: Conditional Display — show/hide any block by login state or user role, removed server-side so assistive tech and crawlers see the true page.
 * New: Query Grid block — post grid with accessible filter buttons (aria-pressed), result counts announced to screen readers, and a semantic list.
 * New: Pricing Table block (with Pricing Plan) — accessible monthly/annual radio toggle, announced price switching, and recommended plan marked with a text badge.
 * New: Data Table block — accessible sortable table with caption, header scopes, aria-sort announcements, row headers, and a focusable responsive scroll region.
