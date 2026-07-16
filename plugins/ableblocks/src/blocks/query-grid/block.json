@@ -72,6 +72,10 @@
 			"type": "object",
 			"default": { "x": 0.5, "y": 0.5 }
 		},
+		"titleLevel": {
+			"type": "number",
+			"default": 3
+		},
 		"imageFallback": {
 			"type": "string",
 			"default": "placeholder",

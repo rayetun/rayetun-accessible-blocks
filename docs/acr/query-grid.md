@@ -24,7 +24,8 @@ Filters are a labelled `role="group"` of real `<button>`s, one per term that app
 
 | Criterion | Level | Status | Notes |
 |---|---|---|---|
-| 1.3.1 Info and Relationships | A | Supports | Semantic list of items; filter group is a labelled `role="group"`; titles are headings with links. |
+| 1.3.1 Info and Relationships | A | Supports | Semantic list of items; filter group is a labelled `role="group"`; titles are headings with links. The card title's heading level is author-selectable (h2–h6, clamped) so the grid slots into the page's heading order instead of hardcoding a level. |
+| 2.4.10 Section Headings | AAA | Supports | Selectable title level keeps heading order unbroken wherever the grid is placed; a hardcoded level would skip a level depending on what precedes it. |
 | 2.1.1 Keyboard | A | Supports | Filters are native buttons, fully keyboard-operable. |
 | 2.4.4 Link Purpose | A | Supports | Item link text is the post title; the decorative image link is removed from the tab order and AT tree. |
 | 2.4.7 Focus Visible | AA | Supports | Focus indicator on filter buttons and title links. |

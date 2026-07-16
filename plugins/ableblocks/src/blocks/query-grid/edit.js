@@ -37,6 +37,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		imageFallback,
 		fallbackImageId,
 		fallbackImageUrl,
+		titleLevel,
 	} = attributes;
 
 	const blockProps = useBlockProps();
@@ -189,6 +190,43 @@ export default function Edit( { attributes, setAttributes } ) {
 					) }
 				</PanelBody>
 				<PanelBody title={ __( 'Card design', 'ableblocks' ) }>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Title heading level', 'ableblocks' ) }
+						help={ __(
+							'Each card title is a heading. Pick the level that follows the heading above this grid — skipping a level breaks the page’s heading order for screen-reader users.',
+							'ableblocks'
+						) }
+						value={ String( titleLevel ) }
+						options={ [
+							{
+								label: __( 'Heading 2', 'ableblocks' ),
+								value: '2',
+							},
+							{
+								label: __( 'Heading 3', 'ableblocks' ),
+								value: '3',
+							},
+							{
+								label: __( 'Heading 4', 'ableblocks' ),
+								value: '4',
+							},
+							{
+								label: __( 'Heading 5', 'ableblocks' ),
+								value: '5',
+							},
+							{
+								label: __( 'Heading 6', 'ableblocks' ),
+								value: '6',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( {
+								titleLevel: parseInt( value, 10 ) || 3,
+							} )
+						}
+					/>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize

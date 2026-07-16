@@ -38,6 +38,15 @@ $ableblocks_hover      = ! isset( $attributes['hoverEffect'] ) || $attributes['h
 $ableblocks_fallback   = ( isset( $attributes['imageFallback'] ) && 'none' === $attributes['imageFallback'] ) ? 'none' : 'placeholder';
 $ableblocks_fb_id      = isset( $attributes['fallbackImageId'] ) ? absint( $attributes['fallbackImageId'] ) : 0;
 
+// Card titles are headings, so the level has to follow whatever heading
+// precedes the grid — a hardcoded level silently breaks the page's heading
+// order (1.3.1, 2.4.10). Clamped to h2–h6; h1 is the page's own.
+$ableblocks_title_level = isset( $attributes['titleLevel'] ) ? absint( $attributes['titleLevel'] ) : 3;
+if ( $ableblocks_title_level < 2 || $ableblocks_title_level > 6 ) {
+	$ableblocks_title_level = 3;
+}
+$ableblocks_title_tag = 'h' . $ableblocks_title_level;
+
 $ableblocks_query = new WP_Query(
 	array(
 		'post_type'           => $ableblocks_post_type,
@@ -205,9 +214,13 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 					endif;
 					?>
 
-					<h3 class="ableblocks-query-grid__title">
+					<?php
+					// the_title() is left to do its own escaping — running it
+					// through esc_html() here would double-encode entities.
+					printf( '<%s class="ableblocks-query-grid__title">', esc_html( $ableblocks_title_tag ) );
+					?>
 						<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-					</h3>
+					<?php printf( '</%s>', esc_html( $ableblocks_title_tag ) ); ?>
 
 					<?php
 					$ableblocks_meta = array();
