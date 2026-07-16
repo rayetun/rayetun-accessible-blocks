@@ -228,8 +228,14 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 						$ableblocks_meta[] = '<time datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time>';
 					}
 					if ( $ableblocks_show_auth ) {
-						/* translators: %s: author name. */
-						$ableblocks_meta[] = esc_html( sprintf( __( 'By %s', 'ableblocks' ), get_the_author() ) );
+						// A post can have no resolvable author — author 0, an
+						// imported post, or a since-deleted user. Emit nothing
+						// rather than a dangling "By " with no name after it.
+						$ableblocks_author = trim( (string) get_the_author() );
+						if ( '' !== $ableblocks_author ) {
+							/* translators: %s: author name. */
+							$ableblocks_meta[] = esc_html( sprintf( __( 'By %s', 'ableblocks' ), $ableblocks_author ) );
+						}
 					}
 					if ( ! empty( $ableblocks_meta ) ) {
 						echo '<p class="ableblocks-query-grid__meta">' . implode( ' <span aria-hidden="true">&middot;</span> ', $ableblocks_meta ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each part escaped when built above.

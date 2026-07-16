@@ -1,5 +1,5 @@
 # Accessibility Conformance Report — Query Grid block
-**Block:** `ableblocks/query-grid` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passed on WP 7.0; screen-reader pass (gate 7) still pending
+**Block:** `ableblocks/query-grid` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Optional follow-up: VoiceOver.
 
 > Covers the block's generated markup and behavior. Site-level conformance also depends on the queried content (post titles, excerpt quality, featured-image alt text set on the media itself).
 
@@ -15,7 +15,7 @@ Filters are a labelled `role="group"` of real `<button>`s, one per term that app
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (Windows) · ☐ VoiceOver + Safari (macOS) |
+| Screen readers | ☑ NVDA + Firefox (Windows): "Categories, grouping" → "AB Tutorials, **toggle button, not pressed**" → activating announces "**2 results**" with focus unmoved → pressed state moves; "All" restores "5 results". Decorative images confirmed silent — no stray "graphic"/"link" per card, and the **placeholder for image-less posts is announced not at all**. · ☐ VoiceOver + Safari (macOS) |
 | Keyboard-only | ☑ Desktop (Playwright, WP 7.0): filter buttons operable; results + pressed state update · ☐ Manual Tab sweep |
 | Automated | ☑ axe-core (scoped, 0 violations) · ☑ Plugin Check (0 errors, 0 warnings) |
 | SSR correctness | ☑ labelled filter group, "All" `aria-pressed="true"`, one button per present term, semantic `role="list"`, per-item `data-terms`, live region |

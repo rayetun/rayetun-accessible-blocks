@@ -1,5 +1,5 @@
 # Accessibility Conformance Report — Pricing Table block
-**Blocks:** `ableblocks/pricing-table` + `ableblocks/pricing-plan` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passed on WP 7.0; screen-reader pass (gate 7) still pending
+**Blocks:** `ableblocks/pricing-table` + `ableblocks/pricing-plan` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Optional follow-up: VoiceOver.
 
 > Covers the blocks' generated markup and behavior. Site-level conformance also depends on the plan content the author enters (clear plan names, feature text, contrast of chosen colors).
 
@@ -11,7 +11,7 @@ The billing period is a real radio group (`<fieldset>` + `<legend>` + two native
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (Windows) · ☐ VoiceOver + Safari (macOS) |
+| Screen readers | ☑ NVDA + Firefox (Windows): "Subscription plans, grouping" → "Billing period, grouping" → "Monthly, radio button, checked, 1 of 2"; arrow key switches and the live region announces "Showing annual prices" without moving focus; **only the active price is read** ($9 / mo, then $190 / yr — the hidden one is out of the accessibility tree); "MOST POPULAR" is announced (1.4.1 satisfied); CTA links read by their visible text. · ☐ VoiceOver + Safari (macOS) |
 | Keyboard-only | ☑ Desktop (Playwright, WP 7.0): radio group arrow-key operable; switching updates prices · ☐ Manual Tab sweep |
 | Automated | ☑ axe-core (scoped, 0 violations) · ☑ Plugin Check (0 errors, 0 warnings) |
 | SSR correctness | ☑ `role="group"` + label, `fieldset`/`legend`/2 radios, default radio `checked`, both price variants per plan, `data-billing` default, text badge on the featured plan |
