@@ -10,6 +10,14 @@
 	"keywords": [ "mega", "menu", "navigation", "dropdown", "flyout" ],
 	"textdomain": "ableblocks",
 	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "panel"
+		},
+		"railTitle": {
+			"type": "string",
+			"default": ""
+		},
 		"label": {
 			"type": "string",
 			"default": ""

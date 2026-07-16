@@ -26,7 +26,7 @@ import { __ } from '@wordpress/i18n';
 import { resolveTrigger } from './navigation-support';
 import './editor.scss';
 
-const TEMPLATE = [
+const PANEL_TEMPLATE = [
 	[
 		'core/columns',
 		{},
@@ -57,6 +57,17 @@ const TEMPLATE = [
 	],
 ];
 
+const RAIL_TEMPLATE = [
+	[
+		'ableblocks/mega-section',
+		{ label: __( 'First category', 'ableblocks' ) },
+	],
+	[
+		'ableblocks/mega-section',
+		{ label: __( 'Second category', 'ableblocks' ) },
+	],
+];
+
 export default function Edit( {
 	attributes,
 	setAttributes,
@@ -64,6 +75,8 @@ export default function Edit( {
 	context,
 } ) {
 	const {
+		layout,
+		railTitle,
 		label,
 		url,
 		opensInNewTab,
@@ -76,6 +89,8 @@ export default function Edit( {
 		trigger,
 		showIcon,
 	} = attributes;
+
+	const isRail = 'rail' === layout;
 
 	const isOpen = useSelect(
 		( select ) => {
@@ -96,6 +111,7 @@ export default function Edit( {
 			'has-child',
 			`is-panel-${ panelWidth }`,
 			`is-align-${ panelAlign }`,
+			`is-layout-${ layout }`,
 			isOpen ? 'is-open' : '',
 		]
 			.filter( Boolean )
@@ -103,8 +119,19 @@ export default function Edit( {
 	} );
 
 	const innerBlocksProps = useInnerBlocksProps(
-		{ className: 'ableblocks-mega-menu__panel-inner' },
-		{ template: TEMPLATE, templateLock: false }
+		{
+			className: isRail
+				? 'ableblocks-mega-menu__panel-inner ableblocks-mega-menu__panes'
+				: 'ableblocks-mega-menu__panel-inner',
+		},
+		{
+			template: isRail ? RAIL_TEMPLATE : PANEL_TEMPLATE,
+			templateLock: false,
+			// In rail mode the panel's children ARE the categories; anything
+			// else would have no rail button and never be reachable.
+			allowedBlocks: isRail ? [ 'ableblocks/mega-section' ] : undefined,
+			orientation: 'vertical',
+		}
 	);
 
 	return (
@@ -167,6 +194,51 @@ export default function Edit( {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Panel', 'ableblocks' ) }>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Layout', 'ableblocks' ) }
+						help={
+							isRail
+								? __(
+										'Categories on the left, their content beside them. Arrow keys move between categories and the content follows — for mouse and keyboard alike.',
+										'ableblocks'
+								  )
+								: __(
+										'One panel of blocks. Switch to a category rail for a multi-column mega menu.',
+										'ableblocks'
+								  )
+						}
+						value={ layout }
+						options={ [
+							{
+								label: __( 'Single panel', 'ableblocks' ),
+								value: 'panel',
+							},
+							{
+								label: __( 'Category rail', 'ableblocks' ),
+								value: 'rail',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { layout: value } )
+						}
+					/>
+					{ isRail && (
+						<TextControl
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __( 'Rail heading', 'ableblocks' ) }
+							help={ __(
+								'Optional, e.g. “Solutions”. Also names the category list for screen readers.',
+								'ableblocks'
+							) }
+							value={ railTitle }
+							onChange={ ( value ) =>
+								setAttributes( { railTitle: value } )
+							}
+						/>
+					) }
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize

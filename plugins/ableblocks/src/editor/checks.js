@@ -135,6 +135,30 @@ export const CHECKS = [
 		},
 	},
 
+	// --- Mega Menu Section -----------------------------------------------
+	{
+		id: 'megasection-no-label',
+		block: 'ableblocks/mega-section',
+		level: 'error',
+		title: __( 'Category has no label', 'ableblocks' ),
+		message: __(
+			'The rail button for this category would have no name, so a screen reader announces only “tab”. Add a label.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => isBlank( attributes.label ),
+	},
+	{
+		id: 'megasection-empty',
+		block: 'ableblocks/mega-section',
+		level: 'warning',
+		title: __( 'Category has no content', 'ableblocks' ),
+		message: __(
+			'Selecting this category would reveal an empty area. Add the links or content it should show.',
+			'ableblocks'
+		),
+		run: ( { innerBlockCount } ) => 0 === innerBlockCount,
+	},
+
 	// --- Modal -----------------------------------------------------------
 	{
 		id: 'modal-generic-name',

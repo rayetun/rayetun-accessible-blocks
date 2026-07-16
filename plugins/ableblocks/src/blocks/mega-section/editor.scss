@@ -1,0 +1,10 @@
+/**
+ * Mega Menu Section — editor canvas only.
+ *
+ * A section in the canvas is just its pane. Give it enough room to author in;
+ * the rail chrome is the parent's business.
+ */
+
+.ableblocks-mega-menu__pane {
+	min-inline-size: 240px;
+}

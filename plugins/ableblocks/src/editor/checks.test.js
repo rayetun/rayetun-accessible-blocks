@@ -21,6 +21,7 @@ describe( 'CHECKED_BLOCKS', () => {
 		expect( CHECKED_BLOCKS.sort() ).toEqual(
 			[
 				'ableblocks/mega-menu',
+				'ableblocks/mega-section',
 				'ableblocks/modal',
 				'ableblocks/slide',
 				'ableblocks/slider',
@@ -99,6 +100,35 @@ describe( 'mega-menu checks', () => {
 				innerBlockCount: 1,
 			} )
 		).toContain( 'megamenu-panel-contrast' );
+	} );
+} );
+
+describe( 'mega-section checks', () => {
+	it( 'passes a labelled category with content', () => {
+		expect(
+			ids( 'ableblocks/mega-section', {
+				attributes: { label: 'Banking' },
+				innerBlockCount: 2,
+			} )
+		).toEqual( [] );
+	} );
+
+	it( 'errors on a category with no label', () => {
+		expect(
+			ids( 'ableblocks/mega-section', {
+				attributes: { label: '' },
+				innerBlockCount: 2,
+			} )
+		).toContain( 'megasection-no-label' );
+	} );
+
+	it( 'warns on a category with no content', () => {
+		expect(
+			ids( 'ableblocks/mega-section', {
+				attributes: { label: 'Banking' },
+				innerBlockCount: 0,
+			} )
+		).toContain( 'megasection-empty' );
 	} );
 } );
 

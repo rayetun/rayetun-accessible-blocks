@@ -27,6 +27,23 @@
 	&.is-panel-wide .ableblocks-mega-menu__panel {
 		inline-size: max(100%, 600px);
 	}
+
+	/*
+	 * Rail layout in the canvas shows every category's pane stacked, rather
+	 * than only the selected one. Authoring content you can't see is the worse
+	 * failure: an editor that hides four of five panes behind a tab strip means
+	 * four panes nobody proofreads.
+	 */
+	&.is-layout-rail .ableblocks-mega-menu__panel {
+		inline-size: max(100%, 560px);
+	}
+
+	.ableblocks-mega-menu__panes > .block-editor-block-list__block {
+		padding: 12px;
+		border: 1px dashed #ddd;
+		border-radius: 6px;
+		margin-block-end: 8px;
+	}
 }
 
 .ableblocks-mega-menu__toggle {

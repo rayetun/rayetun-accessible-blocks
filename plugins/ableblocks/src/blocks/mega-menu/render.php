@@ -85,6 +85,8 @@ if ( isset( $block->context['showSubmenuIcon'] ) && ! $block->context['showSubme
 	$ableblocks_show_icon = false;
 }
 
+$ableblocks_layout = isset( $attributes['layout'] ) && 'rail' === $attributes['layout'] ? 'rail' : 'panel';
+
 $ableblocks_classes = array(
 	'wp-block-navigation-item',
 	'ableblocks-mega-menu',
@@ -92,6 +94,7 @@ $ableblocks_classes = array(
 	'is-panel-' . $ableblocks_width,
 	'is-align-' . $ableblocks_align,
 	'is-anim-' . $ableblocks_animation,
+	'is-layout-' . $ableblocks_layout,
 );
 
 $ableblocks_wrapper = get_block_wrapper_attributes(
@@ -121,6 +124,27 @@ $ableblocks_description_html = '' !== $ableblocks_description
 
 /* translators: %s: the menu item's label. */
 $ableblocks_toggle_label = sprintf( __( 'Show submenu for %s', 'ableblocks' ), $ableblocks_label );
+
+/*
+ * The rail is built by AbleBlocks_Mega_Menu, not here: render.php is included
+ * once per block render, so a function declared in it fatals with "cannot
+ * redeclare" as soon as a page has two mega menus.
+ */
+$ableblocks_rail = array(
+	'tabs'  => '',
+	'panes' => $content,
+	'count' => 0,
+);
+if ( 'rail' === $ableblocks_layout ) {
+	$ableblocks_rail = AbleBlocks_Mega_Menu::build_rail(
+		$block,
+		$content,
+		str_replace( 'ableblocks-mega-panel-', 'ableblocks-mega-', $ableblocks_panel_id )
+	);
+}
+
+$ableblocks_rail_title    = isset( $attributes['railTitle'] ) ? trim( wp_strip_all_tags( $attributes['railTitle'] ) ) : '';
+$ableblocks_rail_title_id = $ableblocks_panel_id . '-rail-title';
 ?>
 <li
 	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
@@ -182,8 +206,43 @@ $ableblocks_toggle_label = sprintf( __( 'Show submenu for %s', 'ableblocks' ), $
 		hidden
 		data-wp-bind--hidden="!context.isOpen"
 	>
-		<div class="ableblocks-mega-menu__panel-inner">
-			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inner blocks, already rendered by core. ?>
-		</div>
+		<?php if ( 'rail' === $ableblocks_layout && $ableblocks_rail['count'] > 0 ) : ?>
+			<div class="ableblocks-mega-menu__panel-inner ableblocks-mega-menu__rail-layout">
+				<div class="ableblocks-mega-menu__rail-column">
+					<?php if ( '' !== $ableblocks_rail_title ) : ?>
+						<p class="ableblocks-mega-menu__rail-title" id="<?php echo esc_attr( $ableblocks_rail_title_id ); ?>">
+							<?php echo esc_html( $ableblocks_rail_title ); ?>
+						</p>
+					<?php endif; ?>
+					<?php
+					/*
+					 * The tablist needs a name of its own — with several mega
+					 * items in one nav, "tab list" three times over tells a
+					 * screen-reader user nothing about which is which.
+					 */
+					?>
+					<div
+						class="ableblocks-mega-menu__rail"
+						role="tablist"
+						aria-orientation="vertical"
+						<?php if ( '' !== $ableblocks_rail_title ) : ?>
+							aria-labelledby="<?php echo esc_attr( $ableblocks_rail_title_id ); ?>"
+						<?php else : ?>
+							aria-label="<?php echo esc_attr( $ableblocks_label ); ?>"
+						<?php endif; ?>
+						data-wp-on--keydown="actions.onRailKeydown"
+					>
+						<?php echo $ableblocks_rail['tabs']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped in ableblocks_mega_menu_build_rail(). ?>
+					</div>
+				</div>
+				<div class="ableblocks-mega-menu__panes">
+					<?php echo $ableblocks_rail['panes']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inner blocks, already rendered by core. ?>
+				</div>
+			</div>
+		<?php else : ?>
+			<div class="ableblocks-mega-menu__panel-inner">
+				<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inner blocks, already rendered by core. ?>
+			</div>
+		<?php endif; ?>
 	</div>
 </li>
