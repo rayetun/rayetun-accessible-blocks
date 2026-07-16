@@ -1,44 +1,47 @@
 # AbleBlocks — Development Workflow
 ### Companion to [accessible-blocks-pitch.md](accessible-blocks-pitch.md) · v1.0 (July 2026)
 
-This is the operational doc: how the team builds, tests, releases, and maintains AbleBlocks (free) and AbleBlocks Pro. The pitch defines *what* and *why*; this defines *how*.
+This is the operational doc: how the team builds, tests, releases, and maintains AbleBlocks. The pitch defines *what* and *why*; this defines *how*.
+
+> **Model:** one plugin, free in full, no Pro tier (pitch §2 v3.0). There is no paid package to build, no licence or update server, and no commerce. What that *does* buy us is an obligation: maintenance is unfunded, so the automation below is the budget. Keep the gates cheap and green and this stays sustainable; let them rot and a free plugin becomes an unpaid second job.
 
 ---
 
 ## 1. Repository & project structure
 
-One **monorepo** (private, GitHub) holding both products and shared packages:
+One **monorepo** holding the plugin and its shared packages:
 
 ```
 ableblocks/
 ├── plugins/
-│   ├── ableblocks/              ← free plugin (deployed to WordPress.org SVN)
-│   │   ├── ableblocks.php
-│   │   ├── readme.txt
-│   │   ├── uninstall.php
-│   │   ├── blueprint.json       ← Playground live-preview config
-│   │   ├── src/blocks/          ← block.json (apiVersion 3) + edit/save/view per block
-│   │   ├── src/extensions/      ← conditional-display, checker, motion (free scopes)
-│   │   ├── includes/            ← PHP (prefix: ableblocks_ / AbleBlocks_)
-│   │   └── languages/
-│   └── ableblocks-pro/          ← paid plugin (requires free; sold via Freemius/EDD)
-│       ├── ableblocks-pro.php
-│       └── src/ · includes/ · languages/
+│   └── ableblocks/              ← the plugin (deployed to WordPress.org SVN)
+│       ├── ableblocks.php
+│       ├── readme.txt
+│       ├── uninstall.php
+│       ├── blueprint.json       ← Playground live-preview config
+│       ├── webpack.config.js    ← extra entries wp-scripts doesn't auto-discover
+│       ├── src/blocks/          ← block.json (apiVersion 3) + edit/save/view per block
+│       ├── src/editor/          ← checker, conditional display, motion (editor side)
+│       ├── src/motion/          ← motion front-end bundle
+│       ├── includes/            ← PHP (prefix: ableblocks_ / AbleBlocks_)
+│       └── languages/
 ├── packages/
 │   ├── a11y-core/               ← shared foundation: dialog, disclosure, roving tabindex,
 │   │                              announcer, reduced-motion, focus-return
 │   └── controls/                ← shared inspector controls & variation system
 ├── docs/
 │   ├── acr/                     ← Accessibility Conformance Report per block, versioned
-│   └── decisions/               ← ADRs (e.g. 001-caching-strategy.md, 002-commerce-platform.md)
-├── e2e/                         ← Playwright + axe suites (run against both plugins)
+│   ├── decisions/               ← ADRs (001 caching, 004 scan architecture, 005 filtering)
+│   ├── plans/                   ← implementation plans
+│   └── testing/                 ← the screen-reader protocol (gate 7)
+├── e2e/                         ← Playwright + axe suites
 └── .github/workflows/           ← CI pipelines (§5)
 ```
 
 **Rules:**
-- Pro **requires** free as its base; Pro contains zero duplicated block code. Pro hooks into free via documented filters/actions (`ableblocks_register_conditions`, etc.) — which doubles as our public extensibility API.
-- No Pro code, Pro references, or locked-feature UI inside the free plugin beyond the single dismissible Pro tab (WP.org guideline safety).
-- Prefixes: `ableblocks_` (functions/hooks/options), `AbleBlocks_` (classes), `ABLEBLOCKS_` (constants). Minimum 4 chars — compliant.
+- **One plugin, no paid package.** No licence checks, no gated code paths, no "upgrade" UI anywhere — there is nothing to upgrade to.
+- The extension hooks (`ableblocks_*` filters/actions) still exist and stay documented — not to feed a paid tier, but because they're a decent public extensibility API for anyone building on top of this.
+- Prefixes: `ableblocks_` (functions/hooks/options), `AbleBlocks_` (classes), `ABLEBLOCKS_` (constants). Minimum 4 chars — compliant. The one deliberate exception is `DONOTCACHEPAGE`, which is an ecosystem contract (see `class-ableblocks-visibility.php`).
 - Every markup-affecting change to a block includes a `deprecations` entry + fixture test in the same PR (pitch §7 policy).
 
 ## 2. Tooling (Phase 0 setup)
@@ -60,7 +63,7 @@ ableblocks/
 
 Every block moves through these gates in order. **No gate is skippable.**
 
-1. **Spec** — one-page issue: APG pattern cited, WCAG criteria in scope, attribute schema, free/Pro split, keyboard interaction table (every key, every state). Reviewed by lead.
+1. **Spec** — one-page issue: APG pattern cited, WCAG criteria in scope, attribute schema, keyboard interaction table (every key, every state). Reviewed by lead.
 2. **Foundation check** — does `a11y-core` already provide the primitives? If a new primitive is needed, build it in the package first, with its own tests.
 3. **Build** — edit component (editor parity required: keyboard + SR operable *in* the iframed editor), save/render (semantic HTML first), `view.js` on the Interactivity API. `theme.json` inheritance before custom controls.
 4. **Self-review checklist** — Definition of Done (§4) filled in on the PR template by the author.
@@ -89,12 +92,12 @@ Every block moves through these gates in order. **No gate is skippable.**
 
 **Nightly (trunk):** full e2e matrix + **Gutenberg trunk canary** — run the suite against the Gutenberg plugin's latest to catch core changes (Tabs stabilization, Accordion changes) *before* they ship in a WP release.
 
-**On release tag:** everything above + build artifacts → free: deploy to WordPress.org SVN via action (`10up/action-wordpress-plugin-deploy` or equivalent) → Pro: package + upload to Freemius/EDD → publish ACR updates + changelog.
+**On release tag:** everything above + build artifacts → deploy to WordPress.org SVN via action (`10up/action-wordpress-plugin-deploy` or equivalent) → publish ACR updates + changelog.
 
 ## 6. Branching, versioning, releases
 
 - `trunk` is always releasable; feature branches → PR → squash merge. No direct pushes.
-- **SemVer** per plugin: breaking block markup or public filter changes = major; new blocks/features = minor; fixes = patch. Free and Pro version independently; Pro declares its minimum-required free version and free ships compat shims for one major back.
+- **SemVer**: breaking block markup or public filter changes = major; new blocks/features = minor; fixes = patch. One plugin, one version line.
 - **Cadence:** patch as needed; minor ~monthly; align a compatibility release with every WordPress major (within 2 weeks of RC, tested during beta).
 - **Release checklist:** changelog + upgrade notice written → readme.txt validated → "Tested up to" bumped → Plugin Check clean → e2e green on new WP RC → ACRs current → tag.
 - **Security releases:** fix privately, release immediately as patch, disclose in changelog after release. security@ contact published in readme.
@@ -115,7 +118,7 @@ Every block moves through these gates in order. **No gate is skippable.**
 
 ## 8. Standing cadences
 
-- **Weekly:** triage (support forum, GitHub issues, Pro tickets). Free-forum SLA: first response ≤72h; Pro: ≤24h business days.
+- **Weekly:** triage (WordPress.org forum, GitHub issues). **Community support, best-effort — no SLA.** Aim for a first response within a few days, but don't advertise a number we're not paid to hit; "we read everything and fix what's broken" is the honest promise, and an unmet promise costs more goodwill than an unmade one.
 - **Per Gutenberg release (~2 weeks):** skim changelog for our territory (Tabs, Accordion, Navigation, Query, visibility controls); update pitch §10 risk register if anything moves.
 - **Per WP major:** compatibility release (§6); re-verify core-hardening pack against core's current Accordion/Tabs markup.
 - **Quarterly compliance watch (lead dev, 1–2h):** WP.org guideline diffs, Plugin Check new rules, EN 301 549 / WCAG / EAA-ADA enforcement news → update pitch §0/§10.
@@ -129,7 +132,7 @@ Every block moves through these gates in order. **No gate is skippable.**
 4. [ ] Monorepo scaffolded with tooling (§2) and CI (§5) green on a hello-world block
 5. [ ] `a11y-core` package: dialog, disclosure, announcer, reduced-motion primitives + tests
 6. [ ] ADR-001: Conditional Display caching strategy (pitch §7) written & approved — ship-blocker
-7. [ ] ADR-002: commerce platform decision (Freemius default) executed end-to-end with a dummy product (checkout → license → update delivery)
+7. [x] ~~ADR-002: commerce platform~~ — **closed, not needed.** The plugin is free in full; no cart, licence server or update server to build.
 8. [ ] ACR template designed; docs site + demo site skeleton up
 9. [ ] `blueprint.json` proven in Playground
 10. [ ] Team roles assigned: lead/reviewer, block devs, designated a11y reviewer (never the block's author), support owner

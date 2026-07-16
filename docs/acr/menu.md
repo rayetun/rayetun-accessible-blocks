@@ -37,8 +37,8 @@ APG **Disclosure Navigation Menu** (not a menubar). Top-level links and submenu-
 
 ## Known limitations (v0.1, tracked)
 
-- Mobile breakpoint is fixed at 782px (WP core standard); customization is a Pro item.
-- Mega-panel (multi-column) layout is a Pro item; v0.1 ships standard dropdown submenus only.
+- Mobile breakpoint is fixed at 782px (WP core standard); customization is a deferred candidate.
+- Mega-panel (multi-column) layout is planned (see docs/plans/free-tier-expansion.md §3); v0.1 ships standard dropdown submenus only.
 - Click-outside-to-close for pointer users relies on `mouseleave` + `focusout`; a document-level pointer dismissal is a candidate enhancement.
 
 All conformance rows above are verified (automated + keyboard via Playwright + NVDA/Firefox screen-reader pass). Any deviation found in future testing (e.g. VoiceOver, RTL) is recorded here as "Partially supports" with a linked remediation issue.

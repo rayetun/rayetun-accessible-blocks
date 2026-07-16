@@ -32,7 +32,7 @@ politely via a live region and never move focus.
 | 2.2.2 Pause, Stop, Hide | A | Supports | Opt-in auto-advance exposes a visible pause button and auto-pauses on hover and focus. |
 | 2.3.3 Animation from Interactions | AAA (our default) | Supports | Auto-advance never starts under `prefers-reduced-motion`; transitions disabled. |
 | 2.4.7 Focus Visible | AA | Supports | 2px offset outline on every control. |
-| 2.5.7 Dragging Movements | AA (2.2) | Supports | Navigation is button-based; no drag-only interaction (touch swipe is an additive Pro enhancement and will keep the buttons). |
+| 2.5.7 Dragging Movements | AA (2.2) | Supports | Navigation is button-based; no drag-only interaction (touch swipe is a possible additive enhancement and would keep the buttons). |
 | 2.5.8 Target Size (Minimum) | AA (2.2) | Supports | Arrows/pause 44px; dots 24px targets with a smaller visual dot. |
 | 4.1.2 Name, Role, Value | A | Supports | Controls labelled; pause button's name reflects state; dots expose `aria-current`. |
 | 4.1.3 Status Messages | AA | Supports | Slide changes announced via a polite live region; focus never moved on change. |
@@ -41,7 +41,7 @@ politely via a live region and never move focus.
 
 - Slide changes are a hard cut (no crossfade); a reduced-motion-aware fade is a candidate enhancement.
 - Touch-swipe is not implemented in v0.1 (buttons cover all navigation); if added it will always keep the button alternative (2.5.7).
-- Thumbnail navigation and multi-slide-per-view layouts are Pro items.
+- Thumbnail navigation and multi-slide-per-view layouts are deferred candidates.
 - Control colors: Light/Dark presets plus optional free custom colors (button background + icon). Custom pairings are guarded by the in-editor checker's contrast check (WCAG 1.4.11, 3:1) so a low-contrast combination is flagged as an error while authoring. Dot-vs-slider-background contrast still depends on the slider background the author chooses (general content contrast, out of this block's control).
 
 All conformance rows above are verified (automated + keyboard via Playwright + NVDA/Firefox screen-reader pass). Any deviation found in future testing (e.g. VoiceOver, RTL) is recorded here as "Partially supports" with a linked remediation issue.

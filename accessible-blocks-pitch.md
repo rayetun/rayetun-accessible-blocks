@@ -1,56 +1,53 @@
 # AbleBlocks — Accessible-First Block Library
-### Product plan & WCAG 2.2 AA build spec — v2.0 (July 2026)
-**Working name:** AbleBlocks – Accessible Blocks for the Block Editor · **Standard:** WCAG 2.2 Level AA · **Audience:** internal dev team · **Model:** Freemium — free plugin on WordPress.org + **AbleBlocks Pro** (paid) · **Companion doc:** [development-workflow.md](development-workflow.md)
+### Product plan & WCAG 2.2 AA build spec — v3.0 (July 2026)
+**Working name:** AbleBlocks – Accessible Blocks for the Block Editor · **Standard:** WCAG 2.2 Level AA · **Audience:** internal dev team · **Model:** **Free. All of it. No Pro tier, no paywall, no upsell.** · **Companion doc:** [development-workflow.md](development-workflow.md)
 
 ---
 
-## 0. What changed from v1 (read this first)
+## 0. What changed (read this first)
 
-v1 was written before the July 2026 reality check. Four things forced this revision:
+**v3.0 (Jul 2026) — the model is settled: everything is free.** There is no Pro tier and no paid features. v2.0's freemium pivot is reverted; v1.0's original instinct — *"WordPress.org, free, no paywall… a brand investment, not a revenue play"* — was right, and this is a contribution to the WordPress community rather than a product to sell. Everything already shipped stays; nothing gets gated retroactively or otherwise. §2 replaces the old free/Pro split. The practical consequences (what funds the maintenance, what "winning" means now) are stated honestly there and in §9 rather than left implied.
+
+The v2.0 revision notes below are kept because their **technical** findings still hold — only the business model changed:
 
 1. **Core absorbed part of our Tier 1.** WordPress 6.9 shipped a core Accordion block (now stabilizing), WordPress 7.0 (May 2026) shipped Breadcrumbs, Icon, and **viewport-based show/hide controls**, and a core Tabs block is on the 7.1 roadmap (~Dec 2026). We no longer build standalone Tabs or Accordion blocks — we **harden the core ones** instead. We also drop "device" from Conditional Display; core owns it now.
 2. **Our "signature differentiator" already exists.** The *Block Accessibility Checks* plugin (v3.0, Jan 2026) does in-editor WCAG validation with publish-blocking severity levels. We integrate with it rather than compete, and our checker scope narrows to checks only we can do: our own blocks' interactive states.
-3. **The compliance market matured into real demand.** EAA enforcement is live (first lawsuits filed in France, Nov 2025; monitoring intensifying through 2026). US ADA Title II hit its first hard deadline April 2026 (WCAG 2.1 AA for larger public entities; smaller ones follow April 2027). WCAG 2.2 is now ISO/IEC 40500:2025, and EN 301 549 v4.1.1 (expected 2026) folds WCAG 2.2 into the EAA's harmonized standard. Buyers now *ask for conformance documentation* — which becomes a headline Pro-adjacent asset (see §5, ACR).
-4. **The goal is now revenue, not only brand.** v1 was a free funnel play. v2 is a **premium product**: free tier on WordPress.org for distribution and credibility, Pro tier for revenue. That forces one non-negotiable rule, stated in §2, that protects the identity: *accessibility is never the paywall.*
+3. **The compliance market matured into real demand.** EAA enforcement is live (first lawsuits filed in France, Nov 2025; monitoring intensifying through 2026). US ADA Title II hit its first hard deadline April 2026 (WCAG 2.1 AA for larger public entities; smaller ones follow April 2027). WCAG 2.2 is now ISO/IEC 40500:2025, and EN 301 549 v4.1.1 (expected 2026) folds WCAG 2.2 into the EAA's harmonized standard. Buyers now *ask for conformance documentation* — which makes our per-block ACRs (§5D) the most valuable thing we publish, and they're free too.
+4. ~~The goal is now revenue.~~ **Superseded by v3.0 — see above.** The premium pivot is reverted; the plugin is free in full.
 
 ---
 
 ## 1. The pitch, in one line
 
-> We build the interactive blocks that page builders get wrong — accessible where they fail, honest where they nag, and premium where it earns it.
+> We build the interactive blocks that page builders get wrong — accessible where they fail, honest where they nag, and free where they charge. All of it, for everyone.
 
 We are **not** building another 40-block layout library. Spectra, Kadence, and GutenKit own that war. We claim a narrower, defensible territory: **the interactive components** — mega menus, modals, sliders, filters — that every builder ships and almost none build accessibly. The intersection of *interactive* + *accessibility win* + *not owned by core* is the filter for everything. If a proposed block fails any of the three, the answer is no.
 
 ---
 
-## 2. Business model — Freemium
+## 2. The model — free, in full, forever
 
-**Structure.** Free plugin on WordPress.org (the funnel: distribution, reviews, credibility, search presence) + **AbleBlocks Pro** sold from our own site as a separate plugin. WordPress.org prohibits paid plugins and trialware in the directory, so the free plugin must be genuinely complete and useful standalone — a crippled free tier kills reviews and violates the spirit of the guidelines.
+**Everything ships free on WordPress.org.** No Pro tier, no paid add-on, no feature gating, no locked panels, no "upgrade to unlock", no upsell nag anywhere in the product. This is a contribution to the WordPress community, not a funnel into something.
 
-**The one rule that protects the brand: accessibility is never the paywall.**
-Every block in the free tier is 100% WCAG 2.2 AA conformant. We never ship a free block with a known accessibility gap that Pro fixes — that would destroy the exact credibility this product is built on, and the a11y community (our best marketing channel) would burn us for it, correctly. **Pro sells depth, power, and productivity — never correctness.**
+That makes the pitch simpler and, frankly, stronger. The old rule — *accessibility is never the paywall* — is now trivially true, because **there is no paywall**. The awkward question every freemium accessibility plugin has to answer ("so which accessibility did you keep behind the till?") doesn't exist here. Everything the plugin knows how to do, every visitor of every site benefits from.
 
-**What Pro sells (the split logic):**
+**Why this is coherent, not charity:**
 
-| Free (WordPress.org) | Pro (paid) |
-|---|---|
-| All Tier 1 blocks, fully accessible, full styling controls | Slider thumbnails/syncing, data-table CSV import + large-data mode, modal exit-intent/scheduling, pricing comparison mode |
-| **Mega menu builder** (moved free, Jul 2026) | — |
-| Conditional Display: login state, user role (basic) | Conditional Display: date/time windows, custom meta, URL params, WooCommerce conditions, condition groups (AND/OR) |
-| Motion: **all of it** — entrance animations, scroll/parallax, sticky; reduced-motion always respected | Motion: timeline sequencing, per-breakpoint control |
-| A11y checker **incl. site-wide dashboard + contrast fix suggestions** (moved free, Jul 2026) | Signed/versioned ACR + VPAT-style export, audit history, yearly specialist review — *proposed, pending the §0 decision in [the free-tier plan](docs/plans/free-tier-expansion.md)* |
-| Query filters: **multi-facet, live search, custom taxonomy facets** (moved free, Jul 2026) | — |
-| Community support (forums) | Priority support, early access |
+- **It's the honest version of the positioning.** "Free where they charge, accessible where they fail" was v1's line. Any paid tier put an asterisk on the first half. Now there isn't one.
+- **The competitors' moat is their paywall.** Mega menus, motion, visibility logic, facets — all paid elsewhere. Giving them away *accessible* is the sharpest thing we can do to that market, and it's not something they can respond to without abandoning their revenue.
+- **Credibility compounds where money can't buy it.** The accessibility community is small, expert, and allergic to being sold to. A genuinely free, genuinely correct plugin earns standing there that no marketing spend replicates.
+- **The work is reusable.** `packages/a11y-core` and the checker hardens everything else in the portfolio. The investment doesn't end with this plugin.
 
-> **⚠ The Pro tier needs a decision.** Three rounds of moves (Motion, then mega menu / checker dashboard / query facets) have left Pro as "advanced conditions plus support" — real, but no longer differentiated — while **[ADR-002](docs/decisions/README.md) (commerce platform) is still unwritten**, so nothing is sellable yet. The recommendation on the table is to rebuild Pro around the **compliance deliverable** (per-block ACRs, audit history, specialist review) rather than features: it sells to the buyer the EAA/ADA pressure actually creates, and it's *more* consistent with "accessibility is never the paywall" — selling assurance, not gating access. See [docs/plans/free-tier-expansion.md](docs/plans/free-tier-expansion.md) §0.
+**What we're honest about (the cost of free):**
 
-**Pricing anchor (validate before launch):** 1-site ≈ $59/yr · unlimited ≈ $149/yr · agency/lifetime tier optional. Kadence Pro tops out near $219/yr (bundle $499), GutenKit Pro starts ~$60/yr — we price mid-field and win on the compliance story, not on being cheapest.
+A free plugin is not a free plugin *to maintain*. At 10k installs there will be support threads, WordPress majors to track, and bug reports forever — and no revenue line to fund any of it. Rather than pretend otherwise, we bound it deliberately:
 
-**Licensing/commerce infrastructure:** Freemius (recommended: handles EU VAT/MOSS — critical since our EAA positioning targets EU buyers — plus licensing, updates, and cart in one) or self-hosted EDD + license server if we want to keep the ~10% fee. Decide in Phase 0; Freemius is the default unless someone makes the case otherwise.
+- **Scope discipline is the budget.** The three-part filter in §5 (interactive · accessibility win · not owned by core) isn't just strategy now — it's what keeps the maintenance surface survivable. Every "just one more block" is a permanent cost.
+- **Support is community, not contractual.** WordPress.org forums, best-effort, no SLA. Say so plainly rather than implying one.
+- **Automation carries the load.** The CI gates, 51 unit tests, e2e suite and Plugin Check exist so maintenance is cheap and regressions don't eat evenings. This is why the workflow rigour was worth it.
+- **If funding is ever wanted**, the routes that *don't* touch the plugin stay open: sponsorship, or accessibility consulting/audit work as a separate service. Not needed to ship, not decided, and explicitly **not** a reason to hold a feature back.
 
-**Upsell conduct (WordPress.org guideline compliance):** upsells live in *our* settings pages only — dismissible, never on the dashboard, never admin-wide notices, no locked-feature teasers scattered through the block inspector. One quiet "Pro" tab. The absence of nagging remains part of the pitch.
-
-**Honest tension we accept:** v1's moat was partly "free where they charge." Premium softens that. The replacement moat is stronger: *provably accessible where they fail, documented for compliance buyers* — which is worth money to exactly the audience under EAA/ADA pressure.
+**No commerce infrastructure is needed** — no Freemius, no EDD, no licence server, no update server. [ADR-002](docs/decisions/README.md) is closed as *not needed*. That's a meaningful amount of work and ongoing liability we simply don't have to carry.
 
 ---
 
@@ -68,8 +65,8 @@ Every block in the free tier is 100% WCAG 2.2 AA conformant. We never ship a fre
 
 ## 4. Product tenets (the non-negotiables)
 
-1. **Accessible-by-default.** WCAG 2.2 AA is the definition of done, not a follow-up ticket. A block that isn't keyboard-operable and screen-reader-correct is not shippable — in free *or* Pro.
-2. **Accessibility is never the paywall.** Pro sells depth and productivity; correctness is free. (See §2.)
+1. **Accessible-by-default.** WCAG 2.2 AA is the definition of done, not a follow-up ticket. A block that isn't keyboard-operable and screen-reader-correct is not shippable. There is no tier where that slides.
+2. **Everything is free.** No tier, no gate, no upsell, no "upgrade to unlock" anywhere in the product. If we build it, every site gets it. (See §2.)
 3. **Don't compete with core — complete it.** If core ships or roadmaps a block (Accordion, Tabs, Breadcrumbs, viewport visibility), we extend/harden it instead of duplicating it. Re-check the Gutenberg roadmap every release cycle (workflow doc §8).
 4. **Performance-first.** Interactivity API, no jQuery, no framework runtime on the front end. "Faster than the paid incumbents" is a checkable claim — keep it checkable (perf budgets in CI).
 5. **One block, many variations — never N templates.** A single flexible block with deep controls plus block variations/styles as presets. Never three parallel render paths.
@@ -84,13 +81,13 @@ Filter for inclusion: **interactive + accessibility win + not owned or roadmappe
 ### Tier 1 — Flagship blocks (the launch identity)
 
 **1. Menu / Mega Menu**
-*Undercuts:* GutenKit's paid Mega Menu Builder. *Fixes:* hover-only navigation — the #1 keyboard failure on the web. Fully keyboard-operable multi-level and mega layouts, disclosure pattern per APG, correct mobile pattern. **Positioning note:** built as an enhancement layer compatible with core Navigation where possible; where we must ship our own block, document *why* (mega layout canvas) — reviewers and users will ask. This is the headline block. *(Free: full a11y + standard layouts · Pro: mega-panel builder, multi-column, per-item visibility.)*
+*Undercuts:* GutenKit's paid Mega Menu Builder. *Fixes:* hover-only navigation — the #1 keyboard failure on the web. Fully keyboard-operable multi-level and mega layouts, disclosure pattern per APG, correct mobile pattern. **Positioning note:** built as an enhancement layer compatible with core Navigation where possible; where we must ship our own block, document *why* (mega layout canvas) — reviewers and users will ask. This is the headline block. *(Shipped: full a11y + standard dropdown layouts. Planned: mega-panel builder, multi-column, per-item visibility.)*
 
 **2. Modal / Popup**
-*Undercuts:* Kadence's top-tier popups. *Fixes:* focus trapping — built on native `<dialog>` + `inert`, so the hardest problem is delegated to the platform. Escape closes, focus returns to trigger, background inert, timed popups user-adjustable. *(Free: full a11y, click/scroll triggers · Pro: exit-intent, scheduling, targeting, templates.)*
+*Undercuts:* Kadence's top-tier popups. *Fixes:* focus trapping — built on native `<dialog>` + `inert`, so the hardest problem is delegated to the platform. Escape closes, focus returns to trigger, background inert, timed popups user-adjustable. *(Shipped: full a11y, click trigger. Later candidates: exit-intent, scheduling, targeting, templates.)*
 
 **3. Slider / Carousel**
-*Undercuts:* premium sliders everywhere; still top-demand and still absent from core. *Fixes:* auto-advance with no pause, swipe with no button alternative, stolen focus. Pause/stop always visible, keyboard controls, drag alternative, reduced-motion = no auto-advance. *(Free: full a11y, core layouts · Pro: advanced layouts, thumbnails, syncing.)*
+*Undercuts:* premium sliders everywhere; still top-demand and still absent from core. *Fixes:* auto-advance with no pause, swipe with no button alternative, stolen focus. Pause/stop always visible, keyboard controls, drag alternative, reduced-motion = no auto-advance. *(Shipped: full a11y, core layouts. Later candidates: thumbnails, multi-slide-per-view, syncing.)*
 
 ### Tier 1.5 — Core-hardening pack (extensions, not blocks) — **new in v2**
 
@@ -99,11 +96,11 @@ Filter for inclusion: **interactive + accessibility win + not owned or roadmappe
 
 ### Tier 2 — Content & data blocks (fast-follow)
 
-**4. Query / Post Grid with filtering** — *Risk-flagged:* core and WooCommerce are moving toward Interactivity-API filters; re-validate scope each cycle. *Fixes:* filters as real labelled controls, results announced via `aria-live`, focus managed on load-more. *(Free: basic filters · Pro: multi-facet, live search.)*
+**4. Query / Post Grid with filtering** — *Risk-flagged:* core and WooCommerce are moving toward Interactivity-API filters; re-validate scope each cycle. *Fixes:* filters as real labelled controls, results announced via `aria-live`, focus managed on load-more. *(Shipped: single-taxonomy filters. Planned: multi-facet + live search — see docs/plans/free-tier-expansion.md §2.)*
 
-**5. Data Table (sortable/filterable)** — *Undercuts:* Tableberg/RioVizual premium. *Fixes:* real `<th scope>`, captions, `aria-sort`, responsive reflow that keeps header association. *(Free: full a11y, sorting · Pro: large-data mode, CSV import, search.)*
+**5. Data Table (sortable/filterable)** — *Undercuts:* Tableberg/RioVizual premium. *Fixes:* real `<th scope>`, captions, `aria-sort`, responsive reflow that keeps header association. *(Shipped: full a11y, sorting. Later candidates: large-data mode, CSV import, search.)*
 
-**6. Pricing Table with monthly/annual toggle** — *Fixes:* the toggle as a real announced control; "recommended" conveyed with text, not color alone. *(Free: full block · Pro: Stripe/Woo deep-links, comparison mode.)*
+**6. Pricing Table with monthly/annual toggle** — *Fixes:* the toggle as a real announced control; "recommended" conveyed with text, not color alone. *(Shipped: the full block. Later candidates: Stripe/Woo deep-links, comparison mode.)*
 
 ### Tier 2.5 — Small wins (cheap, on-brand, free) — **new in v2**
 
@@ -200,11 +197,15 @@ Definition of "done." QA every block against the universal baseline **and** its 
 
 ## 9. What winning looks like
 
-- **Funnel:** 10,000 active installs of the free plugin in year one; ★4.8+ average review.
-- **Revenue:** industry-typical free→paid conversion is 1–2%; at 10k installs and $59–149 price points, target **$15–30k ARR year one**, growing with install base. Pro exists to be a real business, not a tip jar.
-- **Acquisition:** WordPress.org search + Playground preview button; "free alternative to [paid feature]" content; the a11y community (WP Accessibility Day, Equalize Digital's ecosystem, upstream Gutenberg patches as public proof-of-competence); ACRs as the procurement-buyer hook.
-- **Positioning:** accessible-by-default + provable (ACRs) + faster than the paid incumbents. Three honest, checkable claims.
-- **Guardrails:** we help sites *toward* compliance; we never sell "compliance" as an outcome. Accessibility is never the paywall. No admin nags — ever.
+There's no revenue line, so success has to be measured in what the plugin actually does for people. That's not a softer bar — it's a more honest one.
+
+- **Reach:** 10,000 active installs in year one; ★4.8+ average review. Every install is a site whose menus, modals and carousels became keyboard-operable without anyone having to know why.
+- **Impact:** the number of sites running *accessible* mega menus, parallax and visibility logic that were previously paying for inaccessible versions. That's the actual point.
+- **Standing:** the accessibility community recommends it unprompted — WP Accessibility Day, the WP Accessibility team, Equalize Digital's ecosystem. Upstream Gutenberg patches as public proof-of-competence. This is the metric money can't buy and the one that compounds.
+- **Acquisition:** WordPress.org search + the Playground preview button; "free alternative to \[paid feature]" search intent, now with no asterisk on the word *free*; ACRs as the artifact procurement teams can actually use.
+- **Positioning:** accessible-by-default + provable (ACRs) + faster than the paid incumbents + genuinely free. Four honest, checkable claims.
+- **Guardrails:** we help sites *toward* compliance; we never sell "compliance" as an outcome. No admin nags — ever. **No tier, no gate.**
+- **Sustainability check (§2):** if maintenance stops being survivable, the answer is narrower scope — never a paywall retrofitted onto work people already depend on.
 
 ---
 

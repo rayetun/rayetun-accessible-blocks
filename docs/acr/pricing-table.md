@@ -30,7 +30,7 @@ The billing period is a real radio group (`<fieldset>` + `<legend>` + two native
 
 ## Known limitations (v0.1, tracked)
 
-- Prices are author-entered strings (full display, e.g. "$9 / mo"); there's no currency/period computation. A "save X%" helper is a candidate/Pro item.
+- Prices are author-entered strings (full display, e.g. "$9 / mo"); there's no currency/period computation. A "save X%" helper is a deferred candidate.
 - Plan features come from inner blocks (a list by default); their content accessibility (link text, etc.) is the author's responsibility and covered by general content checkers.
 - Per-plan color highlighting relies on the theme/global styles; the text badge — not color — is what conveys the recommendation.
 

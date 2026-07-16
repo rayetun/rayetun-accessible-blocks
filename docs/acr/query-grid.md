@@ -5,7 +5,7 @@
 
 ## Scope note
 
-Core's Query Loop does front-end *pagination* on the Interactivity API but not user-facing *filtering* (that remains the plugin ecosystem's job as of WP 7.0). This block occupies the accessibility niche: **filters as real labelled controls with announced results** — it does not reimplement core's query editor. v0.1 filters client-side (all queried items rendered, shown/hidden by term); server-side filtering + load-more is a Pro follow-up.
+Core's Query Loop does front-end *pagination* on the Interactivity API but not user-facing *filtering* (that remains the plugin ecosystem's job as of WP 7.0). This block occupies the accessibility niche: **filters as real labelled controls with announced results** — it does not reimplement core's query editor. v0.1 filters client-side (all queried items rendered, shown/hidden by term); server-side filtering + load-more is planned (see docs/plans/free-tier-expansion.md §2).
 
 ## Design pattern
 
@@ -36,8 +36,8 @@ Filters are a labelled `role="group"` of real `<button>`s, one per term that app
 
 ## Known limitations (v0.1, tracked)
 
-- Client-side filtering renders all queried items up front; server-side filtering, pagination, and "load more" (with focus moved to the first new item) are Pro / later items.
-- Single-taxonomy, single-select filtering; multi-facet and search are candidates / Pro.
+- Client-side filtering renders all queried items up front; server-side filtering, pagination, and "load more" (with focus moved to the first new item) are planned — see docs/plans/free-tier-expansion.md §2.
+- Single-taxonomy, single-select filtering; multi-facet and search are planned — see docs/plans/free-tier-expansion.md §2.
 - Featured-image alt is emptied deliberately (decorative, title carries the link); a "use the image's own alt" option is a candidate for image-led layouts.
 
 "Supports" rows above are verified by automated + keyboard testing; the screen-reader pass (gate 7) is still outstanding.

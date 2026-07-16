@@ -154,8 +154,14 @@ the "never overclaim" guardrail in pitch §2.
 
 ### 5. Scope
 
-**v1 (free):** login state, user role. **Pro:** date/time windows, URL params,
-condition groups (AND/OR), meta, WooCommerce state.
+**Shipped (v1):** login state, user role — both *privacy* conditions.
+**Planned:** date/time windows, URL params, condition groups (AND/OR), meta,
+WooCommerce state. All free; the ordering is about the caching contract, not a
+tier. (Amended 2026-07-16: this ADR originally split these free/Pro. There is
+no Pro — pitch §2 v3.0 — but the split still names the right *build order*,
+since every planned condition above is **presentational** and inherits §3's
+harder problem, while the shipped ones are **privacy** and were the ones worth
+getting right first.)
 
 **Deferred:** fragment/ESI hydration (option D) — the only real answer for
 personalised content on cached pages, revisited if demand justifies the surface;

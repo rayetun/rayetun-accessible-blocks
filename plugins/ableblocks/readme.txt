@@ -16,6 +16,10 @@ AbleBlocks builds the interactive blocks that page builders get wrong — access
 
 Every block ships keyboard-operable and screen-reader-correct, built against WCAG 2.2 Level AA, with a published Accessibility Conformance Report per block.
 
+**Everything is free. All of it. Always.**
+
+No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no upsell notices, no nag screens. The mega menu, the motion effects, the visibility logic, the accessibility checker — features other block plugins charge for — are simply included, because an accessible web shouldn't be a paid extra. This is a contribution to the WordPress community, not a funnel.
+
 **Blocks:**
 
 * 🧭 **Menu** — a keyboard-operable navigation menu with dropdown submenus (APG Disclosure Navigation pattern) and a real mobile toggle. Never hover-only: submenus open with Enter or Space, close with Escape, and the current page is marked with `aria-current`.

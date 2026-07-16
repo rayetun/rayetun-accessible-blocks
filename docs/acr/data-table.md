@@ -33,7 +33,7 @@ A real HTML `<table>`: `<caption>`, `<th scope="col">` column headers, and optio
 ## Known limitations (v0.1, tracked)
 
 - Responsive strategy is a focusable horizontal scroll region; a card/stacked reflow that keeps header/cell association is a candidate enhancement.
-- Sortable is a table-level toggle (all columns or none); per-column control and filtering are candidates / Pro items.
+- Sortable is a table-level toggle (all columns or none); per-column control and filtering are deferred candidates.
 - Sort compares cell text (numeric-aware); it does not parse dates or currency formatting yet.
 
 Rows above are verified (automated + keyboard + NVDA/Firefox screen-reader pass). 1.4.10 Reflow stays "Supports (design)" until the 320px/200%-zoom manual spot-check runs. The checker adds `datatable-empty`, `datatable-no-caption`, and `datatable-empty-header` to guide authors toward accessible tables while building.

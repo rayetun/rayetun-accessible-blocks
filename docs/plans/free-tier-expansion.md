@@ -4,22 +4,18 @@
 
 ---
 
-## 0. What this does to Pro — open question, not a blocker
+## 0. Resolved: there is no Pro
 
-Three features move from Pro to free. Combined with Motion (moved free earlier this session), the Pro column is now:
+**Decided 2026-07-16 — the plugin is free in full, with no paid tier at all** (pitch §2, v3.0). The open question this section originally raised ("what's left for Pro?") is closed by removing Pro entirely.
 
-| Still Pro after this change |
-|---|
-| Conditional Display: date/time windows, custom meta, URL params, WooCommerce, AND/OR groups |
-| Motion: timeline sequencing, per-breakpoint control |
-| Per-block extras: slider thumbnails/syncing, data-table CSV import + large-data mode, modal exit-intent/scheduling, pricing comparison mode |
-| Priority support, yearly accessibility review, early access |
+That simplifies this plan rather than complicating it:
 
-That is a real tier, but it is no longer the *differentiated* one — it's "advanced conditions plus support." Meanwhile [ADR-002](../decisions/README.md) (commerce platform) is still unwritten, so nothing is currently sellable.
+- No free/Pro boundary to design, so no feature gets shaped around which side of a line it falls on. Each one ships as far as it usefully goes.
+- **Report export (§1) ships free**, along with the dashboard. The boundary question this section used to flag no longer exists.
+- No commerce work: [ADR-002](../decisions/README.md) is closed as *not needed*.
+- The **[ACRs](../acr/) stay free and public** — they were the strongest Pro candidate, and they're worth more as a public artifact anyone can hand to a procurement team than as a gated one.
 
-**Recommendation, for a separate decision:** pivot Pro from *features* to the **compliance deliverable**. The plan's own §5D already identified the highest-value asset nobody else offers: per-block **Accessibility Conformance Reports**. A Pro built on signed, versioned, exportable ACRs + audit history + a specialist's review of each release sells to the exact buyer the EAA/ADA pressure creates — and it's *more* consistent with "accessibility is never the paywall," because you're selling assurance and documentation, not gating accessibility itself.
-
-This plan assumes the three features ship free regardless. It flags one boundary question inline: **report export** (§1) may belong to that compliance tier even if the dashboard is free.
+The one thing that carries forward from the old §0 is the **cost of free**: every feature here is a permanent maintenance commitment with no revenue behind it. That makes the scope calls below (what's v1 vs deferred) load-bearing rather than tidy-minded. See pitch §2, "What we're honest about."
 
 ---
 
