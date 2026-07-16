@@ -7,7 +7,10 @@
  */
 
 import { addFilter } from '@wordpress/hooks';
-import { createHigherOrderComponent } from '@wordpress/compose';
+import {
+	createHigherOrderComponent,
+	useReducedMotion,
+} from '@wordpress/compose';
 import { InspectorControls } from '@wordpress/block-editor';
 import {
 	PanelBody,
@@ -50,6 +53,18 @@ function MotionPanel( { motion, setMotion } ) {
 	const current = { ...DEFAULTS, ...( motion || {} ) };
 	const update = ( changes ) => setMotion( { ...current, ...changes } );
 	const animating = ANIMATIONS.includes( current.animation );
+	const parallaxing = 0 !== Number( current.parallax || 0 );
+
+	/*
+	 * An author whose own system asks for reduced motion sets an animation,
+	 * sees nothing, and reasonably concludes the feature is broken — sticky
+	 * keeps working, which makes it look even more like a bug. It isn't: it's
+	 * 2.3.3 doing its job. Say so, or the correct behaviour reads as a defect.
+	 *
+	 * Core's hook rather than our own matchMedia: it's reactive, so flipping
+	 * the OS setting with the editor open updates this instead of going stale.
+	 */
+	const authorPrefersReducedMotion = useReducedMotion();
 
 	return (
 		<InspectorControls>
@@ -57,6 +72,16 @@ function MotionPanel( { motion, setMotion } ) {
 				title={ __( 'Motion', 'ableblocks' ) }
 				initialOpen={ false }
 			>
+				{ authorPrefersReducedMotion &&
+					( animating || parallaxing ) && (
+						<Notice status="info" isDismissible={ false }>
+							{ __(
+								'Your system asks for reduced motion, so you won’t see these effects yourself — here or on the front end. They still run for visitors who haven’t asked to reduce motion. Sticky is unaffected: it isn’t animation.',
+								'ableblocks'
+							) }
+						</Notice>
+					) }
+
 				<SelectControl
 					__nextHasNoMarginBottom
 					__next40pxDefaultSize
@@ -146,7 +171,8 @@ function MotionPanel( { motion, setMotion } ) {
 					/>
 				) }
 
-				{ hasMotion( current ) && (
+				{ /* The notice above already covers this, more specifically. */ }
+				{ ! authorPrefersReducedMotion && hasMotion( current ) && (
 					<Notice status="info" isDismissible={ false }>
 						{ __(
 							'Animation and parallax are skipped entirely for visitors who ask their system for reduced motion — they see the finished state right away. Sticky still applies, since it doesn’t move.',
