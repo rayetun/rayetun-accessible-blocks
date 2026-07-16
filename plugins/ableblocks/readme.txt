@@ -1,6 +1,6 @@
 === AbleBlocks – Accessible Blocks for the Block Editor ===
 Contributors:      rayetun
-Tags:              accessibility, table, slider, menu, wcag
+Tags:              accessibility, table, slider, motion, wcag
 Requires at least: 6.7
 Tested up to:      7.0
 Requires PHP:      7.4
@@ -18,11 +18,10 @@ Every block ships keyboard-operable and screen-reader-correct, built against WCA
 
 **Everything is free. All of it. Always.**
 
-No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no upsell notices, no nag screens. The mega menu, the motion effects, the visibility logic, the accessibility checker — features other block plugins charge for — are simply included, because an accessible web shouldn't be a paid extra. This is a contribution to the WordPress community, not a funnel.
+No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no upsell notices, no nag screens. The motion effects, the visibility logic, the accessibility checker — features other block plugins charge for — are simply included, because an accessible web shouldn't be a paid extra. This is a contribution to the WordPress community, not a funnel.
 
 **Blocks:**
 
-* 🧭 **Menu** — a keyboard-operable navigation menu with dropdown submenus (APG Disclosure Navigation pattern) and a real mobile toggle. Never hover-only: submenus open with Enter or Space, close with Escape, and the current page is marked with `aria-current`.
 * 🪟 **Modal** — built on the native `<dialog>` element: focus handled correctly, Escape always closes, focus returns to the trigger, background made inert. No focus-trap hacks.
 * 🎠 **Slider** — an accessible carousel: real prev/next and dot controls, a genuine pause button, auto-advance that pauses on hover and on focus and never runs under reduced motion, and slide changes announced to screen readers without stealing focus.
 * 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens. Tables done right, not layout divs.
@@ -41,7 +40,7 @@ That's the full launch line-up of interactive and content blocks.
 
 **Built in — the in-editor accessibility checker:**
 
-Every AbleBlocks block gets an "Accessibility" panel that checks its setup *as you build* and shows a clear all-clear when it's right. It flags the interactive pitfalls only the block author can fix — an empty menu, a dialog that only the Escape key can close, a menu item that links nowhere, a slide with no content, auto-advance set too fast. It deliberately stays in its lane (interactive configuration), so it complements full-content checkers like Block Accessibility Checks rather than duplicating them.
+Every AbleBlocks block gets an "Accessibility" panel that checks its setup *as you build* and shows a clear all-clear when it's right. It flags the interactive pitfalls only the block author can fix — a dialog that only the Escape key can close, a table with no caption, a slide with no content, auto-advance set too fast, a control colour pairing below the contrast minimum. It deliberately stays in its lane (interactive configuration), so it complements full-content checkers like Block Accessibility Checks rather than duplicating them.
 
 **Why AbleBlocks:**
 
@@ -78,6 +77,4 @@ This plugin does not connect to any external services. No data is sent anywhere.
 * New: Data Table block — accessible sortable table with caption, header scopes, aria-sort announcements, row headers, and a focusable responsive scroll region.
 * New: In-editor accessibility checker — an "Accessibility" panel on every AbleBlocks block that flags interactive-setup issues as you build (now including data-table caption/header checks and slider control-colour contrast).
 * New: Slider block (with Slide) — accessible carousel, keyboard + arrow-key controls, pause button, hover/focus auto-pause, reduced-motion, live-region announcements.
-* New: Menu block (with Menu Item) — accessible dropdown navigation, keyboard-operable submenus, mobile toggle, aria-current, click or hover to open.
 * New: Modal block — native dialog semantics, Escape to close, focus return, backdrop dismiss (optional), reduced-motion support.
-* New: Slider block (with Slide) — accessible carousel, prev/next and dot controls, pause button, auto-advance that pauses on hover/focus and respects reduced motion, slide changes announced politely.

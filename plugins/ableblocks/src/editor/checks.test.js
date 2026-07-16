@@ -15,8 +15,6 @@ describe( 'CHECKED_BLOCKS', () => {
 	it( 'covers the interactive blocks that can be misconfigured', () => {
 		expect( CHECKED_BLOCKS.sort() ).toEqual(
 			[
-				'ableblocks/menu',
-				'ableblocks/menu-item',
 				'ableblocks/modal',
 				'ableblocks/slide',
 				'ableblocks/slider',
@@ -25,73 +23,6 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/pricing-plan',
 			].sort()
 		);
-	} );
-} );
-
-describe( 'menu checks', () => {
-	it( 'flags an empty menu as an error', () => {
-		expect(
-			ids( 'ableblocks/menu', {
-				attributes: { ariaLabel: 'Main' },
-				innerBlockCount: 0,
-			} )
-		).toContain( 'menu-empty' );
-	} );
-
-	it( 'passes a labelled menu with items', () => {
-		expect(
-			ids( 'ableblocks/menu', {
-				attributes: { ariaLabel: 'Main' },
-				innerBlockCount: 3,
-			} )
-		).toEqual( [] );
-	} );
-
-	it( 'warns when the accessible label is blank', () => {
-		expect(
-			ids( 'ableblocks/menu', {
-				attributes: { ariaLabel: '   ' },
-				innerBlockCount: 2,
-			} )
-		).toEqual( [ 'menu-no-label' ] );
-	} );
-} );
-
-describe( 'menu-item checks', () => {
-	it( 'errors on an empty label', () => {
-		expect(
-			ids( 'ableblocks/menu-item', {
-				attributes: { label: '', url: '/x' },
-				innerBlockCount: 0,
-			} )
-		).toContain( 'menuitem-empty-label' );
-	} );
-
-	it( 'warns when it has neither a link nor a submenu', () => {
-		expect(
-			ids( 'ableblocks/menu-item', {
-				attributes: { label: 'Dead', url: '' },
-				innerBlockCount: 0,
-			} )
-		).toEqual( [ 'menuitem-dead' ] );
-	} );
-
-	it( 'passes a normal link', () => {
-		expect(
-			ids( 'ableblocks/menu-item', {
-				attributes: { label: 'Home', url: '/' },
-				innerBlockCount: 0,
-			} )
-		).toEqual( [] );
-	} );
-
-	it( 'passes a submenu parent with children even without a URL', () => {
-		expect(
-			ids( 'ableblocks/menu-item', {
-				attributes: { label: 'About', url: '' },
-				innerBlockCount: 2,
-			} )
-		).toEqual( [] );
 	} );
 } );
 

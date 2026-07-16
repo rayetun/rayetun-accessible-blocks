@@ -46,54 +46,9 @@ export function resolveControlColors( attributes ) {
 }
 
 export const CHECKS = [
-	// --- Menu ------------------------------------------------------------
-	{
-		id: 'menu-empty',
-		block: 'ableblocks/menu',
-		level: 'error',
-		title: __( 'Menu has no items', 'ableblocks' ),
-		message: __(
-			'Add at least one Menu Item — an empty navigation menu gives keyboard and screen-reader users nothing to operate.',
-			'ableblocks'
-		),
-		run: ( { innerBlockCount } ) => innerBlockCount === 0,
-	},
-	{
-		id: 'menu-no-label',
-		block: 'ableblocks/menu',
-		level: 'warning',
-		title: __( 'Menu has no accessible label', 'ableblocks' ),
-		message: __(
-			'Give the menu an accessible label (e.g. “Main” or “Footer”). When a page has more than one navigation, screen-reader users rely on the label to tell them apart.',
-			'ableblocks'
-		),
-		run: ( { attributes } ) => isBlank( attributes.ariaLabel ),
-	},
-
-	// --- Menu item -------------------------------------------------------
-	{
-		id: 'menuitem-empty-label',
-		block: 'ableblocks/menu-item',
-		level: 'error',
-		title: __( 'Menu item has no label', 'ableblocks' ),
-		message: __(
-			'This item has no text, so it won’t appear on the front end and its link or submenu button would have no accessible name. Add a label.',
-			'ableblocks'
-		),
-		run: ( { attributes } ) => isBlank( attributes.label ),
-	},
-	{
-		id: 'menuitem-dead',
-		block: 'ableblocks/menu-item',
-		level: 'warning',
-		title: __( 'Menu item goes nowhere', 'ableblocks' ),
-		message: __(
-			'This item has no link and no submenu, so it renders as plain text that looks interactive but does nothing. Add a URL, or add child items to make it a submenu.',
-			'ableblocks'
-		),
-		run: ( { attributes, innerBlockCount } ) =>
-			isBlank( attributes.url ) && innerBlockCount === 0,
-	},
+	// Menu / menu-item checks were removed with those blocks (ADR-006 — the
+	// mega menu now extends core Navigation). Equivalent rules return with
+	// `ableblocks/mega-menu`.
 
 	// --- Modal -----------------------------------------------------------
 	{

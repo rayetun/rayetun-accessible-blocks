@@ -2,7 +2,7 @@
 **Gate 7 of the block lifecycle** (development-workflow.md §3). This is the one
 verification a machine can't do: a human listens to a real screen reader and
 judges whether each announcement is correct and makes sense. Passing this flips
-the Menu, Modal, and Slider ACRs from *partially verified* to verified.
+the Modal and Slider ACRs from *partially verified* to verified.
 
 > Automated coverage (axe, Plugin Check, keyboard/focus via Playwright) is
 > already green on live WP 7.0. This pass targets **what the screen reader
@@ -24,11 +24,11 @@ the Menu, Modal, and Slider ACRs from *partially verified* to verified.
 then repeat the quick version in **Chrome**. Note any difference between them.
 
 **Optional second engine (if you have Apple hardware):** VoiceOver + Safari on
-macOS, and VoiceOver on iOS for the mobile menu toggle. Not required to pass, but
+macOS, and VoiceOver on iOS for the touch interactions. Not required to pass, but
 valuable — record separately if you do it.
 
 **Test pages (already seeded in LocalWP):**
-- Menu + Modal → http://inclusio-dev.local/ableblocks-test/
+- Modal → http://inclusio-dev.local/ableblocks-test/
 - Slider → http://inclusio-dev.local/ableblocks-slider-test/
 
 **How to record:** for each step, mark ✓ (announced correctly) or ✗, and paste
@@ -38,27 +38,7 @@ not literal text.
 
 ---
 
-## 2. Menu — http://inclusio-dev.local/ableblocks-test/
-
-Reset: reload the page. Press `Tab` to move through controls.
-
-| # | Action | Expected announcement (intent) | ✓/✗ | Notes |
-|---|--------|-------------------------------|-----|-------|
-| M1 | Bring up landmarks: `Insert+F7` → Landmarks (or Tab toward the menu) | A **navigation** landmark named **"Main"** | | |
-| M2 | `Tab` to "Home" | "Home, link" | | |
-| M3 | `Tab` to "This page" | "This page, link, **current page**" (aria-current) | | |
-| M4 | `Tab` to the "About" link, then `Tab` again to its toggle | Toggle: "Show submenu for About, **collapsed**, button" | | |
-| M5 | `Enter` (or `Space`) on the toggle | State changes to "**expanded**" | | |
-| M6 | `Tab` into the submenu | "Our team, link" then "Careers, link" | | |
-| M7 | `Esc` while focus is in the submenu | Submenu closes; focus returns to the toggle, re-announced "**collapsed**" | | |
-| M8 | Narrow the window < 782px, reload, `Tab` to the toggle | "Menu, **collapsed**, button"; `Enter` → "expanded" and items reachable | | |
-
-**Listen especially for:** does M3 say "current page"? Does the M4–M7 toggle
-announce **collapsed/expanded** and stay in sync after Escape?
-
----
-
-## 3. Modal — same page (http://inclusio-dev.local/ableblocks-test/)
+## 2. Modal — http://inclusio-dev.local/ableblocks-test/
 
 | # | Action | Expected announcement (intent) | ✓/✗ | Notes |
 |---|--------|-------------------------------|-----|-------|
@@ -74,7 +54,7 @@ background truly sealed off?).
 
 ---
 
-## 4. Slider — http://inclusio-dev.local/ableblocks-slider-test/
+## 3. Slider — http://inclusio-dev.local/ableblocks-slider-test/
 
 | # | Action | Expected announcement (intent) | ✓/✗ | Notes |
 |---|--------|-------------------------------|-----|-------|
@@ -96,7 +76,7 @@ announced correctly.
 
 ---
 
-## 5. Pricing Table — http://inclusio-dev.local/pricing-test/
+## 4. Pricing Table — http://inclusio-dev.local/pricing-test/
 
 | # | Action | Expected announcement (intent) | ✓/✗ | Notes |
 |---|--------|-------------------------------|-----|-------|
@@ -114,7 +94,7 @@ and P5 (do you hear **only** the active price, never both?). P6 is the 1.4.1
 
 ---
 
-## 6. Query Grid — http://inclusio-dev.local/qg-test/
+## 5. Query Grid — http://inclusio-dev.local/qg-test/
 
 | # | Action | Expected announcement (intent) | ✓/✗ | Notes |
 |---|--------|-------------------------------|-----|-------|
@@ -133,7 +113,7 @@ so the title link carries the meaning. If you hear a stray "graphic", "link", or
 
 ---
 
-## 7. Reporting back
+## 6. Reporting back
 
 For each block, tell me:
 - Any ✗ rows, with the pasted Speech Viewer line.

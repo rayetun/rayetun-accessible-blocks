@@ -1,6 +1,6 @@
 /**
  * Disclosure primitive (APG): a button that toggles a panel's visibility.
- * Foundation for the menu block's submenus and the mobile nav toggle.
+ * Block-agnostic on purpose — the mega-menu panel is its next consumer (ADR-006).
  *
  * Guarantees: aria-expanded stays in sync, Escape inside the panel closes it
  * and returns focus to the button (WCAG 1.4.13 dismissible), and the panel

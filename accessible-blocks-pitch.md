@@ -80,8 +80,12 @@ Filter for inclusion: **interactive + accessibility win + not owned or roadmappe
 
 ### Tier 1 — Flagship blocks (the launch identity)
 
-**1. Menu / Mega Menu**
-*Undercuts:* GutenKit's paid Mega Menu Builder. *Fixes:* hover-only navigation — the #1 keyboard failure on the web. Fully keyboard-operable multi-level and mega layouts, disclosure pattern per APG, correct mobile pattern. **Positioning note:** built as an enhancement layer compatible with core Navigation where possible; where we must ship our own block, document *why* (mega layout canvas) — reviewers and users will ask. This is the headline block. *(Shipped: full a11y + standard dropdown layouts. Planned: mega-panel builder, multi-column, per-item visibility.)*
+**1. Mega Menu — an extension of core Navigation** *(rewritten Jul 2026, see [ADR-006](docs/decisions/006-menu-extends-core-navigation.md))*
+*Undercuts:* GutenKit's paid Mega Menu Builder. *Fixes:* the thing core genuinely doesn't have — a navigation panel that can hold real content — built accessibly.
+
+We do **not** ship our own navigation block. The earlier standalone Menu block was dropped: it duplicated `core/navigation`, couldn't be a main menu in a classic theme, and cost users core's reusable menu entity to adopt. Its stated justification — "hover-only navigation, the #1 keyboard failure" — was a **page-builder** failure, not core's; `core/navigation-submenu` already ships a real button with `aria-expanded`. Competing with that violated tenet 3, the same rule that killed our Tabs and Accordion blocks.
+
+Instead: `ableblocks/mega-menu` inserts **inside the Navigation block already in the user's header**, alongside core's links, and adds a disclosure-controlled panel of arbitrary blocks. Core keeps owning navigation; we add the part it lacks. Mega menus remain plugin territory in 2026 ([core proposal #61021](https://github.com/WordPress/gutenberg/issues/61021) is still open), so the niche is real — we're just entering it through the right door. *(Planned — see [the plan](docs/plans/free-tier-expansion.md) §3.)*
 
 **2. Modal / Popup**
 *Undercuts:* Kadence's top-tier popups. *Fixes:* focus trapping — built on native `<dialog>` + `inert`, so the hardest problem is delegated to the platform. Escape closes, focus returns to trigger, background inert, timed popups user-adjustable. *(Shipped: full a11y, click trigger. Later candidates: exit-intent, scheduling, targeting, templates.)*

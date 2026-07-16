@@ -50,7 +50,7 @@ The dashboard itself must be exemplary — a results table with real `<th scope>
 
 **Contrast suggestions:** we already have `contrast.js`. Given a failing pair, binary-search the foreground's lightness until it clears the threshold, and offer the nearest passing colour — "#8a8a8a fails at 2.4:1; #767676 passes at 4.5:1." A suggestion beats a complaint.
 
-**Deferred:** custom post types and template/FSE content (block templates aren't in `post_content`); background/cron scanning; scheduled reports; **PDF/VPAT-style export — likely the Pro compliance artifact, see §0.**
+**Deferred:** custom post types and template/FSE content (block templates aren't in `post_content`); background/cron scanning; scheduled reports; **PDF/VPAT-style export** — CSV covers v1; a print-ready conformance report is a later addition (free, like everything else).
 
 **Effort:** Large (~4–5 sessions). The biggest of the three.
 
@@ -85,19 +85,22 @@ This is not an incremental change; it's a different architecture. Consequences w
 
 ## 3. Mega-Menu Builder
 
-**What ships:** a menu item whose submenu is a full-width panel containing arbitrary blocks — columns, images, headings — instead of a plain list of links.
+> **Revised 2026-07-16 — [ADR-006](../decisions/006-menu-extends-core-navigation.md).** This section originally added the panel to *our* Menu block. That block is gone: it duplicated `core/navigation` and couldn’t serve as a main menu. The panel now extends **core Navigation** instead — the user adds it to the Navigation block already in their header. The accessibility reasoning below is unchanged and still the point; only its host moved.
+
+**What ships:** `ableblocks/mega-menu` — a block inserted *inside* `core/navigation`, alongside core’s links, rendering a nav item plus a disclosure-controlled panel of arbitrary blocks.
 
 ### The design
 
-The cheapest of the three, because the hard part is already built and screen-reader verified: the Menu's **disclosure** machinery (toggle with `aria-expanded`/`aria-controls`, Escape closes and returns focus, focus-out closes). A mega panel is the same disclosure with richer content inside.
+Still the cheapest of the three, because the hard part survived the block it was written for: the **disclosure** machinery in [`packages/a11y-core/src/disclosure.js`](../../packages/a11y-core/src/disclosure.js) (toggle with `aria-expanded`/`aria-controls`, Escape closes and returns focus, focus-out closes) is block-agnostic and already NVDA-verified. A mega panel is that same disclosure with richer content inside.
 
-- New block `ableblocks/menu-mega-panel`, allowed inside `menu-item` as an alternative to nested `menu-item`s.
-- `menu-item/render.php` already branches on "has children" — it gains a branch for "child is a mega panel": render the panel instead of a `<ul>`.
+- New block `ableblocks/mega-menu`, added to `core/navigation`'s allowed blocks so it sits alongside core's links in the header the user already has.
+- It renders its own `<li>` — nav item plus panel — rather than extending `core/navigation-submenu`, whose `<ul>` of links is the wrong container for arbitrary blocks.
 - The panel is `InnerBlocks` with sensible defaults (a columns block), so authors build layouts with blocks they already know.
+- Our own Interactivity store drives it, not core's ([ADR-006](../decisions/006-menu-extends-core-navigation.md) §4) — core's navigation store is an internal that shifts.
 
 ### The accessibility decision that matters
 
-**A mega panel is content, not a menu.** The temptation is to reach for `role="menu"`/`menuitem` because it's called a menu. That would be wrong: those roles promise application-menu keyboard semantics (arrow-key roving, type-ahead) that a panel of links and images cannot honour, and screen-reader users would be told to expect behaviour that isn't there. It stays a plain container inside a disclosure — Tab moves through it naturally, Escape closes it. This is the same reasoning that made the Menu a Disclosure Navigation rather than a menubar (see [docs/acr/menu.md](../acr/menu.md)), and it's why our menu will behave where competitors' don't.
+**A mega panel is content, not a menu.** The temptation is to reach for `role="menu"`/`menuitem` because it's called a menu. That would be wrong: those roles promise application-menu keyboard semantics (arrow-key roving, type-ahead) that a panel of links and images cannot honour, and screen-reader users would be told to expect behaviour that isn't there. It stays a plain container inside a disclosure — Tab moves through it naturally, Escape closes it. This is the same reasoning that made the dropped Menu block a Disclosure Navigation rather than a menubar, and the reasoning core itself follows in `core/navigation-submenu`; it's why our panel will behave where competitors' don't.
 
 Also required:
 - **Mobile:** a full-width flyout is nonsense on a phone. Below the breakpoint the panel becomes an in-flow expanding section — the disclosure semantics are unchanged, only the layout is.
@@ -116,7 +119,7 @@ Also required:
 
 ## 4. Sequencing
 
-1. **Mega-Menu Builder** — no ADR needed, reuses proven and SR-verified machinery, ships visible value fastest.
+1. **Mega-Menu Builder** — [ADR-006](../decisions/006-menu-extends-core-navigation.md) is written and accepted, it reuses proven and SR-verified machinery, and it ships visible value fastest.
 2. **ADR-005** (query filtering → server-side), then **Query Facets**.
 3. **ADR-004** (scan architecture), then **Checker Dashboard**.
 
@@ -132,4 +135,5 @@ Every feature ships against the same gates as the rest: [development-workflow.md
 | Rule logic drifts between editor and dashboard | ADR-004 makes JS the single source; PHP rules are explicitly rejected unless the scan moves server-side |
 | Facet REST endpoint becomes an injection surface | Allowlist taxonomies/meta from block settings, never from the request |
 | Mega panel tempts ARIA menu roles | Recorded above and in the ACR: it's a disclosure containing content |
-| Pro has no differentiated offer left | §0 — decide what Pro is before building more free surface |
+| Core Navigation changes under us (markup, allowed-blocks API, or its own mega-menu lands) | ADR-006 §4 keeps us off core's internal store; watch [#61021](https://github.com/WordPress/gutenberg/issues/61021) — if core ships this, our block retires rather than competes (tenet 3) |
+| Three permanent maintenance commitments, no revenue | §0 — the scope calls above (v1 vs deferred) *are* the budget; deferring is the only lever we have |

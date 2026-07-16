@@ -9,6 +9,7 @@ One file per decision, numbered, never deleted (superseded ADRs get a note point
 | 003 | Modal uses native `<dialog>`; markup/attribute schema is public API from 0.1.0 | Accepted 2026-07 — recorded in `src/blocks/modal/render.php` header and the deprecation policy (pitch §7) |
 | 004 | Checker scan architecture — one source of truth for the rules (JS) vs. a PHP port for server-side scanning | **TODO — write before the Checker Dashboard** ([plan](../plans/free-tier-expansion.md) §1) |
 | 005 | Query filtering moves server-side — REST contract, meta allowlisting, caching, focus/announcement on result replacement, URL state | **TODO — write before Query Facets** ([plan](../plans/free-tier-expansion.md) §2) |
+| [006](006-menu-extends-core-navigation.md) | The mega menu extends core Navigation; the standalone Menu block is dropped | **Accepted 2026-07-16** — our Menu duplicated `core/navigation`, couldn’t be a main menu in classic themes, and violated tenet 3 (the rule that killed Tabs/Accordion). Removed outright: nothing shipped, so nothing to migrate. |
 
 ## Template
 
