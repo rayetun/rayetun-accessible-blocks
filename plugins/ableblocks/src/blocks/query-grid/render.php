@@ -75,7 +75,25 @@ $ableblocks_classes = 'ableblocks-query-grid'
 	. ' is-ratio-' . $ableblocks_ratio
 	. ( $ableblocks_hover ? ' has-hover' : '' );
 
-$ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => $ableblocks_classes ) );
+// Focal point (0–1 per axis) becomes the object-position every image crops
+// from. Cast and clamp to a percentage, so only numbers ever reach the style
+// attribute.
+$ableblocks_focal = ( isset( $attributes['focalPoint'] ) && is_array( $attributes['focalPoint'] ) )
+	? $attributes['focalPoint']
+	: array();
+$ableblocks_fx = isset( $ableblocks_focal['x'] )
+	? min( 100, max( 0, round( (float) $ableblocks_focal['x'] * 100, 2 ) ) )
+	: 50;
+$ableblocks_fy = isset( $ableblocks_focal['y'] )
+	? min( 100, max( 0, round( (float) $ableblocks_focal['y'] * 100, 2 ) ) )
+	: 50;
+
+$ableblocks_wrapper = get_block_wrapper_attributes(
+	array(
+		'class' => $ableblocks_classes,
+		'style' => '--ableblocks-focal:' . $ableblocks_fx . '% ' . $ableblocks_fy . '%;',
+	)
+);
 ?>
 <div
 	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>

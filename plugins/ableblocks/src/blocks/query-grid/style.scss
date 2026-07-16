@@ -143,6 +143,10 @@
 		inline-size: 100%;
 		block-size: 100%;
 		object-fit: cover;
+		// Declared explicitly rather than leaning on the 50% 50% default: the
+		// author's focal point sets where every image crops from, so faces
+		// stay in frame instead of being sliced off by a blind centre crop.
+		object-position: var(--ableblocks-focal, 50% 50%);
 		transition: transform 400ms ease;
 	}
 

@@ -5,6 +5,7 @@ import {
 	SelectControl,
 	RangeControl,
 	ToggleControl,
+	FocalPointPicker,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
@@ -26,6 +27,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		cardStyle,
 		imageRatio,
 		hoverEffect,
+		focalPoint,
 	} = attributes;
 
 	const blockProps = useBlockProps();
@@ -45,6 +47,33 @@ export default function Edit( { attributes, setAttributes } ) {
 				value: type.slug,
 			} ) );
 	}, [] );
+
+	// A real featured image from this query, used as the focal-point preview so
+	// the author positions the crop against actual content rather than a blank
+	// box. Falls back to undefined when nothing in the query has an image.
+	const previewUrl = useSelect(
+		( select ) => {
+			if ( ! showFeaturedImage ) {
+				return undefined;
+			}
+			const posts = select( coreStore ).getEntityRecords(
+				'postType',
+				postType,
+				{ per_page: 5, orderby: 'date', order: 'desc' }
+			);
+			const withImage = ( posts || [] ).find(
+				( post ) => post.featured_media
+			);
+			if ( ! withImage ) {
+				return undefined;
+			}
+			const media = select( coreStore ).getMedia(
+				withImage.featured_media
+			);
+			return media?.source_url;
+		},
+		[ postType, showFeaturedImage ]
+	);
 
 	// Taxonomies attached to the chosen post type.
 	const taxonomyOptions = useSelect(
@@ -207,6 +236,21 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { imageRatio: value } )
 						}
 					/>
+					{ showFeaturedImage && 'auto' !== imageRatio && (
+						<FocalPointPicker
+							__nextHasNoMarginBottom
+							label={ __( 'Focal point', 'ableblocks' ) }
+							help={ __(
+								'Sets the point every image is cropped around — drag it up to keep faces in frame. Arrow keys nudge it.',
+								'ableblocks'
+							) }
+							url={ previewUrl }
+							value={ focalPoint }
+							onChange={ ( value ) =>
+								setAttributes( { focalPoint: value } )
+							}
+						/>
+					) }
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __( 'Hover effect', 'ableblocks' ) }
