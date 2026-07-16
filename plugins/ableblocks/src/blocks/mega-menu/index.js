@@ -10,6 +10,7 @@ import { addFilter } from '@wordpress/hooks';
 
 import metadata from './block.json';
 import edit from './edit';
+import save from './save';
 import { allowInsideNavigation } from './navigation-support';
 import './style.scss';
 
@@ -21,5 +22,5 @@ addFilter(
 
 registerBlockType( metadata.name, {
 	edit,
-	save: () => null,
+	save,
 } );

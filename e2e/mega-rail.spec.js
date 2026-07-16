@@ -18,7 +18,9 @@ const OUR_NAV = 'nav[aria-label="Rail"]';
  */
 async function openPanel( page ) {
 	await page.locator( '.ableblocks-mega-menu__toggle' ).first().click();
-	await expect( page.locator( '.ableblocks-mega-menu__panel' ) ).toBeVisible();
+	await expect(
+		page.locator( '.ableblocks-mega-menu__panel' )
+	).toBeVisible();
 }
 
 test.describe( 'Mega Menu — category rail', () => {
@@ -27,7 +29,9 @@ test.describe( 'Mega Menu — category rail', () => {
 	} );
 
 	test( 'axe: no violations, closed and open', async ( { page } ) => {
-		let results = await new AxeBuilder( { page } ).include( OUR_NAV ).analyze();
+		let results = await new AxeBuilder( { page } )
+			.include( OUR_NAV )
+			.analyze();
 		expect( results.violations ).toEqual( [] );
 
 		await openPanel( page );
@@ -52,9 +56,9 @@ test.describe( 'Mega Menu — category rail', () => {
 			page.locator( '[role="tab"][aria-selected="true"]' )
 		).toHaveCount( 1 );
 		// One tab stop for the whole rail — not one per category.
-		await expect( page.locator( '[role="tab"][tabindex="0"]' ) ).toHaveCount(
-			1
-		);
+		await expect(
+			page.locator( '[role="tab"][tabindex="0"]' )
+		).toHaveCount( 1 );
 		await expect(
 			page.locator( '[role="tab"][tabindex="-1"]' )
 		).toHaveCount( 2 );
@@ -102,14 +106,20 @@ test.describe( 'Mega Menu — category rail', () => {
 		// having to press Enter for it.
 		await page.keyboard.press( 'ArrowDown' );
 		await expect( tabs.nth( 1 ) ).toBeFocused();
-		await expect( tabs.nth( 1 ) ).toHaveAttribute( 'aria-selected', 'true' );
+		await expect( tabs.nth( 1 ) ).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
 		await expect(
 			page.locator( '[role="tabpanel"]', { hasText: 'Ways to collect' } )
 		).toBeVisible();
 
 		await page.keyboard.press( 'ArrowUp' );
 		await expect( tabs.nth( 0 ) ).toBeFocused();
-		await expect( tabs.nth( 0 ) ).toHaveAttribute( 'aria-selected', 'true' );
+		await expect( tabs.nth( 0 ) ).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
 
 		// Wraps, per APG.
 		await page.keyboard.press( 'ArrowUp' );
@@ -125,7 +135,10 @@ test.describe( 'Mega Menu — category rail', () => {
 
 		await page.keyboard.press( 'End' );
 		await expect( tabs.nth( 2 ) ).toBeFocused();
-		await expect( tabs.nth( 2 ) ).toHaveAttribute( 'aria-selected', 'true' );
+		await expect( tabs.nth( 2 ) ).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
 
 		await page.keyboard.press( 'Home' );
 		await expect( tabs.nth( 0 ) ).toBeFocused();
@@ -168,15 +181,24 @@ test.describe( 'Mega Menu — category rail', () => {
 		const tabs = page.locator( '[role="tab"]' );
 
 		await tabs.nth( 1 ).hover();
-		await expect( tabs.nth( 1 ) ).toHaveAttribute( 'aria-selected', 'true' );
+		await expect( tabs.nth( 1 ) ).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
 
 		// Cursor stays exactly where it is from here on.
 		await tabs.first().focus();
 		await page.keyboard.press( 'End' );
 
 		await expect( tabs.nth( 2 ) ).toBeFocused();
-		await expect( tabs.nth( 2 ) ).toHaveAttribute( 'aria-selected', 'true' );
-		await expect( tabs.nth( 1 ) ).toHaveAttribute( 'aria-selected', 'false' );
+		await expect( tabs.nth( 2 ) ).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
+		await expect( tabs.nth( 1 ) ).toHaveAttribute(
+			'aria-selected',
+			'false'
+		);
 	} );
 
 	test( 'the rail is tabs, never an ARIA menu', async ( { page } ) => {
@@ -220,7 +242,9 @@ test.describe( 'Mega Menu — category rail', () => {
 		// Before any JS: the static state must already be correct, or the page
 		// arrives with every pane open to a screen reader.
 		const html = await ( await page.request.get( PATH ) ).text();
-		expect( ( html.match( /aria-selected="true"/g ) || [] ).length ).toBe( 1 );
+		expect( ( html.match( /aria-selected="true"/g ) || [] ).length ).toBe(
+			1
+		);
 		expect( ( html.match( /role="tabpanel"/g ) || [] ).length ).toBe( 3 );
 	} );
 } );
