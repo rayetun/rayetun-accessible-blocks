@@ -2,6 +2,9 @@
  * Data Table — editor styles for the grid-editing UI.
  */
 
+/* stylelint-disable no-descending-specificity -- the header-input rule reads
+   clearer beside its siblings than reordered around the :focus rule. */
+
 .wp-block-ableblocks-data-table {
 
 	.ableblocks-data-table__editor-scroll {

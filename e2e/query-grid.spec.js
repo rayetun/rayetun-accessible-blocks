@@ -68,6 +68,23 @@ test.describe( 'Query Grid block', () => {
 		).toHaveText( '2 results' );
 	} );
 
+	test( 'featured images are cropped to a uniform size', async ( {
+		page,
+	} ) => {
+		const images = await page
+			.locator( '.ableblocks-query-grid__image' )
+			.all();
+		test.skip( images.length < 2, 'Needs at least two featured images.' );
+
+		const heights = [];
+		for ( const image of images ) {
+			const box = await image.boundingBox();
+			heights.push( Math.round( box.height ) );
+		}
+		// Every card's image box is the same height (uniform aspect-ratio crop).
+		expect( new Set( heights ).size ).toBe( 1 );
+	} );
+
 	test( 'the All filter restores every item', async ( { page } ) => {
 		const total = await page
 			.locator( '.ableblocks-query-grid__item' )

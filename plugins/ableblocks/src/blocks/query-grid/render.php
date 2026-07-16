@@ -25,10 +25,16 @@ $ableblocks_post_type = ! empty( $attributes['postType'] ) ? sanitize_key( $attr
 $ableblocks_number    = isset( $attributes['numberOfItems'] ) ? absint( $attributes['numberOfItems'] ) : 9;
 $ableblocks_columns   = isset( $attributes['columns'] ) ? max( 1, min( 4, absint( $attributes['columns'] ) ) ) : 3;
 $ableblocks_taxonomy  = ! empty( $attributes['filterTaxonomy'] ) ? sanitize_key( $attributes['filterTaxonomy'] ) : 'category';
-$ableblocks_filters   = ! empty( $attributes['showFilters'] );
-$ableblocks_show_img  = ! empty( $attributes['showFeaturedImage'] );
-$ableblocks_show_date = ! empty( $attributes['showDate'] );
-$ableblocks_show_exc  = ! empty( $attributes['showExcerpt'] );
+$ableblocks_filters    = ! empty( $attributes['showFilters'] );
+$ableblocks_show_img   = ! empty( $attributes['showFeaturedImage'] );
+$ableblocks_show_date  = ! empty( $attributes['showDate'] );
+$ableblocks_show_exc   = ! empty( $attributes['showExcerpt'] );
+$ableblocks_exc_words  = isset( $attributes['excerptWords'] ) ? max( 5, absint( $attributes['excerptWords'] ) ) : 24;
+$ableblocks_show_auth  = ! empty( $attributes['showAuthor'] );
+$ableblocks_show_badge = ! empty( $attributes['showCategoryBadge'] );
+$ableblocks_card_style = ( isset( $attributes['cardStyle'] ) && 'plain' === $attributes['cardStyle'] ) ? 'plain' : 'boxed';
+$ableblocks_ratio      = in_array( ( $attributes['imageRatio'] ?? '' ), array( 'square', 'portrait', 'auto' ), true ) ? $attributes['imageRatio'] : 'landscape';
+$ableblocks_hover      = ! isset( $attributes['hoverEffect'] ) || $attributes['hoverEffect'];
 
 $ableblocks_query = new WP_Query(
 	array(
@@ -63,9 +69,13 @@ if ( $ableblocks_filters && taxonomy_exists( $ableblocks_taxonomy ) ) {
 }
 $ableblocks_has_filters = $ableblocks_filters && ! empty( $ableblocks_terms );
 
-$ableblocks_wrapper = get_block_wrapper_attributes(
-	array( 'class' => 'ableblocks-query-grid has-' . $ableblocks_columns . '-columns' )
-);
+$ableblocks_classes = 'ableblocks-query-grid'
+	. ' has-' . $ableblocks_columns . '-columns'
+	. ' is-style-' . $ableblocks_card_style
+	. ' is-ratio-' . $ableblocks_ratio
+	. ( $ableblocks_hover ? ' has-hover' : '' );
+
+$ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => $ableblocks_classes ) );
 ?>
 <div
 	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
@@ -126,22 +136,48 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 			>
 				<?php if ( $ableblocks_show_img && has_post_thumbnail() ) : ?>
 					<a class="ableblocks-query-grid__image" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-						<?php the_post_thumbnail( 'medium', array( 'alt' => '' ) ); ?>
+						<?php the_post_thumbnail( 'large', array( 'alt' => '' ) ); ?>
 					</a>
 				<?php endif; ?>
-				<h3 class="ableblocks-query-grid__title">
-					<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-				</h3>
-				<?php if ( $ableblocks_show_date ) : ?>
-					<p class="ableblocks-query-grid__date">
-						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
-							<?php echo esc_html( get_the_date() ); ?>
-						</time>
-					</p>
-				<?php endif; ?>
-				<?php if ( $ableblocks_show_exc ) : ?>
-					<p class="ableblocks-query-grid__excerpt"><?php echo esc_html( get_the_excerpt() ); ?></p>
-				<?php endif; ?>
+
+				<div class="ableblocks-query-grid__body">
+					<?php
+					if ( $ableblocks_show_badge ) :
+						$ableblocks_badges = get_the_terms( $ableblocks_id, $ableblocks_taxonomy );
+						if ( $ableblocks_badges && ! is_wp_error( $ableblocks_badges ) ) :
+							?>
+							<p class="ableblocks-query-grid__badges">
+								<?php foreach ( $ableblocks_badges as $ableblocks_b ) : ?>
+									<span class="ableblocks-query-grid__badge"><?php echo esc_html( $ableblocks_b->name ); ?></span>
+								<?php endforeach; ?>
+							</p>
+							<?php
+						endif;
+					endif;
+					?>
+
+					<h3 class="ableblocks-query-grid__title">
+						<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+					</h3>
+
+					<?php
+					$ableblocks_meta = array();
+					if ( $ableblocks_show_date ) {
+						$ableblocks_meta[] = '<time datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time>';
+					}
+					if ( $ableblocks_show_auth ) {
+						/* translators: %s: author name. */
+						$ableblocks_meta[] = esc_html( sprintf( __( 'By %s', 'ableblocks' ), get_the_author() ) );
+					}
+					if ( ! empty( $ableblocks_meta ) ) {
+						echo '<p class="ableblocks-query-grid__meta">' . implode( ' <span aria-hidden="true">&middot;</span> ', $ableblocks_meta ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each part escaped when built above.
+					}
+					?>
+
+					<?php if ( $ableblocks_show_exc ) : ?>
+						<p class="ableblocks-query-grid__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), $ableblocks_exc_words, '&hellip;' ) ); ?></p>
+					<?php endif; ?>
+				</div>
 			</li>
 		<?php endwhile; ?>
 	</ul>

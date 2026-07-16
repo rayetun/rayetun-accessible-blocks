@@ -20,6 +20,12 @@ export default function Edit( { attributes, setAttributes } ) {
 		showFeaturedImage,
 		showDate,
 		showExcerpt,
+		excerptWords,
+		showAuthor,
+		showCategoryBadge,
+		cardStyle,
+		imageRatio,
+		hoverEffect,
 	} = attributes;
 
 	const blockProps = useBlockProps();
@@ -144,6 +150,76 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 					) }
 				</PanelBody>
+				<PanelBody title={ __( 'Card design', 'ableblocks' ) }>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Card style', 'ableblocks' ) }
+						value={ cardStyle }
+						options={ [
+							{
+								label: __(
+									'Boxed (shadow & border)',
+									'ableblocks'
+								),
+								value: 'boxed',
+							},
+							{
+								label: __( 'Plain', 'ableblocks' ),
+								value: 'plain',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { cardStyle: value } )
+						}
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Image shape', 'ableblocks' ) }
+						help={ __(
+							'Crops every featured image to the same shape for a tidy grid.',
+							'ableblocks'
+						) }
+						value={ imageRatio }
+						options={ [
+							{
+								label: __( 'Landscape (3:2)', 'ableblocks' ),
+								value: 'landscape',
+							},
+							{
+								label: __( 'Square (1:1)', 'ableblocks' ),
+								value: 'square',
+							},
+							{
+								label: __( 'Portrait (3:4)', 'ableblocks' ),
+								value: 'portrait',
+							},
+							{
+								label: __(
+									'Original (uncropped)',
+									'ableblocks'
+								),
+								value: 'auto',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { imageRatio: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Hover effect', 'ableblocks' ) }
+						help={ __(
+							'A gentle lift and image zoom on hover and keyboard focus. Disabled automatically for reduced-motion visitors.',
+							'ableblocks'
+						) }
+						checked={ hoverEffect }
+						onChange={ ( value ) =>
+							setAttributes( { hoverEffect: value } )
+						}
+					/>
+				</PanelBody>
 				<PanelBody
 					title={ __( 'Each item shows', 'ableblocks' ) }
 					initialOpen={ false }
@@ -158,10 +234,26 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
+						label={ __( 'Category badge', 'ableblocks' ) }
+						checked={ showCategoryBadge }
+						onChange={ ( value ) =>
+							setAttributes( { showCategoryBadge: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
 						label={ __( 'Date', 'ableblocks' ) }
 						checked={ showDate }
 						onChange={ ( value ) =>
 							setAttributes( { showDate: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Author', 'ableblocks' ) }
+						checked={ showAuthor }
+						onChange={ ( value ) =>
+							setAttributes( { showAuthor: value } )
 						}
 					/>
 					<ToggleControl
@@ -172,6 +264,22 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { showExcerpt: value } )
 						}
 					/>
+					{ showExcerpt && (
+						<RangeControl
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __(
+								'Excerpt length (words)',
+								'ableblocks'
+							) }
+							min={ 5 }
+							max={ 60 }
+							value={ excerptWords }
+							onChange={ ( value ) =>
+								setAttributes( { excerptWords: value || 24 } )
+							}
+						/>
+					) }
 				</PanelBody>
 			</InspectorControls>
 

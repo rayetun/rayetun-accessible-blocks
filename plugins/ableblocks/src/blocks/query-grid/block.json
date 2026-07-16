@@ -41,6 +41,32 @@
 		"showExcerpt": {
 			"type": "boolean",
 			"default": true
+		},
+		"excerptWords": {
+			"type": "number",
+			"default": 24
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"default": false
+		},
+		"showCategoryBadge": {
+			"type": "boolean",
+			"default": false
+		},
+		"cardStyle": {
+			"type": "string",
+			"default": "boxed",
+			"enum": [ "boxed", "plain" ]
+		},
+		"imageRatio": {
+			"type": "string",
+			"default": "landscape",
+			"enum": [ "landscape", "square", "portrait", "auto" ]
+		},
+		"hoverEffect": {
+			"type": "boolean",
+			"default": true
 		}
 	},
 	"supports": {
