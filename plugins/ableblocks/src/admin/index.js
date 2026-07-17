@@ -1,14 +1,16 @@
 /**
  * Accessibility scan — admin entry.
  *
- * For now this only exposes the scan runner on `window.ableblocksScan` so the
- * engine can be driven and verified. The dashboard UI mounts here next; when it
- * does, this exposure stays useful for e2e but the UI becomes the real surface.
+ * Configures api-fetch, mounts the dashboard, and keeps the runner on
+ * `window.ableblocksScan` (the dashboard drives it, and e2e drives it directly).
  */
 
 import apiFetch from '@wordpress/api-fetch';
+import { createRoot } from '@wordpress/element';
 
 import { runScan, scanPost, fetchAllItems } from './scan-runner';
+import App from './dashboard/App';
+import './dashboard/style.scss';
 
 // Point api-fetch at this site's REST root and authenticate with the nonce the
 // PHP side localised. Without the nonce middleware, every write gets a
@@ -23,3 +25,8 @@ if ( window.ableblocksScanData ) {
 }
 
 window.ableblocksScan = { runScan, scanPost, fetchAllItems };
+
+const mount = document.getElementById( 'ableblocks-scan-root' );
+if ( mount ) {
+	createRoot( mount ).render( <App /> );
+}

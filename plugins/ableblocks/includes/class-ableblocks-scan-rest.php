@@ -80,6 +80,33 @@ class AbleBlocks_Scan_Rest {
 
 		register_rest_route(
 			self::NAMESPACE,
+			'/scan/overview',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'get_overview' ),
+				'permission_callback' => array( __CLASS__, 'can_scan' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/scan/issues',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'get_issues' ),
+				'permission_callback' => array( __CLASS__, 'can_scan' ),
+				'args'                => array(
+					'post_id' => array(
+						'type'              => 'integer',
+						'required'          => true,
+						'sanitize_callback' => 'absint',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
 			'/scan/content',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -205,6 +232,69 @@ class AbleBlocks_Scan_Rest {
 				'totalPages' => (int) $query->max_num_pages,
 			)
 		);
+	}
+
+	/**
+	 * Site-wide rollup for the dashboard.
+	 *
+	 * @return WP_REST_Response The overview.
+	 */
+	public static function get_overview() {
+		return new WP_REST_Response( AbleBlocks_Scan_Store::overview() );
+	}
+
+	/**
+	 * One post's stored issues, for the drill-down.
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return WP_REST_Response|WP_Error Issues, or an error.
+	 */
+	public static function get_issues( $request ) {
+		$post_id = absint( $request['post_id'] );
+		$post    = get_post( $post_id );
+		if ( ! $post ) {
+			return new WP_Error( 'ableblocks_no_post', __( 'Unknown post.', 'ableblocks' ), array( 'status' => 404 ) );
+		}
+
+		$rows   = AbleBlocks_Scan_Store::issues_for_post( $post_id );
+		$issues = array();
+		foreach ( $rows as $row ) {
+			$issues[] = array(
+				'id'        => (int) $row->id,
+				'source'    => $row->source,
+				'ruleId'    => $row->rule_id,
+				'severity'  => $row->severity,
+				'wcag'      => $row->wcag,
+				'message'   => $row->message,
+				'element'   => $row->context,
+				'ignored'   => (bool) (int) $row->ignored,
+				'ignoredBy' => (int) $row->ignored_by,
+				'ignoredByName' => $row->ignored_by ? self::user_name( (int) $row->ignored_by ) : '',
+				'ignoredAt' => $row->ignored_at,
+				'ignoreNote' => $row->ignore_note,
+			);
+		}
+
+		return new WP_REST_Response(
+			array(
+				'postId'  => $post_id,
+				'title'   => get_the_title( $post ),
+				'editUrl' => get_edit_post_link( $post_id, 'raw' ),
+				'viewUrl' => get_permalink( $post ),
+				'issues'  => $issues,
+			)
+		);
+	}
+
+	/**
+	 * Display name for a user id, for the audit trail.
+	 *
+	 * @param int $user_id User id.
+	 * @return string Display name, or a fallback.
+	 */
+	private static function user_name( $user_id ) {
+		$user = get_userdata( $user_id );
+		return $user ? $user->display_name : __( '(unknown user)', 'ableblocks' );
 	}
 
 	/**

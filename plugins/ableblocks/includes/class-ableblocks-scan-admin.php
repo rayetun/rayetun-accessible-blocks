@@ -81,11 +81,12 @@ class AbleBlocks_Scan_Admin {
 			)
 		);
 
-		$style_path = ABLEBLOCKS_DIR . 'build/scan-admin.css';
+		// wp-scripts prefixes styles imported from JS with `style-`.
+		$style_path = ABLEBLOCKS_DIR . 'build/style-scan-admin.css';
 		if ( file_exists( $style_path ) ) {
 			wp_enqueue_style(
 				'ableblocks-scan-admin',
-				ABLEBLOCKS_URL . 'build/scan-admin.css',
+				ABLEBLOCKS_URL . 'build/style-scan-admin.css',
 				array( 'wp-components' ),
 				$asset['version']
 			);

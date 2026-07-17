@@ -334,6 +334,66 @@ class AbleBlocks_Scan_Store {
 	}
 
 	/**
+	 * Site-wide rollup for the dashboard: every post that has been scanned,
+	 * newest issues first, plus totals.
+	 *
+	 * Reads the meta summary, not the issues table, so it stays cheap even on a
+	 * big site — one meta_query, no per-post work.
+	 *
+	 * @return array{posts: array, totals: array, scannedCount: int}
+	 */
+	public static function overview() {
+		$scanned = get_posts(
+			array(
+				'post_type'      => 'any',
+				'post_status'    => 'any',
+				'posts_per_page' => 500,
+				'meta_key'       => self::META_STATUS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Indexed meta, admin-only dashboard.
+				'orderby'        => 'modified',
+				'order'          => 'DESC',
+				'no_found_rows'  => true,
+			)
+		);
+
+		$totals = array(
+			'error'   => 0,
+			'warning' => 0,
+			'notice'  => 0,
+			'ignored' => 0,
+		);
+		$posts = array();
+
+		foreach ( $scanned as $post ) {
+			$counts = get_post_meta( $post->ID, self::META_COUNTS, true );
+			$counts = is_array( $counts ) ? $counts : array();
+			foreach ( array_keys( $totals ) as $k ) {
+				$totals[ $k ] += isset( $counts[ $k ] ) ? (int) $counts[ $k ] : 0;
+			}
+
+			$posts[] = array(
+				'id'        => (int) $post->ID,
+				'title'     => get_the_title( $post ) !== '' ? get_the_title( $post ) : __( '(no title)', 'ableblocks' ),
+				'type'      => $post->post_type,
+				'status'    => (string) get_post_meta( $post->ID, self::META_STATUS, true ),
+				'counts'    => array(
+					'error'   => isset( $counts['error'] ) ? (int) $counts['error'] : 0,
+					'warning' => isset( $counts['warning'] ) ? (int) $counts['warning'] : 0,
+					'notice'  => isset( $counts['notice'] ) ? (int) $counts['notice'] : 0,
+					'ignored' => isset( $counts['ignored'] ) ? (int) $counts['ignored'] : 0,
+				),
+				'scanned'   => (string) get_post_meta( $post->ID, self::META_SCANNED, true ),
+				'editUrl'   => get_edit_post_link( $post->ID, 'raw' ),
+			);
+		}
+
+		return array(
+			'posts'        => $posts,
+			'totals'       => $totals,
+			'scannedCount' => count( $scanned ),
+		);
+	}
+
+	/**
 	 * Drop everything this feature stored. Called from uninstall.php.
 	 */
 	public static function uninstall() {
