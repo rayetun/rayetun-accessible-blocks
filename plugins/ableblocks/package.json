@@ -12,7 +12,9 @@
 	},
 	"dependencies": {
 		"@ableblocks/a11y-core": "*",
+		"@wordpress/api-fetch": "*",
 		"@wordpress/block-editor": "^16.0.0",
+		"@wordpress/block-serialization-default-parser": "*",
 		"@wordpress/blocks": "^15.24.0",
 		"@wordpress/components": "^37.0.0",
 		"@wordpress/compose": "^8.4.0",
@@ -24,5 +26,8 @@
 		"@wordpress/icons": "^15.2.0",
 		"@wordpress/interactivity": "^6.51.0",
 		"@wordpress/server-side-render": "^6.27.0"
+	},
+	"devDependencies": {
+		"axe-core": "^4.12.1"
 	}
 }

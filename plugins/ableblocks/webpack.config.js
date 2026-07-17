@@ -25,10 +25,34 @@
  */
 
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
+const CopyWebpackPlugin = require( 'copy-webpack-plugin' );
+
+/*
+ * axe-core's STANDALONE build (axe.min.js) is copied into build/ rather than
+ * bundled into scan-admin.js. The scanner injects it into each same-origin
+ * iframe via <script src>, which is exactly what the standalone build is for —
+ * a self-contained IIFE. Importing `axe` and injecting `axe.source` fails: the
+ * webpack-bundled copy references mangled outer-scope variables that don't
+ * exist once the string runs in the iframe ("ReferenceError: t is not
+ * defined"). This also keeps ~560K of axe out of the admin bundle entirely.
+ * MPL-2.0 attribution travels with the file.
+ */
+const copyAxe = new CopyWebpackPlugin( {
+	patterns: [
+		{
+			from: require.resolve( 'axe-core/axe.min.js' ),
+			to: 'axe.min.js',
+		},
+	],
+} );
 
 const EXTRA_ENTRIES = {
 	index: './src/index.js',
 	'motion-view': './src/motion/view.js',
+	// The accessibility-scan admin bundle. Its own entry so axe-core (~560K)
+	// loads ONLY on the dashboard screen, never in the editor or on any other
+	// admin page.
+	'scan-admin': './src/admin/index.js',
 };
 
 const isModuleConfig = ( config ) =>
@@ -45,6 +69,7 @@ const withExtraEntries = ( config ) => {
 	return {
 		...config,
 		entry: { ...entry, ...EXTRA_ENTRIES },
+		plugins: [ ...( config.plugins || [] ), copyAxe ],
 	};
 };
 

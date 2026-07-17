@@ -80,6 +80,23 @@ class AbleBlocks_Scan_Rest {
 
 		register_rest_route(
 			self::NAMESPACE,
+			'/scan/content',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'get_content' ),
+				'permission_callback' => array( __CLASS__, 'can_scan' ),
+				'args'                => array(
+					'post_id' => array(
+						'type'              => 'integer',
+						'required'          => true,
+						'sanitize_callback' => 'absint',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
 			'/scan/results',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -186,6 +203,32 @@ class AbleBlocks_Scan_Rest {
 				'page'       => $page,
 				'totalItems' => (int) $query->found_posts,
 				'totalPages' => (int) $query->max_num_pages,
+			)
+		);
+	}
+
+	/**
+	 * A post's raw block content, for the client-side block checks.
+	 *
+	 * axe scans the rendered page in the iframe; our block checks need the
+	 * source attributes instead, which only the raw post_content carries. The
+	 * client parses this with the block grammar parser (no registration needed)
+	 * and runs the same runChecks the editor uses.
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return WP_REST_Response|WP_Error Content, or an error.
+	 */
+	public static function get_content( $request ) {
+		$post_id = absint( $request['post_id'] );
+		$post    = get_post( $post_id );
+		if ( ! $post ) {
+			return new WP_Error( 'ableblocks_no_post', __( 'Unknown post.', 'ableblocks' ), array( 'status' => 404 ) );
+		}
+
+		return new WP_REST_Response(
+			array(
+				'postId'  => $post_id,
+				'content' => $post->post_content,
 			)
 		);
 	}

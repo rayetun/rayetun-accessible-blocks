@@ -1,0 +1,101 @@
+<?php
+/**
+ * The Accessibility scan admin screen.
+ *
+ * Registers the menu page and enqueues the scan bundle — **only here**, so
+ * axe-core (~560K) never loads on any other admin screen (ADR-004 consequences).
+ *
+ * The markup is intentionally a mount point for now; the dashboard UI renders
+ * into it next. Everything the front end needs to talk to the REST API (root,
+ * nonce) is handed over via wp_localize_script rather than guessed in JS.
+ *
+ * @package AbleBlocks
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Owns the "Accessibility" admin page and its assets.
+ */
+class AbleBlocks_Scan_Admin {
+
+	const MENU_SLUG = 'ableblocks-accessibility';
+	const CAPABILITY = 'manage_options';
+
+	/**
+	 * Hook registration.
+	 */
+	public static function init() {
+		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ) );
+	}
+
+	/**
+	 * Add the top-level menu page.
+	 */
+	public static function register_menu() {
+		$hook = add_menu_page(
+			__( 'Accessibility', 'ableblocks' ),
+			__( 'Accessibility', 'ableblocks' ),
+			self::CAPABILITY,
+			self::MENU_SLUG,
+			array( __CLASS__, 'render_page' ),
+			'dashicons-universal-access-alt',
+			58 // Just below Appearance.
+		);
+
+		// Enqueue only on our own screen.
+		add_action( 'admin_print_scripts-' . $hook, array( __CLASS__, 'enqueue' ) );
+	}
+
+	/**
+	 * Enqueue the scan bundle and hand it the REST root + nonce.
+	 */
+	public static function enqueue() {
+		$asset_path = ABLEBLOCKS_DIR . 'build/scan-admin.asset.php';
+		if ( ! file_exists( $asset_path ) ) {
+			return;
+		}
+		$asset = require $asset_path;
+
+		wp_enqueue_script(
+			'ableblocks-scan-admin',
+			ABLEBLOCKS_URL . 'build/scan-admin.js',
+			$asset['dependencies'],
+			$asset['version'],
+			true
+		);
+		wp_set_script_translations( 'ableblocks-scan-admin', 'ableblocks' );
+
+		// api-fetch needs the nonce to authenticate same-origin REST calls.
+		wp_localize_script(
+			'ableblocks-scan-admin',
+			'ableblocksScanData',
+			array(
+				'restRoot' => esc_url_raw( rest_url() ),
+				'nonce'    => wp_create_nonce( 'wp_rest' ),
+				// The standalone axe build, injected into each iframe by the
+				// scanner. Copied to build/ by webpack (see webpack.config.js).
+				'axeUrl'   => ABLEBLOCKS_URL . 'build/axe.min.js',
+			)
+		);
+
+		$style_path = ABLEBLOCKS_DIR . 'build/scan-admin.css';
+		if ( file_exists( $style_path ) ) {
+			wp_enqueue_style(
+				'ableblocks-scan-admin',
+				ABLEBLOCKS_URL . 'build/scan-admin.css',
+				array( 'wp-components' ),
+				$asset['version']
+			);
+		}
+	}
+
+	/**
+	 * Render the page shell. The dashboard UI mounts into #ableblocks-scan-root.
+	 */
+	public static function render_page() {
+		echo '<div class="wrap"><div id="ableblocks-scan-root"></div></div>';
+	}
+}

@@ -64,6 +64,12 @@ describe( 'webpack entry points', () => {
 		} );
 	} );
 
+	it( 'builds the scan-admin bundle (keeps axe-core off every other screen)', () => {
+		classic.forEach( ( c ) => {
+			expect( Object.keys( entriesOf( c ) ) ).toContain( 'scan-admin' );
+		} );
+	} );
+
 	it( 'still builds every block entry wp-scripts discovered', () => {
 		classic.forEach( ( c ) => {
 			const names = Object.keys( entriesOf( c ) );
