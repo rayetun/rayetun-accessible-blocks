@@ -19,44 +19,39 @@ The one thing that carries forward from the old §0 is the **cost of free**: eve
 
 ---
 
-## 1. Checker Dashboard
+## 1. Site Scan + Checker Dashboard
 
-**What ships:** an admin screen listing every AbleBlocks accessibility issue across the site's content, grouped and filterable, with contrast fix suggestions and an export.
+> **Rewritten 2026-07-17 — [ADR-004](../decisions/004-site-scan-architecture.md).** This section used to scope a narrow scan of *our* blocks' checks. The owner has since chosen a **full site scan**: every public post type, axe-core as the content engine, a centralised dashboard, an ignore audit trail and a per-item admin column. The old "which engine owns the rules" question is settled — axe owns content, our 16 checks own block configuration, neither is ported.
 
-### The hard problem
+**What ships:** an admin screen that scans every public post type (posts, pages, WooCommerce products, custom types), lists every finding with its WCAG criterion, lets a human dismiss one with a reason, and shows each item's status at a glance in the admin lists.
 
-Our checks live in JavaScript (`src/editor/checks.js`), because they were built for the editor. A site-wide scan is naturally a *server* job — iterate posts, parse blocks, evaluate.
+### Architecture (settled in ADR-004)
 
-Porting the checks to PHP would give us two implementations of the same rules, in two languages, drifting apart over time. **For an accessibility tool, two engines that disagree about your compliance is worse than one engine that's slow.** The editor says the block is fine; the dashboard says it isn't; which do you trust? That's a credibility problem, and credibility is the whole product.
-
-**Proposed:** keep JavaScript as the single source of truth and scan **client-side**, in the admin page:
-- Fetch content in batches over the REST API (`/wp/v2/posts?_fields=id,title,link,content`, paged).
-- Parse each post with `@wordpress/blocks` `parse()` — the same parser the editor uses.
-- Run the existing `runChecks()` per block. Zero new rule code, zero drift.
-- Write results to an option/transient so the dashboard loads instantly next time; re-scan on demand or when content changes.
-- Show real progress ("Scanned 120 of 340") — a scan is honest work, not a spinner.
-
-**Trade:** a large site scans slowly, in the browser, and only while the tab is open. Mitigations: batching + resumable progress + cached results. If it proves too slow in practice, the escape hatch is a background scan via WP-Cron — which would *then* need PHP rules, and at that point the right move is to make the rule set declarative data consumed by both. **Deferred until measured, not guessed.**
-
-→ **Needs [ADR-004]: scan architecture (single source of truth for rules).** Write before coding.
-
-### Accessibility angle (ours, not a commodity)
-
-The dashboard itself must be exemplary — a results table with real `<th scope>`, `aria-sort`, announced scan progress via a live region, and keyboard-operable filters. We already have all of that: the Data Table block's patterns and `a11y-core`'s announcer. **An inaccessible accessibility dashboard would be the single most embarrassing thing we could ship.**
+- **axe-core** (MPL-2.0, GPL-compatible — verified before committing) is the content rule engine. We do not write our own alt-text or contrast rules.
+- **Our 16 block checks** run alongside, unported, from the same `runChecks` the editor panel uses. They see configuration axe cannot: a dialog whose close button is switched off, auto-advance at 2 seconds, a labelled mega panel with nothing behind it.
+- **Scanning happens in a hidden same-origin iframe**, because contrast needs real layout. Spiked and proven: five planted failures found, `color-contrast` among them.
+- **Storage**: issues in a custom table (indexed, queryable by rule/severity/post); a summary in post meta so the admin column is cheap on every list screen.
+- **Never a compliance claim.** "EAA-aligned", criteria cited, coverage stated — ADR-004 §7.
 
 ### Scope
 
-**v1:** scan posts + pages; results grouped by post with block name, check title, severity, and a deep link that opens the editor focused on the offending block; re-scan; cached results; contrast fix suggestions (below); CSV export.
+**v1:** scan all public post types; dashboard grouped by post with rule, severity, source (axe or AbleBlocks) and WCAG criterion; deep link into the editor; ignore/dismiss with a note, user and timestamp, kept as an audit trail; per-post status column in the admin lists; re-scan; cached results; contrast fix suggestions; CSV export.
 
-**Contrast suggestions:** we already have `contrast.js`. Given a failing pair, binary-search the foreground's lightness until it clears the threshold, and offer the nearest passing colour — "#8a8a8a fails at 2.4:1; #767676 passes at 4.5:1." A suggestion beats a complaint.
+**Contrast suggestions:** we already have `contrast.js`. Given a failing pair, binary-search the foreground's lightness until it clears the threshold and offer the nearest passing colour — "#8a8a8a fails at 2.4:1; #767676 passes at 4.5:1." A suggestion beats a complaint.
 
-**Deferred:** custom post types and template/FSE content (block templates aren't in `post_content`); background/cron scanning; scheduled reports; **PDF/VPAT-style export** — CSV covers v1; a print-ready conformance report is a later addition (free, like everything else).
+**Deferred:** scanning as an anonymous visitor (the iframe carries the admin session, so results reflect an *admin's* view — including logged-in-only content our own Conditional Display reveals); template/FSE content that isn't in `post_content`; cron/background scanning (no browser, therefore no contrast); scheduled reports; PDF/VPAT-style export.
 
-**Effort:** Large (~4–5 sessions). The biggest of the three.
+**Effort:** Large. Months, not sessions — and a permanent maintenance commitment with no revenue behind it (§0).
+
+### Accessibility angle (ours, not a commodity)
+
+The dashboard itself must be exemplary — a results table with real `<th scope>`, `aria-sort`, announced scan progress, and keyboard-operable filters. We already have all of it: the Data Table block's patterns and `a11y-core`'s announcer. **An inaccessible accessibility dashboard would be the single most embarrassing thing we could ship.**
 
 ---
 
-## 2. Query Facets
+## 2. Query Facets — **built 2026-07-17**
+
+> **Revised — [ADR-005](../decisions/005-query-filtering-server-side.md), and shipped.** The plan below assumed a **REST endpoint** returning rendered items. Writing the ADR first killed that: WP 7.0 ships `@wordpress/interactivity-router`, and `core/query` already drives pagination through it. So facet state lives in the URL, `render.php` is the single rendering path, and there is no endpoint — the URL *is* the API. The facet UI is a real GET form, so filtering works with JavaScript off. Focus and the count announcement stayed ours: the router has no focus handling at all. Everything below about focus, announcement and URL state was right; the transport was wrong.
 
 **What ships:** multiple filter groups (any taxonomy), multi-select within a group, live text search, and custom taxonomy/meta facets — replacing today's single-taxonomy, single-select filter.
 
@@ -71,7 +66,7 @@ This is not an incremental change; it's a different architecture. Consequences w
 - **URL state**: facets belong in the query string via the History API — shareable, bookmarkable, and the back button works. This is an accessibility and usability win most facet plugins skip.
 - **Loading state announced**, not just a spinner.
 
-→ **Needs [ADR-005]: query filtering moves server-side** (REST contract, meta allowlisting, caching, focus/announcement rules, URL state). Write before coding.
+→ **[ADR-005](../decisions/005-query-filtering-server-side.md) — accepted, and built.** It replaced the REST contract above with URL-driven server rendering; meta allowlisting, focus/announcement rules and URL state all survived into the implementation.
 
 ### Scope
 
@@ -79,7 +74,7 @@ This is not an incremental change; it's a different architecture. Consequences w
 
 **Deferred:** meta facets (needs a UI for choosing keys + an allowlist), price/range facets, facet counts ("News (12)") — counts require an extra aggregate query per facet and are a performance trap; measure first.
 
-**Effort:** Large (~3–4 sessions), most of it in the REST layer and focus/announcement correctness.
+**Effort:** Large (~3–4 sessions), most of it in the REST layer and focus/announcement correctness. *Actual: one session — the REST layer evaporated once ADR-005 found core's router, and focus/announcement was indeed where the work went.*
 
 ---
 
