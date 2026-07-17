@@ -43,8 +43,9 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-motion.php';
 		AbleBlocks_Motion::get_instance();
 
-		// Static helpers for the Mega Menu's render.php — no instance, no hooks.
+		// Static helpers for block render.php files — no instances, no hooks.
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-mega-menu.php';
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-query-facets.php';
 
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );

@@ -47,17 +47,53 @@ if ( $ableblocks_title_level < 2 || $ableblocks_title_level > 6 ) {
 }
 $ableblocks_title_tag = 'h' . $ableblocks_title_level;
 
-$ableblocks_query = new WP_Query(
-	array(
-		'post_type'           => $ableblocks_post_type,
-		'posts_per_page'      => $ableblocks_number,
-		'post_status'         => 'publish',
-		'ignore_sticky_posts' => true,
-		'no_found_rows'       => true,
-	)
+/*
+ * Facets (ADR-005) filter on the SERVER, from the URL — the only way to search
+ * or page an archive the browser was never sent. 'instant' keeps the original
+ * client-side show/hide, which is genuinely better for one small taxonomy:
+ * no request at all.
+ */
+$ableblocks_facets  = $ableblocks_filters && isset( $attributes['filterMode'] ) && 'facets' === $attributes['filterMode'];
+$ableblocks_grid_id = isset( $attributes['gridId'] ) ? absint( $attributes['gridId'] ) : 0;
+$ableblocks_facet_taxes = $ableblocks_facets
+	? AbleBlocks_Query_Facets::allowed_taxonomies( $attributes )
+	: array();
+$ableblocks_search_on = $ableblocks_facets && ! empty( $attributes['enableSearch'] );
+
+// A facet UI with nothing to facet on is just chrome.
+if ( $ableblocks_facets && empty( $ableblocks_facet_taxes ) && ! $ableblocks_search_on ) {
+	$ableblocks_facets = false;
+}
+
+$ableblocks_state = $ableblocks_facets
+	? AbleBlocks_Query_Facets::get_state( $attributes, $ableblocks_grid_id )
+	: array(
+		'terms'  => array(),
+		'search' => '',
+		'page'   => 1,
+	);
+
+$ableblocks_args = array(
+	'post_type'           => $ableblocks_post_type,
+	'posts_per_page'      => $ableblocks_number,
+	'post_status'         => 'publish',
+	'ignore_sticky_posts' => true,
+	'no_found_rows'       => true,
 );
 
-if ( ! $ableblocks_query->have_posts() ) {
+if ( $ableblocks_facets ) {
+	$ableblocks_args = AbleBlocks_Query_Facets::query_args( $ableblocks_args, $ableblocks_state );
+}
+
+$ableblocks_query = new WP_Query( $ableblocks_args );
+
+/*
+ * An unfiltered grid with no posts has nothing to say, so it renders nothing.
+ * A FILTERED grid with no posts is different: "no results" is the answer to the
+ * question the visitor just asked. Vanishing the whole block — controls and all
+ * — would strand them with no way back, and with their filters seemingly gone.
+ */
+if ( ! $ableblocks_query->have_posts() && ! $ableblocks_facets ) {
 	return '';
 }
 
@@ -65,7 +101,7 @@ if ( ! $ableblocks_query->have_posts() ) {
 // buttons never point at an empty set.
 $ableblocks_terms      = array();
 $ableblocks_post_terms = array();
-if ( $ableblocks_filters && taxonomy_exists( $ableblocks_taxonomy ) ) {
+if ( $ableblocks_filters && ! $ableblocks_facets && taxonomy_exists( $ableblocks_taxonomy ) ) {
 	foreach ( $ableblocks_query->posts as $ableblocks_p ) {
 		$ableblocks_got = get_the_terms( $ableblocks_p->ID, $ableblocks_taxonomy );
 		$ableblocks_slugs = array();
@@ -78,7 +114,7 @@ if ( $ableblocks_filters && taxonomy_exists( $ableblocks_taxonomy ) ) {
 		$ableblocks_post_terms[ $ableblocks_p->ID ] = $ableblocks_slugs;
 	}
 }
-$ableblocks_has_filters = $ableblocks_filters && ! empty( $ableblocks_terms );
+$ableblocks_has_filters = $ableblocks_filters && ! $ableblocks_facets && ! empty( $ableblocks_terms );
 
 $ableblocks_classes = 'ableblocks-query-grid'
 	. ' has-' . $ableblocks_columns . '-columns'
@@ -109,6 +145,18 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 <div
 	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
 	data-wp-interactive="ableblocks/query-grid"
+	<?php if ( $ableblocks_facets ) : ?>
+		<?php
+		/*
+		 * The region core's router swaps in place. It wraps the form as well as
+		 * the results, so the checkboxes always reflect the URL — including
+		 * after a back-button press. The cost is that the control the visitor
+		 * was using gets re-rendered under them, so view.js restores focus by
+		 * id afterwards (ADR-005).
+		 */
+		?>
+		data-wp-router-region="ableblocks-query-grid-<?php echo absint( $ableblocks_grid_id ); ?>"
+	<?php endif; ?>
 	<?php
 	echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Function returns an escaped data attribute.
 		array(
@@ -120,6 +168,145 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 	?>
 >
 	<div class="ableblocks-query-grid__live" aria-live="polite" aria-atomic="true"></div>
+
+	<?php if ( $ableblocks_facets ) : ?>
+		<?php
+		$ableblocks_prefix   = AbleBlocks_Query_Facets::prefix( $ableblocks_grid_id );
+		$ableblocks_form_id  = 'ableblocks-facets-' . $ableblocks_grid_id;
+		$ableblocks_action   = AbleBlocks_Query_Facets::build_url( $ableblocks_grid_id );
+		$ableblocks_filtered = AbleBlocks_Query_Facets::is_filtered( $ableblocks_state );
+
+		/*
+		 * A real form, submitting GET to this same URL. With no JavaScript this
+		 * reloads the page and filtering still works — view.js only upgrades it
+		 * to an in-place swap. Same principle as arming Motion in JS: if our
+		 * script never runs, the feature degrades to plain HTML, not to nothing.
+		 */
+		?>
+		<form
+			class="ableblocks-query-grid__facets"
+			id="<?php echo esc_attr( $ableblocks_form_id ); ?>"
+			method="get"
+			action="<?php echo esc_url( $ableblocks_action ); ?>"
+			data-wp-on--submit="actions.submitFacets"
+		>
+			<?php
+			/*
+			 * Preserve every query arg that isn't ours. A GET submit replaces
+			 * the whole query string, so without these, filtering one grid
+			 * would silently wipe another grid's facets off the URL.
+			 */
+			$ableblocks_keep = array();
+			/*
+			 * Iterate key AND value together. Sanitising the key first and then
+			 * using it to index $_GET is subtly wrong: if sanitising changed
+			 * it, that index doesn't exist — which is exactly what Plugin Check
+			 * flags as a possibly-undefined index.
+			 */
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only filter; see class-ableblocks-query-facets.php.
+			foreach ( (array) $_GET as $ableblocks_raw_key => $ableblocks_raw_val ) {
+				if ( ! is_scalar( $ableblocks_raw_val ) ) {
+					continue;
+				}
+				$ableblocks_key = sanitize_text_field( wp_unslash( (string) $ableblocks_raw_key ) );
+				if ( '' === $ableblocks_key || 0 === strpos( $ableblocks_key, $ableblocks_prefix ) ) {
+					continue;
+				}
+				$ableblocks_keep[ $ableblocks_key ] = sanitize_text_field( wp_unslash( (string) $ableblocks_raw_val ) );
+			}
+			foreach ( $ableblocks_keep as $ableblocks_k => $ableblocks_v ) :
+				?>
+				<input type="hidden" name="<?php echo esc_attr( $ableblocks_k ); ?>" value="<?php echo esc_attr( $ableblocks_v ); ?>" />
+				<?php
+			endforeach;
+			?>
+
+			<?php if ( $ableblocks_search_on ) : ?>
+				<div class="ableblocks-query-grid__facet ableblocks-query-grid__facet--search">
+					<label for="<?php echo esc_attr( $ableblocks_prefix . 'search' ); ?>">
+						<?php esc_html_e( 'Search', 'ableblocks' ); ?>
+					</label>
+					<input
+						type="search"
+						id="<?php echo esc_attr( $ableblocks_prefix . 'search' ); ?>"
+						name="<?php echo esc_attr( $ableblocks_prefix . 's' ); ?>"
+						value="<?php echo esc_attr( $ableblocks_state['search'] ); ?>"
+					/>
+				</div>
+			<?php endif; ?>
+
+			<?php foreach ( $ableblocks_facet_taxes as $ableblocks_tax ) : ?>
+				<?php
+				$ableblocks_tax_obj = get_taxonomy( $ableblocks_tax );
+				$ableblocks_tax_terms = get_terms(
+					array(
+						'taxonomy'   => $ableblocks_tax,
+						'hide_empty' => true,
+					)
+				);
+				if ( is_wp_error( $ableblocks_tax_terms ) || empty( $ableblocks_tax_terms ) ) {
+					continue;
+				}
+				$ableblocks_checked = isset( $ableblocks_state['terms'][ $ableblocks_tax ] )
+					? $ableblocks_state['terms'][ $ableblocks_tax ]
+					: array();
+				?>
+				<?php
+				/*
+				 * A fieldset with a legend, because that is what a group of
+				 * related checkboxes IS. Screen readers announce the legend with
+				 * each option, so "News" is heard as "Categories, News" rather
+				 * than floating free of what it belongs to.
+				 */
+				?>
+				<fieldset class="ableblocks-query-grid__facet">
+					<legend><?php echo esc_html( $ableblocks_tax_obj->labels->name ); ?></legend>
+					<?php foreach ( $ableblocks_tax_terms as $ableblocks_term ) : ?>
+						<?php
+						// A unique id per checkbox: the name is shared across the
+						// group, so only the id can restore focus after a swap.
+						$ableblocks_cb_id = $ableblocks_prefix . $ableblocks_tax . '-' . $ableblocks_term->slug;
+						?>
+						<div class="ableblocks-query-grid__facet-option">
+							<input
+								type="checkbox"
+								id="<?php echo esc_attr( $ableblocks_cb_id ); ?>"
+								name="<?php echo esc_attr( $ableblocks_prefix . $ableblocks_tax ); ?>[]"
+								value="<?php echo esc_attr( $ableblocks_term->slug ); ?>"
+								<?php checked( in_array( $ableblocks_term->slug, $ableblocks_checked, true ) ); ?>
+								data-wp-on--change="actions.submitFacets"
+							/>
+							<label for="<?php echo esc_attr( $ableblocks_cb_id ); ?>">
+								<?php echo esc_html( $ableblocks_term->name ); ?>
+							</label>
+						</div>
+					<?php endforeach; ?>
+				</fieldset>
+			<?php endforeach; ?>
+
+			<div class="ableblocks-query-grid__facet-actions">
+				<?php
+				/*
+				 * Always rendered, never hidden when JS is on. It is the no-JS
+				 * submit, and it is also the only obvious "I'm done typing"
+				 * affordance for the search field.
+				 */
+				?>
+				<button type="submit" class="ableblocks-query-grid__facet-submit">
+					<?php esc_html_e( 'Filter', 'ableblocks' ); ?>
+				</button>
+				<?php if ( $ableblocks_filtered ) : ?>
+					<a
+						class="ableblocks-query-grid__facet-clear"
+						href="<?php echo esc_url( AbleBlocks_Query_Facets::build_url( $ableblocks_grid_id ) ); ?>"
+						data-wp-on--click="actions.clearFacets"
+					>
+						<?php esc_html_e( 'Clear all', 'ableblocks' ); ?>
+					</a>
+				<?php endif; ?>
+			</div>
+		</form>
+	<?php endif; ?>
 
 	<?php if ( $ableblocks_has_filters ) : ?>
 		<div
@@ -150,6 +337,32 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 		</div>
 	<?php endif; ?>
 
+	<?php
+	/*
+	 * The count lives INSIDE the region, not on it: core's router swaps a
+	 * region's CONTENT (cloneRouterRegionContent) and leaves the region
+	 * element's own attributes alone — so a count attribute up there would
+	 * announce the previous filter's total, forever.
+	 */
+	?>
+	<div
+		class="ableblocks-query-grid__results"
+		<?php if ( $ableblocks_facets ) : ?>
+			data-result-count="<?php echo absint( $ableblocks_query->found_posts ); ?>"
+		<?php endif; ?>
+	>
+	<?php if ( ! $ableblocks_query->have_posts() ) : ?>
+		<?php
+		/*
+		 * "No results" is an answer, not an error — it is the reply to the
+		 * question the visitor just asked. So it reads as a plain statement,
+		 * and the filters above it stay put so they can change the question.
+		 */
+		?>
+		<p class="ableblocks-query-grid__empty">
+			<?php esc_html_e( 'No results match your filters.', 'ableblocks' ); ?>
+		</p>
+	<?php else : ?>
 	<ul class="ableblocks-query-grid__list" role="list">
 		<?php
 		while ( $ableblocks_query->have_posts() ) :
@@ -249,6 +462,8 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 			</li>
 		<?php endwhile; ?>
 	</ul>
+	<?php endif; ?>
+	</div>
 </div>
 <?php
 wp_reset_postdata();

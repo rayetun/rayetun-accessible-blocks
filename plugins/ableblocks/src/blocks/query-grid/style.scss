@@ -290,3 +290,90 @@
 		transform: none;
 	}
 }
+
+/* --- Facets (ADR-005) ---------------------------------------------------- */
+
+.ableblocks-query-grid__facets {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 24px;
+	margin-block-end: 24px;
+	padding: 16px;
+	border: 1px solid rgb(0 0 0 / 10%);
+	border-radius: 8px;
+}
+
+.ableblocks-query-grid__facet {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-inline-size: 0;
+
+	legend {
+		padding: 0;
+		margin-block-end: 8px;
+		font-size: 0.8125em;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		opacity: 0.75;
+	}
+}
+
+.ableblocks-query-grid__facet-option {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	// 2.5.8: the label is part of the target, so give the pair real height.
+	min-block-size: 24px;
+
+	label {
+		cursor: pointer;
+	}
+}
+
+.ableblocks-query-grid__facet--search {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	label {
+		font-size: 0.8125em;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		opacity: 0.75;
+	}
+
+	input {
+		min-block-size: 40px;
+		padding-inline: 12px;
+	}
+}
+
+.ableblocks-query-grid__facet-actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-block-start: auto;
+}
+
+.ableblocks-query-grid__facet-submit {
+	min-block-size: 40px;
+	padding-inline: 20px;
+	border: 0;
+	border-radius: 6px;
+	// A fixed pair — never `currentColor` against an inherited colour, which
+	// resolves both to the same value and paints the button onto itself.
+	background: var(--ableblocks-accent-bg, #1e1e1e);
+	color: var(--ableblocks-accent-fg, #fff);
+	cursor: pointer;
+	font: inherit;
+}
+
+.ableblocks-query-grid__empty {
+	margin: 0;
+	padding: 24px 0;
+	opacity: 0.8;
+}

@@ -7,7 +7,13 @@
 	"category": "ableblocks",
 	"icon": "grid-view",
 	"description": "A post grid with accessible filter controls: real labelled buttons, result counts announced to screen readers, and a semantic list. Built to WCAG 2.2 AA.",
-	"keywords": [ "query", "posts", "grid", "filter", "accessible" ],
+	"keywords": [
+		"query",
+		"posts",
+		"grid",
+		"filter",
+		"accessible"
+	],
 	"textdomain": "ableblocks",
 	"attributes": {
 		"postType": {
@@ -57,12 +63,20 @@
 		"cardStyle": {
 			"type": "string",
 			"default": "boxed",
-			"enum": [ "boxed", "plain" ]
+			"enum": [
+				"boxed",
+				"plain"
+			]
 		},
 		"imageRatio": {
 			"type": "string",
 			"default": "landscape",
-			"enum": [ "landscape", "square", "portrait", "auto" ]
+			"enum": [
+				"landscape",
+				"square",
+				"portrait",
+				"auto"
+			]
 		},
 		"hoverEffect": {
 			"type": "boolean",
@@ -70,7 +84,10 @@
 		},
 		"focalPoint": {
 			"type": "object",
-			"default": { "x": 0.5, "y": 0.5 }
+			"default": {
+				"x": 0.5,
+				"y": 0.5
+			}
 		},
 		"titleLevel": {
 			"type": "number",
@@ -79,7 +96,10 @@
 		"imageFallback": {
 			"type": "string",
 			"default": "placeholder",
-			"enum": [ "placeholder", "none" ]
+			"enum": [
+				"placeholder",
+				"none"
+			]
 		},
 		"fallbackImageId": {
 			"type": "number",
@@ -88,13 +108,34 @@
 		"fallbackImageUrl": {
 			"type": "string",
 			"default": ""
+		},
+		"gridId": {
+			"type": "number"
+		},
+		"filterMode": {
+			"type": "string",
+			"default": "instant"
+		},
+		"facetTaxonomies": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			}
+		},
+		"enableSearch": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {
 		"html": false,
 		"anchor": true,
 		"interactivity": true,
-		"align": [ "wide", "full" ],
+		"align": [
+			"wide",
+			"full"
+		],
 		"color": {
 			"background": true,
 			"text": true,

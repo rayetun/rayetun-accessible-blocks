@@ -201,6 +201,32 @@ test.describe( 'Mega Menu — category rail', () => {
 		);
 	} );
 
+	test( 'clicking to close a hovered panel keeps it closed', async ( {
+		page,
+	} ) => {
+		/*
+		 * Regression. Hover opened the panel on a timer keyed to the <li>, but
+		 * the toggle cleared timers keyed to the BUTTON — so it cleared
+		 * nothing, and a click that closed the panel let the pending hover
+		 * timer reopen it a moment later. Only reproducible with the cursor
+		 * resting on the toggle, which is exactly where a click leaves it.
+		 */
+		const toggle = page.locator( '.ableblocks-mega-menu__toggle' ).first();
+		await toggle.hover();
+		await toggle.click();
+		await expect( toggle ).toHaveAttribute( 'aria-expanded', 'true' );
+
+		await toggle.click();
+		await expect( toggle ).toHaveAttribute( 'aria-expanded', 'false' );
+
+		// Outlast both hover timers (120ms open / 240ms close) before believing it.
+		await page.waitForTimeout( 600 );
+		await expect( toggle ).toHaveAttribute( 'aria-expanded', 'false' );
+		await expect(
+			page.locator( '.ableblocks-mega-menu__panel' )
+		).toBeHidden();
+	} );
+
 	test( 'the rail is tabs, never an ARIA menu', async ( { page } ) => {
 		await openPanel( page );
 		const panel = page.locator( '.ableblocks-mega-menu__panel' );

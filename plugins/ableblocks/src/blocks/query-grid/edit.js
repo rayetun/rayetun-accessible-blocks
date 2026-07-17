@@ -10,15 +10,23 @@ import {
 	SelectControl,
 	RangeControl,
 	ToggleControl,
+	CheckboxControl,
 	FocalPointPicker,
 	Button,
+	Notice,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
+import { useInstanceId } from '@wordpress/compose';
+import { useEffect } from '@wordpress/element';
 import { store as coreStore } from '@wordpress/core-data';
 import ServerSideRender from '@wordpress/server-side-render';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const {
+		gridId,
+		filterMode,
+		facetTaxonomies,
+		enableSearch,
 		postType,
 		numberOfItems,
 		columns,
@@ -41,6 +49,20 @@ export default function Edit( { attributes, setAttributes } ) {
 	} = attributes;
 
 	const blockProps = useBlockProps();
+	const isFacets = 'facets' === filterMode;
+
+	/*
+	 * Facet state lives in query args namespaced per grid (`ab-1-category`), so
+	 * two grids on one page don't filter each other. Assigned once and then
+	 * persisted, exactly as core/query does with queryId — an id derived fresh
+	 * each render would change the URL's meaning between page loads.
+	 */
+	const instanceId = useInstanceId( Edit );
+	useEffect( () => {
+		if ( ! Number.isFinite( gridId ) ) {
+			setAttributes( { gridId: instanceId } );
+		}
+	}, [ gridId, instanceId, setAttributes ] );
 
 	// Public, viewable post types the author can query.
 	const postTypeOptions = useSelect( ( select ) => {
@@ -154,9 +176,9 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody title={ __( 'Filters', 'ableblocks' ) }>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show filter buttons', 'ableblocks' ) }
+						label={ __( 'Show filters', 'ableblocks' ) }
 						help={ __(
-							'Adds accessible filter buttons for the taxonomy below, with results announced to screen readers.',
+							'Adds accessible filters, with results announced to screen readers.',
 							'ableblocks'
 						) }
 						checked={ showFilters }
@@ -165,6 +187,103 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					{ showFilters && (
+						<SelectControl
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __( 'Filter style', 'ableblocks' ) }
+							help={
+								isFacets
+									? __(
+											'Filters the whole archive on the server and puts the choice in the page address, so results can be shared, bookmarked, and reached with the back button. Works even if JavaScript fails.',
+											'ableblocks'
+									  )
+									: __(
+											'Filters the items already on the page — instant, no reload. Best for one taxonomy and a short list.',
+											'ableblocks'
+									  )
+							}
+							value={ filterMode }
+							options={ [
+								{
+									label: __(
+										'Instant buttons (this page only)',
+										'ableblocks'
+									),
+									value: 'instant',
+								},
+								{
+									label: __(
+										'Facets (search the whole archive)',
+										'ableblocks'
+									),
+									value: 'facets',
+								},
+							] }
+							onChange={ ( value ) =>
+								setAttributes( { filterMode: value } )
+							}
+						/>
+					) }
+					{ showFilters && isFacets && (
+						<>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __( 'Search box', 'ableblocks' ) }
+								help={ __(
+									'Searches every post, not only the ones shown.',
+									'ableblocks'
+								) }
+								checked={ !! enableSearch }
+								onChange={ ( value ) =>
+									setAttributes( { enableSearch: value } )
+								}
+							/>
+							{ taxonomyOptions.length > 0 && (
+								<fieldset className="ableblocks-facet-taxonomies">
+									<legend>
+										{ __( 'Facet by', 'ableblocks' ) }
+									</legend>
+									{ taxonomyOptions.map( ( tax ) => (
+										<CheckboxControl
+											__nextHasNoMarginBottom
+											key={ tax.value }
+											label={ tax.label }
+											checked={ facetTaxonomies.includes(
+												tax.value
+											) }
+											onChange={ ( checked ) =>
+												setAttributes( {
+													facetTaxonomies: checked
+														? [
+																...facetTaxonomies,
+																tax.value,
+														  ]
+														: facetTaxonomies.filter(
+																( t ) =>
+																	t !==
+																	tax.value
+														  ),
+												} )
+											}
+										/>
+									) ) }
+								</fieldset>
+							) }
+							{ 0 === facetTaxonomies.length &&
+								! enableSearch && (
+									<Notice
+										status="warning"
+										isDismissible={ false }
+									>
+										{ __(
+											'Pick at least one taxonomy or turn on the search box — otherwise there are no filters to show.',
+											'ableblocks'
+										) }
+									</Notice>
+								) }
+						</>
+					) }
+					{ showFilters && ! isFacets && (
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize

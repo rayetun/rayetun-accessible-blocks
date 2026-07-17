@@ -121,7 +121,18 @@ store( 'ableblocks/mega-menu', {
 		toggle() {
 			const context = getContext();
 			const { ref } = getElement();
-			clearTimer( ref );
+			/*
+			 * Cancel any pending hover timer, keyed on the ITEM.
+			 *
+			 * This action is bound to the toggle button, so getElement() hands
+			 * back the button — while onMouseenter/onMouseleave are bound to
+			 * the <li> and key their timers on that. Clearing by the button
+			 * cleared nothing, so a click that closed the panel left a hover
+			 * timer running and the panel reopened itself 120ms later. Anyone
+			 * clicking to dismiss a panel their cursor was already over would
+			 * watch it spring back.
+			 */
+			clearTimer( ref.closest( '.ableblocks-mega-menu' ) || ref );
 			context.isOpen = ! context.isOpen;
 		},
 
