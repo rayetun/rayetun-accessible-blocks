@@ -64,6 +64,9 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-helpers.php';
 		AbleBlocks_Helpers::init();
 
+		// Statement generator — called from REST, no hooks of its own.
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-statement.php';
+
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_checker' ) );

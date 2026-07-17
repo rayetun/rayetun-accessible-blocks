@@ -103,6 +103,29 @@ class AbleBlocks_Scan_Rest {
 
 		register_rest_route(
 			self::NAMESPACE,
+			'/statement',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( __CLASS__, 'get_statement' ),
+					'permission_callback' => array( __CLASS__, 'can_scan' ),
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( __CLASS__, 'save_statement' ),
+					'permission_callback' => array( __CLASS__, 'can_scan' ),
+					'args'                => array(
+						'inputs' => array(
+							'type'     => 'object',
+							'required' => true,
+						),
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
 			'/scan/overview',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -271,6 +294,37 @@ class AbleBlocks_Scan_Rest {
 				'totalItems' => (int) $query->found_posts,
 				'totalPages' => (int) $query->max_num_pages,
 			)
+		);
+	}
+
+	/**
+	 * Read the saved statement inputs, plus the current page's links if any.
+	 *
+	 * @return WP_REST_Response The inputs and page.
+	 */
+	public static function get_statement() {
+		$inputs  = AbleBlocks_Statement::get();
+		$page_id = (int) $inputs['pageId'];
+		$page    = $page_id ? get_post( $page_id ) : null;
+
+		return new WP_REST_Response(
+			array(
+				'inputs'  => $inputs,
+				'url'     => $page ? get_permalink( $page_id ) : '',
+				'editUrl' => $page ? get_edit_post_link( $page_id, 'raw' ) : '',
+			)
+		);
+	}
+
+	/**
+	 * Generate/update the statement page from inputs.
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return WP_REST_Response The published page.
+	 */
+	public static function save_statement( $request ) {
+		return new WP_REST_Response(
+			AbleBlocks_Statement::save_and_publish( (array) $request['inputs'] )
 		);
 	}
 

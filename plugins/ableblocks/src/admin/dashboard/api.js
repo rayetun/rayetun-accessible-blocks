@@ -61,6 +61,29 @@ export function saveHelpers( settings ) {
 }
 
 /**
+ * The saved statement inputs, and the current page's links if any.
+ *
+ * @return {Promise<Object>} { inputs, url, editUrl }.
+ */
+export function fetchStatement() {
+	return apiFetch( { path: '/ableblocks/v1/statement' } );
+}
+
+/**
+ * Generate or update the statement page.
+ *
+ * @param {Object} inputs The form inputs.
+ * @return {Promise<Object>} { pageId, url, editUrl }.
+ */
+export function saveStatement( inputs ) {
+	return apiFetch( {
+		path: '/ableblocks/v1/statement',
+		method: 'POST',
+		data: { inputs },
+	} );
+}
+
+/**
  * Dismiss or restore an issue, with a note.
  *
  * @param {number}  issueId The issue row.

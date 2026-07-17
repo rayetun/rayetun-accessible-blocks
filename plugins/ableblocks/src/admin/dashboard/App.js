@@ -16,6 +16,7 @@ import ScanPanel from './ScanPanel';
 import PostsTable from './PostsTable';
 import PostDetail from './PostDetail';
 import Helpers from './Helpers';
+import Statement from './Statement';
 
 const PAGE_SIZE = 25;
 
@@ -127,6 +128,18 @@ export default function App() {
 					>
 						{ __( 'Site helpers', 'ableblocks' ) }
 					</button>
+					<button
+						type="button"
+						className={ `ableblocks-dash__nav-item${
+							'statement' === view ? ' is-active' : ''
+						}` }
+						onClick={ () => {
+							setView( 'statement' );
+							setOpenPost( null );
+						} }
+					>
+						{ __( 'Statement', 'ableblocks' ) }
+					</button>
 				</div>
 				<div className="ableblocks-dash__rail-foot">
 					{ __( 'WCAG 2.2 AA · axe-core', 'ableblocks' ) }
@@ -135,6 +148,7 @@ export default function App() {
 
 			<main className="ableblocks-dash__main">
 				{ 'helpers' === view && ! openPost && <Helpers /> }
+				{ 'statement' === view && ! openPost && <Statement /> }
 				{ openPost && (
 					<PostDetail
 						post={ openPost }
