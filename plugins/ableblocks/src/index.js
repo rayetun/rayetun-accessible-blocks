@@ -17,6 +17,7 @@ import { __ } from '@wordpress/i18n';
 import { runChecks, CHECKED_BLOCKS } from './editor/checks';
 import { registerVisibilityExtension } from './editor/visibility-panel';
 import { registerMotionExtension } from './editor/motion-panel';
+import './editor/content-panel';
 import './index.scss';
 
 // Conditional Display: a Visibility panel on every block (see ADR-001).

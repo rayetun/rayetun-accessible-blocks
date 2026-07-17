@@ -101,6 +101,10 @@ export function axeToFindings( results ) {
 				message: rule.help || rule.description || rule.id,
 				// The rendered node, exactly as axe saw it — the fingerprint input.
 				element: node.html || ( node.target || [] ).join( ' ' ),
+				// The node's CSS selector, so the in-editor checker can re-query
+				// the element and map it back to its block. Unused by the site
+				// scan, which stores `element` only.
+				target: ( node.target || [] )[ 0 ] || '',
 			} );
 		}
 	}

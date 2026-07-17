@@ -70,3 +70,88 @@
 		pointer-events: none;
 	}
 }
+
+/* --- In-editor content-accessibility sidebar ---------------------------- */
+
+.ableblocks-content-check {
+	padding: 16px;
+
+	&__summary {
+		margin: 0 0 12px;
+		font-weight: 600;
+		font-size: 13px;
+	}
+
+	&__ok,
+	&__foot {
+		margin: 12px 0 0;
+		font-size: 12px;
+		color: #757575;
+		line-height: 1.5;
+	}
+
+	&__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	&__item {
+		padding: 12px;
+		border: 1px solid #e0e0e0;
+		border-inline-start-width: 3px;
+		border-radius: 4px;
+
+		&.is-error {
+			border-inline-start-color: #9a1b20;
+		}
+
+		&.is-warning {
+			border-inline-start-color: #8a6100;
+		}
+	}
+
+	&__item-head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-block-end: 6px;
+	}
+
+	&__badge {
+		font-size: 11px;
+		font-weight: 600;
+		padding: 1px 7px;
+		border-radius: 999px;
+
+		&.is-error {
+			color: #9a1b20;
+			background: #fcf0f1;
+		}
+
+		&.is-warning {
+			color: #8a6100;
+			background: #fcf4e4;
+		}
+	}
+
+	&__wcag {
+		font-size: 11px;
+		color: #757575;
+	}
+
+	&__message {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	&__locate {
+		margin-block-start: 4px;
+		padding: 0;
+		height: auto;
+	}
+}
