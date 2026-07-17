@@ -61,6 +61,9 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-column.php';
 		AbleBlocks_Scan_Column::init();
 
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-helpers.php';
+		AbleBlocks_Helpers::init();
+
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_checker' ) );

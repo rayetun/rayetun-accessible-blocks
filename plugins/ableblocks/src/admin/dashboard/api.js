@@ -38,6 +38,29 @@ export function fetchIssues( postId ) {
 }
 
 /**
+ * The site-helper settings, plus whether this is a block theme.
+ *
+ * @return {Promise<Object>} { settings, isBlockTheme }.
+ */
+export function fetchHelpers() {
+	return apiFetch( { path: '/ableblocks/v1/helpers' } );
+}
+
+/**
+ * Save the site-helper settings.
+ *
+ * @param {Object} settings The toggles.
+ * @return {Promise<Object>} { settings }.
+ */
+export function saveHelpers( settings ) {
+	return apiFetch( {
+		path: '/ableblocks/v1/helpers',
+		method: 'POST',
+		data: { settings },
+	} );
+}
+
+/**
  * Dismiss or restore an issue, with a note.
  *
  * @param {number}  issueId The issue row.

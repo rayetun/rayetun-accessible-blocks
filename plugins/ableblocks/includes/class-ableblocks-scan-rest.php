@@ -80,6 +80,29 @@ class AbleBlocks_Scan_Rest {
 
 		register_rest_route(
 			self::NAMESPACE,
+			'/helpers',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( __CLASS__, 'get_helpers' ),
+					'permission_callback' => array( __CLASS__, 'can_scan' ),
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( __CLASS__, 'save_helpers' ),
+					'permission_callback' => array( __CLASS__, 'can_scan' ),
+					'args'                => array(
+						'settings' => array(
+							'type'     => 'object',
+							'required' => true,
+						),
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
 			'/scan/overview',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -252,8 +275,37 @@ class AbleBlocks_Scan_Rest {
 	}
 
 	/**
+	 * Read the site-helper settings.
+	 *
+	 * @return WP_REST_Response The settings.
+	 */
+	public static function get_helpers() {
+		return new WP_REST_Response(
+			array(
+				'settings'    => AbleBlocks_Helpers::get(),
+				// Block themes get a skip link from core, so ours is disabled
+				// there — the UI shows that rather than offering a dead toggle.
+				'isBlockTheme' => function_exists( 'wp_is_block_theme' ) && wp_is_block_theme(),
+			)
+		);
+	}
+
+	/**
+	 * Save the site-helper settings.
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return WP_REST_Response The saved settings.
+	 */
+	public static function save_helpers( $request ) {
+		$clean = AbleBlocks_Helpers::sanitize( (array) $request['settings'] );
+		update_option( AbleBlocks_Helpers::OPTION, $clean );
+		return new WP_REST_Response( array( 'settings' => $clean ) );
+	}
+
+	/**
 	 * Site-wide rollup for the dashboard.
 	 *
+	 * @param WP_REST_Request $request The request.
 	 * @return WP_REST_Response The overview.
 	 */
 	public static function get_overview( $request ) {

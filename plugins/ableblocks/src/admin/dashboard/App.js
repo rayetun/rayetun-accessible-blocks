@@ -15,6 +15,7 @@ import SeverityDonut from './SeverityDonut';
 import ScanPanel from './ScanPanel';
 import PostsTable from './PostsTable';
 import PostDetail from './PostDetail';
+import Helpers from './Helpers';
 
 const PAGE_SIZE = 25;
 
@@ -27,6 +28,7 @@ export default function App() {
 	const [ filter, setFilter ] = useState( 'attention' );
 	const [ loadingMore, setLoadingMore ] = useState( false );
 	const [ openPost, setOpenPost ] = useState( null );
+	const [ view, setView ] = useState( 'overview' ); // overview | helpers
 
 	// Load the first page for a filter (or reload after a scan/dismiss). Totals
 	// and scannedCount come back uncapped; posts is just this first slice.
@@ -102,11 +104,28 @@ export default function App() {
 					<button
 						type="button"
 						className={ `ableblocks-dash__nav-item${
-							openPost ? '' : ' is-active'
+							'overview' === view && ! openPost
+								? ' is-active'
+								: ''
 						}` }
-						onClick={ () => setOpenPost( null ) }
+						onClick={ () => {
+							setView( 'overview' );
+							setOpenPost( null );
+						} }
 					>
 						{ __( 'Overview', 'ableblocks' ) }
+					</button>
+					<button
+						type="button"
+						className={ `ableblocks-dash__nav-item${
+							'helpers' === view ? ' is-active' : ''
+						}` }
+						onClick={ () => {
+							setView( 'helpers' );
+							setOpenPost( null );
+						} }
+					>
+						{ __( 'Site helpers', 'ableblocks' ) }
 					</button>
 				</div>
 				<div className="ableblocks-dash__rail-foot">
@@ -115,7 +134,8 @@ export default function App() {
 			</nav>
 
 			<main className="ableblocks-dash__main">
-				{ openPost ? (
+				{ 'helpers' === view && ! openPost && <Helpers /> }
+				{ openPost && (
 					<PostDetail
 						post={ openPost }
 						onBack={ () => {
@@ -124,7 +144,8 @@ export default function App() {
 						} }
 						onChange={ load }
 					/>
-				) : (
+				) }
+				{ 'overview' === view && ! openPost && (
 					<>
 						<div className="ableblocks-dash__head">
 							<div>
