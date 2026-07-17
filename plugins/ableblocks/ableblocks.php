@@ -26,4 +26,18 @@ define( 'ABLEBLOCKS_URL', plugin_dir_url( __FILE__ ) );
 
 require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks.php';
 
+/*
+ * Create the accessibility-scan table on activation. Also migrated lazily on
+ * load (AbleBlocks_Scan_Store::maybe_upgrade), so a plugin updated rather than
+ * re-activated still gets the schema — activation only fires on first enable.
+ */
+register_activation_hook(
+	ABLEBLOCKS_FILE,
+	static function () {
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-store.php';
+		AbleBlocks_Scan_Store::install();
+		update_option( AbleBlocks_Scan_Store::SCHEMA_OPTION, AbleBlocks_Scan_Store::SCHEMA_VERSION );
+	}
+);
+
 AbleBlocks::get_instance();

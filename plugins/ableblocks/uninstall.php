@@ -10,3 +10,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 delete_option( 'ableblocks_settings' );
+
+// Drop the accessibility-scan table, its schema option, and the per-post
+// summary meta. Deleting the plugin should leave nothing behind.
+require_once plugin_dir_path( __FILE__ ) . 'includes/class-ableblocks-scan-store.php';
+AbleBlocks_Scan_Store::uninstall();

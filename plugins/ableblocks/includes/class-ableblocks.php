@@ -47,6 +47,14 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-mega-menu.php';
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-query-facets.php';
 
+		// Accessibility scan storage. Migrate the schema lazily so an updated
+		// (not re-activated) install still gets it.
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-store.php';
+		add_action( 'admin_init', array( 'AbleBlocks_Scan_Store', 'maybe_upgrade' ) );
+
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-rest.php';
+		AbleBlocks_Scan_Rest::init();
+
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_checker' ) );

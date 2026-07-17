@@ -1,0 +1,263 @@
+<?php
+/**
+ * REST API for the accessibility scan.
+ *
+ * The scan runs in the browser (ADR-004 §3): the client asks this controller
+ * for the list of things to scan, loads each in an iframe, runs axe + our block
+ * checks, and posts the findings back here to persist. So the routes are:
+ *
+ *   GET  items    — every scannable post, paged (id, title, edit + front URL)
+ *   POST results  — replace one post's findings, return its new summary
+ *   POST ignore   — dismiss or restore one issue, with a note (audited)
+ *
+ * Everything is gated on a capability and, for writes, a nonce. The scan reads
+ * and stores data about the whole site, so it is administrator-only.
+ *
+ * @package AbleBlocks
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Registers and handles the scan's REST routes.
+ */
+class AbleBlocks_Scan_Rest {
+
+	const NAMESPACE = 'ableblocks/v1';
+
+	/**
+	 * The capability required for every scan route.
+	 *
+	 * The scan enumerates and stores accessibility data across all content, so
+	 * it is an administrator tool — `manage_options`, the same bar as the
+	 * dashboard screen it serves.
+	 */
+	const CAPABILITY = 'manage_options';
+
+	/**
+	 * Hook registration.
+	 */
+	public static function init() {
+		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
+	}
+
+	/**
+	 * Shared permission callback.
+	 *
+	 * @return bool Whether the current user may use the scan.
+	 */
+	public static function can_scan() {
+		return current_user_can( self::CAPABILITY );
+	}
+
+	/**
+	 * Register the routes.
+	 */
+	public static function register_routes() {
+		register_rest_route(
+			self::NAMESPACE,
+			'/scan/items',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'get_items' ),
+				'permission_callback' => array( __CLASS__, 'can_scan' ),
+				'args'                => array(
+					'page'     => array(
+						'type'              => 'integer',
+						'default'           => 1,
+						'sanitize_callback' => 'absint',
+					),
+					'per_page' => array(
+						'type'              => 'integer',
+						'default'           => 20,
+						'sanitize_callback' => 'absint',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/scan/results',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'save_results' ),
+				'permission_callback' => array( __CLASS__, 'can_scan' ),
+				'args'                => array(
+					'post_id'  => array(
+						'type'              => 'integer',
+						'required'          => true,
+						'sanitize_callback' => 'absint',
+					),
+					'findings' => array(
+						'type'     => 'array',
+						'required' => true,
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/scan/ignore',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'set_ignore' ),
+				'permission_callback' => array( __CLASS__, 'can_scan' ),
+				'args'                => array(
+					'issue_id' => array(
+						'type'              => 'integer',
+						'required'          => true,
+						'sanitize_callback' => 'absint',
+					),
+					'ignore'   => array(
+						'type'     => 'boolean',
+						'required' => true,
+					),
+					'note'     => array(
+						'type'              => 'string',
+						'default'           => '',
+						'sanitize_callback' => 'sanitize_textarea_field',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Every scannable item, paged.
+	 *
+	 * "Scannable" = published, publicly viewable post types (posts, pages,
+	 * WooCommerce products, custom types) that have a front-end URL to load in
+	 * the iframe. Attachments and non-viewable types are excluded — there is
+	 * nothing to render.
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return WP_REST_Response Items plus paging totals.
+	 */
+	public static function get_items( $request ) {
+		$page     = max( 1, (int) $request['page'] );
+		$per_page = min( 100, max( 1, (int) $request['per_page'] ) );
+
+		$types = get_post_types(
+			array(
+				'public'             => true,
+				'publicly_queryable' => true,
+			),
+			'names'
+		);
+		unset( $types['attachment'] );
+		// 'page' is publicly queryable=false but genuinely scannable; add it back.
+		$types['page'] = 'page';
+
+		$query = new WP_Query(
+			array(
+				'post_type'      => array_values( $types ),
+				'post_status'    => 'publish',
+				'posts_per_page' => $per_page,
+				'paged'          => $page,
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
+				'no_found_rows'  => false,
+			)
+		);
+
+		$items = array();
+		foreach ( $query->posts as $post ) {
+			$url = get_permalink( $post );
+			if ( ! $url ) {
+				continue;
+			}
+			$items[] = array(
+				'id'        => (int) $post->ID,
+				'title'     => get_the_title( $post ) !== '' ? get_the_title( $post ) : __( '(no title)', 'ableblocks' ),
+				'type'      => $post->post_type,
+				'typeLabel' => self::type_label( $post->post_type ),
+				'url'       => $url,
+				'editUrl'   => get_edit_post_link( $post->ID, 'raw' ),
+			);
+		}
+
+		return new WP_REST_Response(
+			array(
+				'items'      => $items,
+				'page'       => $page,
+				'totalItems' => (int) $query->found_posts,
+				'totalPages' => (int) $query->max_num_pages,
+			)
+		);
+	}
+
+	/**
+	 * Persist one post's scan findings.
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return WP_REST_Response|WP_Error Summary, or an error.
+	 */
+	public static function save_results( $request ) {
+		$post_id = absint( $request['post_id'] );
+		$post    = get_post( $post_id );
+		if ( ! $post ) {
+			return new WP_Error( 'ableblocks_no_post', __( 'Unknown post.', 'ableblocks' ), array( 'status' => 404 ) );
+		}
+
+		$raw      = is_array( $request['findings'] ) ? $request['findings'] : array();
+		$findings = array();
+		foreach ( $raw as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+			$findings[] = array(
+				'source'   => isset( $item['source'] ) ? sanitize_key( $item['source'] ) : 'axe',
+				'rule_id'  => isset( $item['rule_id'] ) ? sanitize_text_field( $item['rule_id'] ) : '',
+				'severity' => isset( $item['severity'] ) ? sanitize_key( $item['severity'] ) : 'notice',
+				'wcag'     => isset( $item['wcag'] ) ? sanitize_text_field( $item['wcag'] ) : '',
+				// Kept as trusted-author HTML context; escaped on output, never rendered raw.
+				'message'  => isset( $item['message'] ) ? sanitize_text_field( $item['message'] ) : '',
+				'element'  => isset( $item['element'] ) ? wp_kses_post( $item['element'] ) : '',
+			);
+		}
+
+		$counts = AbleBlocks_Scan_Store::replace_for_post( $post_id, $findings );
+
+		return new WP_REST_Response(
+			array(
+				'postId' => $post_id,
+				'counts' => $counts,
+				'status' => AbleBlocks_Scan_Store::status_for( $counts ),
+			)
+		);
+	}
+
+	/**
+	 * Dismiss or restore an issue.
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return WP_REST_Response|WP_Error Result, or an error.
+	 */
+	public static function set_ignore( $request ) {
+		$issue_id = absint( $request['issue_id'] );
+		$ignore   = (bool) $request['ignore'];
+		$note     = (string) $request['note'];
+
+		$changed = AbleBlocks_Scan_Store::set_ignored( $issue_id, $ignore, $note, get_current_user_id() );
+		if ( ! $changed ) {
+			return new WP_Error( 'ableblocks_no_issue', __( 'Unknown issue.', 'ableblocks' ), array( 'status' => 404 ) );
+		}
+
+		return new WP_REST_Response( array( 'issueId' => $issue_id, 'ignored' => $ignore ) );
+	}
+
+	/**
+	 * Human label for a post type.
+	 *
+	 * @param string $type Post type slug.
+	 * @return string Label.
+	 */
+	private static function type_label( $type ) {
+		$obj = get_post_type_object( $type );
+		return ( $obj && isset( $obj->labels->singular_name ) ) ? $obj->labels->singular_name : $type;
+	}
+}
