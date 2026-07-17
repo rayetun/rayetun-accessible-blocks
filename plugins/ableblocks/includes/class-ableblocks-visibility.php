@@ -64,7 +64,44 @@ final class AbleBlocks_Visibility {
 	/**
 	 * Wire hooks.
 	 */
+	/**
+	 * Declare our attribute on every block type, server-side too.
+	 *
+	 * The editor adds `ableblocksVisibility` to every block through a JS
+	 * `blocks.registerBlockType` filter. That is enough for the front end —
+	 * render_block sees raw parsed attributes and never validates them — but
+	 * NOT for ServerSideRender: it posts the block's attributes to the REST
+	 * block-renderer, which validates them against the schema the SERVER
+	 * registered and rejects anything it doesn't recognise:
+	 *
+	 *     rest_additional_properties_forbidden
+	 *     "ableblocksVisibility is not a valid property of Object."
+	 *
+	 * The author then sees "Error loading block: Invalid parameter(s):
+	 * attributes" where their block should be. So the two registrations have to
+	 * agree — keep this shape in step with editor/visibility-panel.js.
+	 *
+	 * @param array $args Registered block type args.
+	 * @return array Args, with our attribute declared.
+	 */
+	public function add_attribute( $args ) {
+		if ( ! isset( $args['attributes'] ) || ! is_array( $args['attributes'] ) ) {
+			$args['attributes'] = array();
+		}
+
+		$args['attributes'][ self::ATTRIBUTE ] = array(
+			'type'    => 'object',
+			'default' => array(
+				'rule'  => '',
+				'roles' => array(),
+			),
+		);
+
+		return $args;
+	}
+
 	private function __construct() {
+		add_filter( 'register_block_type_args', array( $this, 'add_attribute' ), 10, 1 );
 		add_filter( 'render_block', array( $this, 'filter_block' ), 10, 2 );
 		add_action( 'template_redirect', array( $this, 'maybe_prevent_caching_early' ) );
 	}

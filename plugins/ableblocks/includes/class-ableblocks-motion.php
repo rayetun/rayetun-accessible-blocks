@@ -61,7 +61,39 @@ final class AbleBlocks_Motion {
 	/**
 	 * Wire hooks.
 	 */
+	/**
+	 * Declare our attribute on every block type, server-side too.
+	 *
+	 * See AbleBlocks_Visibility::add_attribute() for the full reasoning: a
+	 * JS-only attribute makes ServerSideRender's REST call fail validation, and
+	 * the author gets "Error loading block" instead of their block. Keep this
+	 * shape in step with editor/motion.js DEFAULTS.
+	 *
+	 * @param array $args Registered block type args.
+	 * @return array Args, with our attribute declared.
+	 */
+	public function add_attribute( $args ) {
+		if ( ! isset( $args['attributes'] ) || ! is_array( $args['attributes'] ) ) {
+			$args['attributes'] = array();
+		}
+
+		$args['attributes'][ self::ATTRIBUTE ] = array(
+			'type'    => 'object',
+			'default' => array(
+				'animation'    => '',
+				'duration'     => 600,
+				'delay'        => 0,
+				'parallax'     => 0,
+				'sticky'       => false,
+				'stickyOffset' => 0,
+			),
+		);
+
+		return $args;
+	}
+
 	private function __construct() {
+		add_filter( 'register_block_type_args', array( $this, 'add_attribute' ), 10, 1 );
 		add_action( 'init', array( $this, 'register_assets' ) );
 		add_filter( 'render_block', array( $this, 'filter_block' ), 10, 2 );
 	}

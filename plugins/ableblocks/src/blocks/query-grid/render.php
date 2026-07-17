@@ -177,12 +177,27 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 		$ableblocks_filtered = AbleBlocks_Query_Facets::is_filtered( $ableblocks_state );
 
 		/*
+		 * In the editor this renders through ServerSideRender, i.e. a REST
+		 * request — where there is no page URL to submit to (add_query_arg()
+		 * resolves to /wp-json/...) and a live form would navigate the editor
+		 * away if anyone pressed Enter in the search box.
+		 *
+		 * So the preview is a picture of the form, not the form: same markup,
+		 * minus the ability to submit. The author sees what they're building;
+		 * the real thing only exists on the front end.
+		 */
+		$ableblocks_preview = defined( 'REST_REQUEST' ) && REST_REQUEST;
+
+		/*
 		 * A real form, submitting GET to this same URL. With no JavaScript this
 		 * reloads the page and filtering still works — view.js only upgrades it
 		 * to an in-place swap. Same principle as arming Motion in JS: if our
 		 * script never runs, the feature degrades to plain HTML, not to nothing.
 		 */
 		?>
+		<?php if ( $ableblocks_preview ) : ?>
+		<div class="ableblocks-query-grid__facets">
+		<?php else : ?>
 		<form
 			class="ableblocks-query-grid__facets"
 			id="<?php echo esc_attr( $ableblocks_form_id ); ?>"
@@ -190,29 +205,37 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 			action="<?php echo esc_url( $ableblocks_action ); ?>"
 			data-wp-on--submit="actions.submitFacets"
 		>
+		<?php endif; ?>
 			<?php
 			/*
 			 * Preserve every query arg that isn't ours. A GET submit replaces
 			 * the whole query string, so without these, filtering one grid
 			 * would silently wipe another grid's facets off the URL.
+			 *
+			 * Skipped in the preview: there, $_GET belongs to the REST request
+			 * (context=edit&attributes[...]), and copying that into the form
+			 * would fill the editor with hidden inputs full of block-renderer
+			 * arguments.
 			 */
 			$ableblocks_keep = array();
-			/*
-			 * Iterate key AND value together. Sanitising the key first and then
-			 * using it to index $_GET is subtly wrong: if sanitising changed
-			 * it, that index doesn't exist — which is exactly what Plugin Check
-			 * flags as a possibly-undefined index.
-			 */
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only filter; see class-ableblocks-query-facets.php.
-			foreach ( (array) $_GET as $ableblocks_raw_key => $ableblocks_raw_val ) {
-				if ( ! is_scalar( $ableblocks_raw_val ) ) {
-					continue;
+			if ( ! $ableblocks_preview ) {
+				/*
+				 * Iterate key AND value together. Sanitising the key first and
+				 * then using it to index $_GET is subtly wrong: if sanitising
+				 * changed it, that index doesn't exist — which is exactly what
+				 * Plugin Check flags as a possibly-undefined index.
+				 */
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only filter; see class-ableblocks-query-facets.php.
+				foreach ( (array) $_GET as $ableblocks_raw_key => $ableblocks_raw_val ) {
+					if ( ! is_scalar( $ableblocks_raw_val ) ) {
+						continue;
+					}
+					$ableblocks_key = sanitize_text_field( wp_unslash( (string) $ableblocks_raw_key ) );
+					if ( '' === $ableblocks_key || 0 === strpos( $ableblocks_key, $ableblocks_prefix ) ) {
+						continue;
+					}
+					$ableblocks_keep[ $ableblocks_key ] = sanitize_text_field( wp_unslash( (string) $ableblocks_raw_val ) );
 				}
-				$ableblocks_key = sanitize_text_field( wp_unslash( (string) $ableblocks_raw_key ) );
-				if ( '' === $ableblocks_key || 0 === strpos( $ableblocks_key, $ableblocks_prefix ) ) {
-					continue;
-				}
-				$ableblocks_keep[ $ableblocks_key ] = sanitize_text_field( wp_unslash( (string) $ableblocks_raw_val ) );
 			}
 			foreach ( $ableblocks_keep as $ableblocks_k => $ableblocks_v ) :
 				?>
@@ -292,7 +315,10 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 				 * affordance for the search field.
 				 */
 				?>
-				<button type="submit" class="ableblocks-query-grid__facet-submit">
+				<button
+					type="<?php echo $ableblocks_preview ? 'button' : 'submit'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static strings. ?>"
+					class="ableblocks-query-grid__facet-submit"
+				>
 					<?php esc_html_e( 'Filter', 'ableblocks' ); ?>
 				</button>
 				<?php if ( $ableblocks_filtered ) : ?>
@@ -305,7 +331,11 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 					</a>
 				<?php endif; ?>
 			</div>
+		<?php if ( $ableblocks_preview ) : ?>
+		</div>
+		<?php else : ?>
 		</form>
+		<?php endif; ?>
 	<?php endif; ?>
 
 	<?php if ( $ableblocks_has_filters ) : ?>
