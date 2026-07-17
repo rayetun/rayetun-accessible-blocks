@@ -16,18 +16,50 @@ import ScanPanel from './ScanPanel';
 import PostsTable from './PostsTable';
 import PostDetail from './PostDetail';
 
+const PAGE_SIZE = 25;
+
 /**
  * @return {Element} The dashboard.
  */
 export default function App() {
 	const [ overview, setOverview ] = useState( null );
+	const [ posts, setPosts ] = useState( [] );
+	const [ filter, setFilter ] = useState( 'attention' );
+	const [ loadingMore, setLoadingMore ] = useState( false );
 	const [ openPost, setOpenPost ] = useState( null );
 
-	const load = useCallback( () => {
-		fetchOverview().then( setOverview );
-	}, [] );
+	// Load the first page for a filter (or reload after a scan/dismiss). Totals
+	// and scannedCount come back uncapped; posts is just this first slice.
+	const load = useCallback(
+		( which = filter ) => {
+			fetchOverview( {
+				filter: which,
+				offset: 0,
+				limit: PAGE_SIZE,
+			} ).then( ( data ) => {
+				setOverview( data );
+				setPosts( data.posts );
+			} );
+		},
+		[ filter ]
+	);
 
-	useEffect( load, [ load ] );
+	useEffect( () => {
+		load( filter );
+	}, [ filter, load ] );
+
+	const loadMore = () => {
+		setLoadingMore( true );
+		fetchOverview( {
+			filter,
+			offset: posts.length,
+			limit: PAGE_SIZE,
+		} ).then( ( data ) => {
+			setPosts( ( prev ) => [ ...prev, ...data.posts ] );
+			setOverview( ( prev ) => ( { ...prev, ...data } ) );
+			setLoadingMore( false );
+		} );
+	};
 
 	const totals = overview?.totals || {
 		error: 0,
@@ -35,7 +67,7 @@ export default function App() {
 		notice: 0,
 		ignored: 0,
 	};
-	const posts = overview?.posts || [];
+	const filteredTotal = overview?.filteredTotal || 0;
 	const withIssues = posts.filter( ( p ) => 'issues' === p.status ).length;
 
 	return (
@@ -107,7 +139,6 @@ export default function App() {
 								</p>
 							</div>
 						</div>
-
 						<div className="ableblocks-dash__grid">
 							<div className="ableblocks-dash__card ableblocks-dash__stat">
 								<span className="ableblocks-dash__stat-label">
@@ -149,7 +180,6 @@ export default function App() {
 								</span>
 							</div>
 						</div>
-
 						<div className="ableblocks-dash__summary">
 							<div className="ableblocks-dash__card">
 								<div
@@ -162,27 +192,16 @@ export default function App() {
 							</div>
 							<ScanPanel onDone={ load } />
 						</div>
-
-						{ posts.length > 0 ? (
-							<PostsTable
-								posts={ posts }
-								onOpen={ setOpenPost }
-							/>
-						) : (
-							<div className="ableblocks-dash__card ableblocks-dash__empty">
-								<div className="ableblocks-dash__empty-title">
-									{ __(
-										'Nothing scanned yet',
-										'ableblocks'
-									) }
-								</div>
-								{ __(
-									'Run a site scan to find accessibility issues across your published pages.',
-									'ableblocks'
-								) }
-							</div>
-						) }
-
+						<PostsTable
+							posts={ posts }
+							onOpen={ setOpenPost }
+							filter={ filter }
+							onFilter={ setFilter }
+							filteredTotal={ filteredTotal }
+							scannedCount={ overview?.scannedCount ?? 0 }
+							onLoadMore={ loadMore }
+							loadingMore={ loadingMore }
+						/>{ ' ' }
 						<div className="ableblocks-dash__caveat">
 							<span aria-hidden="true">ⓘ</span>
 							<span>

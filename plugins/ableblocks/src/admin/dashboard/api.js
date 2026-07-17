@@ -6,12 +6,23 @@
 import apiFetch from '@wordpress/api-fetch';
 
 /**
- * The site-wide rollup: scanned posts, their counts, and totals.
+ * The site-wide rollup: totals and scanned count (both uncapped), plus one
+ * filtered, paged slice of the post list.
  *
- * @return {Promise<Object>} { posts, totals, scannedCount }.
+ * @param {Object} params        Query.
+ * @param {string} params.filter 'attention' or 'all'.
+ * @param {number} params.offset List offset.
+ * @param {number} params.limit  Page size.
+ * @return {Promise<Object>} { posts, totals, scannedCount, filteredTotal, offset, limit }.
  */
-export function fetchOverview() {
-	return apiFetch( { path: '/ableblocks/v1/scan/overview' } );
+export function fetchOverview( {
+	filter = 'attention',
+	offset = 0,
+	limit = 25,
+} = {} ) {
+	return apiFetch( {
+		path: `/ableblocks/v1/scan/overview?filter=${ filter }&offset=${ offset }&limit=${ limit }`,
+	} );
 }
 
 /**

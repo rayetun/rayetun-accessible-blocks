@@ -111,6 +111,36 @@ describe( 'axeToFindings', () => {
 		expect( axeToFindings( {} ) ).toEqual( [] );
 		expect( axeToFindings( { violations: [] } ) ).toEqual( [] );
 	} );
+
+	it( 'downgrades noisy structural rules to notices', () => {
+		// region is 'moderate' impact (would be a warning) but fires on nearly
+		// every page — it's a notice so it doesn't drown the warning count.
+		const region = axeToFindings( {
+			violations: [
+				{
+					id: 'region',
+					impact: 'moderate',
+					tags: [ 'best-practice' ],
+					nodes: [ { html: '<div>' } ],
+				},
+			],
+		} );
+		expect( region[ 0 ].severity ).toBe( 'notice' );
+
+		// heading-order is NOT downgraded — an out-of-order heading is a real
+		// per-page content problem.
+		const heading = axeToFindings( {
+			violations: [
+				{
+					id: 'heading-order',
+					impact: 'moderate',
+					tags: [ 'best-practice' ],
+					nodes: [ { html: '<h5>' } ],
+				},
+			],
+		} );
+		expect( heading[ 0 ].severity ).toBe( 'warning' );
+	} );
 } );
 
 describe( 'blockChecksToFindings', () => {

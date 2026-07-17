@@ -85,6 +85,23 @@ class AbleBlocks_Scan_Rest {
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( __CLASS__, 'get_overview' ),
 				'permission_callback' => array( __CLASS__, 'can_scan' ),
+				'args'                => array(
+					'filter' => array(
+						'type'    => 'string',
+						'default' => 'attention',
+						'enum'    => array( 'attention', 'all' ),
+					),
+					'offset' => array(
+						'type'              => 'integer',
+						'default'           => 0,
+						'sanitize_callback' => 'absint',
+					),
+					'limit'  => array(
+						'type'              => 'integer',
+						'default'           => 25,
+						'sanitize_callback' => 'absint',
+					),
+				),
 			)
 		);
 
@@ -239,8 +256,14 @@ class AbleBlocks_Scan_Rest {
 	 *
 	 * @return WP_REST_Response The overview.
 	 */
-	public static function get_overview() {
-		return new WP_REST_Response( AbleBlocks_Scan_Store::overview() );
+	public static function get_overview( $request ) {
+		return new WP_REST_Response(
+			AbleBlocks_Scan_Store::overview(
+				$request['filter'],
+				(int) $request['offset'],
+				(int) $request['limit']
+			)
+		);
 	}
 
 	/**

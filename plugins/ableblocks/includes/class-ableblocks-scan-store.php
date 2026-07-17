@@ -44,6 +44,13 @@ class AbleBlocks_Scan_Store {
 	const META_SCANNED = '_ableblocks_a11y_scanned';
 
 	/**
+	 * Post-meta key: numeric max-severity rank, so the list can be filtered and
+	 * sorted with a plain, indexed meta query instead of unpacking the serialised
+	 * counts. 3 = has an error, 2 = a warning, 1 = a notice, 0 = clean.
+	 */
+	const META_SEVERITY = '_ableblocks_a11y_severity';
+
+	/**
 	 * The issues table name, with the site prefix.
 	 *
 	 * @return string Table name.
@@ -312,9 +319,29 @@ class AbleBlocks_Scan_Store {
 
 		update_post_meta( $post_id, self::META_COUNTS, $counts );
 		update_post_meta( $post_id, self::META_STATUS, self::status_for( $counts ) );
+		update_post_meta( $post_id, self::META_SEVERITY, self::severity_rank( $counts ) );
 		update_post_meta( $post_id, self::META_SCANNED, current_time( 'mysql', true ) );
 
 		return $counts;
+	}
+
+	/**
+	 * Numeric max-severity rank for a post's counts.
+	 *
+	 * @param array $counts Severity counts.
+	 * @return int 3 error, 2 warning, 1 notice, 0 clean.
+	 */
+	public static function severity_rank( $counts ) {
+		if ( (int) $counts['error'] > 0 ) {
+			return 3;
+		}
+		if ( (int) $counts['warning'] > 0 ) {
+			return 2;
+		}
+		if ( (int) $counts['notice'] > 0 ) {
+			return 1;
+		}
+		return 0;
 	}
 
 	/**
@@ -334,62 +361,117 @@ class AbleBlocks_Scan_Store {
 	}
 
 	/**
-	 * Site-wide rollup for the dashboard: every post that has been scanned,
-	 * newest issues first, plus totals.
+	 * Site-wide rollup for the dashboard.
 	 *
-	 * Reads the meta summary, not the issues table, so it stays cheap even on a
-	 * big site — one meta_query, no per-post work.
+	 * Totals and the scanned count are computed across the WHOLE site, never a
+	 * capped page — on a large site a capped sum would quietly under-report, the
+	 * same "never hide what you didn't show" failure the scanner avoids. The
+	 * post LIST is paged (offset/limit) and filterable, and returns the true
+	 * matching total so the UI can say "showing X of N" and load more.
 	 *
-	 * @return array{posts: array, totals: array, scannedCount: int}
+	 * @param string $filter 'attention' (has an error or warning) or 'all'.
+	 * @param int    $offset List offset.
+	 * @param int    $limit  Page size.
+	 * @return array{posts: array, totals: array, scannedCount: int, filteredTotal: int, offset: int, limit: int}
 	 */
-	public static function overview() {
-		$scanned = get_posts(
-			array(
-				'post_type'      => 'any',
-				'post_status'    => 'any',
-				'posts_per_page' => 500,
-				'meta_key'       => self::META_STATUS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Indexed meta, admin-only dashboard.
-				'orderby'        => 'modified',
-				'order'          => 'DESC',
-				'no_found_rows'  => true,
+	public static function overview( $filter = 'attention', $offset = 0, $limit = 25 ) {
+		global $wpdb;
+		$offset = max( 0, (int) $offset );
+		$limit  = max( 1, min( 200, (int) $limit ) );
+
+		// Accurate totals, uncapped, straight from the issues table.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table aggregate; there is no core API and the result isn't cacheable across scans.
+		$rows   = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT severity, ignored, COUNT(*) AS n FROM %i GROUP BY severity, ignored',
+				self::table()
 			)
 		);
-
 		$totals = array(
 			'error'   => 0,
 			'warning' => 0,
 			'notice'  => 0,
 			'ignored' => 0,
 		);
-		$posts = array();
+		foreach ( $rows as $row ) {
+			if ( (int) $row->ignored ) {
+				$totals['ignored'] += (int) $row->n;
+			} elseif ( isset( $totals[ $row->severity ] ) ) {
+				$totals[ $row->severity ] += (int) $row->n;
+			}
+		}
 
-		foreach ( $scanned as $post ) {
+		// Every scanned post carries META_SEVERITY, so counting it counts the
+		// scanned set — accurately, whatever the list page shows.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery -- One indexed meta count on an admin-only screen.
+		$scanned_count = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $wpdb->postmeta is a core property.
+				self::META_SEVERITY
+			)
+		);
+
+		// The filtered, paged list. 'attention' = rank >= 2 (error or warning);
+		// 'all' = any scanned post (rank exists). Worst first, then most recent.
+		$meta_query = 'all' === $filter
+			? array(
+				array(
+					'key'     => self::META_SEVERITY,
+					'compare' => 'EXISTS',
+				),
+			)
+			: array(
+				array(
+					'key'     => self::META_SEVERITY,
+					'value'   => 2,
+					'compare' => '>=',
+					'type'    => 'NUMERIC',
+				),
+			);
+
+		$query = new WP_Query(
+			array(
+				'post_type'      => 'any',
+				'post_status'    => 'any',
+				'posts_per_page' => $limit,
+				'offset'         => $offset,
+				'meta_key'       => self::META_SEVERITY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Indexed meta, admin-only.
+				'orderby'        => array(
+					'meta_value_num' => 'DESC',
+					'modified'       => 'DESC',
+				),
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- The dashboard's whole job; indexed meta, admin-only.
+				'meta_query'     => $meta_query,
+			)
+		);
+
+		$posts = array();
+		foreach ( $query->posts as $post ) {
 			$counts = get_post_meta( $post->ID, self::META_COUNTS, true );
 			$counts = is_array( $counts ) ? $counts : array();
-			foreach ( array_keys( $totals ) as $k ) {
-				$totals[ $k ] += isset( $counts[ $k ] ) ? (int) $counts[ $k ] : 0;
-			}
-
 			$posts[] = array(
-				'id'        => (int) $post->ID,
-				'title'     => get_the_title( $post ) !== '' ? get_the_title( $post ) : __( '(no title)', 'ableblocks' ),
-				'type'      => $post->post_type,
-				'status'    => (string) get_post_meta( $post->ID, self::META_STATUS, true ),
-				'counts'    => array(
+				'id'      => (int) $post->ID,
+				'title'   => get_the_title( $post ) !== '' ? get_the_title( $post ) : __( '(no title)', 'ableblocks' ),
+				'type'    => $post->post_type,
+				'status'  => (string) get_post_meta( $post->ID, self::META_STATUS, true ),
+				'counts'  => array(
 					'error'   => isset( $counts['error'] ) ? (int) $counts['error'] : 0,
 					'warning' => isset( $counts['warning'] ) ? (int) $counts['warning'] : 0,
 					'notice'  => isset( $counts['notice'] ) ? (int) $counts['notice'] : 0,
 					'ignored' => isset( $counts['ignored'] ) ? (int) $counts['ignored'] : 0,
 				),
-				'scanned'   => (string) get_post_meta( $post->ID, self::META_SCANNED, true ),
-				'editUrl'   => get_edit_post_link( $post->ID, 'raw' ),
+				'scanned' => (string) get_post_meta( $post->ID, self::META_SCANNED, true ),
+				'editUrl' => get_edit_post_link( $post->ID, 'raw' ),
 			);
 		}
 
 		return array(
-			'posts'        => $posts,
-			'totals'       => $totals,
-			'scannedCount' => count( $scanned ),
+			'posts'         => $posts,
+			'totals'        => $totals,
+			'scannedCount'  => $scanned_count,
+			'filteredTotal' => (int) $query->found_posts,
+			'offset'        => $offset,
+			'limit'         => $limit,
 		);
 	}
 
@@ -406,9 +488,10 @@ class AbleBlocks_Scan_Store {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery -- One-time uninstall cleanup on our own meta keys.
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$wpdb->postmeta} WHERE meta_key IN (%s, %s, %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $wpdb->postmeta is a core property.
+				"DELETE FROM {$wpdb->postmeta} WHERE meta_key IN (%s, %s, %s, %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $wpdb->postmeta is a core property.
 				self::META_STATUS,
 				self::META_COUNTS,
+				self::META_SEVERITY,
 				self::META_SCANNED
 			)
 		);

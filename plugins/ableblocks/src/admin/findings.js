@@ -32,6 +32,24 @@ const IMPACT_TO_SEVERITY = {
 };
 
 /**
+ * Per-rule severity floor for structural best-practice rules.
+ *
+ * These fire on almost every WordPress page — most themes leave *something*
+ * outside a landmark, and many lack an <h1> or a single <main>. At axe's
+ * 'moderate' impact they'd each be a warning, so a 30-page site shows 30
+ * identical "1 warning" rows and the one page that actually matters drowns.
+ * They're legitimate, so we keep reporting them — but as notices, so they
+ * inform without dominating the warning count or the "needs attention" view.
+ * heading-order is deliberately NOT here: an out-of-order heading is a real
+ * per-page content problem, not a site-wide structural one.
+ */
+const RULE_SEVERITY_OVERRIDE = {
+	region: 'notice',
+	'landmark-one-main': 'notice',
+	'page-has-heading-one': 'notice',
+};
+
+/**
  * Pull a WCAG success-criterion number out of an axe rule's tags.
  *
  * axe tags a rule `wcag111`, `wcag143`, `wcag412`… We turn `wcag143` into
@@ -68,7 +86,10 @@ export function axeToFindings( results ) {
 	const violations = results?.violations || [];
 
 	for ( const rule of violations ) {
-		const severity = IMPACT_TO_SEVERITY[ rule.impact ] || 'warning';
+		const severity =
+			RULE_SEVERITY_OVERRIDE[ rule.id ] ||
+			IMPACT_TO_SEVERITY[ rule.impact ] ||
+			'warning';
 		const wcag = wcagFromTags( rule.tags );
 
 		for ( const node of rule.nodes || [] ) {

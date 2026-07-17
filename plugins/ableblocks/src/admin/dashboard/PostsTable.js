@@ -1,79 +1,44 @@
 /**
- * The worst-first table of scanned posts.
+ * The scanned-pages list: a filter, a worst-first table, and "show more".
  *
- * A real <table> with <th scope="col"> and aria-sort — an accessibility
- * dashboard has to model the thing it checks for. Rows are keyboard-operable
- * (Enter opens the post), sortable by the columns that matter.
+ * The server orders worst-first and pages the results, so there's no
+ * client-side sort here — sorting only the loaded slice would be a quiet lie
+ * about where the worst pages are. Instead the filter defaults to "Needs
+ * attention" (pages with an error or warning), because on any real site the
+ * clean pages are noise and the region-style notices shouldn't crowd out the
+ * handful that need work. "Show more" loads the next page.
+ *
+ * A real <table> with <th scope> — an accessibility dashboard has to model the
+ * thing it checks for.
  */
 
-import { __ } from '@wordpress/i18n';
-import { useState, useMemo } from '@wordpress/element';
+import { __, sprintf, _n } from '@wordpress/i18n';
 
 import Chips from './Chips';
 
 /**
- * Weight a post so "worst" sorts to the top: errors dominate, then warnings.
- *
- * @param {Object} post A post row.
- * @return {number} Sort weight.
+ * @param {Object}   props               Props.
+ * @param {Array}    props.posts         The loaded page rows.
+ * @param {Function} props.onOpen        Open a post's detail.
+ * @param {string}   props.filter        'attention' | 'all'.
+ * @param {Function} props.onFilter      Change the filter.
+ * @param {number}   props.filteredTotal Total matching the filter.
+ * @param {number}   props.scannedCount  Total scanned across the site.
+ * @param {Function} props.onLoadMore    Load the next page.
+ * @param {boolean}  props.loadingMore   Whether a page is loading.
+ * @return {Element} The list.
  */
-function severityWeight( post ) {
-	const c = post.counts || {};
-	return (
-		Number( c.error || 0 ) * 1000 +
-		Number( c.warning || 0 ) * 10 +
-		Number( c.notice || 0 )
-	);
-}
-
-/**
- * @param {Object}   props        Props.
- * @param {Array}    props.posts  Scanned posts.
- * @param {Function} props.onOpen Called with a post when its row is chosen.
- * @return {Element} The table.
- */
-export default function PostsTable( { posts, onOpen } ) {
-	const [ sort, setSort ] = useState( { key: 'severity', dir: 'desc' } );
-
-	const sorted = useMemo( () => {
-		const list = [ ...posts ];
-		const dir = 'asc' === sort.dir ? 1 : -1;
-		list.sort( ( a, b ) => {
-			let cmp = 0;
-			if ( 'title' === sort.key ) {
-				cmp = a.title.localeCompare( b.title );
-			} else {
-				cmp = severityWeight( a ) - severityWeight( b );
-			}
-			return cmp * dir;
-		} );
-		return list;
-	}, [ posts, sort ] );
-
-	const toggle = ( key ) => {
-		setSort( ( prev ) => {
-			if ( prev.key === key ) {
-				// Same column: flip direction.
-				return { key, dir: 'asc' === prev.dir ? 'desc' : 'asc' };
-			}
-			// New column: text goes A–Z, severity goes worst-first.
-			return { key, dir: 'title' === key ? 'asc' : 'desc' };
-		} );
-	};
-
-	const ariaSort = ( key ) => {
-		if ( sort.key !== key ) {
-			return 'none';
-		}
-		return 'asc' === sort.dir ? 'ascending' : 'descending';
-	};
-
-	const arrow = ( key ) => {
-		if ( sort.key !== key ) {
-			return '';
-		}
-		return 'asc' === sort.dir ? '↑' : '↓';
-	};
+export default function PostsTable( {
+	posts,
+	onOpen,
+	filter,
+	onFilter,
+	filteredTotal,
+	scannedCount,
+	onLoadMore,
+	loadingMore,
+} ) {
+	const hasMore = posts.length < filteredTotal;
 
 	return (
 		<div className="ableblocks-dash__card ableblocks-dash__table-card">
@@ -81,76 +46,162 @@ export default function PostsTable( { posts, onOpen } ) {
 				<h2 className="ableblocks-dash__table-title">
 					{ __( 'Scanned pages', 'ableblocks' ) }
 				</h2>
+				<div
+					className="ableblocks-dash__filter"
+					role="group"
+					aria-label={ __( 'Filter pages', 'ableblocks' ) }
+				>
+					<button
+						type="button"
+						className={ `ableblocks-dash__filter-btn${
+							'attention' === filter ? ' is-active' : ''
+						}` }
+						aria-pressed={ 'attention' === filter }
+						onClick={ () => onFilter( 'attention' ) }
+					>
+						{ __( 'Needs attention', 'ableblocks' ) }
+					</button>
+					<button
+						type="button"
+						className={ `ableblocks-dash__filter-btn${
+							'all' === filter ? ' is-active' : ''
+						}` }
+						aria-pressed={ 'all' === filter }
+						onClick={ () => onFilter( 'all' ) }
+					>
+						{ __( 'All scanned', 'ableblocks' ) }
+					</button>
+				</div>
 			</div>
-			<div className="ableblocks-dash__table-scroll">
-				<table>
-					<thead>
-						<tr>
-							<th scope="col" aria-sort={ ariaSort( 'title' ) }>
-								<button
-									type="button"
-									onClick={ () => toggle( 'title' ) }
-								>
-									{ __( 'Page', 'ableblocks' ) }{ ' ' }
-									{ arrow( 'title' ) }
-								</button>
-							</th>
-							<th scope="col">{ __( 'Type', 'ableblocks' ) }</th>
-							<th
-								scope="col"
-								aria-sort={ ariaSort( 'severity' ) }
-							>
-								<button
-									type="button"
-									onClick={ () => toggle( 'severity' ) }
-								>
-									{ __( 'Issues', 'ableblocks' ) }{ ' ' }
-									{ arrow( 'severity' ) }
-								</button>
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{ sorted.map( ( post ) => {
-							const c = post.counts || {};
-							let rowClass = '';
-							if ( Number( c.error || 0 ) > 0 ) {
-								rowClass = 'ableblocks-dash__row--error';
-							} else if ( Number( c.warning || 0 ) > 0 ) {
-								rowClass = 'ableblocks-dash__row--warning';
-							}
-							return (
-								<tr
-									key={ post.id }
-									className={ rowClass }
-									onClick={ () => onOpen( post ) }
-								>
-									<td>
-										<button
-											type="button"
-											className="ableblocks-dash__post-link"
-											onClick={ ( e ) => {
-												e.stopPropagation();
-												onOpen( post );
-											} }
-										>
-											{ post.title }
-										</button>
-									</td>
-									<td>
-										<span className="ableblocks-dash__type-tag">
-											{ post.type }
-										</span>
-									</td>
-									<td>
-										<Chips counts={ c } />
-									</td>
+
+			{ posts.length === 0 ? (
+				<div className="ableblocks-dash__empty">
+					{ scannedCount === 0 ? (
+						<>
+							<div className="ableblocks-dash__empty-title">
+								{ __( 'Nothing scanned yet', 'ableblocks' ) }
+							</div>
+							{ __(
+								'Run a site scan to check your published pages.',
+								'ableblocks'
+							) }
+						</>
+					) : (
+						<>
+							<div className="ableblocks-dash__empty-title">
+								{ 'attention' === filter
+									? __(
+											'No pages need attention',
+											'ableblocks'
+									  )
+									: __( 'No scanned pages', 'ableblocks' ) }
+							</div>
+							{ 'attention' === filter
+								? sprintf(
+										/* translators: %d: scanned count. */
+										__(
+											'No errors or warnings across %d scanned pages. Switch to “All scanned” to see everything, including notices.',
+											'ableblocks'
+										),
+										scannedCount
+								  )
+								: __(
+										'Run a scan to populate this list.',
+										'ableblocks'
+								  ) }
+						</>
+					) }
+				</div>
+			) : (
+				<>
+					<div className="ableblocks-dash__table-scroll">
+						<table>
+							<thead>
+								<tr>
+									<th scope="col">
+										{ __( 'Page', 'ableblocks' ) }
+									</th>
+									<th scope="col">
+										{ __( 'Type', 'ableblocks' ) }
+									</th>
+									<th scope="col" aria-sort="descending">
+										{ __( 'Issues', 'ableblocks' ) } ↓
+									</th>
 								</tr>
-							);
-						} ) }
-					</tbody>
-				</table>
-			</div>
+							</thead>
+							<tbody>
+								{ posts.map( ( post ) => {
+									const c = post.counts || {};
+									let rowClass = '';
+									if ( Number( c.error || 0 ) > 0 ) {
+										rowClass =
+											'ableblocks-dash__row--error';
+									} else if ( Number( c.warning || 0 ) > 0 ) {
+										rowClass =
+											'ableblocks-dash__row--warning';
+									}
+									return (
+										<tr
+											key={ post.id }
+											className={ rowClass }
+											onClick={ () => onOpen( post ) }
+										>
+											<td>
+												<button
+													type="button"
+													className="ableblocks-dash__post-link"
+													onClick={ ( e ) => {
+														e.stopPropagation();
+														onOpen( post );
+													} }
+												>
+													{ post.title }
+												</button>
+											</td>
+											<td>
+												<span className="ableblocks-dash__type-tag">
+													{ post.type }
+												</span>
+											</td>
+											<td>
+												<Chips counts={ c } />
+											</td>
+										</tr>
+									);
+								} ) }
+							</tbody>
+						</table>
+					</div>
+
+					<div className="ableblocks-dash__table-foot">
+						<span className="ableblocks-dash__showing">
+							{ sprintf(
+								/* translators: 1: shown count, 2: total. */
+								_n(
+									'Showing %1$d of %2$d page',
+									'Showing %1$d of %2$d pages',
+									filteredTotal,
+									'ableblocks'
+								),
+								posts.length,
+								filteredTotal
+							) }
+						</span>
+						{ hasMore && (
+							<button
+								type="button"
+								className="ableblocks-dash__btn ableblocks-dash__btn--ghost"
+								onClick={ onLoadMore }
+								disabled={ loadingMore }
+							>
+								{ loadingMore
+									? __( 'Loading…', 'ableblocks' )
+									: __( 'Show more', 'ableblocks' ) }
+							</button>
+						) }
+					</div>
+				</>
+			) }
 		</div>
 	);
 }
