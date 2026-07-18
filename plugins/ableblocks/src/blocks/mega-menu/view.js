@@ -257,8 +257,15 @@ store( 'ableblocks/mega-menu', {
 			}
 
 			event.preventDefault();
+			/*
+			 * Only move focus — do NOT also call activateTab here. Focusing the
+			 * tab fires its data-wp-on--focus handler (selectTab), which already
+			 * activates it. Calling activateTab again ran the whole selection a
+			 * second time, and NVDA spoke each arrowed tab TWICE (a Tab-focused
+			 * tab, with no keydown handler, was announced once — that mismatch
+			 * is what a screen-reader pass caught).
+			 */
 			tabs[ next ].focus();
-			activateTab( tabs[ next ] );
 		},
 
 		// Escape closes and returns focus to the toggle (WCAG 1.4.13, 2.4.3).

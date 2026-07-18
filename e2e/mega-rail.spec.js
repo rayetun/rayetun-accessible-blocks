@@ -126,6 +126,45 @@ test.describe( 'Mega Menu — category rail', () => {
 		await expect( tabs.nth( 2 ) ).toBeFocused();
 	} );
 
+	test( 'an arrow press activates the tab exactly once', async ( {
+		page,
+	} ) => {
+		/*
+		 * Regression from a screen-reader pass: arrowing announced each tab
+		 * TWICE. The keydown handler both focused the tab AND called activateTab
+		 * explicitly, but focusing already fires the focus handler that
+		 * activates it — so selection ran twice and NVDA spoke twice. A
+		 * Tab-focused tab (no keydown handler) was spoken once; that mismatch
+		 * was the tell. We count activations by patching setAttribute.
+		 */
+		await openPanel( page );
+		await page.locator( '[role="tab"]' ).first().focus();
+
+		await page.evaluate( () => {
+			window.__ariaSelectedWrites = 0;
+			const proto = window.Element.prototype;
+			const original = proto.setAttribute;
+			proto.setAttribute = function ( name, value ) {
+				if (
+					'aria-selected' === name &&
+					'true' === value &&
+					this.getAttribute( 'role' ) === 'tab'
+				) {
+					window.__ariaSelectedWrites++;
+				}
+				return original.call( this, name, value );
+			};
+		} );
+
+		await page.keyboard.press( 'ArrowDown' );
+		await expect( page.locator( '[role="tab"]' ).nth( 1 ) ).toBeFocused();
+
+		// Exactly one tab set to selected=true for the single press — not two.
+		expect( await page.evaluate( () => window.__ariaSelectedWrites ) ).toBe(
+			1
+		);
+	} );
+
 	test( 'Home and End jump to the first and last category', async ( {
 		page,
 	} ) => {
