@@ -662,6 +662,12 @@
 			color: var(--ab-text-faint);
 			padding-inline: 4px;
 		}
+
+		// The checkboxes carry __nextHasNoMarginBottom, so space them here —
+		// stacked with no gap they read as one clump.
+		> *:not(legend) {
+			margin-block-start: 12px;
+		}
 	}
 
 	&__statement-actions {
@@ -810,6 +816,101 @@
 
 	&__caveat strong {
 		color: var(--ab-brand);
+	}
+
+	// --- Support / donate card -------------------------------------------
+	&__support {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-block-start: var(--ab-gap);
+		padding: 18px 20px;
+		background: linear-gradient(120deg, #f6f3fd 0%, #f2f0fb 100%);
+		border: 1px solid #e2d9f7;
+		border-radius: var(--ab-radius);
+
+		@media (max-width: 780px) {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+
+	&__support-heart {
+		display: grid;
+		place-items: center;
+		inline-size: 44px;
+		block-size: 44px;
+		border-radius: 50%;
+		background: #fff;
+		color: var(--ab-brand);
+		flex-shrink: 0;
+	}
+
+	&__support-body {
+		flex: 1;
+		min-inline-size: 0;
+	}
+
+	&__support-title {
+		font-size: 15px;
+		font-weight: 700;
+	}
+
+	&__support-text {
+		margin: 4px 0 0;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var(--ab-text-dim);
+		max-inline-size: 68ch;
+	}
+
+	&__support-actions {
+		display: flex;
+		gap: 8px;
+		flex-wrap: wrap;
+		flex-shrink: 0;
+	}
+
+	&__support-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		padding: 9px 16px;
+		border-radius: 8px;
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+		border: 1px solid transparent;
+
+		&:focus-visible {
+			outline: 2px solid var(--ab-brand);
+			outline-offset: 2px;
+		}
+
+		&.is-review {
+			background: #f5a623;
+			color: #3a2a00;
+		}
+
+		&.is-donate {
+			background: var(--ab-brand);
+			color: #fff;
+
+			&:hover {
+				background: var(--ab-brand-hover);
+			}
+		}
+
+		&.is-support {
+			background: #fff;
+			color: var(--ab-brand);
+			border-color: #e2d9f7;
+
+			&:hover {
+				background: var(--ab-ground);
+			}
+		}
 	}
 
 	// Screen-reader-only live region for scan progress.

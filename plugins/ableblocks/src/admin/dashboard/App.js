@@ -17,6 +17,7 @@ import PostsTable from './PostsTable';
 import PostDetail from './PostDetail';
 import Helpers from './Helpers';
 import Statement from './Statement';
+import SupportCard from './SupportCard';
 
 const PAGE_SIZE = 25;
 
@@ -254,6 +255,10 @@ export default function App() {
 						</div>
 					</>
 				) }
+
+				{ /* The support ask, at the foot of every main view (not the
+				     per-post drill-down, which is a focused task). */ }
+				{ ! openPost && <SupportCard /> }
 			</main>
 		</div>
 	);

@@ -73,11 +73,18 @@ class AbleBlocks_Scan_Admin {
 			'ableblocks-scan-admin',
 			'ableblocksScanData',
 			array(
-				'restRoot' => esc_url_raw( rest_url() ),
-				'nonce'    => wp_create_nonce( 'wp_rest' ),
+				'restRoot'   => esc_url_raw( rest_url() ),
+				'nonce'      => wp_create_nonce( 'wp_rest' ),
 				// The standalone axe build, injected into each iframe by the
 				// scanner. Copied to build/ by webpack (see webpack.config.js).
-				'axeUrl'   => ABLEBLOCKS_URL . 'build/axe.min.js',
+				'axeUrl'     => ABLEBLOCKS_URL . 'build/axe.min.js',
+				// The support/donate links. Review and support are the plugin's
+				// own WordPress.org pages; the donate URL is the author's, set
+				// via the `ableblocks_donate_url` filter (empty hides the
+				// button, so it's never a dead link).
+				'reviewUrl'  => 'https://wordpress.org/support/plugin/ableblocks/reviews/#new-post',
+				'supportUrl' => 'https://wordpress.org/support/plugin/ableblocks/',
+				'donateUrl'  => esc_url_raw( apply_filters( 'ableblocks_donate_url', '' ) ),
 			)
 		);
 
