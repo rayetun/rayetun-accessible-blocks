@@ -24,8 +24,106 @@ import { useMemo } from '@wordpress/element';
 import { Button } from '@wordpress/components';
 
 import { runContentRules } from './content-rules';
+import { analyzeReadability } from './readability';
 
 const SEVERITY_ORDER = { error: 0, warning: 1, notice: 2 };
+
+/**
+ * Translatable label per reading band. The band id comes from the pure engine
+ * (readability.js keeps no translated strings, so it stays unit-testable); the
+ * user-facing wording lives here.
+ *
+ * @param {string} id Band id.
+ * @return {string} Label.
+ */
+function bandLabel( id ) {
+	switch ( id ) {
+		case 'easy':
+			return __( 'Very easy to read', 'ableblocks' );
+		case 'plain':
+			return __( 'Plain — widely readable', 'ableblocks' );
+		case 'demanding':
+			return __( 'Fairly demanding', 'ableblocks' );
+		default:
+			return __( 'Complex — consider simplifying', 'ableblocks' );
+	}
+}
+
+/**
+ * The reading-level readout. A guide alongside the checks, never a pass/fail —
+ * WCAG 3.1.5 is AAA and advisory, and the estimate is English-only and
+ * approximate, which the copy says plainly.
+ *
+ * @param {Object} props        Props.
+ * @param {Array}  props.blocks The block tree.
+ * @return {Element} The readout.
+ */
+function ReadabilityReadout( { blocks } ) {
+	const reading = useMemo( () => analyzeReadability( blocks ), [ blocks ] );
+
+	return (
+		<section
+			className="ableblocks-readability"
+			aria-label={ __( 'Reading level', 'ableblocks' ) }
+		>
+			<h2 className="ableblocks-readability__title">
+				{ __( 'Reading level', 'ableblocks' ) }
+			</h2>
+
+			{ ! reading.enough ? (
+				<p className="ableblocks-readability__note">
+					{ __(
+						'Add more text and the reading level will appear here.',
+						'ableblocks'
+					) }
+				</p>
+			) : (
+				<>
+					<div className="ableblocks-readability__figure">
+						<span
+							className={ `ableblocks-readability__grade is-${ reading.band.id }` }
+						>
+							{ sprintf(
+								/* translators: %s: US school grade level, e.g. 9.2. */
+								__( 'Grade %s', 'ableblocks' ),
+								reading.grade
+							) }
+						</span>
+						<span className="ableblocks-readability__band">
+							{ bandLabel( reading.band.id ) }
+						</span>
+					</div>
+					<p className="ableblocks-readability__detail">
+						{ sprintf(
+							/* translators: 1: grade number, 2: reading-ease score 0–100. */
+							__(
+								'Flesch–Kincaid grade %1$s · reading ease %2$s/100.',
+								'ableblocks'
+							),
+							reading.grade,
+							reading.ease
+						) }
+					</p>
+					{ reading.band.hint && (
+						<p className="ableblocks-readability__hint">
+							{ __(
+								'This reads above a lower-secondary level. WCAG 3.1.5 (AAA) suggests offering a simpler summary for content this dense. Shorter sentences and plainer words help every reader.',
+								'ableblocks'
+							) }
+						</p>
+					) }
+				</>
+			) }
+
+			<p className="ableblocks-readability__foot">
+				{ __(
+					'An English-only estimate, and a guide — not a rule.',
+					'ableblocks'
+				) }
+			</p>
+		</section>
+	);
+}
 
 /**
  * The sidebar body.
@@ -144,6 +242,8 @@ function ContentPanel() {
 					) ) }
 				</ul>
 			) }
+
+			<ReadabilityReadout blocks={ blocks } />
 
 			<p className="ableblocks-content-check__foot">
 				{ __(

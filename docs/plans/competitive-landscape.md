@@ -60,3 +60,24 @@ Depth over breadth, each shipped to the same gates as everything else (axe clean
 4. **Site helpers** (skip link, focus outline, alt-text warnings) — as bounded additions, each passing the fix-not-mask test.
 
 The outstanding **screen-reader passes** (mega-menu, facets, dashboard) still gate anything shipping — they come before, not after, new surface.
+
+## Addendum (2026-07-19): a closer read of two WordPress.org listings
+
+The owner asked for a direct read of [Equalize Digital Accessibility Checker](https://wordpress.org/plugins/accessibility-checker/) and [Accessibility OneTap](https://wordpress.org/plugins/accessibility-onetap/). Two findings, both of which sharpen the strategy above rather than change it.
+
+**OneTap is the thesis of this document, in install counts.** It is an overlay widget (font-resize/contrast toolbar, "vision-impaired / seizure-safe / ADHD" profiles, TTS) with **50,000+ installs at 4.9★ — roughly five times Equalize's 10,000+**. The single most-installed pattern in our field is the exact one §"popularity ≠ trust" says never to build. Its own copy hedges: it claims only to *"help align"* a site with WCAG/EAA, never "comply." This is empirical backing for the firmest recommendation here: **install count is not a target; it is a trap.** Recorded so a future "but the popular ones do X" is answered before it's asked.
+
+**Equalize's *paid* tier is largely our *free* baseline.** Their Pro sells bulk site-wide scanning, custom-post-type scanning, admin status columns, and a dismissed-issues log with user + timestamp. AbleBlocks ships all four free (ADR-004). That is a real, statable differentiator for the readme and the eventual submission — not "cheaper Pro," but "the respected tool's Pro tier, given away, honestly." Their genuine remaining edges worth tracking: **readability analysis** (Flesch-Kincaid, a bounded, on-brand candidate — WCAG 3.1.5) and **scheduled email summaries** of stored results (doable without a browser scan, since the email reads the stored table).
+
+### Shipped since the sequence above
+
+- ✅ **Donate button** and **accessibility-statement generator** (sequence 1).
+- ✅ **Site helpers** — skip link, focus outline, link underlines (sequence 4), each passing the fix-not-mask test.
+- ✅ **In-editor content checking** (sequence 3) — the Editoria11y gap, as a PluginSidebar panel.
+- ✅ **Front-end in-context highlighter** (`AbleBlocks_Inspector`, `src/inspector/`) — extends the in-context idea from the editor onto the **live rendered page**. For logged-in editors only, a launcher runs axe against `document` and outlines each flagged element in place, with a popover explaining it. It is the front-end sibling of both respected tools' standout feature (Equalize's front-end highlighter, Editoria11y's in-context tooltips) — and it is explicitly *not* an overlay: admin-only, highlights problems for the person who can fix them, and changes nothing a visitor sees. That distinction is enforced by the capability gate in the PHP, not just asserted. Page-level structural findings (region, missing landmark, missing `<h1>`) are shown in the panel list only, never boxed — "the whole page" is not a useful outline. Verified end-to-end on the live site (editor-only load, correct boxes over elements, popover + Escape, no console errors).
+- ✅ **Readability analysis** (`src/editor/readability.js` + a readout in the "Accessibility check" sidebar) — the Equalize-read candidate, shipped. A Flesch–Kincaid grade + reading-ease estimate over the post's prose, live as the author writes. Framed strictly as advisory: WCAG 3.1.5 is AAA and a *guide*, the estimate is English-only and approximate, and it never gates or fails anything — the copy says all three out loud. Below a 30-word floor it says "add more text" rather than show a wild number. Pure engine, 14 unit tests; verified rendering in the real editor (screenshot).
+
+### Still open, in priority order
+
+1. **Contrast fix suggestions** (sequence 2) — the dashboard's v1 follow-up.
+2. **Scheduled email summary** — new, from the Equalize read; reads the stored table, no browser needed.
