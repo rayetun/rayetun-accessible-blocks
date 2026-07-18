@@ -47,6 +47,34 @@ export default function PostDetail( { post, onBack, onChange } ) {
 
 	useEffect( load, [ post.id ] );
 
+	/*
+	 * Contain the dialog for screen readers. WP's Modal traps Tab focus, but a
+	 * screen-reader pass found that BROWSE mode still read the page behind it —
+	 * the frame has role="dialog" but no aria-modal and the background isn't
+	 * hidden. So while the dialog is open we mark every other top-level element
+	 * `inert`, which removes it from both the accessibility tree and the tab
+	 * order. The modal is portalled to <body>, so its overlay is a body child we
+	 * skip; everything else (all of wp-admin) goes inert until the dialog closes.
+	 */
+	useEffect( () => {
+		if ( ! dialog ) {
+			return undefined;
+		}
+		const overlay = document.querySelector(
+			'.components-modal__screen-overlay'
+		);
+		const inerted = Array.from( document.body.children ).filter(
+			( el ) =>
+				el !== overlay &&
+				! el.contains( overlay ) &&
+				! el.hasAttribute( 'inert' ) &&
+				'SCRIPT' !== el.tagName &&
+				'STYLE' !== el.tagName
+		);
+		inerted.forEach( ( el ) => el.setAttribute( 'inert', '' ) );
+		return () => inerted.forEach( ( el ) => el.removeAttribute( 'inert' ) );
+	}, [ dialog ] );
+
 	const openDismiss = ( issue ) => {
 		setNote( '' );
 		setDialog( issue );
