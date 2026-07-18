@@ -1,0 +1,72 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/video-popup",
+	"version": "0.1.0",
+	"title": "Video Popup",
+	"category": "ableblocks",
+	"icon": "video-alt3",
+	"description": "An accessible video lightbox: a poster opens the video in a native dialog. The player is loaded only when opened — no third-party requests, tracking, or autoplay until the visitor asks. Built to WCAG 2.2 AA.",
+	"keywords": [ "video", "popup", "lightbox", "youtube", "vimeo" ],
+	"textdomain": "ableblocks",
+	"attributes": {
+		"videoUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"videoTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"posterId": {
+			"type": "number"
+		},
+		"posterUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"triggerText": {
+			"type": "string",
+			"default": ""
+		},
+		"aspectRatio": {
+			"type": "string",
+			"default": "16:9"
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCloseButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"closeOnBackdrop": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true,
+			"button": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

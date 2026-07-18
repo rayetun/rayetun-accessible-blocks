@@ -308,6 +308,19 @@ export const CHECKS = [
 			isBlank( attributes.priceMonthly ) &&
 			isBlank( attributes.priceAnnual ),
 	},
+
+	// --- Video popup -----------------------------------------------------
+	{
+		id: 'videopopup-no-title',
+		block: 'ableblocks/video-popup',
+		level: 'error',
+		title: __( 'Video has no title', 'ableblocks' ),
+		message: __(
+			'Without a title, the play button announces only “Play video” and the player is an unnamed frame. Add a video title describing what it shows.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => isBlank( attributes.videoTitle ),
+	},
 ];
 
 /**

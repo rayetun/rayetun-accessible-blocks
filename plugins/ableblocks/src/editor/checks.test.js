@@ -28,6 +28,7 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/data-table',
 				'ableblocks/pricing-table',
 				'ableblocks/pricing-plan',
+				'ableblocks/video-popup',
 			].sort()
 		);
 	} );
@@ -404,6 +405,27 @@ describe( 'pricing checks', () => {
 					name: 'Pro',
 					priceMonthly: '$19',
 					priceAnnual: '$190',
+				},
+			} )
+		).toEqual( [] );
+	} );
+} );
+
+describe( 'video-popup checks', () => {
+	it( 'errors when the video has no accessible title', () => {
+		expect(
+			ids( 'ableblocks/video-popup', {
+				attributes: { videoUrl: 'https://youtu.be/dQw4w9WgXcQ' },
+			} )
+		).toEqual( [ 'videopopup-no-title' ] );
+	} );
+
+	it( 'passes once a title is set', () => {
+		expect(
+			ids( 'ableblocks/video-popup', {
+				attributes: {
+					videoUrl: 'https://youtu.be/dQw4w9WgXcQ',
+					videoTitle: 'Product demo',
 				},
 			} )
 		).toEqual( [] );

@@ -27,8 +27,9 @@ No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no ups
 * 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens. Tables done right, not layout divs.
 * 💳 **Pricing Table** — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never color alone.
 * 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Fills the gap core leaves — front-end filtering, done accessibly.
+* 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned, and the play button and player are properly labelled. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
 
-That's the full launch line-up of interactive and content blocks.
+That's the launch line-up of interactive and content blocks.
 
 **Works on every block:**
 
@@ -65,11 +66,18 @@ Yes. Blocks inherit your theme's colors, spacing, and typography via theme.json/
 
 == External Services ==
 
-This plugin does not connect to any external services. No data is sent anywhere.
+AbleBlocks itself sends no data anywhere. One block can embed third-party video — and only then, and only for a visitor who chooses to watch:
+
+* **Video Popup** — when you set a YouTube or Vimeo URL, the player is requested from that provider **only when a visitor opens the popup**, never on page load. At that point the visitor's browser contacts YouTube (through the privacy-friendly youtube-nocookie.com domain) or Vimeo (with Do Not Track requested) to stream the video; this sends their IP address and playback interactions to that provider, governed by that provider's own terms. A self-hosted video file, or a popup no visitor opens, contacts no external service.
+    * YouTube (Google) — Terms: https://www.youtube.com/t/terms — Privacy: https://policies.google.com/privacy
+    * Vimeo — Terms: https://vimeo.com/terms — Privacy: https://vimeo.com/privacy
 
 == Changelog ==
 
 = 0.1.0 =
+* New: Video Popup block — an accessible video lightbox on a native dialog; the player is lazy-loaded on open (no third-party requests, cookies, or autoplay until the visitor watches) and playback stops on close. Focus handled and returned; YouTube (no-cookie), Vimeo, or self-hosted.
+* New: Reading-level readout in the editor's Accessibility check — an advisory Flesch–Kincaid estimate over your prose (WCAG 3.1.5); never a pass/fail.
+* New: Front-end accessibility inspector — for logged-in editors, a launcher that outlines accessibility issues on the live page, in place. Never shown to visitors.
 * New: Motion — entrance animations, parallax and sticky on any block; all skipped under prefers-reduced-motion, assets loaded only where used.
 * New: Conditional Display — show/hide any block by login state or user role, removed server-side so assistive tech and crawlers see the true page.
 * New: Query Grid block — post grid with accessible filter buttons (aria-pressed), result counts announced to screen readers, and a semantic list.

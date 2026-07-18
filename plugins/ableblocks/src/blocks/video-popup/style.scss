@@ -1,0 +1,146 @@
+/**
+ * Video Popup — front-end styles.
+ *
+ * The trigger is a poster with a play badge; the dialog is a native <dialog>
+ * holding the lazily-injected player. Colours here are structural (a dark badge,
+ * a dimmed backdrop) — no brand colour is assumed, so it sits inside any theme.
+ */
+
+.ableblocks-video-popup {
+	// --- Trigger ---------------------------------------------------------
+	&__trigger {
+		display: block;
+		inline-size: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 3px solid currentColor;
+			outline-offset: 3px;
+		}
+	}
+
+	&__poster {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 100%;
+		overflow: hidden;
+		border-radius: 8px;
+		background: #1a1a1a;
+	}
+
+	&__poster-img {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+	}
+
+	&__poster-fallback {
+		padding: 12px 20px;
+		color: #fff;
+		font-weight: 600;
+	}
+
+	// The play badge. A dark disc + white triangle reads on any poster; both
+	// colours are fixed together, so it can never go white-on-white.
+	&__play {
+		position: relative; // above the poster image
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 68px;
+		block-size: 68px;
+		border-radius: 50%;
+		background: rgba(0, 0, 0, 0.6);
+		color: #fff;
+		transition: transform 0.15s ease, background 0.15s ease;
+	}
+
+	&__trigger:hover &__play,
+	&__trigger:focus-visible &__play {
+		background: rgba(0, 0, 0, 0.8);
+		transform: scale(1.08);
+	}
+
+	// --- Dialog ----------------------------------------------------------
+	&__dialog {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		max-inline-size: 92vw;
+		max-block-size: 92vh;
+		overflow: visible;
+
+		&::backdrop {
+			background: rgba(0, 0, 0, 0.8);
+		}
+	}
+
+	&__frame {
+		position: relative;
+		inline-size: min(92vw, 1100px);
+	}
+
+	&__player {
+		inline-size: 100%;
+		max-block-size: 85vh;
+		background: #000;
+		border-radius: 8px;
+		overflow: hidden;
+	}
+
+	&__media {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		border: 0;
+	}
+
+	// --- Close -----------------------------------------------------------
+	&__close {
+		position: absolute;
+		inset-block-start: 8px;
+		inset-inline-end: 8px;
+		z-index: 2;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 40px;
+		block-size: 40px;
+		padding: 0;
+		border: 2px solid transparent;
+		border-radius: 50%;
+		background: rgba(0, 0, 0, 0.7);
+		color: #fff;
+		font-size: 18px;
+		line-height: 1;
+		cursor: pointer;
+
+		&:hover {
+			background: rgba(0, 0, 0, 0.9);
+		}
+
+		&:focus-visible {
+			outline: 3px solid #fff;
+			outline-offset: 2px;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ableblocks-video-popup__play {
+		transition: none;
+	}
+
+	.ableblocks-video-popup__trigger:hover .ableblocks-video-popup__play,
+	.ableblocks-video-popup__trigger:focus-visible
+		.ableblocks-video-popup__play {
+		transform: none;
+	}
+}
