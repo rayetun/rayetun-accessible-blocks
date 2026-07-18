@@ -1,12 +1,33 @@
-# Screen-reader test pass — AbleBlocks Tier 1
+# Screen-reader test pass — AbleBlocks
 **Gate 7 of the block lifecycle** (development-workflow.md §3). This is the one
 verification a machine can't do: a human listens to a real screen reader and
-judges whether each announcement is correct and makes sense. Passing this flips
-the Modal and Slider ACRs from *partially verified* to verified.
+judges whether each announcement is correct and makes sense.
 
 > Automated coverage (axe, Plugin Check, keyboard/focus via Playwright) is
 > already green on live WP 7.0. This pass targets **what the screen reader
 > speaks** — roles, names, states, and live announcements.
+
+## Results summary
+
+All passes below were run with **NVDA + Firefox on Windows**, against live
+WP 7.0. Every human pass this project has run has found at least one real defect
+that automated checks missed — the whole reason the gate exists.
+
+| Surface | Status | Defects found & fixed |
+|---|---|---|
+| Modal | ✅ verified | — |
+| Slider | ✅ verified | terse "2 / 3" → full "Slide 2 of 3" phrase |
+| Data Table | ✅ verified | — |
+| Pricing Table | ✅ verified | empty `By ` author line |
+| Query Grid (instant filter) | ✅ verified | — |
+| **Mega Menu — single panel** (disclosure) | ✅ verified | — |
+| **Mega Menu — category rail** (tablist) | ✅ verified | each arrowed tab announced **twice** (redundant activation) |
+| **Query Facets** | ✅ verified | none |
+| **Admin: dashboard / helpers / statement** | ✅ verified | eyebrow-label contrast, opacity-dimmed disabled/dismissed text, duplicate `<main>` landmark, dismiss dialog didn't contain browse mode (→ `inert`) |
+| **Admin: editor content sidebar** | ✅ verified | — |
+
+Sections 2–5 are the original Tier-1 block protocols; 6–9 are the surfaces added
+later, each with its recorded result.
 
 ---
 
@@ -113,7 +134,100 @@ so the title link carries the meaning. If you hear a stray "graphic", "link", or
 
 ---
 
-## 6. Reporting back
+## 6. Mega Menu — single panel (disclosure) — http://inclusio-dev.local/mega-panel-sr/
+
+A nav with ordinary links (Home, About) before the mega item, so you Tab past
+normal links first, the way a visitor would.
+
+| # | Action | Expected announcement (intent) | ✓/✗ | Notes |
+|---|--------|-------------------------------|-----|-------|
+| M1 | `Tab` to the mega item | "Products, **New**, collapsed, button" — the badge text is spoken (not colour-only) | | |
+| M2 | `Enter` / `Space` | State flips to "**expanded**" | | |
+| M3 | `Tab` into the panel | Content read by structure — "heading level 3, For teams", then its links | | |
+| M4 | `Esc` | Panel closes; focus returns to the toggle, re-announced "**collapsed**" | | |
+
+**Result (NVDA + Firefox): ✅ passed, no defects.** Transcript confirmed
+"Products NEW button collapsed" → "expanded" → headings + links → "collapsed"
+on Escape. The badge is announced, and it's a plain disclosure (no menu roles).
+
+---
+
+## 7. Mega Menu — category rail (tablist) — http://inclusio-dev.local/mega-rail-sr/
+
+| # | Action | Expected announcement (intent) | ✓/✗ | Notes |
+|---|--------|-------------------------------|-----|-------|
+| R1 | `Tab` to the mega item, `Enter` | "Solutions, New, collapsed, button" → "expanded" | | |
+| R2 | `Tab` into the rail | A **tab list** named "Solutions for", then "Banking, **selected**, tab, 1 of 3" | | |
+| R3 | `↓` / `↑` between categories | Each announced as "tab, N of 3" and **selected** (automatic activation), pane content follows | | |
+| R4 | `Tab` from a tab | Focus moves into that category's pane (its links) | | |
+| R5 | `Esc` | Closes; focus returns to the toggle | | |
+
+**Result (NVDA + Firefox): ✅ passed, one defect found & fixed.** Arrowing
+announced **each tab twice** — the keydown handler focused the tab *and* called
+`activateTab` again, but focusing already fires the handler that activates it.
+Removed the redundant call; pinned with a regression test that counts activations
+(`e2e/mega-rail.spec.js`). Two things confirmed **not** defects: NVDA says
+"property page" for a `tabpanel` (its own word for the role, via the Windows
+`ROLE_SYSTEM_PROPERTYPAGE` mapping); and "selected" as you arrow is correct —
+the rail uses *automatic activation*, so the focused tab is the selected one.
+
+---
+
+## 8. Query Facets — http://inclusio-dev.local/facets-e2e/
+
+| # | Action | Expected announcement (intent) | ✓/✗ | Notes |
+|---|--------|-------------------------------|-----|-------|
+| F1 | Navigate to the search field | "Search, edit" — a real labelled search box | | |
+| F2 | `Tab` to a category checkbox | "**Categories**, [term], checkbox, not checked" — the legend is spoken with each option | | |
+| F3 | `Space` to tick it | It checks, **focus stays on the checkbox**, and "**N results**" is announced politely | | |
+| F4 | Tick a second box / a Tag | Count re-announces as the set narrows/widens | | |
+| F5 | Type in Search, `Enter` (or `Tab` to Filter) | Submits — "N results" | | |
+| F6 | Filter to nothing | "No results match your filters"; the checkboxes stay put (block doesn't vanish) | | |
+| F7 | "Clear all" | Announced as a link; restores everything and unchecks the boxes | | |
+
+**Result (NVDA + Firefox): ✅ passed, no defects.** Transcript confirmed the
+labelled search, "Categories, grouping", each checkbox, and "2 results" / "4
+results" announced politely on every tick with focus staying put. One point of
+confusion resolved as correct behaviour: the **Filter** button sits after all
+the checkboxes (it's the no-JS submit), but you rarely need it — ticking a box
+filters immediately and **Enter in the search box submits**.
+
+---
+
+## 9. Admin surfaces — quick sanity pass
+
+Lower stakes than the visitor-facing blocks (the audience is site admins, not
+the public), so this is a keyboard-plus-NVDA once-over, not a formal per-row
+session — but an *accessibility* plugin's own tools must not fail a screen
+reader. Screen: **Accessibility** in wp-admin, plus the editor's "Accessibility
+check" sidebar.
+
+**Automated + keyboard (axe scoped to our roots, done first): all clean.** That
+pass alone found and fixed three real issues — eyebrow-label contrast (3.28 →
+4.97:1), disabled/dismissed text dimmed below contrast by `opacity` (→ a
+background tint instead), and a duplicate/nested `<main>` (→ a plain `<div>`;
+wp-admin owns the page's main landmark).
+
+| # | Action | Expected | ✓/✗ | Notes |
+|---|--------|----------|-----|-------|
+| A1 | `Tab` the rail | "Accessibility, navigation … Overview / Site helpers / Statement, button" | | |
+| A2 | Run a scan | Progress **spoken**: "Scanned 5 of N pages… Scan complete" | | |
+| A3 | The results table | "table, N rows, 3 columns", column headers, each page name a button | | |
+| A4 | Open a finding, `Tab` to Dismiss, `Enter` | A **dialog** with focus **inside**, a labelled title; browse mode stays **inside** it | | |
+| A5 | Escape / Cancel | Dialog closes; focus returns | | |
+| A6 | Helpers toggles | Announced by name + state; the block-theme skip-link one reads **disabled** and its note is **readable** | | |
+| A7 | Editor sidebar | The "N warnings" summary is spoken on change; each "Show the block" is a button that jumps to the block | | |
+
+**Result (NVDA + Firefox): ✅ passed, one defect found & fixed.** The scan
+progress, table semantics, filter toggles and dialog labelling all announced
+correctly. The defect: the dismiss dialog trapped Tab focus but **not browse
+mode** — NVDA read past it into wp-admin's menu and the page behind. Fixed by
+marking everything except the modal `inert` while it's open (`PostDetail.js`), so
+browse mode is sealed inside the dialog.
+
+---
+
+## 10. Reporting back
 
 For each block, tell me:
 - Any ✗ rows, with the pasted Speech Viewer line.

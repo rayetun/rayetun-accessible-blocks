@@ -16,6 +16,7 @@ Filters are a labelled `role="group"` of real `<button>`s, one per term that app
 | Layer | Tested with |
 |---|---|
 | Screen readers | ☑ NVDA + Firefox (Windows): "Categories, grouping" → "AB Tutorials, **toggle button, not pressed**" → activating announces "**2 results**" with focus unmoved → pressed state moves; "All" restores "5 results". Decorative images confirmed silent — no stray "graphic"/"link" per card, and the **placeholder for image-less posts is announced not at all**. · ☐ VoiceOver + Safari (macOS) |
+| Screen readers (facets mode) | ☑ NVDA + Firefox (Windows): labelled "Search, edit"; each facet a "Categories, grouping" with the legend spoken per checkbox; ticking a box keeps **focus on the checkbox** and announces "**N results**" politely; empty result set reads "No results match your filters" without the block vanishing; Enter in search submits. **No defects found.** · ☐ VoiceOver |
 | Keyboard-only | ☑ Desktop (Playwright, WP 7.0): filter buttons operable; results + pressed state update · ☐ Manual Tab sweep |
 | Automated | ☑ axe-core (scoped, 0 violations) · ☑ Plugin Check (0 errors, 0 warnings) |
 | SSR correctness | ☑ labelled filter group, "All" `aria-pressed="true"`, one button per present term, semantic `role="list"`, per-item `data-terms`, live region |
@@ -34,10 +35,16 @@ Filters are a labelled `role="group"` of real `<button>`s, one per term that app
 | 4.1.2 Name, Role, Value | A | Supports | Buttons expose `aria-pressed`; only the active filter is pressed. |
 | 4.1.3 Status Messages | AA | Supports | Result count announced via a polite live region on each filter, without moving focus. |
 
-## Known limitations (v0.1, tracked)
+## Filter modes
 
-- Client-side filtering renders all queried items up front; server-side filtering, pagination, and "load more" (with focus moved to the first new item) are planned — see docs/plans/free-tier-expansion.md §2.
-- Single-taxonomy, single-select filtering; multi-facet and search are planned — see docs/plans/free-tier-expansion.md §2.
+Two, author-selectable (ADR-005):
+
+- **Instant** (default for one small taxonomy) — the client-side show/hide described above; every queried item is rendered and toggled by term, no request.
+- **Facets** — multi-select checkbox groups per taxonomy plus archive-wide search, filtering on the **server** from the URL. State lives in query args, so results are shareable, bookmarkable and back-button-correct; the facet UI is a real `<form method="get">` (works with JavaScript off); with JS, core's interactivity-router swaps the results in place while **focus stays on the control used** and the count is announced politely. Both modes are covered above.
+
+## Known limitations (tracked)
+
+- Facet counts ("News (12)"), meta/price facets, and load-more pagination remain deferred — see docs/plans/free-tier-expansion.md §2.
 - Featured-image alt is emptied deliberately (decorative, title carries the link); a "use the image's own alt" option is a candidate for image-led layouts.
 
-"Supports" rows above are verified by automated + keyboard testing; the screen-reader pass (gate 7) is still outstanding.
+All rows above are verified by automated + keyboard testing **and the gate-7 screen-reader pass** (NVDA + Firefox), for both the instant and facets filter modes.
