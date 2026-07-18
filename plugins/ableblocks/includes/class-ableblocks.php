@@ -64,6 +64,11 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-helpers.php';
 		AbleBlocks_Helpers::init();
 
+		// Front-end in-context highlighter — loads only for logged-in editors,
+		// never for visitors (it's the opposite of an overlay). See the class.
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-inspector.php';
+		AbleBlocks_Inspector::init();
+
 		// Statement generator — called from REST, no hooks of its own.
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-statement.php';
 

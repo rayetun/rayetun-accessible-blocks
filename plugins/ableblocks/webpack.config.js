@@ -53,6 +53,9 @@ const EXTRA_ENTRIES = {
 	// loads ONLY on the dashboard screen, never in the editor or on any other
 	// admin page.
 	'scan-admin': './src/admin/index.js',
+	// The front-end in-context highlighter. Its own entry because it loads on
+	// the live site (only for logged-in editors), not in any admin bundle.
+	inspector: './src/inspector/index.js',
 };
 
 const isModuleConfig = ( config ) =>

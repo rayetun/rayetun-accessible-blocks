@@ -70,6 +70,12 @@ describe( 'webpack entry points', () => {
 		} );
 	} );
 
+	it( 'builds the front-end inspector bundle', () => {
+		classic.forEach( ( c ) => {
+			expect( Object.keys( entriesOf( c ) ) ).toContain( 'inspector' );
+		} );
+	} );
+
 	it( 'still builds every block entry wp-scripts discovered', () => {
 		classic.forEach( ( c ) => {
 			const names = Object.keys( entriesOf( c ) );
