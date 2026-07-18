@@ -31,7 +31,9 @@
 	--ab-border: #e9e7ef;
 	--ab-text: #1e1b2e;
 	--ab-text-dim: #6b6580;
-	--ab-text-faint: #918aa6;
+	// Eyebrow labels use this on white — must clear 4.5:1 (it's small text).
+	// #918aa6 was only 3.3:1; #736c87 is 4.97:1 and still reads as muted.
+	--ab-text-faint: #736c87;
 
 	// Severity — meaning, not brand.
 	--ab-error: #9a1b20;
@@ -576,8 +578,11 @@
 		flex-direction: column;
 		gap: 10px;
 
+		// De-emphasise with a tint, not opacity: opacity dimmed the note that
+		// explains WHY the card is off, dropping it below 4.5:1 — the one bit of
+		// text the reader most needs. The disabled toggle carries the state.
 		&.is-disabled {
-			opacity: 0.7;
+			background: var(--ab-ground);
 		}
 	}
 
@@ -721,8 +726,11 @@
 		padding: 16px 20px;
 		border-block-end: 1px solid var(--ab-border);
 
+		// Dismissed issues read as secondary via a tint, not opacity — the
+		// audit note ("Dismissed by … : reason") must stay legible, and 0.62
+		// opacity dropped it below contrast.
 		&.is-ignored {
-			opacity: 0.62;
+			background: var(--ab-ground);
 		}
 	}
 

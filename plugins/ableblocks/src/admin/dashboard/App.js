@@ -147,7 +147,10 @@ export default function App() {
 				</div>
 			</nav>
 
-			<main className="ableblocks-dash__main">
+			{ /* A plain div, not <main>: wp-admin already provides the page's
+			     main landmark, and a second (nested) one is a landmark error.
+			     The rail's <nav> stays a labelled landmark for jumping here. */ }
+			<div className="ableblocks-dash__main">
 				{ 'helpers' === view && ! openPost && <Helpers /> }
 				{ 'statement' === view && ! openPost && <Statement /> }
 				{ openPost && (
@@ -259,7 +262,7 @@ export default function App() {
 				{ /* The support ask, at the foot of every main view (not the
 				     per-post drill-down, which is a focused task). */ }
 				{ ! openPost && <SupportCard /> }
-			</main>
+			</div>
 		</div>
 	);
 }
