@@ -124,41 +124,62 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Poster', 'ableblocks' ) }>
-					<MediaUploadCheck>
-						<MediaUpload
-							onSelect={ ( media ) =>
-								setAttributes( {
-									posterId: media.id,
-									posterUrl: media.url,
-								} )
-							}
-							allowedTypes={ [ 'image' ] }
-							value={ posterId }
-							render={ ( { open } ) => (
-								<Button
-									variant="secondary"
-									onClick={ open }
-									__next40pxDefaultSize
-								>
-									{ posterUrl
-										? __( 'Replace poster', 'ableblocks' )
-										: __( 'Select poster', 'ableblocks' ) }
-								</Button>
-							) }
-						/>
-					</MediaUploadCheck>
-					{ ! posterUrl && provider && provider !== 'file' && (
-						<Button
-							variant="secondary"
-							onClick={ useVideoThumbnail }
-							isBusy={ importing }
-							disabled={ importing }
-							__next40pxDefaultSize
-							style={ { marginInlineStart: '8px' } }
-						>
-							{ __( 'Use video thumbnail', 'ableblocks' ) }
-						</Button>
-					) }
+					<div className="ableblocks-video-popup__poster-actions">
+						<MediaUploadCheck>
+							<MediaUpload
+								onSelect={ ( media ) =>
+									setAttributes( {
+										posterId: media.id,
+										posterUrl: media.url,
+									} )
+								}
+								allowedTypes={ [ 'image' ] }
+								value={ posterId }
+								render={ ( { open } ) => (
+									<Button
+										variant="secondary"
+										onClick={ open }
+										__next40pxDefaultSize
+									>
+										{ posterUrl
+											? __(
+													'Replace poster',
+													'ableblocks'
+											  )
+											: __(
+													'Select poster',
+													'ableblocks'
+											  ) }
+									</Button>
+								) }
+							/>
+						</MediaUploadCheck>
+						{ ! posterUrl && provider && provider !== 'file' && (
+							<Button
+								variant="secondary"
+								onClick={ useVideoThumbnail }
+								isBusy={ importing }
+								disabled={ importing }
+								__next40pxDefaultSize
+							>
+								{ __( 'Use video thumbnail', 'ableblocks' ) }
+							</Button>
+						) }
+						{ posterUrl && (
+							<Button
+								variant="link"
+								isDestructive
+								onClick={ () =>
+									setAttributes( {
+										posterId: undefined,
+										posterUrl: '',
+									} )
+								}
+							>
+								{ __( 'Remove poster', 'ableblocks' ) }
+							</Button>
+						) }
+					</div>
 					{ importError && (
 						<Notice
 							status="error"
@@ -167,20 +188,6 @@ export default function Edit( { attributes, setAttributes } ) {
 						>
 							{ importError }
 						</Notice>
-					) }
-					{ posterUrl && (
-						<Button
-							variant="link"
-							isDestructive
-							onClick={ () =>
-								setAttributes( {
-									posterId: undefined,
-									posterUrl: '',
-								} )
-							}
-						>
-							{ __( 'Remove poster', 'ableblocks' ) }
-						</Button>
 					) }
 					{ ! posterUrl && (
 						<TextControl

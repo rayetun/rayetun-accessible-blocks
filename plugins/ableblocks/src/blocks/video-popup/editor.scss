@@ -12,3 +12,14 @@
 		margin-inline: 0;
 	}
 }
+
+// Inspector: lay the poster buttons in a tidy wrapping row with a gap, and give
+// the group room before the controls beneath it. Replaces an inline margin hack
+// that left the second button indented on its own line.
+.ableblocks-video-popup__poster-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-block-end: 16px;
+}
