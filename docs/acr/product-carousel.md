@@ -1,16 +1,21 @@
-# Accessibility Conformance Report — Product Carousel block
+# Accessibility Conformance Report — Products block (grid / carousel)
 
-**Block:** `ableblocks/product-carousel` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passes complete (Playwright, WP 7.0). Human screen-reader pass (gate 7) pending.
+**Block:** `ableblocks/product-carousel` (title "Products") · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passes complete (Playwright, WP 7.0). Human screen-reader pass (gate 7) pending.
 
-> Holds `ableblocks/product-card` blocks. It contributes the *container* accessibility; each card's own conformance is in docs/acr/product-card.md.
+> Holds `ableblocks/product-card` blocks and lays them out as a **grid** or a **carousel**. It contributes the *container* accessibility; each card's own conformance is in docs/acr/product-card.md. The same engine (`src/shared/`) powers the Testimonials container.
 
-## Design pattern — a scroll region, not a rotator
+## Design pattern
 
-The deliberate choice: this is a **horizontally scrollable region**, not an auto-rotating carousel. Every product card stays in the DOM, in order, on screen — nothing is hidden and swapped. That sidesteps the whole class of carousel accessibility failures (content hidden from AT, "slide 3 of 8" bookkeeping, motion that can't be stopped).
+**Grid mode** is a plain CSS grid (`repeat(N, 1fr)`, responsive per-view) — no JavaScript, nothing hidden, cards flow into rows.
 
-- The scroller is a **labelled, focusable `role="group"`** (`tabindex="0"` + `aria-label`). A keyboard user can focus it and arrow-scroll even past a card that has no focusable content; and because the cards' own links/buttons are focusable, Tab moves through them while the browser keeps the focused card in view.
-- **Prev/next are real `<button>`s that scroll** (not rotate). They are `disabled` at each end, and the whole control row is hidden when the cards already fit (nothing to scroll).
-- **Reduced motion is respected**: the button scroll uses `behavior: 'auto'` (no smooth animation) when the visitor asks for reduced motion, and the CSS `scroll-behavior` is reset to `auto` too.
+**Carousel mode** is a **horizontally scrollable region, not an auto-rotating rotator.** Every card stays in the DOM, in order, on screen — nothing is hidden and swapped, which sidesteps the whole class of carousel failures (content hidden from AT, "slide 3 of 8" bookkeeping, motion that can't be stopped).
+
+- Exactly **N whole cards per view** at any width (a CSS `flex-basis` calc), responsive across desktop/tablet/mobile — never an orphaned sliver.
+- The scroller is a **labelled, focusable `role="group"`** (`tabindex="0"` + `aria-label`). A keyboard user can arrow-scroll it even past a card with no focusable content; the cards' own links/buttons stay tabbable and the browser keeps the focused card in view.
+- **Prev/next are real `<button>`s that scroll one page** (not rotate), `disabled` at each end; the control row is hidden when everything already fits.
+- **Dot pagination**: one real `<button>` per page (built to match the current breakpoint's page count), each jumping to its page and exposing `aria-current`. Page count is `ceil(cards / per-view)` — not a phantom extra page from the inter-page gap.
+- Arrows can sit **below or on the sides**; the native scrollbar is optional (hidden by default; the arrows and keyboard still scroll).
+- **Reduced motion is respected**: scrolling uses `behavior: 'auto'` and CSS `scroll-behavior` resets to `auto`.
 
 ## Testing environment
 

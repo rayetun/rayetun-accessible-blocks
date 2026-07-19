@@ -3,28 +3,48 @@
 	"apiVersion": 3,
 	"name": "ableblocks/product-carousel",
 	"version": "0.1.0",
-	"title": "Product Carousel",
+	"title": "Products",
 	"category": "ableblocks",
-	"icon": "slides",
-	"description": "An accessible, swipeable row of Product Cards. It's a real scroll region — keyboard-scrollable and labelled — with prev/next buttons, not a content-hiding rotator. Built to WCAG 2.2 AA.",
-	"keywords": [ "product", "carousel", "slider", "shop", "row" ],
+	"icon": "grid-view",
+	"description": "A row of Product Cards as an accessible grid or carousel. Grid wraps to rows; carousel is a real scroll region (keyboard-scrollable, nothing hidden) with prev/next and dot pagination. Built to WCAG 2.2 AA.",
+	"keywords": [ "product", "grid", "carousel", "shop", "row" ],
 	"textdomain": "ableblocks",
 	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "grid"
+		},
+		"perViewDesktop": {
+			"type": "number",
+			"default": 3
+		},
+		"perViewTablet": {
+			"type": "number",
+			"default": 2
+		},
+		"perViewMobile": {
+			"type": "number",
+			"default": 1
+		},
+		"gap": {
+			"type": "number",
+			"default": 24
+		},
 		"label": {
 			"type": "string",
 			"default": ""
 		},
-		"cardWidth": {
-			"type": "number",
-			"default": 300
-		},
-		"gap": {
-			"type": "number",
-			"default": 20
+		"navPosition": {
+			"type": "string",
+			"default": "bottom"
 		},
 		"navSize": {
 			"type": "string",
 			"default": "small"
+		},
+		"showDots": {
+			"type": "boolean",
+			"default": true
 		},
 		"showScrollbar": {
 			"type": "boolean",

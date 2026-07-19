@@ -1,0 +1,177 @@
+/**
+ * Shared grid/carousel layout for "collection" containers (Products,
+ * Testimonials). Applied via the `.ableblocks-collection` class; the per-view
+ * counts and gap arrive as custom properties set inline per block:
+ *   --ab-col-per-d / -t / -m  (items per view: desktop / tablet / mobile)
+ *   --ab-col-gap
+ *
+ * The whole point of the per-view calc is that exactly N *whole* items fit at
+ * any width — no orphaned sliver of the next card.
+ */
+
+.ableblocks-collection {
+	--ab-col-per: var(--ab-col-per-d, 3);
+	--ab-col-gap: var(--ab-col-gap, 24px);
+
+	@media (max-width: 900px) {
+		--ab-col-per: var(--ab-col-per-t, 2);
+	}
+
+	@media (max-width: 600px) {
+		--ab-col-per: var(--ab-col-per-m, 1);
+	}
+
+	// --- Grid layout -----------------------------------------------------
+	&.is-layout-grid &__viewport {
+		display: grid;
+		grid-template-columns: repeat(var(--ab-col-per), minmax(0, 1fr));
+		gap: var(--ab-col-gap);
+	}
+
+	// --- Carousel layout -------------------------------------------------
+	&.is-layout-carousel {
+		position: relative;
+
+		.ableblocks-collection__viewport {
+			display: flex;
+			gap: var(--ab-col-gap);
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-behavior: smooth;
+			// Vertical room for card shadows; NO inline padding (it would offset
+			// the resting scroll position and break "at start" detection).
+			padding-block: 6px;
+
+			> * {
+				flex: 0 0
+					calc(
+						(100% - (var(--ab-col-per) - 1) * var(--ab-col-gap)) /
+							var(--ab-col-per)
+					);
+				scroll-snap-align: start;
+			}
+
+			&:focus-visible {
+				outline: 2px solid currentColor;
+				outline-offset: 2px;
+			}
+		}
+
+		&.is-no-scrollbar .ableblocks-collection__viewport {
+			scrollbar-width: none;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+	}
+
+	// --- Stage (wraps the viewport so side arrows can center on it) ------
+	&__stage {
+		position: relative;
+	}
+
+	// --- Controls (dots + optional bottom arrows) ------------------------
+	&__controls {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 14px;
+		margin-block-start: 14px;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__dots {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+	}
+
+	&__dot {
+		inline-size: 9px;
+		block-size: 9px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: rgba(17, 17, 17, 0.25);
+		cursor: pointer;
+
+		&.is-current {
+			background: #1f2937;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+
+	// --- Nav arrows ------------------------------------------------------
+	&__nav {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 34px;
+		block-size: 34px;
+		padding: 0;
+		border: 1px solid rgba(17, 17, 17, 0.15);
+		border-radius: 50%;
+		background: #fff;
+		color: #1f2937;
+		font-size: 18px;
+		line-height: 1;
+		cursor: pointer;
+
+		&:hover:not( :disabled ) {
+			background: #f3f4f6;
+		}
+
+		&:disabled {
+			opacity: 0.4;
+			cursor: default;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+
+	&.is-navsize-medium &__nav {
+		inline-size: 42px;
+		block-size: 42px;
+		font-size: 22px;
+	}
+
+	&.is-navsize-large &__nav {
+		inline-size: 52px;
+		block-size: 52px;
+		font-size: 26px;
+	}
+
+	// --- Nav position: sides (arrows centered on the viewport) -----------
+	&.is-nav-sides &__nav {
+		position: absolute;
+		inset-block-start: 50%;
+		transform: translateY(-50%);
+		z-index: 2;
+		box-shadow: 0 2px 8px rgba(17, 17, 17, 0.18);
+	}
+
+	&.is-nav-sides &__nav--prev {
+		inset-inline-start: 6px;
+	}
+
+	&.is-nav-sides &__nav--next {
+		inset-inline-end: 6px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ableblocks-collection.is-layout-carousel .ableblocks-collection__viewport {
+		scroll-behavior: auto;
+	}
+}
