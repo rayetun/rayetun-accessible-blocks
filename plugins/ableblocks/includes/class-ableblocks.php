@@ -46,6 +46,7 @@ final class AbleBlocks {
 		// Static helpers for block render.php files — no instances, no hooks.
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-mega-menu.php';
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-query-facets.php';
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-collection.php';
 
 		// Accessibility scan storage. Migrate the schema lazily so an updated
 		// (not re-activated) install still gets it.

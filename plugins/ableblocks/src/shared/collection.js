@@ -158,6 +158,15 @@ export function makeCollectionStore( namespace ) {
 			get controlsHidden() {
 				return ! getContext().hasOverflow;
 			},
+			// Play/pause button: accessible name flips, and the play icon shows
+			// only while paused.
+			get autoplayLabel() {
+				const context = getContext();
+				return context.paused ? context.labelPlay : context.labelPause;
+			},
+			get playing() {
+				return ! getContext().paused;
+			},
 		},
 		actions: {
 			prev() {
@@ -174,6 +183,10 @@ export function makeCollectionStore( namespace ) {
 					scrollByPage( root, viewport, 1 );
 				}
 			},
+			toggleAutoplay() {
+				const context = getContext();
+				context.paused = ! context.paused;
+			},
 		},
 		callbacks: {
 			init() {
@@ -182,7 +195,8 @@ export function makeCollectionStore( namespace ) {
 				if ( ! viewport ) {
 					return;
 				}
-				syncState( getContext(), viewport );
+				const context = getContext();
+				syncState( context, viewport );
 				buildDots( root, viewport );
 
 				// Page count changes with the breakpoint, so rebuild on resize.
@@ -190,10 +204,47 @@ export function makeCollectionStore( namespace ) {
 				window.addEventListener( 'resize', () => {
 					window.cancelAnimationFrame( raf );
 					raf = window.requestAnimationFrame( () => {
-						syncState( getContext(), viewport );
+						syncState( context, viewport );
 						buildDots( root, viewport );
 					} );
 				} );
+
+				// Autoplay. Never runs under reduced motion. Pauses on hover, on
+				// focus within the carousel, when the tab is hidden, and when the
+				// visitor presses the pause button (context.paused) — WCAG 2.2.2,
+				// and then some.
+				if ( context.autoplay && ! reducedMotion() ) {
+					let hovered = false;
+					const hold = () => {
+						hovered = true;
+					};
+					const release = () => {
+						hovered = false;
+					};
+					root.addEventListener( 'mouseenter', hold );
+					root.addEventListener( 'mouseleave', release );
+					root.addEventListener( 'focusin', hold );
+					root.addEventListener( 'focusout', release );
+
+					window.setInterval( () => {
+						if (
+							context.paused ||
+							hovered ||
+							document.hidden ||
+							! context.hasOverflow
+						) {
+							return;
+						}
+						if ( context.atEnd ) {
+							viewport.scrollTo( {
+								left: 0,
+								behavior: reducedMotion() ? 'auto' : 'smooth',
+							} );
+						} else {
+							scrollByPage( root, viewport, 1 );
+						}
+					}, context.autoplayMs );
+				}
 			},
 			onScroll() {
 				const root = rootOf( getElement().ref );

@@ -14,7 +14,8 @@
 - The scroller is a **labelled, focusable `role="group"`** (`tabindex="0"` + `aria-label`). A keyboard user can arrow-scroll it even past a card with no focusable content; the cards' own links/buttons stay tabbable and the browser keeps the focused card in view.
 - **Prev/next are real `<button>`s that scroll one page** (not rotate), `disabled` at each end; the control row is hidden when everything already fits.
 - **Dot pagination**: one real `<button>` per page (built to match the current breakpoint's page count), each jumping to its page and exposing `aria-current`. Page count is `ceil(cards / per-view)` — not a phantom extra page from the inter-page gap.
-- Arrows can sit **below or on the sides**; the native scrollbar is optional (hidden by default; the arrows and keyboard still scroll).
+- Arrows can sit **below or on the sides** (the side arrows straddle the row's edges rather than covering the end cards), and are individually toggleable — as are the dots — so an author can rely on just one, or on autoplay.
+- **Autoplay** always ships a **pause button** (WCAG 2.2.2), and additionally pauses on hover, on focus within the carousel, when the tab is hidden, and **entirely under `prefers-reduced-motion`**. The pause button's accessible name flips between "Pause" and "Play".
 - **Reduced motion is respected**: scrolling uses `behavior: 'auto'` and CSS `scroll-behavior` resets to `auto`.
 
 ## Testing environment
@@ -33,6 +34,7 @@
 | 2.1.1 Keyboard | A | Supports | The scroller is focusable and arrow-scrollable; prev/next are native buttons; card links/buttons are tabbable. |
 | 2.4.3 Focus Order | A | Supports | Cards are in source order; focusing a card's control scrolls it into view. |
 | 2.4.7 Focus Visible | AA | Supports | Focus ring on the scroller and the nav buttons. |
+| 2.2.2 Pause, Stop, Hide | A | Supports | Autoplay always provides a pause button, and also pauses on hover/focus/tab-hidden; it never starts under reduced motion. |
 | 2.3.3 Animation from Interactions | AAA | Supports | Button scrolling honours `prefers-reduced-motion` (no smooth animation). |
 | 4.1.2 Name, Role, Value | A | Supports | Group is named; buttons are named and expose their disabled state. |
 

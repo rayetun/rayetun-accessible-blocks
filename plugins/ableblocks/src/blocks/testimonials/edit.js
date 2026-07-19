@@ -36,8 +36,11 @@ export default function Edit( { attributes, setAttributes } ) {
 		label,
 		navPosition,
 		navSize,
+		showArrows,
 		showDots,
 		showScrollbar,
+		autoplay,
+		autoplaySeconds,
 	} = attributes;
 
 	const isCarousel = layout === 'carousel';
@@ -202,12 +205,50 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 						<ToggleControl
 							__nextHasNoMarginBottom
+							label={ __( 'Show arrows', 'ableblocks' ) }
+							checked={ showArrows }
+							onChange={ ( value ) =>
+								setAttributes( { showArrows: value } )
+							}
+						/>
+						<ToggleControl
+							__nextHasNoMarginBottom
 							label={ __( 'Show dots', 'ableblocks' ) }
 							checked={ showDots }
 							onChange={ ( value ) =>
 								setAttributes( { showDots: value } )
 							}
 						/>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __( 'Autoplay', 'ableblocks' ) }
+							help={ __(
+								'Auto-advances, with a pause button; stops on hover, on focus, and under reduced motion.',
+								'ableblocks'
+							) }
+							checked={ autoplay }
+							onChange={ ( value ) =>
+								setAttributes( { autoplay: value } )
+							}
+						/>
+						{ autoplay && (
+							<RangeControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								label={ __(
+									'Seconds per slide',
+									'ableblocks'
+								) }
+								value={ autoplaySeconds }
+								onChange={ ( value ) =>
+									setAttributes( {
+										autoplaySeconds: value ?? 5,
+									} )
+								}
+								min={ 2 }
+								max={ 15 }
+							/>
+						) }
 						<ToggleControl
 							__nextHasNoMarginBottom
 							label={ __( 'Show scrollbar', 'ableblocks' ) }
@@ -226,31 +267,40 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<div { ...blockProps }>
 				<div { ...innerBlocksProps } />
-				{ isCarousel && (
+				{ isCarousel && ( showArrows || showDots || autoplay ) && (
 					<div
 						className="ableblocks-collection__controls"
 						aria-hidden="true"
 					>
-						<button
-							type="button"
-							className="ableblocks-collection__nav ableblocks-collection__nav--prev"
-							tabIndex={ -1 }
-						>
-							<span>&#8249;</span>
-						</button>
+						{ autoplay && (
+							<span className="ableblocks-collection__nav ableblocks-collection__playpause">
+								<svg
+									viewBox="0 0 24 24"
+									width="16"
+									height="16"
+									fill="currentColor"
+								>
+									<rect x="6" y="5" width="4" height="14" />
+									<rect x="14" y="5" width="4" height="14" />
+								</svg>
+							</span>
+						) }
+						{ showArrows && (
+							<span className="ableblocks-collection__nav ableblocks-collection__nav--prev">
+								&#8249;
+							</span>
+						) }
 						{ showDots && (
 							<div className="ableblocks-collection__dots">
 								<span className="ableblocks-collection__dot is-current" />
 								<span className="ableblocks-collection__dot" />
 							</div>
 						) }
-						<button
-							type="button"
-							className="ableblocks-collection__nav ableblocks-collection__nav--next"
-							tabIndex={ -1 }
-						>
-							<span>&#8250;</span>
-						</button>
+						{ showArrows && (
+							<span className="ableblocks-collection__nav ableblocks-collection__nav--next">
+								&#8250;
+							</span>
+						) }
 					</div>
 				) }
 			</div>

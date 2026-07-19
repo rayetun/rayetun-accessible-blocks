@@ -13,6 +13,14 @@
 	--ab-col-per: var(--ab-col-per-d, 3);
 	--ab-col-gap: var(--ab-col-gap, 24px);
 
+	// The `hidden` attribute (toggled by data-wp-bind--hidden) must win over our
+	// own `display` rules on the controls row and the play/pause icons — a bare
+	// [hidden] loses to any author `display`. Scoped (0,2,0) beats a single
+	// component class (0,1,0). (Same trap as the inspector panel.)
+	[hidden] {
+		display: none;
+	}
+
 	// Items must be border-box so their padding counts inside the per-view /
 	// grid-track width. A content-box card (its padding added on top) breaks the
 	// "exactly N fit" maths — this is what made 3-per-view show as ~2.4.
@@ -163,21 +171,36 @@
 		font-size: 26px;
 	}
 
-	// --- Nav position: sides (arrows centered on the viewport) -----------
-	&.is-nav-sides &__nav {
+	&__playpause {
+		flex: 0 0 auto;
+	}
+
+	&__pp-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	// --- Nav position: sides ---------------------------------------------
+	// The arrows straddle the row's edges — centred on the edge so half sits
+	// outside the first/last item rather than over it. (The play/pause button
+	// stays in the controls row below, so it's excluded here.)
+	&.is-nav-sides &__nav--prev,
+	&.is-nav-sides &__nav--next {
 		position: absolute;
 		inset-block-start: 50%;
-		transform: translateY(-50%);
 		z-index: 2;
 		box-shadow: 0 2px 8px rgba(17, 17, 17, 0.18);
 	}
 
 	&.is-nav-sides &__nav--prev {
-		inset-inline-start: 6px;
+		inset-inline-start: 0;
+		transform: translate(-50%, -50%);
 	}
 
 	&.is-nav-sides &__nav--next {
-		inset-inline-end: 6px;
+		inset-inline-end: 0;
+		transform: translate(50%, -50%);
 	}
 }
 
