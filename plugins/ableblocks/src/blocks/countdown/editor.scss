@@ -12,3 +12,21 @@
 		margin-inline: 0;
 	}
 }
+
+// Inspector: the date/time picker is cramped in the narrow sidebar. Give it a
+// little vertical room below its label and between its time and date sections,
+// and space the time fields from the AM/PM + timezone controls. (Placed at the
+// root, not under .wp-block-*, because inspector controls render outside the
+// block's own wrapper.)
+.ableblocks-countdown__datetime {
+	margin-block-end: 20px;
+
+	.components-datetime {
+		gap: 16px;
+	}
+
+	.components-datetime__time {
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+}

@@ -141,7 +141,10 @@ export default function Edit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls>
 				<PanelBody title={ __( 'Countdown', 'ableblocks' ) }>
-					<BaseControl __nextHasNoMarginBottom>
+					<BaseControl
+						__nextHasNoMarginBottom
+						className="ableblocks-countdown__datetime"
+					>
 						<BaseControl.VisualLabel>
 							{ __( 'Counts down to', 'ableblocks' ) }
 						</BaseControl.VisualLabel>
