@@ -12,11 +12,30 @@ import {
 	TextControl,
 	BaseControl,
 	ColorPalette,
+	Dropdown,
+	Button,
 	Notice,
 } from '@wordpress/components';
 import { useState, useEffect } from '@wordpress/element';
 
 const UNIT_KEYS = [ 'days', 'hours', 'minutes', 'seconds' ];
+
+/**
+ * A readable label for the date toggle button.
+ *
+ * @param {string} iso The stored date string (from DateTimePicker).
+ * @return {string} A localized "Jun 15, 2027, 6:30 PM"-style label.
+ */
+function formatTarget( iso ) {
+	const date = new Date( iso );
+	if ( isNaN( date.getTime() ) ) {
+		return iso;
+	}
+	return date.toLocaleString( undefined, {
+		dateStyle: 'medium',
+		timeStyle: 'short',
+	} );
+}
 
 const DEFAULT_LABELS = {
 	days: __( 'Days', 'ableblocks' ),
@@ -141,19 +160,40 @@ export default function Edit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls>
 				<PanelBody title={ __( 'Countdown', 'ableblocks' ) }>
-					<BaseControl
-						__nextHasNoMarginBottom
-						className="ableblocks-countdown__datetime"
-					>
+					<BaseControl __nextHasNoMarginBottom>
 						<BaseControl.VisualLabel>
 							{ __( 'Counts down to', 'ableblocks' ) }
 						</BaseControl.VisualLabel>
-						<DateTimePicker
-							currentDate={ targetDate || undefined }
-							onChange={ ( value ) =>
-								setAttributes( { targetDate: value } )
-							}
-							is12Hour
+						{ /* The picker opens in a popover — core's own "Publish"
+						     date pattern — so it gets full width instead of being
+						     cramped (and misaligned) inside the narrow sidebar. */ }
+						<Dropdown
+							className="ableblocks-countdown__date-toggle"
+							popoverProps={ { placement: 'bottom-start' } }
+							renderToggle={ ( { isOpen, onToggle } ) => (
+								<Button
+									variant="secondary"
+									onClick={ onToggle }
+									aria-expanded={ isOpen }
+									__next40pxDefaultSize
+								>
+									{ targetDate
+										? formatTarget( targetDate )
+										: __(
+												'Set date & time',
+												'ableblocks'
+										  ) }
+								</Button>
+							) }
+							renderContent={ () => (
+								<DateTimePicker
+									currentDate={ targetDate || undefined }
+									onChange={ ( value ) =>
+										setAttributes( { targetDate: value } )
+									}
+									is12Hour
+								/>
+							) }
 						/>
 					</BaseControl>
 					<TextControl
