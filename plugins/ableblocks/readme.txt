@@ -48,6 +48,12 @@ That's the launch line-up of interactive and content blocks.
 
 Every AbleBlocks block gets an "Accessibility" panel that checks its setup *as you build* and shows a clear all-clear when it's right. It flags the interactive pitfalls only the block author can fix — a dialog that only the Escape key can close, a table with no caption, a slide with no content, auto-advance set too fast, a control colour pairing below the contrast minimum. It deliberately stays in its lane (interactive configuration), so it complements full-content checkers like Block Accessibility Checks rather than duplicating them.
 
+**Built in — the site-wide accessibility scan:**
+
+An "Accessibility" screen in wp-admin scans your published pages with axe-core against WCAG 2.2 AA and keeps the results: totals, a worst-first list of pages, per-finding detail, and a dismissed-issues log with a reason and a timestamp. There is a front-end highlighter too — for logged-in editors only, it outlines each flagged element on the live page and explains it in place, and for a contrast failure it suggests the nearest passing colour. It is the opposite of an overlay: it changes nothing a visitor sees, and it shows problems to the person who can fix them. You can also have a summary of the stored results emailed to you weekly or monthly (off by default).
+
+Scans run in your browser, because a real scan needs real layout. So the scheduled email reports your **last stored scan** rather than running a new one — it says so in the email. And automated checks are a floor, not a certificate: they catch part of WCAG, and a clean scan does not mean a page is accessible.
+
 **Why AbleBlocks:**
 
 * ♿ **Accessible-by-default** — WCAG 2.2 AA is the definition of done, not an add-on. `prefers-reduced-motion` respected everywhere.
@@ -81,6 +87,8 @@ AbleBlocks itself sends no data anywhere. One block can embed third-party video 
 == Changelog ==
 
 = 0.1.0 =
+* New: Scheduled email summary — have the results of your last stored scan emailed weekly or monthly. Off by default; the email states plainly that it reports the stored scan rather than running a new one.
+* New: Contrast fix suggestions — for a colour-contrast failure, the front-end inspector suggests the nearest passing colour. A suggestion, never an automatic change.
 * New: Testimonials container — lay out Testimonial items as a grid or carousel (per-view counts, dot pagination, side/below arrows), on the same accessible engine as Products.
 * New: Products (formerly Product Carousel) — grid or carousel layout for Product Cards, with items-per-view (no partial cards), dot pagination and arrow-position controls.
 * New: Product Card block — an accessible product card with three presets (Standard, Horizontal, Overlay). Real heading title, image alt text, sale prices spelled out for screen readers, product-named buttons, and a contrast-safe overlay. Author-populated (no WooCommerce required).

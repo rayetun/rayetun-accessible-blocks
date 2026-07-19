@@ -79,7 +79,8 @@ The owner asked for a direct read of [Equalize Digital Accessibility Checker](ht
 
 - ✅ **Contrast-fix suggestions** (`suggestAccessibleColor` in `src/editor/contrast.js`, surfaced in the front-end inspector's popover). For a colour-contrast failure axe hands over the exact foreground/background; we compute the nearest passing colour (nudged toward black/white, whichever changes it least) and offer it as a suggestion with a swatch — e.g. "Contrast 2.0:1, needs 4.5:1. Try #767676". A suggestion, never an auto-fix. 4 unit tests; verified live in the inspector.
 
+- ✅ **Scheduled email summary** (`AbleBlocks_Email_Report`, "Email reports" on the dashboard) — the second Equalize-read candidate, shipped. Off by default; weekly or monthly WP-Cron (core has no monthly recurrence, so we register one) mails a plain-text rollup to an address the owner picks. Saving re-arms the schedule; disabling and deactivating both clear the event. The honesty work is the interesting part: the email says outright that it reports the **last stored scan and does not run a new one** (scanning needs a browser), the per-page list omits rows with no findings rather than printing "0 errors, 0 warnings" under a heading that says "needing attention", and the settings screen distinguishes "never scanned" from "scanned before we recorded a date". Verified against LocalWP with `pre_wp_mail` capture — no mail sent; axe over the settings screen is clean.
+
 ### Still open, in priority order
 
-1. **Scheduled email summary** — new, from the Equalize read; reads the stored table, no browser needed.
-2. Contrast suggestions in the **dashboard** too (currently inspector-only) — would need the scan store to persist the colour data.
+1. Contrast suggestions in the **dashboard** too (currently inspector-only) — would need the scan store to persist the colour data.
