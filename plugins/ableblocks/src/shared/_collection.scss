@@ -106,25 +106,40 @@
 	&__dots {
 		display: flex;
 		align-items: center;
-		gap: 7px;
+		gap: 2px;
 	}
 
+	// The dot is a 24x24 touch target (WCAG 2.5.8 Target Size Minimum); the
+	// visible 9px dot is drawn centred with a pseudo-element so it stays small
+	// without shrinking the tap/click area.
 	&__dot {
-		inline-size: 9px;
-		block-size: 9px;
+		position: relative;
+		inline-size: 24px;
+		block-size: 24px;
 		padding: 0;
 		border: 0;
-		border-radius: 50%;
-		background: rgba(17, 17, 17, 0.25);
+		background: none;
 		cursor: pointer;
 
-		&.is-current {
+		&::before {
+			content: "";
+			position: absolute;
+			inset-block-start: 50%;
+			inset-inline-start: 50%;
+			inline-size: 9px;
+			block-size: 9px;
+			transform: translate(-50%, -50%);
+			border-radius: 50%;
+			background: rgba(17, 17, 17, 0.25);
+		}
+
+		&.is-current::before {
 			background: #1f2937;
 		}
 
 		&:focus-visible {
 			outline: 2px solid currentColor;
-			outline-offset: 2px;
+			outline-offset: -3px;
 		}
 	}
 
