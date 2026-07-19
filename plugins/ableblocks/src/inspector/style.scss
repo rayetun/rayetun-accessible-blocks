@@ -38,6 +38,15 @@
 		box-sizing: border-box;
 	}
 
+	// The `hidden` attribute must actually hide — even the panel, which sets
+	// `display: flex`. A bare [hidden] carries the UA sheet's `display: none`,
+	// which loses to any author `display`; this scoped rule (0,2,0) outranks a
+	// single component class (0,1,0) so toggling `.hidden` in JS works for every
+	// element here. (Without it, the panel's close button did nothing.)
+	[hidden] {
+		display: none;
+	}
+
 	// --- Screen-reader-only status --------------------------------------
 	&__sr {
 		position: fixed;
