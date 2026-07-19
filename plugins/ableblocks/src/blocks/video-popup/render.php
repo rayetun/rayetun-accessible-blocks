@@ -33,6 +33,7 @@ $ableblocks_url = isset( $attributes['videoUrl'] ) ? trim( $attributes['videoUrl
 $ableblocks_provider = '';
 $ableblocks_embed    = '';
 $ableblocks_autoplay = ! isset( $attributes['autoplay'] ) || $attributes['autoplay'];
+$ableblocks_captions = ! isset( $attributes['captions'] ) || $attributes['captions'];
 
 if ( preg_match( '#(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/)|youtu\.be/)([\w-]{11})#i', $ableblocks_url, $ableblocks_m ) ) {
 	$ableblocks_provider = 'youtube';
@@ -42,6 +43,10 @@ if ( preg_match( '#(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/)|youtu\.be/
 	);
 	if ( $ableblocks_autoplay ) {
 		$ableblocks_params['autoplay'] = '1';
+	}
+	if ( $ableblocks_captions ) {
+		// Turn the caption track on where the video has one. No effect otherwise.
+		$ableblocks_params['cc_load_policy'] = '1';
 	}
 	// youtube-nocookie: no tracking cookie is set unless the visitor plays.
 	$ableblocks_embed = 'https://www.youtube-nocookie.com/embed/' . $ableblocks_m[1] . '?' . http_build_query( $ableblocks_params );
@@ -92,6 +97,17 @@ $ableblocks_aspect     = isset( $ableblocks_aspect_map[ $ableblocks_aspect_key ]
 	? $ableblocks_aspect_map[ $ableblocks_aspect_key ]
 	: '16 / 9';
 
+// Play badge appearance — both constrained to a safe set (no free colours), so
+// the badge can never be styled into invisibility.
+$ableblocks_play_style_in = isset( $attributes['playStyle'] ) ? $attributes['playStyle'] : 'dark';
+$ableblocks_play_style    = in_array( $ableblocks_play_style_in, array( 'dark', 'light' ), true ) ? $ableblocks_play_style_in : 'dark';
+
+$ableblocks_play_size_in = isset( $attributes['playSize'] ) ? $attributes['playSize'] : 'medium';
+$ableblocks_play_size    = in_array( $ableblocks_play_size_in, array( 'small', 'medium', 'large' ), true ) ? $ableblocks_play_size_in : 'medium';
+
+// Poster tint (0–90%), a dark scrim over the poster for depth and contrast.
+$ableblocks_tint = isset( $attributes['posterTint'] ) ? max( 0, min( 90, (int) $attributes['posterTint'] ) ) : 0;
+
 $ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => 'ableblocks-video-popup' ) );
 ?>
 <div
@@ -130,8 +146,18 @@ $ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => 'ableblock
 					<?php echo esc_html( $ableblocks_trigger_text ); ?>
 				</span>
 			<?php endif; ?>
-			<span class="ableblocks-video-popup__play" aria-hidden="true">
-				<svg viewBox="0 0 24 24" width="32" height="32" focusable="false">
+			<?php if ( $ableblocks_tint > 0 ) : ?>
+				<span
+					class="ableblocks-video-popup__tint"
+					style="opacity: <?php echo esc_attr( $ableblocks_tint / 100 ); ?>;"
+					aria-hidden="true"
+				></span>
+			<?php endif; ?>
+			<span
+				class="ableblocks-video-popup__play is-<?php echo esc_attr( $ableblocks_play_style ); ?> is-<?php echo esc_attr( $ableblocks_play_size ); ?>"
+				aria-hidden="true"
+			>
+				<svg viewBox="0 0 24 24" focusable="false">
 					<path d="M8 5v14l11-7z" fill="currentColor" />
 				</svg>
 			</span>

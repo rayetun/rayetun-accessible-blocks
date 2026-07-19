@@ -69,6 +69,7 @@ Yes. Blocks inherit your theme's colors, spacing, and typography via theme.json/
 AbleBlocks itself sends no data anywhere. One block can embed third-party video — and only then, and only for a visitor who chooses to watch:
 
 * **Video Popup** — when you set a YouTube or Vimeo URL, the player is requested from that provider **only when a visitor opens the popup**, never on page load. At that point the visitor's browser contacts YouTube (through the privacy-friendly youtube-nocookie.com domain) or Vimeo (with Do Not Track requested) to stream the video; this sends their IP address and playback interactions to that provider, governed by that provider's own terms. A self-hosted video file, or a popup no visitor opens, contacts no external service.
+    * If you use the block's optional **"Use video thumbnail"** button in the editor, your site fetches the poster image from the provider once, server-side, and saves it to your Media Library — so the poster is then served from your own site and visitors' browsers do not contact the provider on page load.
     * YouTube (Google) — Terms: https://www.youtube.com/t/terms — Privacy: https://policies.google.com/privacy
     * Vimeo — Terms: https://vimeo.com/terms — Privacy: https://vimeo.com/privacy
 

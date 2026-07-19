@@ -42,30 +42,86 @@
 	}
 
 	&__poster-fallback {
+		position: relative; // above the tint
 		padding: 12px 20px;
 		color: #fff;
 		font-weight: 600;
 	}
 
-	// The play badge. A dark disc + white triangle reads on any poster; both
-	// colours are fixed together, so it can never go white-on-white.
+	// A dark scrim over the poster, for depth and to lift the badge's contrast.
+	// Opacity is set inline (0–0.9); the colour is fixed dark so it only ever
+	// darkens — it can't be turned into a light wash that hurts contrast.
+	&__tint {
+		position: absolute;
+		inset: 0;
+		background: #000;
+		pointer-events: none;
+	}
+
+	// The play badge. Two presets, each a fixed light/dark pairing, so the disc
+	// and triangle always contrast — it can never be styled into invisibility.
 	&__play {
-		position: relative; // above the poster image
+		position: relative; // above the poster image + tint
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		inline-size: 68px;
-		block-size: 68px;
 		border-radius: 50%;
-		background: rgba(0, 0, 0, 0.6);
-		color: #fff;
 		transition: transform 0.15s ease, background 0.15s ease;
+
+		&.is-dark {
+			background: rgba(0, 0, 0, 0.6);
+			color: #fff;
+		}
+
+		&.is-light {
+			background: rgba(255, 255, 255, 0.92);
+			color: #1a1a1a;
+		}
+
+		&.is-small {
+			inline-size: 52px;
+			block-size: 52px;
+
+			svg {
+				inline-size: 24px;
+				block-size: 24px;
+			}
+		}
+
+		&.is-medium {
+			inline-size: 68px;
+			block-size: 68px;
+
+			svg {
+				inline-size: 34px;
+				block-size: 34px;
+			}
+		}
+
+		&.is-large {
+			inline-size: 88px;
+			block-size: 88px;
+
+			svg {
+				inline-size: 46px;
+				block-size: 46px;
+			}
+		}
 	}
 
 	&__trigger:hover &__play,
 	&__trigger:focus-visible &__play {
-		background: rgba(0, 0, 0, 0.8);
 		transform: scale(1.08);
+	}
+
+	&__trigger:hover &__play.is-dark,
+	&__trigger:focus-visible &__play.is-dark {
+		background: rgba(0, 0, 0, 0.8);
+	}
+
+	&__trigger:hover &__play.is-light,
+	&__trigger:focus-visible &__play.is-light {
+		background: rgb(255, 255, 255);
 	}
 
 	// --- Dialog ----------------------------------------------------------

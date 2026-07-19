@@ -1,49 +1,12 @@
 /**
- * Video Popup — editor preview.
+ * Video Popup — editor-only touches.
  *
- * Mirrors the front-end trigger (poster + play badge) so the author sees what
- * they're shipping, without ever embedding the player in the editor.
+ * The poster, play badge and tint are styled by the block's `style` stylesheet,
+ * which loads in the editor too, so the canvas preview matches the front end
+ * without re-declaring anything here. Only editor-chrome spacing lives here.
  */
 
 .wp-block-ableblocks-video-popup {
-	.ableblocks-video-popup__poster {
-		position: relative;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		inline-size: 100%;
-		overflow: hidden;
-		border-radius: 8px;
-		background: #1a1a1a;
-
-		img {
-			position: absolute;
-			inset: 0;
-			inline-size: 100%;
-			block-size: 100%;
-			object-fit: cover;
-		}
-	}
-
-	.ableblocks-video-popup__poster-fallback {
-		padding: 12px 20px;
-		color: #fff;
-		font-weight: 600;
-	}
-
-	.ableblocks-video-popup__play {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		inline-size: 68px;
-		block-size: 68px;
-		border-radius: 50%;
-		background: rgba(0, 0, 0, 0.6);
-		color: #fff;
-	}
-
-	// Give the warning notices a little breathing room under the poster.
 	.components-notice {
 		margin-block-start: 12px;
 		margin-inline: 0;

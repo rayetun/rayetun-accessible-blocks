@@ -40,7 +40,14 @@ Core has no video-lightbox block as of WP 7.0 (`core/video` plays inline; `core/
 
 ## Privacy (called out because it's the point)
 
-No request reaches YouTube or Vimeo until a visitor opens the popup — no player, cookie, or beacon on page load. YouTube is embedded via `youtube-nocookie.com`; Vimeo with `dnt=1`. Disclosed in the readme's External Services section.
+No request reaches YouTube or Vimeo until a visitor opens the popup — no player, cookie, or beacon on page load. YouTube is embedded via `youtube-nocookie.com`; Vimeo with `dnt=1`. Even the optional **"Use video thumbnail"** convenience preserves this: it imports the poster server-side and stores it as a *local* attachment (`/ableblocks/v1/video/thumbnail` → `media_sideload_image`), so the poster is served from the site — a hotlink to the provider's CDN would have re-introduced a page-load request. Disclosed in the readme's External Services section.
+
+## Author controls (all constrained — no footguns)
+
+- **Play button** style (Dark/Light) and size (S/M/L) are fixed pairings, so the disc and triangle always contrast — no free colour pickers to break it.
+- **Poster tint** (0–90%) only ever darkens (fixed dark scrim), so it can't wash out contrast.
+- **Captions on by default** adds `cc_load_policy=1` for YouTube — turns the caption track on where one exists; no effect otherwise.
+- **Autoplay** is opt-out but only ever fires after the visitor opens the popup (never on load).
 
 ## Known limitations (tracked)
 

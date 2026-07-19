@@ -33,7 +33,23 @@
 			"type": "string",
 			"default": "16:9"
 		},
+		"posterTint": {
+			"type": "number",
+			"default": 0
+		},
+		"playStyle": {
+			"type": "string",
+			"default": "dark"
+		},
+		"playSize": {
+			"type": "string",
+			"default": "medium"
+		},
 		"autoplay": {
+			"type": "boolean",
+			"default": true
+		},
+		"captions": {
 			"type": "boolean",
 			"default": true
 		},

@@ -69,6 +69,10 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-inspector.php';
 		AbleBlocks_Inspector::init();
 
+		// REST: import a video's thumbnail into the media library (Video Popup).
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-video-thumbnail.php';
+		AbleBlocks_Video_Thumbnail::init();
+
 		// Statement generator — called from REST, no hooks of its own.
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-statement.php';
 

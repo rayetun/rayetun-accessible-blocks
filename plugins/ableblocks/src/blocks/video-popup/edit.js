@@ -10,9 +10,12 @@ import {
 	TextControl,
 	SelectControl,
 	ToggleControl,
+	RangeControl,
 	Button,
 	Notice,
 } from '@wordpress/components';
+import { useState } from '@wordpress/element';
+import apiFetch from '@wordpress/api-fetch';
 
 import { detectProvider } from './provider';
 
@@ -50,14 +53,43 @@ export default function Edit( { attributes, setAttributes } ) {
 		posterUrl,
 		triggerText,
 		aspectRatio,
+		posterTint,
+		playStyle,
+		playSize,
 		autoplay,
+		captions,
 		showCloseButton,
 		closeOnBackdrop,
 	} = attributes;
 
+	const [ importing, setImporting ] = useState( false );
+	const [ importError, setImportError ] = useState( '' );
+
 	const blockProps = useBlockProps( { className: 'ableblocks-video-popup' } );
 	const provider = detectProvider( videoUrl );
 	const aspect = ASPECT_CSS[ aspectRatio ] || ASPECT_CSS[ '16:9' ];
+
+	// Import the provider's thumbnail as a *local* attachment (never a hotlink),
+	// so the poster is served from this site and the front end still makes no
+	// third-party request on page load.
+	const useVideoThumbnail = async () => {
+		setImporting( true );
+		setImportError( '' );
+		try {
+			const res = await apiFetch( {
+				path: '/ableblocks/v1/video/thumbnail',
+				method: 'POST',
+				data: { url: videoUrl },
+			} );
+			setAttributes( { posterId: res.id, posterUrl: res.url } );
+		} catch ( e ) {
+			setImportError(
+				e.message ||
+					__( 'Could not import the thumbnail.', 'ableblocks' )
+			);
+		}
+		setImporting( false );
+	};
 
 	return (
 		<>
@@ -115,6 +147,27 @@ export default function Edit( { attributes, setAttributes } ) {
 							) }
 						/>
 					</MediaUploadCheck>
+					{ ! posterUrl && provider && provider !== 'file' && (
+						<Button
+							variant="secondary"
+							onClick={ useVideoThumbnail }
+							isBusy={ importing }
+							disabled={ importing }
+							__next40pxDefaultSize
+							style={ { marginInlineStart: '8px' } }
+						>
+							{ __( 'Use video thumbnail', 'ableblocks' ) }
+						</Button>
+					) }
+					{ importError && (
+						<Notice
+							status="error"
+							isDismissible={ false }
+							className="ableblocks-video-popup__import-error"
+						>
+							{ importError }
+						</Notice>
+					) }
 					{ posterUrl && (
 						<Button
 							variant="link"
@@ -144,6 +197,67 @@ export default function Edit( { attributes, setAttributes } ) {
 							}
 						/>
 					) }
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Poster tint', 'ableblocks' ) }
+						help={ __(
+							'Darkens the poster behind the play button.',
+							'ableblocks'
+						) }
+						value={ posterTint }
+						onChange={ ( value ) =>
+							setAttributes( { posterTint: value ?? 0 } )
+						}
+						min={ 0 }
+						max={ 90 }
+						step={ 5 }
+					/>
+				</PanelBody>
+
+				<PanelBody title={ __( 'Play button', 'ableblocks' ) }>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Style', 'ableblocks' ) }
+						value={ playStyle }
+						options={ [
+							{
+								label: __( 'Dark', 'ableblocks' ),
+								value: 'dark',
+							},
+							{
+								label: __( 'Light', 'ableblocks' ),
+								value: 'light',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { playStyle: value } )
+						}
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Size', 'ableblocks' ) }
+						value={ playSize }
+						options={ [
+							{
+								label: __( 'Small', 'ableblocks' ),
+								value: 'small',
+							},
+							{
+								label: __( 'Medium', 'ableblocks' ),
+								value: 'medium',
+							},
+							{
+								label: __( 'Large', 'ableblocks' ),
+								value: 'large',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { playSize: value } )
+						}
+					/>
 				</PanelBody>
 
 				<PanelBody
@@ -173,6 +287,18 @@ export default function Edit( { attributes, setAttributes } ) {
 						checked={ autoplay }
 						onChange={ ( value ) =>
 							setAttributes( { autoplay: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Captions on by default', 'ableblocks' ) }
+						help={ __(
+							'Turns on the caption track for YouTube videos that have one. No effect on videos without captions.',
+							'ableblocks'
+						) }
+						checked={ captions }
+						onChange={ ( value ) =>
+							setAttributes( { captions: value } )
 						}
 					/>
 					<ToggleControl
@@ -213,11 +339,18 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ triggerText || __( 'Play video', 'ableblocks' ) }
 						</span>
 					) }
+					{ posterTint > 0 && (
+						<span
+							className="ableblocks-video-popup__tint"
+							style={ { opacity: posterTint / 100 } }
+							aria-hidden="true"
+						/>
+					) }
 					<span
-						className="ableblocks-video-popup__play"
+						className={ `ableblocks-video-popup__play is-${ playStyle } is-${ playSize }` }
 						aria-hidden="true"
 					>
-						<svg viewBox="0 0 24 24" width="32" height="32">
+						<svg viewBox="0 0 24 24">
 							<path d="M8 5v14l11-7z" fill="currentColor" />
 						</svg>
 					</span>
