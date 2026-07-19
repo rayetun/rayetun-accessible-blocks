@@ -13,6 +13,13 @@
 	--ab-col-per: var(--ab-col-per-d, 3);
 	--ab-col-gap: var(--ab-col-gap, 24px);
 
+	// Items must be border-box so their padding counts inside the per-view /
+	// grid-track width. A content-box card (its padding added on top) breaks the
+	// "exactly N fit" maths — this is what made 3-per-view show as ~2.4.
+	&__viewport > * {
+		box-sizing: border-box;
+	}
+
 	@media (max-width: 900px) {
 		--ab-col-per: var(--ab-col-per-t, 2);
 	}
@@ -48,6 +55,10 @@
 						(100% - (var(--ab-col-per) - 1) * var(--ab-col-gap)) /
 							var(--ab-col-per)
 					);
+				// Without this, flex items default to min-width:auto (min-content)
+				// and text-heavy cards refuse to shrink to the per-view basis,
+				// so fewer than N end up fitting.
+				min-inline-size: 0;
 				scroll-snap-align: start;
 			}
 

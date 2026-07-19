@@ -1,0 +1,14 @@
+/**
+ * Testimonials — editor-only touches.
+ */
+
+.wp-block-ableblocks-testimonials {
+	.ableblocks-collection__controls {
+		pointer-events: none;
+	}
+
+	.block-list-appender {
+		flex: 0 0 auto;
+		align-self: center;
+	}
+}
