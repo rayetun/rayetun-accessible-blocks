@@ -74,6 +74,10 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-video-thumbnail.php';
 		AbleBlocks_Video_Thumbnail::init();
 
+		// Scheduled summary of the stored scan results (off by default).
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-email-report.php';
+		AbleBlocks_Email_Report::init();
+
 		// Statement generator — called from REST, no hooks of its own.
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-statement.php';
 

@@ -17,6 +17,7 @@ import PostsTable from './PostsTable';
 import PostDetail from './PostDetail';
 import Helpers from './Helpers';
 import Statement from './Statement';
+import EmailReports from './EmailReports';
 import SupportCard from './SupportCard';
 
 const PAGE_SIZE = 25;
@@ -141,6 +142,18 @@ export default function App() {
 					>
 						{ __( 'Statement', 'ableblocks' ) }
 					</button>
+					<button
+						type="button"
+						className={ `ableblocks-dash__nav-item${
+							'reports' === view ? ' is-active' : ''
+						}` }
+						onClick={ () => {
+							setView( 'reports' );
+							setOpenPost( null );
+						} }
+					>
+						{ __( 'Email reports', 'ableblocks' ) }
+					</button>
 				</div>
 				<div className="ableblocks-dash__rail-foot">
 					{ __( 'WCAG 2.2 AA · axe-core', 'ableblocks' ) }
@@ -153,6 +166,7 @@ export default function App() {
 			<div className="ableblocks-dash__main">
 				{ 'helpers' === view && ! openPost && <Helpers /> }
 				{ 'statement' === view && ! openPost && <Statement /> }
+				{ 'reports' === view && ! openPost && <EmailReports /> }
 				{ openPost && (
 					<PostDetail
 						post={ openPost }

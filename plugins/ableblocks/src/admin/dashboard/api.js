@@ -61,6 +61,29 @@ export function saveHelpers( settings ) {
 }
 
 /**
+ * The email-report settings, when the next one is due, and the last scan date.
+ *
+ * @return {Promise<Object>} { settings, nextRun, lastScanned, scannedCount }.
+ */
+export function fetchEmailReport() {
+	return apiFetch( { path: '/ableblocks/v1/email-report' } );
+}
+
+/**
+ * Save the email-report settings (this re-arms the schedule server-side).
+ *
+ * @param {Object} settings { enabled, frequency, recipient }.
+ * @return {Promise<Object>} { settings, nextRun }.
+ */
+export function saveEmailReport( settings ) {
+	return apiFetch( {
+		path: '/ableblocks/v1/email-report',
+		method: 'POST',
+		data: { settings },
+	} );
+}
+
+/**
  * The saved statement inputs, and the current page's links if any.
  *
  * @return {Promise<Object>} { inputs, url, editUrl }.

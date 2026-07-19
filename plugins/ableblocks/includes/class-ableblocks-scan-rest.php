@@ -103,6 +103,29 @@ class AbleBlocks_Scan_Rest {
 
 		register_rest_route(
 			self::NAMESPACE,
+			'/email-report',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( __CLASS__, 'get_email_report' ),
+					'permission_callback' => array( __CLASS__, 'can_scan' ),
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( __CLASS__, 'save_email_report' ),
+					'permission_callback' => array( __CLASS__, 'can_scan' ),
+					'args'                => array(
+						'settings' => array(
+							'type'     => 'object',
+							'required' => true,
+						),
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
 			'/statement',
 			array(
 				array(
@@ -354,6 +377,51 @@ class AbleBlocks_Scan_Rest {
 		$clean = AbleBlocks_Helpers::sanitize( (array) $request['settings'] );
 		update_option( AbleBlocks_Helpers::OPTION, $clean );
 		return new WP_REST_Response( array( 'settings' => $clean ) );
+	}
+
+	/**
+	 * Current email-report settings, plus when the next one is due.
+	 *
+	 * @return WP_REST_Response The settings.
+	 */
+	public static function get_email_report() {
+		$next = wp_next_scheduled( AbleBlocks_Email_Report::HOOK );
+
+		return new WP_REST_Response(
+			array(
+				'settings'    => AbleBlocks_Email_Report::get(),
+				'nextRun'     => $next
+					? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next )
+					: '',
+				'lastScanned' => AbleBlocks_Email_Report::last_scanned(),
+				/*
+				 * The count and the date are separate facts: results stored
+				 * before we started recording a scan date have one without the
+				 * other, and the screen must not read that as "never scanned".
+				 */
+				'scannedCount' => AbleBlocks_Scan_Store::scanned_count(),
+			)
+		);
+	}
+
+	/**
+	 * Save the email-report settings (this re-arms the schedule).
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return WP_REST_Response The saved settings.
+	 */
+	public static function save_email_report( $request ) {
+		$clean = AbleBlocks_Email_Report::update( (array) $request['settings'] );
+		$next  = wp_next_scheduled( AbleBlocks_Email_Report::HOOK );
+
+		return new WP_REST_Response(
+			array(
+				'settings' => $clean,
+				'nextRun'  => $next
+					? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next )
+					: '',
+			)
+		);
 	}
 
 	/**

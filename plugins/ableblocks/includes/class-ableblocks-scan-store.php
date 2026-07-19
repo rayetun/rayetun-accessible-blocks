@@ -361,6 +361,26 @@ class AbleBlocks_Scan_Store {
 	}
 
 	/**
+	 * How many posts have stored scan results.
+	 *
+	 * Every scanned post carries META_SEVERITY, so counting it counts the
+	 * scanned set — accurately, whatever any capped list happens to show.
+	 *
+	 * @return int Number of scanned posts.
+	 */
+	public static function scanned_count() {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery -- One indexed meta count on an admin-only screen.
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $wpdb->postmeta is a core property.
+				self::META_SEVERITY
+			)
+		);
+	}
+
+	/**
 	 * Site-wide rollup for the dashboard.
 	 *
 	 * Totals and the scanned count are computed across the WHOLE site, never a
@@ -401,15 +421,7 @@ class AbleBlocks_Scan_Store {
 			}
 		}
 
-		// Every scanned post carries META_SEVERITY, so counting it counts the
-		// scanned set — accurately, whatever the list page shows.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery -- One indexed meta count on an admin-only screen.
-		$scanned_count = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $wpdb->postmeta is a core property.
-				self::META_SEVERITY
-			)
-		);
+		$scanned_count = self::scanned_count();
 
 		// The filtered, paged list. 'attention' = rank >= 2 (error or warning);
 		// 'all' = any scanned post (rank exists). Worst first, then most recent.

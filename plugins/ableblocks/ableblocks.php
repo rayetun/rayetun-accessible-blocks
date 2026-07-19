@@ -40,4 +40,17 @@ register_activation_hook(
 	}
 );
 
+/*
+ * Deactivation: drop our scheduled summary email. Leaving a cron event behind
+ * for a disabled plugin is how you get mystery mail from software that isn't
+ * running any more.
+ */
+register_deactivation_hook(
+	ABLEBLOCKS_FILE,
+	static function () {
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-email-report.php';
+		wp_clear_scheduled_hook( AbleBlocks_Email_Report::HOOK );
+	}
+);
+
 AbleBlocks::get_instance();
