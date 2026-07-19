@@ -337,6 +337,36 @@
 		word-break: break-word;
 	}
 
+	// Contrast-fix suggestion (colour-contrast findings only).
+	&__pop-fix {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		margin: 10px 0 0;
+		padding: 8px 10px;
+		background: #f1eefb;
+		border-radius: 6px;
+		font-size: 12px;
+	}
+
+	&__pop-fix-value {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	&__swatch {
+		inline-size: 16px;
+		block-size: 16px;
+		border-radius: 4px;
+		border: 1px solid rgba(17, 17, 17, 0.2);
+	}
+
+	&__pop-fix-hex {
+		font-weight: 600;
+	}
+
 	// --- Shared buttons --------------------------------------------------
 	&__btn {
 		inline-size: 100%;

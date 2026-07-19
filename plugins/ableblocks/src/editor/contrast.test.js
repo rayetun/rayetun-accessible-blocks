@@ -1,4 +1,8 @@
-import { contrastRatio, NON_TEXT_CONTRAST_MIN } from './contrast';
+import {
+	contrastRatio,
+	suggestAccessibleColor,
+	NON_TEXT_CONTRAST_MIN,
+} from './contrast';
 
 describe( 'contrastRatio', () => {
 	it( 'returns 21 for black on white', () => {
@@ -48,5 +52,35 @@ describe( 'contrastRatio', () => {
 		expect( contrastRatio( '#ffffff', '#4b2e83' ) ).toBeGreaterThan(
 			NON_TEXT_CONTRAST_MIN
 		);
+	} );
+} );
+
+describe( 'suggestAccessibleColor', () => {
+	it( 'darkens light grey text on white until it passes 4.5:1', () => {
+		const suggestion = suggestAccessibleColor( '#999999', '#ffffff', 4.5 );
+		expect( suggestion ).toMatch( /^#[0-9a-f]{6}$/ );
+		expect( contrastRatio( suggestion, '#ffffff' ) ).toBeGreaterThanOrEqual(
+			4.5
+		);
+	} );
+
+	it( 'lightens dark-ish text on a dark background', () => {
+		const suggestion = suggestAccessibleColor( '#555555', '#222222', 4.5 );
+		expect( contrastRatio( suggestion, '#222222' ) ).toBeGreaterThanOrEqual(
+			4.5
+		);
+	} );
+
+	it( 'keeps a pairing that already passes barely changed', () => {
+		// Black on white already clears 4.5 — the suggestion should still pass.
+		const suggestion = suggestAccessibleColor( '#000000', '#ffffff', 4.5 );
+		expect( contrastRatio( suggestion, '#ffffff' ) ).toBeGreaterThanOrEqual(
+			4.5
+		);
+	} );
+
+	it( 'returns null for unparseable input', () => {
+		expect( suggestAccessibleColor( 'nope', '#ffffff', 4.5 ) ).toBeNull();
+		expect( suggestAccessibleColor( '#fff', '#fff', 0 ) ).toBeNull();
 	} );
 } );

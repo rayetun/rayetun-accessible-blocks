@@ -24,6 +24,7 @@
 import { __, sprintf, _n } from '@wordpress/i18n';
 
 import { axeToFindings } from '../admin/findings';
+import { suggestAccessibleColor } from '../editor/contrast';
 
 import './style.scss';
 
@@ -314,6 +315,10 @@ class Inspector {
 			class: 'ableblocks-inspector__pop-title',
 		} );
 		this.popMeta = el( 'p', { class: 'ableblocks-inspector__pop-meta' } );
+		this.popFix = el( 'div', {
+			class: 'ableblocks-inspector__pop-fix',
+			hidden: true,
+		} );
 		this.popCode = el( 'pre', { class: 'ableblocks-inspector__pop-code' } );
 
 		return el(
@@ -336,6 +341,7 @@ class Inspector {
 					} ),
 				] ),
 				this.popMeta,
+				this.popFix,
 				this.popCode,
 			]
 		);
@@ -598,6 +604,7 @@ class Inspector {
 
 		this.popTitle.textContent = item.finding.message;
 		this.popMeta.textContent = metaLine( item.finding );
+		this.updateContrastFix( item.finding );
 		this.popCode.textContent = ( item.finding.element || '' ).slice(
 			0,
 			300
@@ -613,6 +620,55 @@ class Inspector {
 		// Move focus to the popover's close button so keyboard users land inside
 		// the thing that just opened and Escape has an obvious target.
 		this.popover.querySelector( '.ableblocks-inspector__close' )?.focus();
+	}
+
+	/**
+	 * Fill (or hide) the contrast-fix suggestion for a finding.
+	 *
+	 * For a colour-contrast failure axe hands us the exact foreground and
+	 * background; we compute the nearest passing colour and offer it. It's a
+	 * suggestion, not an auto-fix — the author still chooses.
+	 *
+	 * @param {Object} finding The finding.
+	 */
+	updateContrastFix( finding ) {
+		const c = finding.contrast;
+		if ( ! c || 'color-contrast' !== finding.rule_id ) {
+			this.popFix.hidden = true;
+			return;
+		}
+		const required = parseFloat( String( c.required ) ) || 4.5;
+		const suggestion = suggestAccessibleColor( c.fg, c.bg, required );
+		if ( ! suggestion ) {
+			this.popFix.hidden = true;
+			return;
+		}
+		const ratio =
+			'number' === typeof c.ratio ? c.ratio.toFixed( 1 ) : c.ratio;
+
+		this.popFix.replaceChildren(
+			el( 'span', {
+				class: 'ableblocks-inspector__pop-fix-label',
+				text: sprintf(
+					/* translators: 1: measured ratio, 2: required ratio. */
+					__( 'Contrast %1$s:1, needs %2$s:1. Try:', 'ableblocks' ),
+					ratio,
+					required
+				),
+			} ),
+			el( 'span', { class: 'ableblocks-inspector__pop-fix-value' }, [
+				el( 'span', {
+					class: 'ableblocks-inspector__swatch',
+					'aria-hidden': 'true',
+					style: `background:${ suggestion }`,
+				} ),
+				el( 'code', {
+					class: 'ableblocks-inspector__pop-fix-hex',
+					text: suggestion,
+				} ),
+			] )
+		);
+		this.popFix.hidden = false;
 	}
 
 	closePopover() {

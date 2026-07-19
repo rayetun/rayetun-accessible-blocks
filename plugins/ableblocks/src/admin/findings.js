@@ -71,6 +71,38 @@ export function wcagFromTags( tags = [] ) {
 }
 
 /**
+ * The colours axe measured for a colour-contrast violation, or null.
+ *
+ * axe records them on the node's failing check data
+ * (`{ fgColor, bgColor, contrastRatio, expectedContrastRatio }`), which lets us
+ * suggest a passing colour later. Only meaningful for `color-contrast`.
+ *
+ * @param {string} ruleId The rule id.
+ * @param {Object} node   The axe node.
+ * @return {?Object} { fg, bg, ratio, required } or null.
+ */
+function contrastData( ruleId, node ) {
+	if ( 'color-contrast' !== ruleId ) {
+		return null;
+	}
+	const checks = [
+		...( node.any || [] ),
+		...( node.all || [] ),
+		...( node.none || [] ),
+	];
+	const hit = checks.find( ( c ) => c && c.data && c.data.fgColor );
+	if ( ! hit ) {
+		return null;
+	}
+	return {
+		fg: hit.data.fgColor,
+		bg: hit.data.bgColor,
+		ratio: hit.data.contrastRatio,
+		required: hit.data.expectedContrastRatio,
+	};
+}
+
+/**
  * Map one axe results object to our findings.
  *
  * axe groups by rule, then lists the offending nodes; we flatten to one finding
@@ -105,6 +137,9 @@ export function axeToFindings( results ) {
 				// the element and map it back to its block. Unused by the site
 				// scan, which stores `element` only.
 				target: ( node.target || [] )[ 0 ] || '',
+				// For colour-contrast, the colours axe measured, so a fix can be
+				// suggested. Undefined for every other rule.
+				contrast: contrastData( rule.id, node ),
 			} );
 		}
 	}
