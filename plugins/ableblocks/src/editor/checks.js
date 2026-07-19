@@ -334,6 +334,19 @@ export const CHECKS = [
 		),
 		run: ( { attributes } ) => isBlank( attributes.targetDate ),
 	},
+
+	// --- Testimonial -----------------------------------------------------
+	{
+		id: 'testimonial-no-quote',
+		block: 'ableblocks/testimonial',
+		level: 'error',
+		title: __( 'Testimonial has no text', 'ableblocks' ),
+		message: __(
+			'Add the testimonial or review text — without it the block renders nothing on the front end.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => isBlank( attributes.quote ),
+	},
 ];
 
 /**

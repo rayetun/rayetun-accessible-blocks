@@ -29,6 +29,7 @@ No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no ups
 * 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Fills the gap core leaves — front-end filtering, done accessibly.
 * 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned, and the play button and player are properly labelled. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
 * ⏳ **Countdown** — a countdown timer with three modern presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers** — so a screen-reader user isn't read a new number every second — while a text alternative gives the real deadline, and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
+* 💬 **Testimonial** — a testimonial or review in three presets (Card, Review, Quote). Built on a real `<figure>`/`<blockquote>`/`<figcaption>`, with the star rating exposed to screen readers as **"Rated 5 out of 5"** rather than five unlabelled symbols. The Review preset gives you the familiar review-card look, accessibly.
 
 That's the launch line-up of interactive and content blocks.
 
@@ -77,6 +78,7 @@ AbleBlocks itself sends no data anywhere. One block can embed third-party video 
 == Changelog ==
 
 = 0.1.0 =
+* New: Testimonial block — an accessible testimonial/review with three presets (Card, Review, Quote). Semantic figure/blockquote/figcaption; the star rating is announced as "Rated N out of 5"; the avatar is decorative.
 * New: Countdown block — an accessible countdown with three presets (Cards, Solid, Minimal). The per-second digits are hidden from screen readers; a text alternative states the deadline and the end is announced once. Resolves the target in the site timezone so everyone counts to the same instant.
 * New: Video Popup block — an accessible video lightbox on a native dialog; the player is lazy-loaded on open (no third-party requests, cookies, or autoplay until the visitor watches) and playback stops on close. Focus handled and returned; YouTube (no-cookie), Vimeo, or self-hosted.
 * New: Reading-level readout in the editor's Accessibility check — an advisory Flesch–Kincaid estimate over your prose (WCAG 3.1.5); never a pass/fail.

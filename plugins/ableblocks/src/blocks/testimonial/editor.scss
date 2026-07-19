@@ -1,0 +1,13 @@
+/**
+ * Testimonial — editor-only touches.
+ *
+ * The presets are styled by the block's `style` stylesheet, which loads in the
+ * editor too, so the canvas preview matches the front end.
+ */
+
+.ableblocks-testimonial__media-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}

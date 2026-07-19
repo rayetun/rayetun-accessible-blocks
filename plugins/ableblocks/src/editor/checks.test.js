@@ -30,6 +30,7 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/pricing-plan',
 				'ableblocks/video-popup',
 				'ableblocks/countdown',
+				'ableblocks/testimonial',
 			].sort()
 		);
 	} );
@@ -444,6 +445,22 @@ describe( 'countdown checks', () => {
 		expect(
 			ids( 'ableblocks/countdown', {
 				attributes: { targetDate: '2026-12-31T23:59:00' },
+			} )
+		).toEqual( [] );
+	} );
+} );
+
+describe( 'testimonial checks', () => {
+	it( 'errors when there is no quote text', () => {
+		expect(
+			ids( 'ableblocks/testimonial', { attributes: { quote: '' } } )
+		).toEqual( [ 'testimonial-no-quote' ] );
+	} );
+
+	it( 'passes once quote text is present', () => {
+		expect(
+			ids( 'ableblocks/testimonial', {
+				attributes: { quote: 'Great product!' },
 			} )
 		).toEqual( [] );
 	} );
