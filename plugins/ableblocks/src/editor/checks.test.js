@@ -31,6 +31,7 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/video-popup',
 				'ableblocks/countdown',
 				'ableblocks/testimonial',
+				'ableblocks/product-card',
 			].sort()
 		);
 	} );
@@ -461,6 +462,38 @@ describe( 'testimonial checks', () => {
 		expect(
 			ids( 'ableblocks/testimonial', {
 				attributes: { quote: 'Great product!' },
+			} )
+		).toEqual( [] );
+	} );
+} );
+
+describe( 'product-card checks', () => {
+	it( 'errors with no title', () => {
+		expect(
+			ids( 'ableblocks/product-card', { attributes: { title: '' } } )
+		).toContain( 'productcard-no-title' );
+	} );
+
+	it( 'warns when an image has no alt text', () => {
+		expect(
+			ids( 'ableblocks/product-card', {
+				attributes: {
+					title: 'Widget',
+					imageUrl: 'x.png',
+					imageAlt: '',
+				},
+			} )
+		).toEqual( [ 'productcard-image-alt' ] );
+	} );
+
+	it( 'passes a titled card with described image', () => {
+		expect(
+			ids( 'ableblocks/product-card', {
+				attributes: {
+					title: 'Widget',
+					imageUrl: 'x.png',
+					imageAlt: 'A blue widget',
+				},
 			} )
 		).toEqual( [] );
 	} );

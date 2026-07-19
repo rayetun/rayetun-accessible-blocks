@@ -347,6 +347,31 @@ export const CHECKS = [
 		),
 		run: ( { attributes } ) => isBlank( attributes.quote ),
 	},
+
+	// --- Product card ----------------------------------------------------
+	{
+		id: 'productcard-no-title',
+		block: 'ableblocks/product-card',
+		level: 'error',
+		title: __( 'Product has no title', 'ableblocks' ),
+		message: __(
+			'Add a product title. It becomes the card’s heading and names its link and button.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => isBlank( attributes.title ),
+	},
+	{
+		id: 'productcard-image-alt',
+		block: 'ableblocks/product-card',
+		level: 'warning',
+		title: __( 'Product image has no alt text', 'ableblocks' ),
+		message: __(
+			'Describe the product image so screen-reader users know what it shows. A product photo is content, not decoration.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) =>
+			!! attributes.imageUrl && isBlank( attributes.imageAlt ),
+	},
 ];
 
 /**
