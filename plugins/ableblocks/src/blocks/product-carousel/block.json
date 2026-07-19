@@ -13,6 +13,22 @@
 		"label": {
 			"type": "string",
 			"default": ""
+		},
+		"cardWidth": {
+			"type": "number",
+			"default": 300
+		},
+		"gap": {
+			"type": "number",
+			"default": 20
+		},
+		"navSize": {
+			"type": "string",
+			"default": "small"
+		},
+		"showScrollbar": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {

@@ -49,6 +49,9 @@ $ableblocks_rating      = isset( $attributes['rating'] ) ? max( 0, min( 5, (int)
 $ableblocks_button_text = ! empty( $attributes['buttonText'] ) ? $attributes['buttonText'] : __( 'View product', 'ableblocks' );
 $ableblocks_image_alt   = isset( $attributes['imageAlt'] ) ? $attributes['imageAlt'] : '';
 
+$ableblocks_btn_size_in = isset( $attributes['buttonSize'] ) ? $attributes['buttonSize'] : 'medium';
+$ableblocks_btn_size    = in_array( $ableblocks_btn_size_in, array( 'small', 'medium', 'large' ), true ) ? $ableblocks_btn_size_in : 'medium';
+
 // --- Parts ------------------------------------------------------------------
 
 $ableblocks_media = '';
@@ -126,7 +129,8 @@ if ( '' !== $ableblocks_url ) {
 		? '<span class="ableblocks-product-card__sr"> — ' . esc_html( $ableblocks_title ) . '</span>'
 		: '';
 	$ableblocks_button_html = sprintf(
-		'<a class="ableblocks-product-card__button wp-element-button" href="%s">%s%s</a>',
+		'<a class="ableblocks-product-card__button wp-element-button is-btn-%s" href="%s">%s%s</a>',
+		esc_attr( $ableblocks_btn_size ),
 		esc_url( $ableblocks_url ),
 		esc_html( $ableblocks_button_text ),
 		$ableblocks_named // phpcs:ignore -- escaped above.

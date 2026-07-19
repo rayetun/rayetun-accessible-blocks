@@ -57,6 +57,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		originalPrice,
 		description,
 		buttonText,
+		buttonSize,
 		badge,
 		rating,
 		preset,
@@ -262,6 +263,29 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { buttonText: value } )
 						}
 					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Button size', 'ableblocks' ) }
+						value={ buttonSize }
+						options={ [
+							{
+								label: __( 'Small', 'ableblocks' ),
+								value: 'small',
+							},
+							{
+								label: __( 'Medium', 'ableblocks' ),
+								value: 'medium',
+							},
+							{
+								label: __( 'Large', 'ableblocks' ),
+								value: 'large',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { buttonSize: value } )
+						}
+					/>
 				</PanelBody>
 
 				<PanelBody
@@ -333,7 +357,9 @@ export default function Edit( { attributes, setAttributes } ) {
 						</p>
 					) }
 					{ url && (
-						<span className="ableblocks-product-card__button wp-element-button">
+						<span
+							className={ `ableblocks-product-card__button wp-element-button is-btn-${ buttonSize }` }
+						>
 							{ buttonText || __( 'View product', 'ableblocks' ) }
 						</span>
 					) }

@@ -49,6 +49,10 @@
 			"type": "string",
 			"default": ""
 		},
+		"buttonSize": {
+			"type": "string",
+			"default": "medium"
+		},
 		"badge": {
 			"type": "string",
 			"default": ""

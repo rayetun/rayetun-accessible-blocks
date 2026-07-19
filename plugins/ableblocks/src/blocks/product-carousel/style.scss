@@ -9,7 +9,7 @@
 .ableblocks-product-carousel {
 	&__viewport {
 		display: flex;
-		gap: 20px;
+		gap: var(--ab-pcar-gap, 20px);
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 		scroll-behavior: smooth;
@@ -20,13 +20,23 @@
 
 		> * {
 			flex: 0 0 auto;
-			inline-size: min(300px, 80%);
+			inline-size: min(var(--ab-pcar-card-width, 300px), 85%);
 			scroll-snap-align: start;
 		}
 
 		&:focus-visible {
 			outline: 2px solid currentColor;
 			outline-offset: 2px;
+		}
+	}
+
+	// Hide the native scrollbar (default). The row is still scrollable by the
+	// prev/next buttons, by keyboard (the region is focusable), and by swipe.
+	&.is-no-scrollbar &__viewport {
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
 		}
 	}
 
@@ -45,14 +55,14 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		inline-size: 42px;
-		block-size: 42px;
+		inline-size: 34px;
+		block-size: 34px;
 		padding: 0;
 		border: 1px solid rgba(17, 17, 17, 0.15);
 		border-radius: 50%;
 		background: #fff;
 		color: #1f2937;
-		font-size: 22px;
+		font-size: 18px;
 		line-height: 1;
 		cursor: pointer;
 
@@ -69,6 +79,25 @@
 			outline: 2px solid currentColor;
 			outline-offset: 2px;
 		}
+	}
+
+	// Nav button sizes.
+	&.is-nav-small &__nav {
+		inline-size: 34px;
+		block-size: 34px;
+		font-size: 18px;
+	}
+
+	&.is-nav-medium &__nav {
+		inline-size: 42px;
+		block-size: 42px;
+		font-size: 22px;
+	}
+
+	&.is-nav-large &__nav {
+		inline-size: 52px;
+		block-size: 52px;
+		font-size: 26px;
 	}
 }
 

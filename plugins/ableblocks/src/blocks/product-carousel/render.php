@@ -31,7 +31,25 @@ if ( '' === trim( $content ) ) {
 
 $ableblocks_label = ! empty( $attributes['label'] ) ? $attributes['label'] : __( 'Products', 'ableblocks' );
 
-$ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => 'ableblocks-product-carousel' ) );
+$ableblocks_card_w = isset( $attributes['cardWidth'] ) ? max( 160, min( 500, (int) $attributes['cardWidth'] ) ) : 300;
+$ableblocks_gap    = isset( $attributes['gap'] ) ? max( 0, min( 64, (int) $attributes['gap'] ) ) : 20;
+
+$ableblocks_nav_in   = isset( $attributes['navSize'] ) ? $attributes['navSize'] : 'small';
+$ableblocks_nav_size = in_array( $ableblocks_nav_in, array( 'small', 'medium', 'large' ), true ) ? $ableblocks_nav_in : 'small';
+
+$ableblocks_show_scrollbar = ! empty( $attributes['showScrollbar'] );
+
+$ableblocks_classes = 'ableblocks-product-carousel is-nav-' . $ableblocks_nav_size;
+if ( ! $ableblocks_show_scrollbar ) {
+	$ableblocks_classes .= ' is-no-scrollbar';
+}
+
+$ableblocks_wrapper = get_block_wrapper_attributes(
+	array(
+		'class' => $ableblocks_classes,
+		'style' => sprintf( '--ab-pcar-card-width:%1$dpx;--ab-pcar-gap:%2$dpx;', $ableblocks_card_w, $ableblocks_gap ),
+	)
+);
 ?>
 <div
 	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>

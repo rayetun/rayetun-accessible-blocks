@@ -4,7 +4,13 @@ import {
 	useInnerBlocksProps,
 	InspectorControls,
 } from '@wordpress/block-editor';
-import { PanelBody, TextControl } from '@wordpress/components';
+import {
+	PanelBody,
+	TextControl,
+	RangeControl,
+	SelectControl,
+	ToggleControl,
+} from '@wordpress/components';
 
 const TEMPLATE = [
 	[ 'ableblocks/product-card', {} ],
@@ -25,10 +31,16 @@ const TEMPLATE = [
  * @return {Element} The edit UI.
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { label } = attributes;
+	const { label, cardWidth, gap, navSize, showScrollbar } = attributes;
 
 	const blockProps = useBlockProps( {
-		className: 'ableblocks-product-carousel',
+		className: `ableblocks-product-carousel is-nav-${ navSize }${
+			showScrollbar ? '' : ' is-no-scrollbar'
+		}`,
+		style: {
+			'--ab-pcar-card-width': `${ cardWidth }px`,
+			'--ab-pcar-gap': `${ gap }px`,
+		},
 	} );
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: 'ableblocks-product-carousel__viewport' },
@@ -55,6 +67,69 @@ export default function Edit( { attributes, setAttributes } ) {
 						placeholder={ __( 'Products', 'ableblocks' ) }
 						onChange={ ( value ) =>
 							setAttributes( { label: value } )
+						}
+					/>
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Card width', 'ableblocks' ) }
+						help={ __(
+							'Wider cards show fewer at once.',
+							'ableblocks'
+						) }
+						value={ cardWidth }
+						onChange={ ( value ) =>
+							setAttributes( { cardWidth: value ?? 300 } )
+						}
+						min={ 160 }
+						max={ 500 }
+						step={ 10 }
+					/>
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Space between cards', 'ableblocks' ) }
+						value={ gap }
+						onChange={ ( value ) =>
+							setAttributes( { gap: value ?? 20 } )
+						}
+						min={ 0 }
+						max={ 64 }
+						step={ 2 }
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Arrow button size', 'ableblocks' ) }
+						value={ navSize }
+						options={ [
+							{
+								label: __( 'Small', 'ableblocks' ),
+								value: 'small',
+							},
+							{
+								label: __( 'Medium', 'ableblocks' ),
+								value: 'medium',
+							},
+							{
+								label: __( 'Large', 'ableblocks' ),
+								value: 'large',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { navSize: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Show scrollbar', 'ableblocks' ) }
+						help={ __(
+							'The arrows and keyboard still scroll the row when this is off.',
+							'ableblocks'
+						) }
+						checked={ showScrollbar }
+						onChange={ ( value ) =>
+							setAttributes( { showScrollbar: value } )
 						}
 					/>
 				</PanelBody>
