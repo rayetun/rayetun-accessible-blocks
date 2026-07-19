@@ -1,0 +1,162 @@
+/**
+ * Countdown — front-end styles.
+ *
+ * Three presets, each a self-contained, contrast-safe look (the digits never
+ * depend on the theme's text colour where that could go unreadable):
+ *   - cards   — light rounded cards, dark digits (classic SaaS).
+ *   - solid   — filled accent blocks, auto-contrasted digits.
+ *   - minimal — bare typographic digits with colon separators (uses the block's
+ *               own text colour, since it's just text on the page).
+ * Sizes scale one custom property. Numbers are tabular so they don't jitter as
+ * they tick.
+ */
+
+.ableblocks-countdown {
+	--ab-cd-num: 2.9rem;
+	--ab-cd-gap: 14px;
+
+	&__heading {
+		margin-block-end: 0.85em;
+		font-size: 1.15rem;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	&__timer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		justify-content: center;
+		gap: var(--ab-cd-gap);
+
+		// `hidden` must win over `display: flex` (the classic [hidden] trap).
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__unit {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+
+	&__number {
+		font-size: var(--ab-cd-num);
+		font-weight: 700;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__label {
+		font-size: 0.72rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+
+	&__ended {
+		margin: 0;
+		font-size: 1.15rem;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	// Visually hidden, but read: the real deadline for screen-reader users.
+	&__sr {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	// --- Sizes -----------------------------------------------------------
+	&.is-size-small {
+		--ab-cd-num: 1.9rem;
+	}
+
+	&.is-size-medium {
+		--ab-cd-num: 2.9rem;
+	}
+
+	&.is-size-large {
+		--ab-cd-num: 4.25rem;
+	}
+
+	// --- Preset: cards ---------------------------------------------------
+	&.is-preset-cards {
+		.ableblocks-countdown__unit {
+			min-inline-size: 4.25rem;
+			padding: 0.7em 0.85em;
+			background: #fff;
+			border: 1px solid rgba(17, 17, 17, 0.08);
+			border-radius: 14px;
+			box-shadow:
+				0 1px 2px rgba(17, 17, 17, 0.06),
+				0 8px 20px rgba(17, 17, 17, 0.05);
+		}
+
+		.ableblocks-countdown__number {
+			color: #1a1a1a;
+		}
+
+		.ableblocks-countdown__label {
+			margin-block-start: 0.4em;
+			color: #5a5a5a;
+		}
+	}
+
+	// --- Preset: solid ---------------------------------------------------
+	&.is-preset-solid {
+		.ableblocks-countdown__unit {
+			min-inline-size: 4.25rem;
+			padding: 0.7em 0.9em;
+			background: var(--ableblocks-countdown-accent, #1f2937);
+			border-radius: 14px;
+			box-shadow: 0 8px 20px rgba(17, 17, 17, 0.12);
+		}
+
+		.ableblocks-countdown__number {
+			color: var(--ableblocks-countdown-accent-fg, #fff);
+		}
+
+		.ableblocks-countdown__label {
+			margin-block-start: 0.4em;
+			color: var(--ableblocks-countdown-accent-fg, #fff);
+			opacity: 0.75;
+		}
+	}
+
+	// --- Preset: minimal -------------------------------------------------
+	&.is-preset-minimal {
+		--ab-cd-gap: 1.4em;
+
+		.ableblocks-countdown__unit {
+			position: relative;
+		}
+
+		.ableblocks-countdown__label {
+			margin-block-start: 0.3em;
+			letter-spacing: 0.12em;
+			opacity: 0.6;
+		}
+
+		// A colon between units, aligned to the digits row.
+		.ableblocks-countdown__unit:not(:last-child)::after {
+			content: ":";
+			position: absolute;
+			inset-inline-end: -0.7em;
+			inset-block-start: 0;
+			font-size: var(--ab-cd-num);
+			font-weight: 700;
+			line-height: 1;
+			opacity: 0.35;
+		}
+	}
+}

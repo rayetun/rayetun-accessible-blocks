@@ -1,0 +1,14 @@
+/**
+ * Countdown — editor-only touches.
+ *
+ * The presets are styled by the block's `style` stylesheet, which loads in the
+ * editor too, so the canvas preview matches the front end. Only editor chrome
+ * lives here.
+ */
+
+.wp-block-ableblocks-countdown {
+	.components-notice {
+		margin-block-start: 12px;
+		margin-inline: 0;
+	}
+}

@@ -29,6 +29,7 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/pricing-table',
 				'ableblocks/pricing-plan',
 				'ableblocks/video-popup',
+				'ableblocks/countdown',
 			].sort()
 		);
 	} );
@@ -427,6 +428,22 @@ describe( 'video-popup checks', () => {
 					videoUrl: 'https://youtu.be/dQw4w9WgXcQ',
 					videoTitle: 'Product demo',
 				},
+			} )
+		).toEqual( [] );
+	} );
+} );
+
+describe( 'countdown checks', () => {
+	it( 'errors when there is no target date', () => {
+		expect(
+			ids( 'ableblocks/countdown', { attributes: { targetDate: '' } } )
+		).toEqual( [ 'countdown-no-date' ] );
+	} );
+
+	it( 'passes once a target date is set', () => {
+		expect(
+			ids( 'ableblocks/countdown', {
+				attributes: { targetDate: '2026-12-31T23:59:00' },
 			} )
 		).toEqual( [] );
 	} );

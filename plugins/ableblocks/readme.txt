@@ -28,6 +28,7 @@ No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no ups
 * 💳 **Pricing Table** — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never color alone.
 * 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Fills the gap core leaves — front-end filtering, done accessibly.
 * 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned, and the play button and player are properly labelled. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
+* ⏳ **Countdown** — a countdown timer with three modern presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers** — so a screen-reader user isn't read a new number every second — while a text alternative gives the real deadline, and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
 
 That's the launch line-up of interactive and content blocks.
 
@@ -76,6 +77,7 @@ AbleBlocks itself sends no data anywhere. One block can embed third-party video 
 == Changelog ==
 
 = 0.1.0 =
+* New: Countdown block — an accessible countdown with three presets (Cards, Solid, Minimal). The per-second digits are hidden from screen readers; a text alternative states the deadline and the end is announced once. Resolves the target in the site timezone so everyone counts to the same instant.
 * New: Video Popup block — an accessible video lightbox on a native dialog; the player is lazy-loaded on open (no third-party requests, cookies, or autoplay until the visitor watches) and playback stops on close. Focus handled and returned; YouTube (no-cookie), Vimeo, or self-hosted.
 * New: Reading-level readout in the editor's Accessibility check — an advisory Flesch–Kincaid estimate over your prose (WCAG 3.1.5); never a pass/fail.
 * New: Front-end accessibility inspector — for logged-in editors, a launcher that outlines accessibility issues on the live page, in place. Never shown to visitors.

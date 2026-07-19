@@ -321,6 +321,19 @@ export const CHECKS = [
 		),
 		run: ( { attributes } ) => isBlank( attributes.videoTitle ),
 	},
+
+	// --- Countdown -------------------------------------------------------
+	{
+		id: 'countdown-no-date',
+		block: 'ableblocks/countdown',
+		level: 'error',
+		title: __( 'Countdown has no target date', 'ableblocks' ),
+		message: __(
+			'Pick the date and time to count down to — without one the countdown shows nothing on the front end.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) => isBlank( attributes.targetDate ),
+	},
 ];
 
 /**
