@@ -1,0 +1,21 @@
+/**
+ * Product Carousel — editor-only touches.
+ *
+ * The scroll layout is styled by the block's `style` stylesheet (loaded in the
+ * editor too). In the editor the InnerBlocks appender needs to sit in the row,
+ * and the decorative controls shouldn't be interactive.
+ */
+
+.wp-block-ableblocks-product-carousel {
+	.ableblocks-product-carousel__controls {
+		pointer-events: none;
+	}
+
+	// Keep the block appender from stretching oddly in the horizontal row.
+	.block-editor-inner-blocks
+		> .block-editor-block-list__layout
+		> .block-list-appender {
+		flex: 0 0 auto;
+		align-self: center;
+	}
+}

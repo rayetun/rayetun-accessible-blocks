@@ -31,6 +31,7 @@ No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no ups
 * ⏳ **Countdown** — a countdown timer with three modern presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers** — so a screen-reader user isn't read a new number every second — while a text alternative gives the real deadline, and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
 * 💬 **Testimonial** — a testimonial or review in three presets (Card, Review, Quote). Built on a real `<figure>`/`<blockquote>`/`<figcaption>`, with the star rating exposed to screen readers as **"Rated 5 out of 5"** rather than five unlabelled symbols. The Review preset gives you the familiar review-card look, accessibly.
 * 🛍️ **Product Card** — a product card in three presets (Standard, Horizontal, Overlay). The title is a real heading, the image has proper alt text, a sale is announced as "Original price … Sale price …", and each button's name includes its product so identical "View product" links are still distinct. Author-populated — no WooCommerce needed.
+* 🎠 **Product Carousel** — a swipeable row of Product Cards. It's a genuine scroll region — labelled, keyboard-scrollable, nothing hidden — with prev/next buttons that scroll (not a rotator that hides content from screen readers). Respects reduced motion.
 
 That's the launch line-up of interactive and content blocks.
 
@@ -79,6 +80,7 @@ AbleBlocks itself sends no data anywhere. One block can embed third-party video 
 == Changelog ==
 
 = 0.1.0 =
+* New: Product Carousel block — a horizontally scrollable row of Product Cards. A labelled, keyboard-scrollable region (not a content-hiding rotator) with prev/next buttons and reduced-motion support.
 * New: Product Card block — an accessible product card with three presets (Standard, Horizontal, Overlay). Real heading title, image alt text, sale prices spelled out for screen readers, product-named buttons, and a contrast-safe overlay. Author-populated (no WooCommerce required).
 * New: Testimonial block — an accessible testimonial/review with three presets (Card, Review, Quote). Semantic figure/blockquote/figcaption; the star rating is announced as "Rated N out of 5"; the avatar is decorative.
 * New: Countdown block — an accessible countdown with three presets (Cards, Solid, Minimal). The per-second digits are hidden from screen readers; a text alternative states the deadline and the end is announced once. Resolves the target in the site timezone so everyone counts to the same instant.
