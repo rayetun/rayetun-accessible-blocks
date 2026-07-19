@@ -1,6 +1,7 @@
-=== AbleBlocks – Accessible Blocks for the Block Editor ===
+=== AbleBlocks — Accessible Blocks & Accessibility Checker ===
 Contributors:      rayetun
-Tags:              accessibility, table, slider, motion, wcag
+Donate link:       https://wise.com/pay/me/mdrayhanu2
+Tags:              accessibility, wcag, accessibility checker, gutenberg blocks, slider
 Requires at least: 6.7
 Tested up to:      7.0
 Requires PHP:      7.4
@@ -8,81 +9,201 @@ Stable tag:        0.1.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Interactive blocks built accessible-by-default to WCAG 2.2 AA — keyboard-operable, screen-reader-correct, and fast.
+Accessible-by-default blocks, an in-editor accessibility checker, and a site-wide WCAG 2.2 AA scan. Everything free, forever.
 
 == Description ==
 
-AbleBlocks builds the interactive blocks that page builders get wrong — accessible where they fail, fast where they bloat.
+♿ **AbleBlocks** builds the interactive blocks that page builders get wrong — **accessible where they fail, fast where they bloat**. Modals, sliders, tables, mega menus, carousels: the components that break keyboard and screen-reader users most often, built correctly from the start.
 
-Every block ships keyboard-operable and screen-reader-correct, built against WCAG 2.2 Level AA, with a published Accessibility Conformance Report per block.
+Every block ships keyboard-operable and screen-reader-correct, built against **WCAG 2.2 Level AA**, with a published Accessibility Conformance Report per block that you can hand to a compliance team.
+
+Then it checks your work: an **accessibility panel in the editor** as you build, a **site-wide axe-core scan** in wp-admin, and a **front-end inspector** that outlines problems on the live page for logged-in editors.
 
 **Everything is free. All of it. Always.**
 
-No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no upsell notices, no nag screens. The motion effects, the visibility logic, the accessibility checker — features other block plugins charge for — are simply included, because an accessible web shouldn't be a paid extra. This is a contribution to the WordPress community, not a funnel.
+No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no upsell notices, no nag screens. The motion effects, the visibility logic, the site scan — features other block plugins charge for — are simply included, because an accessible web shouldn't be a paid extra. This is a contribution to the WordPress community, not a funnel.
 
-**Blocks:**
+= How AbleBlocks is organised =
+
+* **Accessible by default** — WCAG 2.2 AA is the definition of done, not a setting you switch on
+* **Local first** — scan results, findings, and settings live in your own database; nothing is sent anywhere
+* **Performance-first** — built on the WordPress Interactivity API. No jQuery, no framework runtime; scripts load only on pages that use the blocks
+* **Honest by design** — it fixes markup, it never masks problems with an overlay, and it makes no compliance claim on your behalf
+
+---
+
+= 🧱 The Blocks =
 
 * 🪟 **Modal** — built on the native `<dialog>` element: focus handled correctly, Escape always closes, focus returns to the trigger, background made inert. No focus-trap hacks.
-* 🎠 **Slider** — an accessible carousel: real prev/next and dot controls, a genuine pause button, auto-advance that pauses on hover and on focus and never runs under reduced motion, and slide changes announced to screen readers without stealing focus.
+* 🎠 **Slider** (with Slide) — an accessible carousel: real prev/next and dot controls, a genuine pause button, auto-advance that pauses on hover and on focus and never runs under reduced motion, and slide changes announced to screen readers without stealing focus.
 * 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens. Tables done right, not layout divs.
-* 💳 **Pricing Table** — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never color alone.
+* 💳 **Pricing Table** (with Pricing Plan) — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never colour alone.
 * 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Fills the gap core leaves — front-end filtering, done accessibly.
-* 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned, and the play button and player are properly labelled. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
-* ⏳ **Countdown** — a countdown timer with three modern presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers** — so a screen-reader user isn't read a new number every second — while a text alternative gives the real deadline, and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
-* 💬 **Testimonial** — a testimonial or review in three presets (Card, Review, Quote). Built on a real `<figure>`/`<blockquote>`/`<figcaption>`, with the star rating exposed to screen readers as **"Rated 5 out of 5"** rather than five unlabelled symbols. The Review preset gives you the familiar review-card look, accessibly.
-* 🗣️ **Testimonials** — lay out Testimonial items as a grid or carousel (same engine as Products): choose how many show per view, with prev/next, dot pagination, and arrows below or on the sides. Accessible, not a content-hiding rotator.
-* 🛍️ **Product Card** — a product card in three presets (Standard, Horizontal, Overlay). The title is a real heading, the image has proper alt text, a sale is announced as "Original price … Sale price …", and each button's name includes its product so identical "View product" links are still distinct. Author-populated — no WooCommerce needed.
-* 🎠 **Products** — lay out Product Cards as a **grid** or a **carousel**. Grid wraps into rows (choose how many per view, per breakpoint). Carousel is a genuine scroll region — labelled, keyboard-scrollable, nothing hidden — with prev/next buttons, dot pagination, and arrows below or on the sides. Not a rotator that hides content from screen readers. Respects reduced motion.
+* 🧭 **Mega Menu** (with Mega Menu Section) — a mega menu that goes *inside* core's Navigation block rather than replacing it. Two layouts: a single disclosure panel, or a category rail built as a real ARIA Tabs widget with arrow-key navigation. Deliberately **not** `role="menu"` — that role promises application-menu keyboard behaviour a panel of links can't honour. Core has no mega menu, so this fills a real gap instead of duplicating one.
+* 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
+* ⏳ **Countdown** — a countdown timer with three presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers**, so a screen-reader user isn't read a new number every second, while a text alternative gives the real deadline and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
+* 💬 **Testimonial** — a testimonial or review in three presets (Card, Review, Quote). Built on a real `<figure>`/`<blockquote>`/`<figcaption>`, with the star rating exposed to screen readers as **"Rated 5 out of 5"** rather than five unlabelled symbols.
+* 🗣️ **Testimonials** — lay out Testimonial items as a grid or carousel: choose how many show per view, with prev/next, dot pagination, and arrows below or on the sides.
+* 🛍️ **Product Card** — a product card in three presets (Standard, Horizontal, Overlay). The title is a real heading, the image has proper alt text, a sale is announced as "Original price … Sale price …", and each button's name includes its product so identical "View product" links stay distinct. Author-populated — no WooCommerce needed.
+* 🎠 **Products** — lay out Product Cards as a **grid** or a **carousel**. Grid wraps into rows (choose how many per view, per breakpoint). Carousel is a genuine scroll region — labelled, keyboard-scrollable, nothing hidden — with prev/next buttons, dot pagination, and arrows below or on the sides. Not a rotator that hides content from screen readers.
 
-That's the launch line-up of interactive and content blocks.
+Both carousels respect `prefers-reduced-motion`, and every dot and arrow meets the WCAG 2.2 24×24px target-size minimum.
 
-**Works on every block:**
+---
 
-* 👁️ **Conditional Display** — show or hide *any* block (ours or WordPress's own) by login state or user role. Hidden blocks are removed **on the server**, so screen readers, search engines and feeds all see the same page a visitor does — not content hidden with CSS that assistive tech still reads out.
+= 🎛️ Works on Every Block =
 
-* ✨ **Motion** — entrance animations, parallax and sticky on any block. Every effect is skipped entirely for visitors who ask their system for reduced motion, and the code only loads on pages that actually use it.
+These apply to *any* block — ours or WordPress's own.
+
+**👁️ Conditional Display**
+Show or hide any block by login state or user role. Hidden blocks are removed **on the server**, so screen readers, search engines, and feeds all see the same page a visitor does — not content hidden with CSS that assistive tech still reads out.
 
 *A note on Conditional Display:* it controls **presentation, not access**. Hidden text still exists in the post, so it can surface in site search or an export. It's stronger than CSS-hiding and weaker than a membership plugin — please don't use it to protect genuinely private content.
 
-**Built in — the in-editor accessibility checker:**
+**✨ Motion**
+Entrance animations, parallax, and sticky positioning on any block. Every effect is skipped entirely for visitors who ask their system for reduced motion, and the code loads only on pages that actually use it.
 
-Every AbleBlocks block gets an "Accessibility" panel that checks its setup *as you build* and shows a clear all-clear when it's right. It flags the interactive pitfalls only the block author can fix — a dialog that only the Escape key can close, a table with no caption, a slide with no content, auto-advance set too fast, a control colour pairing below the contrast minimum. It deliberately stays in its lane (interactive configuration), so it complements full-content checkers like Block Accessibility Checks rather than duplicating them.
+---
 
-**Built in — the site-wide accessibility scan:**
+= 🔍 In-Editor Accessibility Checker =
 
-An "Accessibility" screen in wp-admin scans your published pages with axe-core against WCAG 2.2 AA and keeps the results: totals, a worst-first list of pages, per-finding detail, and a dismissed-issues log with a reason and a timestamp. There is a front-end highlighter too — for logged-in editors only, it outlines each flagged element on the live page and explains it in place, and for a contrast failure it suggests the nearest passing colour. It is the opposite of an overlay: it changes nothing a visitor sees, and it shows problems to the person who can fix them. You can also have a summary of the stored results emailed to you weekly or monthly (off by default).
+Every AbleBlocks block gets an "Accessibility" panel that checks its setup **as you build**, and shows a clear all-clear when it's right.
 
-Scans run in your browser, because a real scan needs real layout. So the scheduled email reports your **last stored scan** rather than running a new one — it says so in the email. And automated checks are a floor, not a certificate: they catch part of WCAG, and a clean scan does not mean a page is accessible.
+* **Flags what only the block author can fix** — a dialog that only the Escape key can close, a table with no caption, a slide with no content, auto-advance set too fast, a control colour pairing below the contrast minimum
+* **Reading-level readout** — an advisory Flesch–Kincaid estimate over your prose (WCAG 3.1.5). Advisory only: it never gates or fails anything
+* **Stays in its lane** — interactive configuration, so it complements full-content checkers like Block Accessibility Checks rather than duplicating them
 
-**Why AbleBlocks:**
+---
 
-* ♿ **Accessible-by-default** — WCAG 2.2 AA is the definition of done, not an add-on. `prefers-reduced-motion` respected everywhere.
-* ⚡ **Performance-first** — built on the WordPress Interactivity API. No jQuery, no framework runtime; scripts load only on pages that use the blocks.
-* 📋 **Provable** — each block has a published conformance report you can hand to your compliance team.
-* 🧭 **Honest** — accessible blocks help your site *toward* WCAG conformance; no plugin can make a site "compliant" by itself.
+= 📊 Site-Wide Accessibility Scan =
+
+An **Accessibility** screen in wp-admin scans your published pages with **axe-core** against WCAG 2.2 AA and keeps the results.
+
+* **Site-wide totals** — errors, warnings, and dismissed findings, with a severity breakdown
+* **Worst-first page list** — see which pages need attention, with per-finding detail and the offending markup
+* **Dismissed-issues log** — dismiss a finding with a written reason; it's kept with a timestamp, never silently dropped
+* **Admin status column** — accessibility status next to each page in your post list
+* **Uncapped counts** — totals are computed across the whole site, never a capped page, so nothing is quietly under-reported
+
+---
+
+= 🖍️ Front-End Inspector =
+
+The same checks, on the **live rendered page** — for logged-in editors only.
+
+* **In-context outlines** — each flagged element is boxed where it actually sits, with a popover explaining the problem
+* **Contrast fix suggestions** — for a colour-contrast failure, it computes the nearest passing colour (nudged toward black or white, whichever changes it least) and offers it with a swatch. A suggestion, never an automatic change
+* **Never shown to visitors** — gated on a real capability check in PHP, not just hidden with CSS
+
+This is the opposite of an accessibility overlay. It changes nothing a visitor sees; it shows problems to the person who can fix them.
+
+---
+
+= 📧 Scheduled Email Reports =
+
+Have a summary of your accessibility findings emailed to you **weekly or monthly**. Off by default; you choose the address.
+
+The email reports your **last stored scan** — it does not run a new one, because a real scan needs a real browser to render your pages. The email says so itself, and the settings screen tells you when the last scan actually ran.
+
+---
+
+= 📋 Accessibility Conformance Reports =
+
+Each block ships a published ACR documenting how it meets each relevant WCAG 2.2 AA success criterion, the testing environment, and any known limitations — including defects found and fixed during screen-reader testing.
+
+Blocks tested with a real screen reader (NVDA + Firefox) are marked **VERIFIED**. Blocks that have passed automated and keyboard testing but are still awaiting their manual screen-reader pass are marked **PARTIALLY VERIFIED**, and say so. We publish the status honestly rather than rounding it up.
+
+---
+
+= 🧭 What AbleBlocks Will Not Do =
+
+Worth stating plainly, because a lot of accessibility plugins do these:
+
+* ❌ **No overlay or accessibility widget** — no floating toolbar, no "profiles" for blindness or dyslexia. Overlays are widely rejected by disabled users and don't fix the underlying markup
+* ❌ **No compliance claim** — no plugin can make a site ADA or EAA compliant, and any that says otherwise is selling you risk
+* ❌ **No auto-fix of your content** — the inspector suggests; you decide. Silent rewrites hide problems instead of solving them
+* ❌ **No data collection** — no telemetry, no phone-home, no account
+
+**Automated checks are a floor, not a certificate.** They catch a portion of WCAG failures; the rest needs a keyboard and a screen reader. A clean scan does not mean a page is accessible, and AbleBlocks says that on the dashboard itself.
+
+---
+
+= Compatible With =
+
+* Block themes and classic themes — blocks inherit your theme's colours, spacing, and typography via theme.json/global styles
+* WordPress core Navigation block (Mega Menu inserts inside it)
+* Block Accessibility Checks and other full-content checkers — complementary, not overlapping
+* Any standard block editor workflow — no page builder required
+
+== Installation ==
+
+1. Upload the plugin folder to `/wp-content/plugins/ableblocks/`, or install via **Plugins → Add New**.
+2. Activate AbleBlocks through the **Plugins** screen.
+3. Add any AbleBlocks block from the inserter — look for the **AbleBlocks** category.
+4. Open the **Accessibility** panel in the block sidebar to see live checks as you build.
+5. Visit **Accessibility** in the admin menu and run a site-wide scan.
+6. Optional: turn on **Email reports** to get a weekly or monthly summary.
+
+No configuration is required to get started.
 
 == Frequently Asked Questions ==
 
-= Does this plugin make my site ADA / EAA compliant? =
+= ♿ Does this plugin make my site ADA / EAA compliant? =
 
-No plugin can. Most of WCAG conformance comes from your content and design decisions (alt text, contrast choices, headings). AbleBlocks handles the part a plugin *can* own: correct markup, keyboard operability, focus management, and accessible defaults for the interactive components on your pages.
+No plugin can, and you should be sceptical of any that claims it does. Most of WCAG conformance comes from your content and design decisions — alt text, contrast choices, heading structure, plain language. AbleBlocks handles the part a plugin *can* own: correct markup, keyboard operability, focus management, and accessible defaults for the interactive components on your pages.
 
-= Which WCAG version do you target? =
+= 📏 Which WCAG version do you target? =
 
 WCAG 2.2 Level AA — the version cited by EN 301 549 (European Accessibility Act) as it converges on 2.2, and a superset of the WCAG 2.1 AA cited by ADA Title II rules.
 
-= Does it work with my theme? =
+= 🚫 Is this an accessibility overlay or widget? =
 
-Yes. Blocks inherit your theme's colors, spacing, and typography via theme.json/global styles before adding their own controls. Block themes and classic themes are both supported.
+No, and deliberately so. Overlays add a floating toolbar that changes what visitors see while leaving the underlying markup broken; they are widely rejected by the disabled users they claim to help. AbleBlocks fixes the markup instead, and its front-end inspector is visible only to logged-in editors — never to visitors.
 
-== External Services ==
+= 🎨 Does it work with my theme? =
 
-AbleBlocks itself sends no data anywhere. One block can embed third-party video — and only then, and only for a visitor who chooses to watch:
+Yes. Blocks inherit your theme's colours, spacing, and typography via theme.json/global styles before adding their own controls. Block themes and classic themes are both supported.
 
-* **Video Popup** — when you set a YouTube or Vimeo URL, the player is requested from that provider **only when a visitor opens the popup**, never on page load. At that point the visitor's browser contacts YouTube (through the privacy-friendly youtube-nocookie.com domain) or Vimeo (with Do Not Track requested) to stream the video; this sends their IP address and playback interactions to that provider, governed by that provider's own terms. A self-hosted video file, or a popup no visitor opens, contacts no external service.
-    * If you use the block's optional **"Use video thumbnail"** button in the editor, your site fetches the poster image from the provider once, server-side, and saves it to your Media Library — so the poster is then served from your own site and visitors' browsers do not contact the provider on page load.
-    * YouTube (Google) — Terms: https://www.youtube.com/t/terms — Privacy: https://policies.google.com/privacy
-    * Vimeo — Terms: https://vimeo.com/terms — Privacy: https://vimeo.com/privacy
+= 🖥️ Why do scans run in my browser instead of on the server? =
+
+Because a meaningful accessibility check needs a real rendered page — computed colours, actual layout, focus order. That only exists in a browser. It's why the scheduled email reports your last stored scan rather than running a new one, and why the email says so.
+
+= 🔒 Does AbleBlocks send my data anywhere? =
+
+No. Scan results, findings, dismissals, and settings are stored in your own WordPress database. There is no telemetry and no account. The only outbound requests come from the Video Popup block when a visitor chooses to play an embedded YouTube or Vimeo video — see the External Services section.
+
+= ⚡ Will it slow down my site? =
+
+No. AbleBlocks is built on the WordPress Interactivity API — no jQuery and no framework runtime. Each block's script loads only on pages that actually use that block, and the Motion and inspector assets load only where they're needed.
+
+= 🛒 Do the Product blocks need WooCommerce? =
+
+No. Product Card and Products are author-populated, so they work on any site with no e-commerce plugin installed.
+
+= 🧩 Does it conflict with other accessibility checkers? =
+
+No. The in-editor panel checks interactive block *configuration* — the pitfalls only a block author can fix. Full-content checkers like Block Accessibility Checks cover different ground, and the two complement each other.
+
+= ♻️ What happens if I uninstall AbleBlocks? =
+
+Everything is removed cleanly: the scan table, its schema option, per-post scan meta, and all plugin settings. Your posts, pages, and media are never touched. If you generated an accessibility statement page, that page is your own content and is left in place.
+
+= 💬 Get Support =
+
+Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/ableblocks/).
+
+== Screenshots ==
+
+1. Accessibility dashboard — site-wide totals, severity breakdown, and the worst-first page list.
+2. In-editor accessibility panel — live checks on a block as you build, with an all-clear state.
+3. Front-end inspector — accessibility issues outlined in place on the live page, with an explanation popover.
+4. Contrast fix suggestion — the nearest passing colour offered with a swatch.
+5. Per-page findings — every finding with its rule, severity, and offending markup.
+6. Email reports — schedule a weekly or monthly summary of your stored scan.
+7. Mega Menu — category rail layout, built as a real ARIA Tabs widget.
+8. Products — grid and carousel layouts with per-view controls and dot pagination.
+9. Countdown — the three presets (Cards, Solid, Minimal).
+10. Testimonials — Card, Review, and Quote presets in a carousel.
 
 == Changelog ==
 
@@ -95,13 +216,40 @@ AbleBlocks itself sends no data anywhere. One block can embed third-party video 
 * New: Testimonial block — an accessible testimonial/review with three presets (Card, Review, Quote). Semantic figure/blockquote/figcaption; the star rating is announced as "Rated N out of 5"; the avatar is decorative.
 * New: Countdown block — an accessible countdown with three presets (Cards, Solid, Minimal). The per-second digits are hidden from screen readers; a text alternative states the deadline and the end is announced once. Resolves the target in the site timezone so everyone counts to the same instant.
 * New: Video Popup block — an accessible video lightbox on a native dialog; the player is lazy-loaded on open (no third-party requests, cookies, or autoplay until the visitor watches) and playback stops on close. Focus handled and returned; YouTube (no-cookie), Vimeo, or self-hosted.
-* New: Reading-level readout in the editor's Accessibility check — an advisory Flesch–Kincaid estimate over your prose (WCAG 3.1.5); never a pass/fail.
+* New: Mega Menu block (with Mega Menu Section) — a mega menu that inserts inside core's Navigation block, in a single-panel disclosure or a category-rail Tabs layout. No menu roles; keyboard and screen-reader verified with NVDA.
+* New: Site-wide accessibility scan — an axe-core scan of your published pages with stored results, a worst-first page list, per-finding detail, an admin status column, and a dismissed-issues log with reasons and timestamps.
 * New: Front-end accessibility inspector — for logged-in editors, a launcher that outlines accessibility issues on the live page, in place. Never shown to visitors.
+* New: Reading-level readout in the editor's Accessibility check — an advisory Flesch–Kincaid estimate over your prose (WCAG 3.1.5); never a pass/fail.
+* New: Accessibility statement generator — produce a statement page from your own answers, with no pre-filled compliance claims.
+* New: Site helpers — optional skip link, visible focus outline, and link underlines, each a real fix rather than a mask.
 * New: Motion — entrance animations, parallax and sticky on any block; all skipped under prefers-reduced-motion, assets loaded only where used.
 * New: Conditional Display — show/hide any block by login state or user role, removed server-side so assistive tech and crawlers see the true page.
 * New: Query Grid block — post grid with accessible filter buttons (aria-pressed), result counts announced to screen readers, and a semantic list.
 * New: Pricing Table block (with Pricing Plan) — accessible monthly/annual radio toggle, announced price switching, and recommended plan marked with a text badge.
 * New: Data Table block — accessible sortable table with caption, header scopes, aria-sort announcements, row headers, and a focusable responsive scroll region.
-* New: In-editor accessibility checker — an "Accessibility" panel on every AbleBlocks block that flags interactive-setup issues as you build (now including data-table caption/header checks and slider control-colour contrast).
+* New: In-editor accessibility checker — an "Accessibility" panel on every AbleBlocks block that flags interactive-setup issues as you build.
 * New: Slider block (with Slide) — accessible carousel, keyboard + arrow-key controls, pause button, hover/focus auto-pause, reduced-motion, live-region announcements.
 * New: Modal block — native dialog semantics, Escape to close, focus return, backdrop dismiss (optional), reduced-motion support.
+* Published Accessibility Conformance Reports for every block, with honest VERIFIED / PARTIALLY VERIFIED status.
+
+== Upgrade Notice ==
+
+= 0.1.0 =
+First public release of AbleBlocks.
+
+== External Services ==
+
+AbleBlocks itself sends no data anywhere. Scan results, findings, and settings are stored only in your own WordPress database. There is no telemetry, no account, and no phone-home.
+
+One block can embed third-party video — and only then, and only for a visitor who chooses to watch:
+
+**YouTube / Vimeo — Video Popup block (only when a visitor plays a video)**
+When you set a YouTube or Vimeo URL on a Video Popup block, the player is requested from that provider **only when a visitor opens the popup**, never on page load. At that point the visitor's browser contacts YouTube (through the privacy-friendly youtube-nocookie.com domain) or Vimeo (with Do Not Track requested) to stream the video.
+Data sent: the visitor's IP address and their playback interactions, sent by their own browser to the provider.
+Sent when: only when a visitor opens a Video Popup that points at a YouTube or Vimeo URL. A self-hosted video file, or a popup no visitor opens, contacts no external service.
+Service URL: https://www.youtube.com — https://vimeo.com
+Terms of Service: https://www.youtube.com/t/terms — https://vimeo.com/terms
+Privacy Policy: https://policies.google.com/privacy — https://vimeo.com/privacy
+
+**Video thumbnail import (optional, editor-initiated)**
+If you use the Video Popup block's optional **"Use video thumbnail"** button in the editor, your site fetches the poster image from the provider once, server-side, and saves it to your Media Library. The poster is then served from your own site, so visitors' browsers do not contact the provider on page load. This request happens only when you click that button.
