@@ -22,9 +22,13 @@
  */
 
 import { __, sprintf, _n } from '@wordpress/i18n';
+import { createRovingTabindex } from '@ableblocks/a11y-core';
 
 import { axeToFindings } from '../admin/findings';
 import { suggestAccessibleColor } from '../editor/contrast';
+
+import { collectFocusOrder } from './focus-order';
+import { collectStructure } from './structure';
 
 import './style.scss';
 
@@ -171,6 +175,14 @@ class Inspector {
 		this.activeIndex = null; // which finding's popover is open
 		this.repositionQueued = false;
 
+		// Which panel view is showing: 'issues' | 'focus' | 'structure'.
+		// Issues is the original inspector; the other two are read-only
+		// structural overlays (no axe, just a DOM read on demand).
+		this.view = 'issues';
+		this.focusItems = []; // { node, badge } for the focus-order overlay
+		this.structureTarget = null; // node the structure view is highlighting
+		this.summaryText = { issues: '', focus: '', structure: '' };
+
 		this.buildChrome();
 		this.boundReposition = () => this.queueReposition();
 	}
@@ -228,11 +240,36 @@ class Inspector {
 		// The overlay layer holds the outline boxes + markers. It sits above the
 		// page but lets clicks through (only the markers re-enable pointers), so
 		// the site underneath stays fully usable while highlights are shown.
-		this.overlay = el( 'div', {
-			class: 'ableblocks-inspector__overlay',
-			'aria-hidden': 'true',
+		// One sub-layer per view, so switching views is a hidden toggle rather
+		// than a rebuild, and each view repositions only its own elements.
+		this.issueLayer = el( 'div', {
+			class: 'ableblocks-inspector__layer',
+		} );
+		this.focusLayer = el( 'div', {
+			class: 'ableblocks-inspector__layer',
 			hidden: true,
 		} );
+		this.structureLayer = el( 'div', {
+			class: 'ableblocks-inspector__layer',
+			hidden: true,
+		} );
+		// A single reusable highlight box for the structure view (click a row to
+		// light up that heading/landmark on the page).
+		this.structureBox = el( 'div', {
+			class: 'ableblocks-inspector__box is-structure',
+			hidden: true,
+		} );
+		this.structureLayer.append( this.structureBox );
+
+		this.overlay = el(
+			'div',
+			{
+				class: 'ableblocks-inspector__overlay',
+				'aria-hidden': 'true',
+				hidden: true,
+			},
+			[ this.issueLayer, this.focusLayer, this.structureLayer ]
+		);
 
 		this.panel = this.buildPanel();
 		this.popover = this.buildPopover();
@@ -248,7 +285,7 @@ class Inspector {
 	}
 
 	/**
-	 * The side panel: heading, summary, honesty note, findings list, re-scan.
+	 * The side panel: heading, view tabs, per-view body, honesty note, action.
 	 *
 	 * @return {HTMLElement} The panel (hidden until opened).
 	 */
@@ -256,9 +293,54 @@ class Inspector {
 		this.panelSummary = el( 'p', {
 			class: 'ableblocks-inspector__summary',
 		} );
-		this.panelList = el( 'ul', {
-			class: 'ableblocks-inspector__list',
+
+		// Issues view body: the axe findings list.
+		this.panelList = el( 'ul', { class: 'ableblocks-inspector__list' } );
+		this.issuesBody = el(
+			'div',
+			{
+				class: 'ableblocks-inspector__body',
+				id: 'ableblocks-inspector-body-issues',
+				role: 'tabpanel',
+				'aria-labelledby': 'ableblocks-inspector-tab-issues',
+				tabindex: '0',
+			},
+			[ this.panelList ]
+		);
+
+		// Focus-order view body: the ordered list of focusables.
+		this.focusList = el( 'ol', {
+			class: 'ableblocks-inspector__list ableblocks-inspector__focus-list',
 		} );
+		this.focusBody = el(
+			'div',
+			{
+				class: 'ableblocks-inspector__body',
+				id: 'ableblocks-inspector-body-focus',
+				role: 'tabpanel',
+				'aria-labelledby': 'ableblocks-inspector-tab-focus',
+				tabindex: '0',
+				hidden: true,
+			},
+			[ this.focusList ]
+		);
+
+		// Structure view body: the heading + landmark outlines.
+		this.structureList = el( 'div', {
+			class: 'ableblocks-inspector__structure',
+		} );
+		this.structureBody = el(
+			'div',
+			{
+				class: 'ableblocks-inspector__body',
+				id: 'ableblocks-inspector-body-structure',
+				role: 'tabpanel',
+				'aria-labelledby': 'ableblocks-inspector-tab-structure',
+				tabindex: '0',
+				hidden: true,
+			},
+			[ this.structureList ]
+		);
 
 		return el(
 			'div',
@@ -282,14 +364,17 @@ class Inspector {
 						onclick: () => this.closePanel(),
 					} ),
 				] ),
+				this.buildTabs(),
 				this.panelSummary,
-				this.panelList,
+				this.issuesBody,
+				this.focusBody,
+				this.structureBody,
 				el( 'div', { class: 'ableblocks-inspector__panel-foot' }, [
 					( this.rescanBtn = el( 'button', {
 						type: 'button',
 						class: 'ableblocks-inspector__btn',
 						text: __( 'Re-scan page', 'ableblocks' ),
-						onclick: () => this.scan(),
+						onclick: () => this.runActiveView( true ),
 					} ) ),
 					el( 'p', {
 						class: 'ableblocks-inspector__note',
@@ -303,6 +388,55 @@ class Inspector {
 				] ),
 			]
 		);
+	}
+
+	/**
+	 * The view switcher — an APG Tabs widget (roving tabindex, arrow keys,
+	 * automatic activation), the same pattern the Mega Menu rail uses. Each tab
+	 * swaps the panel body and the on-page overlay layer.
+	 *
+	 * @return {HTMLElement} The tablist.
+	 */
+	buildTabs() {
+		const defs = [
+			{ view: 'issues', label: __( 'Issues', 'ableblocks' ) },
+			{ view: 'focus', label: __( 'Focus order', 'ableblocks' ) },
+			{ view: 'structure', label: __( 'Structure', 'ableblocks' ) },
+		];
+
+		this.tabs = defs.map( ( def ) =>
+			el( 'button', {
+				type: 'button',
+				class: 'ableblocks-inspector__tab',
+				id: `ableblocks-inspector-tab-${ def.view }`,
+				role: 'tab',
+				'aria-selected': 'issues' === def.view ? 'true' : 'false',
+				'aria-controls': `ableblocks-inspector-body-${ def.view }`,
+				'data-view': def.view,
+				text: def.label,
+				onclick: () => this.selectTab( def.view ),
+			} )
+		);
+
+		const tablist = el(
+			'div',
+			{
+				class: 'ableblocks-inspector__tabs',
+				role: 'tablist',
+				'aria-label': __( 'Inspector views', 'ableblocks' ),
+			},
+			this.tabs
+		);
+
+		// Automatic activation: arrowing to a tab selects it, keyboard parity
+		// with a click — matching the Mega Menu rail.
+		this.tabRoving = createRovingTabindex( tablist, {
+			selector: '[role="tab"]',
+			orientation: 'horizontal',
+			onFocusChange: ( tab ) => this.setView( tab.dataset.view ),
+		} );
+
+		return tablist;
 	}
 
 	/**
@@ -361,11 +495,88 @@ class Inspector {
 		this.panelOpen = true;
 		this.panel.hidden = false;
 		this.launcher.setAttribute( 'aria-expanded', 'true' );
-		if ( ! this.scanned && ! this.scanning ) {
-			this.scan();
-		} else {
-			this.showHighlights();
+		this.runActiveView( false );
+	}
+
+	/* ---- view switching -------------------------------------------------- */
+
+	/**
+	 * Click handler for a tab: route through the roving-tabindex controller so
+	 * its internal active index stays in step with the arrow keys. That call
+	 * fires onFocusChange, which calls setView.
+	 *
+	 * @param {string} view The view to select.
+	 */
+	selectTab( view ) {
+		const index = this.tabs.findIndex( ( t ) => t.dataset.view === view );
+		if ( index >= 0 ) {
+			this.tabRoving.focusItem( index );
 		}
+	}
+
+	/**
+	 * Switch the active view: update the tabs' selected state, drop any open
+	 * issue popover (issues-only), and (re)build the newly shown view.
+	 *
+	 * @param {string} view 'issues' | 'focus' | 'structure'.
+	 */
+	setView( view ) {
+		if ( ! view ) {
+			return;
+		}
+		this.view = view;
+		this.tabs.forEach( ( t ) =>
+			t.setAttribute(
+				'aria-selected',
+				t.dataset.view === view ? 'true' : 'false'
+			)
+		);
+		this.closePopover();
+		this.runActiveView( false );
+	}
+
+	/**
+	 * Ensure the active view's data is present, then show it. `force` re-runs the
+	 * work even if it's already there (the "Re-scan page" button): for Issues
+	 * that means another axe pass; for the two structural views it's a fresh DOM
+	 * read, which is always cheap and reflects any live changes.
+	 *
+	 * @param {boolean} force Rebuild even if already populated.
+	 */
+	runActiveView( force ) {
+		if ( 'issues' === this.view ) {
+			if ( force || ( ! this.scanned && ! this.scanning ) ) {
+				this.scan();
+			} else {
+				this.applyView();
+			}
+			return;
+		}
+		if ( 'focus' === this.view ) {
+			this.buildFocusOrder();
+		} else {
+			this.buildStructure();
+		}
+		this.applyView();
+	}
+
+	/**
+	 * Toggle the panel bodies and overlay layers to match the active view, and
+	 * restore that view's summary line. The overlay itself stays shown while the
+	 * panel is open; only its layers switch.
+	 */
+	applyView() {
+		this.issuesBody.hidden = 'issues' !== this.view;
+		this.focusBody.hidden = 'focus' !== this.view;
+		this.structureBody.hidden = 'structure' !== this.view;
+
+		this.issueLayer.hidden = 'issues' !== this.view;
+		this.focusLayer.hidden = 'focus' !== this.view;
+		this.structureLayer.hidden = 'structure' !== this.view;
+
+		this.panelSummary.textContent = this.summaryText[ this.view ] || '';
+
+		this.showHighlights();
 	}
 
 	closePanel() {
@@ -380,7 +591,7 @@ class Inspector {
 
 	async scan() {
 		this.scanning = true;
-		this.setSummary( __( 'Scanning this page…', 'ableblocks' ) );
+		this.setSummary( __( 'Scanning this page…', 'ableblocks' ), 'issues' );
 		this.clearItems();
 
 		let findings;
@@ -391,7 +602,8 @@ class Inspector {
 			this.scanning = false;
 			// Honest failure: say we could not check, never imply "all clear".
 			this.setSummary(
-				__( 'The checker could not run on this page.', 'ableblocks' )
+				__( 'The checker could not run on this page.', 'ableblocks' ),
+				'issues'
 			);
 			this.announce(
 				__( 'Accessibility check could not run.', 'ableblocks' )
@@ -404,8 +616,7 @@ class Inspector {
 		this.scanned = true;
 		this.renderList();
 		this.updateCount();
-		this.showHighlights();
-		this.reposition();
+		this.applyView();
 
 		const n = this.items.length;
 		this.announce(
@@ -508,7 +719,7 @@ class Inspector {
 			);
 			item.box = box;
 			item.marker = marker;
-			this.overlay.append( box );
+			this.issueLayer.append( box );
 		} );
 	}
 
@@ -522,7 +733,8 @@ class Inspector {
 				__(
 					'No automated issues found on this page. That is a floor, not a certificate.',
 					'ableblocks'
-				)
+				),
+				'issues'
 			);
 			return;
 		}
@@ -536,7 +748,8 @@ class Inspector {
 				counts.error,
 				counts.warning,
 				counts.notice
-			)
+			),
+			'issues'
 		);
 
 		this.items.forEach( ( item ) => {
@@ -713,9 +926,6 @@ class Inspector {
 	/* ---- highlight show/hide + positioning ------------------------------- */
 
 	showHighlights() {
-		if ( 0 === this.items.length ) {
-			return;
-		}
 		this.overlay.hidden = false;
 		this.reposition();
 		window.addEventListener( 'scroll', this.boundReposition, true );
@@ -740,31 +950,483 @@ class Inspector {
 	}
 
 	/**
-	 * Lay each outline box over its element's current on-screen rectangle.
-	 * Elements that have gone (removed, or collapsed to nothing) get a hidden
-	 * box rather than a stray zero-size outline. The popover rides along so it
-	 * keeps pointing at the right place through a scroll.
+	 * Reposition the active view's overlay elements over their current on-screen
+	 * rectangles. Only the visible layer is laid out — the others are hidden and
+	 * don't need it.
 	 */
 	reposition() {
-		this.items.forEach( ( item ) => {
-			if ( ! item.box || ! item.target ) {
-				return;
-			}
-			const r = item.target.getBoundingClientRect();
-			if ( 0 === r.width && 0 === r.height ) {
-				item.box.hidden = true;
-				return;
-			}
-			item.box.hidden = false;
-			item.box.style.left = `${ r.left }px`;
-			item.box.style.top = `${ r.top }px`;
-			item.box.style.width = `${ r.width }px`;
-			item.box.style.height = `${ r.height }px`;
-		} );
+		if ( 'issues' === this.view ) {
+			this.repositionIssues();
+		} else if ( 'focus' === this.view ) {
+			this.repositionFocus();
+		} else {
+			this.repositionStructure();
+		}
+	}
 
+	/**
+	 * Lay a rectangle box over an element, or hide it if the element has gone or
+	 * collapsed to nothing (removed, display:none).
+	 *
+	 * @param {HTMLElement} box  The overlay box.
+	 * @param {Element}     node The element it tracks.
+	 * @return {boolean} True if the box is showing.
+	 */
+	placeBox( box, node ) {
+		if ( ! box || ! node || ! node.isConnected ) {
+			if ( box ) {
+				box.hidden = true;
+			}
+			return false;
+		}
+		const r = node.getBoundingClientRect();
+		if ( 0 === r.width && 0 === r.height ) {
+			box.hidden = true;
+			return false;
+		}
+		box.hidden = false;
+		box.style.left = `${ r.left }px`;
+		box.style.top = `${ r.top }px`;
+		box.style.width = `${ r.width }px`;
+		box.style.height = `${ r.height }px`;
+		return true;
+	}
+
+	/** Issues: box each finding's element; ride the popover along. */
+	repositionIssues() {
+		this.items.forEach( ( item ) =>
+			this.placeBox( item.box, item.target )
+		);
 		if ( null !== this.activeIndex ) {
 			this.positionPopover( this.items[ this.activeIndex ] );
 		}
+	}
+
+	/**
+	 * Focus order: park each numbered badge at the top-left corner of its
+	 * element. Off-screen or vanished elements get a hidden badge.
+	 */
+	repositionFocus() {
+		this.focusItems.forEach( ( item ) => {
+			const node = item.node;
+			if ( ! node || ! node.isConnected ) {
+				item.badge.hidden = true;
+				return;
+			}
+			const r = node.getBoundingClientRect();
+			if ( 0 === r.width && 0 === r.height ) {
+				item.badge.hidden = true;
+				return;
+			}
+			item.badge.hidden = false;
+			item.badge.style.left = `${ r.left }px`;
+			item.badge.style.top = `${ r.top }px`;
+		} );
+	}
+
+	/** Structure: box the single highlighted heading/landmark, if any. */
+	repositionStructure() {
+		if ( ! this.structureTarget ) {
+			this.structureBox.hidden = true;
+			return;
+		}
+		this.placeBox( this.structureBox, this.structureTarget );
+	}
+
+	/* ---- focus-order view ------------------------------------------------ */
+
+	/** Subtrees the structural views must ignore: our own UI and the admin bar. */
+	scanSkip() {
+		return [ this.root, document.getElementById( 'wpadminbar' ) ].filter(
+			Boolean
+		);
+	}
+
+	/**
+	 * Read the page's tab order, drop a numbered badge on each element, and fill
+	 * the list. The badges are aria-hidden visual aids — a page can have dozens
+	 * of focusables and we will not add dozens of tab stops to our own tool. The
+	 * panel list is the keyboard-navigable interface.
+	 */
+	buildFocusOrder() {
+		this.clearFocus();
+
+		const { items, positiveCount } = collectFocusOrder( {
+			skip: this.scanSkip(),
+		} );
+
+		items.forEach( ( entry, i ) => {
+			const badge = el( 'div', {
+				class: `ableblocks-inspector__badge${
+					entry.positive ? ' is-warning' : ''
+				}`,
+				'aria-hidden': 'true',
+				text: String( i + 1 ),
+			} );
+			this.focusLayer.append( badge );
+			this.focusItems.push( { node: entry.node, badge } );
+		} );
+
+		this.renderFocusList( items, positiveCount );
+	}
+
+	clearFocus() {
+		this.focusItems.forEach( ( i ) => i.badge.remove() );
+		this.focusItems = [];
+	}
+
+	/**
+	 * @param {Array}  items         Ordered focusables.
+	 * @param {number} positiveCount How many carry a positive tabindex.
+	 */
+	renderFocusList( items, positiveCount ) {
+		this.focusList.replaceChildren();
+
+		if ( 0 === items.length ) {
+			this.setSummary(
+				__(
+					'No keyboard-focusable elements on this page.',
+					'ableblocks'
+				)
+			);
+			return;
+		}
+
+		this.setSummary(
+			sprintf(
+				/* translators: %d: number of focusable elements. */
+				_n(
+					'%d focusable element, in tab order.',
+					'%d focusable elements, in tab order.',
+					items.length,
+					'ableblocks'
+				),
+				items.length
+			)
+		);
+
+		if ( positiveCount > 0 ) {
+			this.focusList.append(
+				this.calloutRow(
+					sprintf(
+						/* translators: %d: count of elements with a positive tabindex. */
+						_n(
+							'%d element uses a positive tabindex, which forces it out of source order (WCAG 2.4.3). Prefer tabindex="0".',
+							'%d elements use a positive tabindex, which forces them out of source order (WCAG 2.4.3). Prefer tabindex="0".',
+							positiveCount,
+							'ableblocks'
+						),
+						positiveCount
+					)
+				)
+			);
+		}
+
+		items.forEach( ( entry, i ) => {
+			const meta =
+				entry.type +
+				( entry.positive
+					? ` · ${ sprintf(
+							/* translators: %d: the positive tabindex value. */
+							__( 'tabindex=%d', 'ableblocks' ),
+							entry.tabindex
+					  ) }`
+					: '' );
+
+			this.focusList.append(
+				el( 'li', { class: 'ableblocks-inspector__row' }, [
+					el(
+						'button',
+						{
+							type: 'button',
+							class: 'ableblocks-inspector__row-btn',
+							onclick: () => this.revealFocus( i ),
+						},
+						[
+							el( 'span', {
+								class: `ableblocks-inspector__num${
+									entry.positive ? ' is-warning' : ''
+								}`,
+								text: String( i + 1 ),
+								'aria-hidden': 'true',
+							} ),
+							el(
+								'span',
+								{ class: 'ableblocks-inspector__row-body' },
+								[
+									el( 'span', {
+										class: 'ableblocks-inspector__row-msg',
+										text:
+											entry.name ||
+											__( '(no name)', 'ableblocks' ),
+									} ),
+									el( 'span', {
+										class: 'ableblocks-inspector__row-meta',
+										text: meta,
+									} ),
+								]
+							),
+						]
+					),
+				] )
+			);
+		} );
+	}
+
+	/**
+	 * Scroll a focusable into view and pulse its badge (a visual echo — we do
+	 * not steal focus to the element, which would disrupt the tester).
+	 *
+	 * @param {number} index Index into focusItems.
+	 */
+	revealFocus( index ) {
+		const item = this.focusItems[ index ];
+		if ( ! item || ! item.node ) {
+			return;
+		}
+		item.node.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+		this.focusItems.forEach( ( f ) =>
+			f.badge.classList.toggle( 'is-active', f === item )
+		);
+		window.clearTimeout( this.focusPulse );
+		this.focusPulse = window.setTimeout(
+			() => item.badge.classList.remove( 'is-active' ),
+			1400
+		);
+	}
+
+	/* ---- structure view -------------------------------------------------- */
+
+	/** Read the heading + landmark outlines and render them. */
+	buildStructure() {
+		this.structureTarget = null;
+		this.structureBox.hidden = true;
+
+		const data = collectStructure( { skip: this.scanSkip() } );
+		this.renderStructure( data );
+	}
+
+	/**
+	 * @param {Object} data collectStructure() result.
+	 */
+	renderStructure( data ) {
+		const { headings, landmarks, issues } = data;
+		this.structureList.replaceChildren();
+
+		this.setSummary(
+			sprintf(
+				/* translators: 1: landmark count, 2: heading count. */
+				__( '%1$d landmarks · %2$d headings.', 'ableblocks' ),
+				landmarks.length,
+				headings.length
+			)
+		);
+
+		// --- Landmarks --- (each section its own <ul>, so the <li> rows and the
+		// callouts are real list items and the h3 sits between lists, not inside)
+		const landmarkList = el( 'ul', {
+			class: 'ableblocks-inspector__list',
+		} );
+		if ( issues.noMain ) {
+			landmarkList.append(
+				this.calloutRow(
+					__(
+						'No main landmark — a screen-reader user has no "skip to the content" target (WCAG 1.3.1).',
+						'ableblocks'
+					)
+				)
+			);
+		}
+		if ( issues.multipleMain ) {
+			landmarkList.append(
+				this.calloutRow(
+					__(
+						'More than one main landmark — there should be exactly one.',
+						'ableblocks'
+					)
+				)
+			);
+		}
+		if ( 0 === landmarks.length ) {
+			landmarkList.append(
+				this.mutedRow(
+					__( 'No landmark regions found.', 'ableblocks' )
+				)
+			);
+		}
+		landmarks.forEach( ( lm ) => {
+			landmarkList.append(
+				this.outlineRow( {
+					node: lm.node,
+					badge: lm.role,
+					badgeClass: 'ableblocks-inspector__tag',
+					title: lm.label || landmarkRoleLabel( lm.role ),
+					meta: lm.label ? landmarkRoleLabel( lm.role ) : '',
+				} )
+			);
+		} );
+
+		// --- Headings ---
+		const headingList = el( 'ul', {
+			class: 'ableblocks-inspector__list',
+		} );
+		if ( issues.noH1 ) {
+			headingList.append(
+				this.calloutRow(
+					__(
+						'No level-1 heading — a page needs one h1 that names it (WCAG 1.3.1 / 2.4.6).',
+						'ableblocks'
+					)
+				)
+			);
+		}
+		if ( issues.multipleH1 ) {
+			headingList.append(
+				this.calloutRow(
+					__(
+						'More than one level-1 heading — prefer a single h1 per page.',
+						'ableblocks'
+					)
+				)
+			);
+		}
+		if ( 0 === headings.length ) {
+			headingList.append(
+				this.mutedRow( __( 'No headings found.', 'ableblocks' ) )
+			);
+		}
+		headings.forEach( ( h ) => {
+			const warn = headingWarningLabel( h.warning );
+			headingList.append(
+				this.outlineRow( {
+					node: h.node,
+					badge: h.level ? `H${ h.level }` : 'H?',
+					badgeClass: `ableblocks-inspector__level${
+						h.warning ? ' is-warning' : ''
+					}`,
+					title: h.text || __( '(empty heading)', 'ableblocks' ),
+					meta: warn,
+					metaWarning: !! warn,
+					level: h.level,
+				} )
+			);
+		} );
+
+		this.structureList.append(
+			el( 'h3', {
+				class: 'ableblocks-inspector__structure-head',
+				text: __( 'Landmarks', 'ableblocks' ),
+			} ),
+			landmarkList,
+			el( 'h3', {
+				class: 'ableblocks-inspector__structure-head',
+				text: __( 'Headings', 'ableblocks' ),
+			} ),
+			headingList
+		);
+	}
+
+	/**
+	 * One outline row — a button that highlights its node on the page.
+	 *
+	 * @param {Object}  opts               Row options.
+	 * @param {Element} opts.node          The element to highlight.
+	 * @param {string}  opts.badge         Short badge text (role or level).
+	 * @param {string}  opts.badgeClass    Badge class.
+	 * @param {string}  opts.title         Main label.
+	 * @param {string}  [opts.meta]        Secondary line.
+	 * @param {boolean} [opts.metaWarning] Style the meta as a warning.
+	 * @param {number}  [opts.level]       Heading level, for indentation.
+	 * @return {HTMLElement} The <li>.
+	 */
+	outlineRow( opts ) {
+		const body = [
+			el( 'span', {
+				class: 'ableblocks-inspector__row-msg',
+				text: opts.title,
+			} ),
+		];
+		if ( opts.meta ) {
+			body.push(
+				el( 'span', {
+					class: `ableblocks-inspector__row-meta${
+						opts.metaWarning ? ' is-warning' : ''
+					}`,
+					text: opts.meta,
+				} )
+			);
+		}
+
+		const row = el( 'li', { class: 'ableblocks-inspector__row' }, [
+			el(
+				'button',
+				{
+					type: 'button',
+					class: 'ableblocks-inspector__row-btn',
+					onclick: () => this.highlightNode( opts.node ),
+				},
+				[
+					el( 'span', {
+						class: opts.badgeClass,
+						text: opts.badge,
+						'aria-hidden': 'true',
+					} ),
+					el(
+						'span',
+						{ class: 'ableblocks-inspector__row-body' },
+						body
+					),
+				]
+			),
+		] );
+		if ( opts.level > 1 ) {
+			row.style.setProperty( '--abi-indent', String( opts.level - 1 ) );
+		}
+		return row;
+	}
+
+	/**
+	 * A non-interactive warning callout row.
+	 *
+	 * @param {string} text The warning text.
+	 * @return {HTMLElement} The <li>.
+	 */
+	calloutRow( text ) {
+		return el( 'li', { class: 'ableblocks-inspector__callout' }, [
+			el( 'span', {
+				class: 'ableblocks-inspector__callout-icon',
+				'aria-hidden': 'true',
+				text: '!',
+			} ),
+			el( 'span', { text } ),
+		] );
+	}
+
+	/**
+	 * A muted "nothing here" row.
+	 *
+	 * @param {string} text The message.
+	 * @return {HTMLElement} The <li>.
+	 */
+	mutedRow( text ) {
+		return el( 'li', { class: 'ableblocks-inspector__muted', text } );
+	}
+
+	/**
+	 * Highlight one node on the page (structure view): scroll it into view and
+	 * box it. Unlike the focus view, this keeps the box until another row is
+	 * chosen, so a heading stays marked while the tester reads around it.
+	 *
+	 * @param {Element} node The element to highlight.
+	 */
+	highlightNode( node ) {
+		if ( ! node ) {
+			return;
+		}
+		this.structureTarget = node;
+		node.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+		this.structureBox.hidden = false;
+		this.reposition();
 	}
 
 	/* ---- misc ------------------------------------------------------------ */
@@ -784,8 +1446,19 @@ class Inspector {
 		);
 	}
 
-	setSummary( text ) {
-		this.panelSummary.textContent = text;
+	/**
+	 * Set a view's summary line. The view is explicit (not just "current")
+	 * because the Issues scan is async: it can resolve after the user has
+	 * switched away, and its result must not overwrite the view now on screen.
+	 *
+	 * @param {string} text   The summary.
+	 * @param {string} [view] Which view it belongs to (default: the active one).
+	 */
+	setSummary( text, view = this.view ) {
+		this.summaryText[ view ] = text;
+		if ( view === this.view ) {
+			this.panelSummary.textContent = text;
+		}
 	}
 
 	announce( text ) {
@@ -797,7 +1470,7 @@ class Inspector {
 	}
 
 	clearItems() {
-		this.overlay.replaceChildren();
+		this.issueLayer.replaceChildren();
 		this.items = [];
 	}
 }
@@ -824,6 +1497,42 @@ function metaLine( finding ) {
 		);
 	}
 	return parts.join( ' · ' );
+}
+
+/**
+ * The translated label for a heading-outline warning.
+ *
+ * @param {string|null} warning The warning key from collectStructure.
+ * @return {string} A display label, or '' for no warning.
+ */
+function headingWarningLabel( warning ) {
+	if ( 'skipped' === warning ) {
+		return __( 'Skips a level', 'ableblocks' );
+	}
+	if ( 'not-h1-first' === warning ) {
+		return __( 'Page should start at h1', 'ableblocks' );
+	}
+	return '';
+}
+
+/**
+ * A friendly, translated label for an ARIA landmark role.
+ *
+ * @param {string} role The landmark role.
+ * @return {string} A display label.
+ */
+function landmarkRoleLabel( role ) {
+	const labels = {
+		banner: __( 'Banner (header)', 'ableblocks' ),
+		navigation: __( 'Navigation', 'ableblocks' ),
+		main: __( 'Main', 'ableblocks' ),
+		complementary: __( 'Complementary (aside)', 'ableblocks' ),
+		contentinfo: __( 'Content info (footer)', 'ableblocks' ),
+		form: __( 'Form', 'ableblocks' ),
+		search: __( 'Search', 'ableblocks' ),
+		region: __( 'Region', 'ableblocks' ),
+	};
+	return labels[ role ] || role;
 }
 
 /**
