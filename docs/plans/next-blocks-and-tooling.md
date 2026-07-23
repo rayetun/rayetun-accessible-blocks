@@ -121,11 +121,21 @@ clean, arrow keys switch views. Commit `e796956`.
 - **Why it matters:** turns the dashboard from a snapshot into *progress*, which is motivating and makes the scheduled email more useful ("down 4 since last week").
 - **Effort:** Small–Medium.
 
-### B3. Alt-text audit **& bulk editor**
+### B3. Alt-text audit **& bulk editor** — ✅ **shipped 2026-07-24**
 
 **What:** a site-wide list of images missing alt text — and, from the same screen, a
 grid where a human **types** the missing alt and saves it in bulk, without opening
 each attachment. Not just a warning list; a fix-it-here tool.
+
+**Shipped:** an "Alt text" dashboard screen listing every image with empty/missing
+`_wp_attachment_image_alt` (paged), each with a labelled input and one bulk save.
+Human-typed only — nothing generated or pre-filled. REST `GET`/`POST
+/ableblocks/v1/alt-text` (`class-ableblocks-alt-text.php`), manage_options for the
+list plus per-attachment `edit_post` + is-image checks on save. The screen states
+both honesty notes (attachment-level default; blank = decorative is valid). Real
+table with `<th scope>`, saves announced via `role="status"`. Verified on LocalWP —
+axe over the dashboard clean, save round-trip writes through to the DB (7→6). Commit
+`3107184`.
 
 - **Reuse** ●● (scan/media data + an editable list view; the alt field is standard `_wp_attachment_image_alt` post meta, saved over REST)
 - **The line, stated precisely:** the human writes every alt string. We provide the
