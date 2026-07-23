@@ -1,0 +1,60 @@
+/**
+ * Table of Contents.
+ *
+ * A flat list indented by heading depth (--ab-toc-depth per item), so the
+ * hierarchy reads visually while staying a quick, shallow list for a screen
+ * reader. The active link (set by the view module) is marked with weight and an
+ * underline, never colour alone.
+ */
+
+.ableblocks-toc {
+	--ab-toc-indent: 16px;
+
+	&__title {
+		margin: 0 0 8px;
+		font-weight: 700;
+	}
+
+	&__list {
+		margin: 0;
+		padding-inline-start: 0;
+	}
+
+	// No bullets on the unordered variant; the ordered variant keeps its
+	// numbers (with room for them). Interpolation prepends the element to the
+	// parent selector — `ul&` isn't valid Sass.
+	ul#{&}__list {
+		list-style: none;
+	}
+
+	ol#{&}__list {
+		list-style: decimal;
+		padding-inline-start: 1.4em;
+	}
+
+	&__item {
+		margin: 0;
+		padding-inline-start: calc( var( --ab-toc-depth, 0 ) * var( --ab-toc-indent ) );
+	}
+
+	&__link {
+		display: inline-block;
+		padding: 3px 0;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+
+		// Where the reader is now — weight + underline, not colour alone.
+		&[aria-current="true"] {
+			font-weight: 700;
+			text-decoration: underline;
+		}
+	}
+}

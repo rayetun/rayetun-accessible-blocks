@@ -89,6 +89,7 @@
 			"fontFamily": true
 		}
 	},
+	"example": { "attributes": { "targetDate": "2035-01-01T09:00:00", "heading": "Launching in", "preset": "cards" } },
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",

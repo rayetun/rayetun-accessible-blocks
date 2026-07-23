@@ -48,6 +48,11 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-query-facets.php';
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-collection.php';
 
+		// Table of Contents — assigns heading ids so the ToC has anchors to
+		// link to (only on pages that actually use the block). See the class.
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-toc.php';
+		AbleBlocks_TOC::init();
+
 		// Accessibility scan storage. Migrate the schema lazily so an updated
 		// (not re-activated) install still gets it.
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-store.php';

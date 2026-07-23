@@ -83,6 +83,7 @@
 			"fontSize": true
 		}
 	},
+	"example": { "attributes": { "title": "Wireless headphones", "price": "$129", "originalPrice": "$159", "rating": 4, "buttonText": "View product", "preset": "standard" } },
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",

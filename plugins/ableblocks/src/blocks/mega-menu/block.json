@@ -112,6 +112,7 @@
 		"border": ".ableblocks-mega-menu__panel",
 		"shadow": ".ableblocks-mega-menu__panel"
 	},
+	"example": {},
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",

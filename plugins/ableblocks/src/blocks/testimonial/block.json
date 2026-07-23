@@ -63,6 +63,7 @@
 			"fontFamily": true
 		}
 	},
+	"example": { "attributes": { "quote": "This made our whole site usable for everyone on the team.", "authorName": "Jordan Lee", "authorRole": "Product Manager", "rating": 5, "preset": "card" } },
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",

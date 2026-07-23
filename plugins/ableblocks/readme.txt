@@ -43,6 +43,7 @@ No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no ups
 * 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
 * ⏳ **Countdown** — a countdown timer with three presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers**, so a screen-reader user isn't read a new number every second, while a text alternative gives the real deadline and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
 * 🔀 **Before / After** — an image comparison you can operate with the **keyboard**, not just the mouse. It's built on a real range slider, so arrow keys move the divider, dragging works, and a screen reader announces the position — and both images are described, so a blind user gets the comparison too. Horizontal or vertical. Most before/after widgets are mouse-only; this one isn't.
+* 🧭 **Table of Contents** — built automatically from your headings, as a real navigation landmark. Headings get anchors on their own, the current section is marked as you scroll, and clicking a link **moves focus into that section** — so keyboard users land where they meant to, not back at the list.
 * 💬 **Testimonial** — a testimonial or review in three presets (Card, Review, Quote). Built on a real `<figure>`/`<blockquote>`/`<figcaption>`, with the star rating exposed to screen readers as **"Rated 5 out of 5"** rather than five unlabelled symbols.
 * 🗣️ **Testimonials** — lay out Testimonial items as a grid or carousel: choose how many show per view, with prev/next, dot pagination, and arrows below or on the sides.
 * 🛍️ **Product Card** — a product card in three presets (Standard, Horizontal, Overlay). The title is a real heading, the image has proper alt text, a sale is announced as "Original price … Sale price …", and each button's name includes its product so identical "View product" links stay distinct. Author-populated — no WooCommerce needed.
@@ -209,6 +210,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/a
 == Changelog ==
 
 = 0.1.0 =
+* New: Table of Contents block — auto-built from your headings as a navigation landmark, with automatic anchors, an active-section marker, and focus moved into the section on click.
 * New: Before / After block — an accessible image-comparison slider. Keyboard-operable (it's a real range input, not a mouse-only handle), draggable, and both images are described for screen readers. Horizontal or vertical.
 * New: Alt-text audit & bulk editor (dashboard) — every image missing alt text on one screen, so you can write the descriptions in bulk. You type every one; nothing is guessed.
 * New: Inspector — Focus order and Structure views. See the page's keyboard tab order numbered in place, and a heading/landmark outline that flags skipped levels and a missing main, for logged-in editors.

@@ -37,6 +37,7 @@
 			"blockGap": true
 		}
 	},
+	"example": {},
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"render": "file:./render.php"

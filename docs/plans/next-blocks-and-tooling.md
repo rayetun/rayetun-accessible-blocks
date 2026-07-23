@@ -83,10 +83,25 @@ on LocalWP: axe over the block clean; keyboard moves the divider and updates
 - **Core-overlap:** none.
 - **Effort:** Medium.
 
-### A2. Table of Contents
+### A2. Table of Contents — ✅ **shipped 2026-07-24**
 
 **What:** auto-built from the post's headings; a real `<nav>` landmark with
 `aria-current`, smooth-scroll gated on reduced-motion.
+
+**Shipped:** `ableblocks/table-of-contents`, dynamic. `AbleBlocks_TOC` walks the
+post's heading blocks and injects a stable slug id into any heading lacking one —
+matched by level+text so a template's or another plugin's headings can't misalign
+the mapping (a positional counter did; fixed in testing). Real `<nav>` landmark
+(`aria-labelledby`/`aria-label`), flat indented list, `aria-current` on the active
+section (IntersectionObserver), focus moved into the section on click, reduced-motion
+scroll. Live editor preview from the editor's headings. ACR (PARTIALLY VERIFIED — SR
+pass pending). Verified on LocalWP: every link resolves, focus lands on the heading,
+author anchors kept, axe clean. Commit `A2`.
+
+**Also fixed:** every block's `block.json` was missing an `example`, so the inserter
+showed "No preview available" (owner-reported). Added examples across all blocks
+(rich ones for the self-contained content blocks); the child `slide` block is
+`parent`-scoped and doesn't need one.
 
 - **Common** ●● · **Broken** ●● · **Reuse** ●● (heading parse + `reduced-motion`)
 - **On-brand test:** real landmark + nudges good heading structure. Passes.
