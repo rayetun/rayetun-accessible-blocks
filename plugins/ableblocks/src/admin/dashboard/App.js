@@ -10,9 +10,10 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { useState, useEffect, useCallback } from '@wordpress/element';
 
-import { fetchOverview } from './api';
+import { fetchOverview, recordScanSnapshot } from './api';
 import SeverityDonut from './SeverityDonut';
 import ScanPanel from './ScanPanel';
+import Trend from './Trend';
 import PostsTable from './PostsTable';
 import PostDetail from './PostDetail';
 import Helpers from './Helpers';
@@ -33,6 +34,7 @@ export default function App() {
 	const [ loadingMore, setLoadingMore ] = useState( false );
 	const [ openPost, setOpenPost ] = useState( null );
 	const [ view, setView ] = useState( 'overview' ); // overview | helpers
+	const [ trendKey, setTrendKey ] = useState( 0 );
 
 	// Load the first page for a filter (or reload after a scan/dismiss). Totals
 	// and scannedCount come back uncapped; posts is just this first slice.
@@ -66,6 +68,21 @@ export default function App() {
 			setLoadingMore( false );
 		} );
 	};
+
+	// A finished scan refreshes the lists and, for a *complete* run (not one the
+	// user stopped, which leaves a mix of old and new totals), records a trend
+	// snapshot and nudges the chart to re-fetch.
+	const onScanDone = useCallback(
+		( summary ) => {
+			load();
+			if ( summary && ! summary.stopped ) {
+				recordScanSnapshot()
+					.then( () => setTrendKey( ( k ) => k + 1 ) )
+					.catch( () => {} );
+			}
+		},
+		[ load ]
+	);
 
 	const totals = overview?.totals || {
 		error: 0,
@@ -257,8 +274,9 @@ export default function App() {
 								</div>
 								<SeverityDonut totals={ totals } />
 							</div>
-							<ScanPanel onDone={ load } />
+							<ScanPanel onDone={ onScanDone } />
 						</div>
+						<Trend refreshKey={ trendKey } />
 						<PostsTable
 							posts={ posts }
 							onOpen={ setOpenPost }

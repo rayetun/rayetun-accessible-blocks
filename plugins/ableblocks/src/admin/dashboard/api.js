@@ -26,6 +26,28 @@ export function fetchOverview( {
 }
 
 /**
+ * The scan trend history — one snapshot of site totals per completed scan.
+ *
+ * @return {Promise<Object>} { history }.
+ */
+export function fetchScanHistory() {
+	return apiFetch( { path: '/ableblocks/v1/scan/history' } );
+}
+
+/**
+ * Append a snapshot of the current totals (called when a scan run finishes).
+ * The server computes the totals; this just triggers the record.
+ *
+ * @return {Promise<Object>} { history }.
+ */
+export function recordScanSnapshot() {
+	return apiFetch( {
+		path: '/ableblocks/v1/scan/history',
+		method: 'POST',
+	} );
+}
+
+/**
  * One post's stored issues.
  *
  * @param {number} postId The post.

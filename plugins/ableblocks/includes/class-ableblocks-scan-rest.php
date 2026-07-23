@@ -254,6 +254,51 @@ class AbleBlocks_Scan_Rest {
 				),
 			)
 		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/scan/history',
+			array(
+				// Read the trend: every stored snapshot.
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( __CLASS__, 'get_history' ),
+					'permission_callback' => array( __CLASS__, 'can_scan' ),
+				),
+				// Append a snapshot of the current totals — called by the client
+				// when a full scan run finishes.
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( __CLASS__, 'record_snapshot' ),
+					'permission_callback' => array( __CLASS__, 'can_scan' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Return the scan trend history.
+	 *
+	 * @return WP_REST_Response The snapshots, oldest first.
+	 */
+	public static function get_history() {
+		return new WP_REST_Response(
+			array( 'history' => AbleBlocks_Scan_History::get() )
+		);
+	}
+
+	/**
+	 * Append a snapshot of the current site-wide totals and return the history.
+	 *
+	 * The totals are read from the store (not the request), so the record is
+	 * authoritative — the client only signals that a scan run has finished.
+	 *
+	 * @return WP_REST_Response The history after appending.
+	 */
+	public static function record_snapshot() {
+		return new WP_REST_Response(
+			array( 'history' => AbleBlocks_Scan_History::record() )
+		);
 	}
 
 	/**

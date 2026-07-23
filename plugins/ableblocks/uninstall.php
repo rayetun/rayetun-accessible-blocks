@@ -24,3 +24,7 @@ wp_clear_scheduled_hook( 'ableblocks_email_report_send' );
 // summary meta. Deleting the plugin should leave nothing behind.
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-ableblocks-scan-store.php';
 AbleBlocks_Scan_Store::uninstall();
+
+// The scan trend history (a single option).
+require_once plugin_dir_path( __FILE__ ) . 'includes/class-ableblocks-scan-history.php';
+AbleBlocks_Scan_History::uninstall();

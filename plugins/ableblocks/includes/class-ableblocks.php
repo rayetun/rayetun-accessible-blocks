@@ -53,6 +53,9 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-store.php';
 		add_action( 'admin_init', array( 'AbleBlocks_Scan_Store', 'maybe_upgrade' ) );
 
+		// Trend history — a capped log of site-wide totals per completed scan.
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-history.php';
+
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-rest.php';
 		AbleBlocks_Scan_Rest::init();
 

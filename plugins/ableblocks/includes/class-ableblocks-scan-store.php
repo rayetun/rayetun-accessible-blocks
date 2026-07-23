@@ -361,6 +361,42 @@ class AbleBlocks_Scan_Store {
 	}
 
 	/**
+	 * Site-wide finding counts by severity, straight from the issues table.
+	 *
+	 * Uncapped and accurate — the same numbers the dashboard donut and the
+	 * trend history record.
+	 *
+	 * @return array{error:int, warning:int, notice:int, ignored:int}
+	 */
+	public static function totals() {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table aggregate; there is no core API and the result isn't cacheable across scans.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT severity, ignored, COUNT(*) AS n FROM %i GROUP BY severity, ignored',
+				self::table()
+			)
+		);
+
+		$totals = array(
+			'error'   => 0,
+			'warning' => 0,
+			'notice'  => 0,
+			'ignored' => 0,
+		);
+		foreach ( $rows as $row ) {
+			if ( (int) $row->ignored ) {
+				$totals['ignored'] += (int) $row->n;
+			} elseif ( isset( $totals[ $row->severity ] ) ) {
+				$totals[ $row->severity ] += (int) $row->n;
+			}
+		}
+
+		return $totals;
+	}
+
+	/**
 	 * How many posts have stored scan results.
 	 *
 	 * Every scanned post carries META_SEVERITY, so counting it counts the
@@ -395,32 +431,12 @@ class AbleBlocks_Scan_Store {
 	 * @return array{posts: array, totals: array, scannedCount: int, filteredTotal: int, offset: int, limit: int}
 	 */
 	public static function overview( $filter = 'attention', $offset = 0, $limit = 25 ) {
-		global $wpdb;
 		$offset = max( 0, (int) $offset );
 		$limit  = max( 1, min( 200, (int) $limit ) );
 
-		// Accurate totals, uncapped, straight from the issues table.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table aggregate; there is no core API and the result isn't cacheable across scans.
-		$rows   = $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT severity, ignored, COUNT(*) AS n FROM %i GROUP BY severity, ignored',
-				self::table()
-			)
-		);
-		$totals = array(
-			'error'   => 0,
-			'warning' => 0,
-			'notice'  => 0,
-			'ignored' => 0,
-		);
-		foreach ( $rows as $row ) {
-			if ( (int) $row->ignored ) {
-				$totals['ignored'] += (int) $row->n;
-			} elseif ( isset( $totals[ $row->severity ] ) ) {
-				$totals[ $row->severity ] += (int) $row->n;
-			}
-		}
+		global $wpdb;
 
+		$totals        = self::totals();
 		$scanned_count = self::scanned_count();
 
 		// The filtered, paged list. 'attention' = rank >= 2 (error or warning);

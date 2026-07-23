@@ -1005,4 +1005,61 @@
 		overflow: hidden;
 		white-space: nowrap;
 	}
+
+	// Visually hidden but present for assistive tech (e.g. the trend data table).
+	&__sr-only {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		clip-path: inset(50%);
+		overflow: hidden;
+		white-space: nowrap;
+	}
+
+	// --- Trend chart -----------------------------------------------------
+	&__trend {
+		margin-block-end: 20px;
+	}
+
+	&__trend-legend {
+		display: flex;
+		gap: 16px;
+	}
+
+	&__trend-delta {
+		margin: 0 0 12px;
+		font-size: 14px;
+		color: var(--ab-text);
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__trend-since {
+		font-weight: 600;
+	}
+
+	&__trend-chart {
+		svg {
+			display: block;
+			inline-size: 100%;
+			block-size: auto;
+		}
+	}
+
+	&__trend-axis {
+		display: flex;
+		justify-content: space-between;
+		margin-block-start: 4px;
+		font-size: 12px;
+		color: var(--ab-text-dim);
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__trend-count {
+		margin: 10px 0 0;
+		font-size: 12px;
+		color: var(--ab-text-dim);
+	}
 }

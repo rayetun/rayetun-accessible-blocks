@@ -123,9 +123,20 @@ clean, arrow keys switch views. Commit `e796956`.
 - **Why it matters:** people install dedicated extensions (HeadingsMap, the axe/WAVE panels) for exactly this. Folding it into the editor-only inspector sharpens the thing that already makes us different, and stays firmly non-overlay (visitors never see it).
 - **Effort:** Medium.
 
-### B2. Scan trend / history
+### B2. Scan trend / history — ✅ **shipped 2026-07-24**
 
 **What:** record each scan's totals over time; chart the trajectory ("errors 12 → 3").
+
+**Shipped:** a **Trend** card on the dashboard Overview. Each *completed* scan run
+appends one snapshot (site totals + pages scanned) to a capped option
+(`class-ableblocks-scan-history.php`); a stopped run doesn't, so the trend stays
+meaningful. Totals are read from the store on the server, not the client, so the
+record is authoritative. The chart is a hand-built inline SVG (two lines,
+errors + warnings) with a plain-language delta since the last scan, an accessible
+summary label, and a visually-hidden data table so a screen-reader user gets the
+real numbers. `AbleBlocks_Scan_Store::totals()` extracted for reuse. Verified on
+LocalWP: `record()` appends the store's real totals; axe over the dashboard clean;
+delta + SR table correct. Commit `B2`.
 
 - **Reuse** ●● (the store already holds scans; the email already reads the last one — this adds a small history table + a chart)
 - **Why it matters:** turns the dashboard from a snapshot into *progress*, which is motivating and makes the scheduled email more useful ("down 4 since last week").

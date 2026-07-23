@@ -75,7 +75,7 @@ export default function ScanPanel( { onDone } ) {
 				  )
 		);
 		if ( onDone ) {
-			onDone();
+			onDone( summary );
 		}
 	};
 
