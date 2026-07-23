@@ -62,10 +62,20 @@ flips to VERIFIED.
 Commodity by nature. We don't win by *having* them; we win by being the one whose
 block a screen-reader or keyboard user can actually operate.
 
-### A1. Before/After image comparison — **the standout differentiator**
+### A1. Before/After image comparison — ✅ **shipped 2026-07-24**
 
 **What:** a two-image comparison with a draggable divider — built on a native
 `<input type="range">` so it is keyboard-operable and announced, not drag-only.
+
+**Shipped:** `ableblocks/before-after`, a dynamic Interactivity-API block. The
+whole interaction is an invisible full-frame range input translated into one CSS
+custom property (`--ab-ba-pos`) that drives the clip + divider — so drag,
+click-to-position, keyboard (arrows/Home/End), and the slider announcement all come
+from the platform. Both images described (alt), decorative divider/handle/badges,
+`aria-valuetext` in words, horizontal + vertical, live editor preview, checker rules
+(missing image / missing alt), ACR (PARTIALLY VERIFIED — SR pass pending). Verified
+on LocalWP: axe over the block clean; keyboard moves the divider and updates
+`aria-valuetext` (both orientations); drag works. Commit `A1`.
 
 - **Common** ●● · **Broken** ●●● (nearly every existing one is mouse-drag only; an accessible free version essentially doesn't exist)
 - **Reuse** ●● (range input + `announcer`; new slider styling)

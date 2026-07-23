@@ -32,6 +32,7 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/countdown',
 				'ableblocks/testimonial',
 				'ableblocks/product-card',
+				'ableblocks/before-after',
 			].sort()
 		);
 	} );

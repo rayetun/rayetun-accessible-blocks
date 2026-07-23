@@ -372,6 +372,44 @@ export const CHECKS = [
 		run: ( { attributes } ) =>
 			!! attributes.imageUrl && isBlank( attributes.imageAlt ),
 	},
+
+	// --- Before / After --------------------------------------------------
+	{
+		id: 'beforeafter-missing-image',
+		block: 'ableblocks/before-after',
+		level: 'error',
+		title: __( 'Comparison needs two images', 'ableblocks' ),
+		message: __(
+			'Add both a before and an after image — with only one there is nothing to compare, and the block renders nothing on the front end.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) =>
+			isBlank( attributes.beforeUrl ) || isBlank( attributes.afterUrl ),
+	},
+	{
+		id: 'beforeafter-before-alt',
+		block: 'ableblocks/before-after',
+		level: 'warning',
+		title: __( 'Before image has no alt text', 'ableblocks' ),
+		message: __(
+			'Describe the before image. A screen-reader user perceives the comparison through the two descriptions, not the visual wipe.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) =>
+			!! attributes.beforeUrl && isBlank( attributes.beforeAlt ),
+	},
+	{
+		id: 'beforeafter-after-alt',
+		block: 'ableblocks/before-after',
+		level: 'warning',
+		title: __( 'After image has no alt text', 'ableblocks' ),
+		message: __(
+			'Describe the after image. A screen-reader user perceives the comparison through the two descriptions, not the visual wipe.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) =>
+			!! attributes.afterUrl && isBlank( attributes.afterAlt ),
+	},
 ];
 
 /**

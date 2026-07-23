@@ -1,0 +1,200 @@
+/**
+ * Before / After comparison.
+ *
+ * The whole thing is positioned off one custom property, --ab-ba-pos (0–100,
+ * set by the view module from the range slider). The "before" image is an
+ * absolutely-positioned overlay clipped to that value; the divider sits at it;
+ * and an invisible, full-frame <input type="range"> lies on top to capture the
+ * pointer while staying a real, keyboard-operable, screen-reader-announced
+ * control. Horizontal and vertical differ only in which axis the clip, the
+ * divider, and the slider run along.
+ */
+
+.ableblocks-before-after {
+	--ab-ba-line: #fff;
+	--ab-ba-handle: #fff;
+	--ab-ba-handle-icon: #1e1b2e;
+	--ab-ba-focus: #5b21b6;
+
+	margin-inline: auto;
+
+	&__frame {
+		position: relative;
+		overflow: hidden;
+		max-inline-size: 100%;
+		line-height: 0;
+		// The slider owns the pointer; stop the browser turning a drag into an
+		// image drag or a text selection.
+		user-select: none;
+		touch-action: none;
+	}
+
+	// The in-flow image (after) sets the frame's size.
+	&__img {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+	}
+
+	// The overlay (before) sits exactly over the base and is clipped to the
+	// slider position. Its image fills the layer so both line up.
+	&__layer--before {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+
+		.ableblocks-before-after__img {
+			block-size: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.is-horizontal &__layer--before {
+		clip-path: inset(0 calc((100 - var(--ab-ba-pos)) * 1%) 0 0);
+	}
+
+	.is-vertical &__layer--before {
+		clip-path: inset(0 0 calc((100 - var(--ab-ba-pos)) * 1%) 0);
+	}
+
+	// The divider line + handle, positioned at --ab-ba-pos. Purely visual.
+	&__divider {
+		position: absolute;
+		z-index: 2;
+		background: var(--ab-ba-line);
+		pointer-events: none;
+		box-shadow: 0 0 4px rgba(0, 0, 0, 0.35);
+	}
+
+	.is-horizontal &__divider {
+		inset-block: 0;
+		inline-size: 3px;
+		inset-inline-start: calc(var(--ab-ba-pos) * 1%);
+		transform: translateX(-50%);
+	}
+
+	.is-vertical &__divider {
+		inset-inline: 0;
+		block-size: 3px;
+		inset-block-start: calc(var(--ab-ba-pos) * 1%);
+		transform: translateY(-50%);
+	}
+
+	&__handle {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 50%;
+		inline-size: 40px;
+		block-size: 40px;
+		border-radius: 50%;
+		background: var(--ab-ba-handle);
+		color: var(--ab-ba-handle-icon);
+		box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+		transform: translate(-50%, -50%);
+
+		// Two chevrons, left + right (rotated to up/down when vertical).
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			inset-block-start: 50%;
+			inline-size: 0;
+			block-size: 0;
+			border-style: solid;
+			margin-block-start: -5px;
+		}
+
+		&::before {
+			inset-inline-start: 9px;
+			border-width: 5px 6px 5px 0;
+			border-color: transparent currentColor transparent transparent;
+		}
+
+		&::after {
+			inset-inline-end: 9px;
+			border-width: 5px 0 5px 6px;
+			border-color: transparent transparent transparent currentColor;
+		}
+	}
+
+	.is-vertical &__handle {
+		transform: translate(-50%, -50%) rotate(90deg);
+	}
+
+	// The real control: invisible, full-frame, on top. Keyboard + drag +
+	// click-to-position all come free from the platform.
+	&__range {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		inline-size: 100%;
+		block-size: 100%;
+		margin: 0;
+		padding: 0;
+		background: transparent;
+		opacity: 0;
+		appearance: none;
+		-webkit-appearance: none;
+	}
+
+	.is-horizontal &__range {
+		cursor: ew-resize;
+	}
+
+	.is-vertical &__range {
+		cursor: ns-resize;
+		writing-mode: vertical-lr;
+	}
+
+	// A full-height/width thumb so a press anywhere begins a drag, not just a
+	// jump. The track and thumb are invisible; only the hit area matters.
+	&__range::-webkit-slider-thumb {
+		appearance: none;
+		-webkit-appearance: none;
+		inline-size: 44px;
+		block-size: 44px;
+	}
+
+	&__range::-moz-range-thumb {
+		inline-size: 44px;
+		block-size: 44px;
+		border: 0;
+	}
+
+	// Focus shows on the handle, since the input itself is invisible.
+	&__frame:focus-within &__handle {
+		box-shadow:
+			0 0 0 3px var(--ab-ba-focus),
+			0 1px 6px rgba(0, 0, 0, 0.4);
+	}
+
+	// Orienting badges. Decorative (aria-hidden); the alt text carries meaning.
+	&__label {
+		position: absolute;
+		z-index: 2;
+		inset-block-start: 12px;
+		padding: 4px 10px;
+		border-radius: 999px;
+		background: rgba(17, 17, 17, 0.72);
+		color: #fff;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1.4;
+		pointer-events: none;
+	}
+
+	&__label--before {
+		inset-inline-start: 12px;
+	}
+
+	&__label--after {
+		inset-inline-end: 12px;
+	}
+
+	// The handle grows a touch on hover/focus — motion only where it's welcome.
+	@media (prefers-reduced-motion: no-preference) {
+		&__handle {
+			transition: box-shadow 0.15s ease;
+		}
+	}
+}
