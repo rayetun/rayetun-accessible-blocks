@@ -1,0 +1,190 @@
+# Plan: Next blocks & tooling (post-launch backlog)
+
+**Status:** Accepted — build set selected 2026-07-23 · **Date:** 2026-07-23 · **Decision by:** project owner
+
+## Selected for the next build (2026-07-23)
+
+The owner picked these eight, in no fixed order (see sequencing at the foot):
+
+- **A1** Before/After image comparison
+- **A2** Table of Contents
+- **B1** Focus-order & heading/landmark visualizer
+- **B2** Scan trend / history
+- **B3** Alt-text audit & bulk editor
+- **B4** ACR / VPAT export
+- **C** Schedule-based Conditional Display
+- **C** More Motion presets
+
+**Deferred (not in this set):** Dismissible Notice/Alert, Accessible Search
+(combobox), and **B5** dashboard contrast suggestions. B5 stays carried as the open
+item in [competitive-landscape.md](competitive-landscape.md); the other two remain
+below as lower-priority candidates.
+
+---
+
+A menu of candidate work for when AbleBlocks comes back off the back burner (two
+other plugins are ahead of it in the queue). Nothing here is committed. Each item
+is scored on the same three axes, because for a **free-in-full plugin with no
+revenue** the scope call *is* the budget (see [free-tier-expansion.md](free-tier-expansion.md) §0):
+
+- **Common** — how often the pattern actually appears on real sites.
+- **Broken** — how badly page builders get it wrong today (our whole reason to exist: *accessible where they fail*).
+- **Reuse** — how much SR-verified machinery already carries it, so we ship the hard part for free.
+
+> **Trimmed 2026-07-23:** Accordion/FAQ, Tabs, and the Off-canvas drawer were
+> dropped from this list by the owner. They are the most commodity of the set, and
+> core already covers part of that ground (the native Details block), so they carry
+> the weakest "accessible where they fail" story. The disclosure/tabs/focus
+> machinery stays in the bank — it still powers shipped blocks (Mega Menu, Modal) —
+> it just isn't being spent on new commodity blocks.
+
+**Machinery already in the bank** that the *remaining* candidates lean on (the
+reason they're cheap):
+
+| Primitive | Location | Verified |
+|---|---|---|
+| Live-region announcer | `packages/a11y-core/src/announcer.js` | yes |
+| Reduced-motion guard | `reduced-motion.js` + `src/editor/motion.js` | yes |
+| Front-end inspector surface (editor-only overlays + popover) | `src/inspector/` | yes |
+| Scan store (custom table, per-post meta, dashboard) | `class-ableblocks-scan-store.php` | yes |
+| Contrast solver (`suggestAccessibleColor`) | `src/editor/contrast.js` | unit-tested |
+| Per-block ACRs (public conformance artifacts) | `docs/acr/` | — |
+
+Every item ships against the same gates as everything else:
+[development-workflow.md](../../development-workflow.md) §3–4, an ACR where it renders
+anything, axe-clean, keyboard, and a **human screen-reader pass** before its ACR
+flips to VERIFIED.
+
+---
+
+## Part A — Blocks
+
+Commodity by nature. We don't win by *having* them; we win by being the one whose
+block a screen-reader or keyboard user can actually operate.
+
+### A1. Before/After image comparison — **the standout differentiator**
+
+**What:** a two-image comparison with a draggable divider — built on a native
+`<input type="range">` so it is keyboard-operable and announced, not drag-only.
+
+- **Common** ●● · **Broken** ●●● (nearly every existing one is mouse-drag only; an accessible free version essentially doesn't exist)
+- **Reuse** ●● (range input + `announcer`; new slider styling)
+- **On-brand test:** this is the archetype of "accessible where they fail." Passes hard.
+- **Core-overlap:** none.
+- **Effort:** Medium.
+
+### A2. Table of Contents
+
+**What:** auto-built from the post's headings; a real `<nav>` landmark with
+`aria-current`, smooth-scroll gated on reduced-motion.
+
+- **Common** ●● · **Broken** ●● · **Reuse** ●● (heading parse + `reduced-motion`)
+- **On-brand test:** real landmark + nudges good heading structure. Passes.
+- **Core-overlap:** none (core has no ToC block).
+- **Effort:** Small–Medium.
+
+### Lower-priority blocks (on-theme, not yet worth committing)
+
+- **Dismissible Notice / Alert** — `role="status"`, announced, not colour-only, dismissal persisted. *Small.*
+- **Accessible Search (combobox)** — the biggest moat (combobox is the hardest ARIA pattern, and almost universally broken) but **Large**. Defer until after launch; do not start it as back-burner filler.
+
+---
+
+## Part B — Tooling (the moat)
+
+More differentiated than any block: an honest, editor-side accessibility toolkit is
+rare, while blocks are a commodity. This is where depth beats breadth.
+
+### B1. Focus-order & heading/landmark visualizer — **highest-leverage**
+
+**What:** extend the front-end inspector to overlay **tab-order numbers** and render
+a **heading/landmark outline** that flags skipped levels and missing landmarks.
+
+- **Reuse** ●●● (the inspector already outlines elements and draws popovers for editors — this is a new layer on an existing surface)
+- **Why it matters:** people install dedicated extensions (HeadingsMap, the axe/WAVE panels) for exactly this. Folding it into the editor-only inspector sharpens the thing that already makes us different, and stays firmly non-overlay (visitors never see it).
+- **Effort:** Medium.
+
+### B2. Scan trend / history
+
+**What:** record each scan's totals over time; chart the trajectory ("errors 12 → 3").
+
+- **Reuse** ●● (the store already holds scans; the email already reads the last one — this adds a small history table + a chart)
+- **Why it matters:** turns the dashboard from a snapshot into *progress*, which is motivating and makes the scheduled email more useful ("down 4 since last week").
+- **Effort:** Small–Medium.
+
+### B3. Alt-text audit **& bulk editor**
+
+**What:** a site-wide list of images missing alt text — and, from the same screen, a
+grid where a human **types** the missing alt and saves it in bulk, without opening
+each attachment. Not just a warning list; a fix-it-here tool.
+
+- **Reuse** ●● (scan/media data + an editable list view; the alt field is standard `_wp_attachment_image_alt` post meta, saved over REST)
+- **The line, stated precisely:** the human writes every alt string. We provide the
+  efficient surface; we never generate, guess, or pre-fill it from a model.
+  **AI-guessed alt text stays permanently out** — that fakes a human judgement, which
+  is the overlay sin in miniature ([competitive-landscape.md](competitive-landscape.md) §"What we will not build").
+- **One honesty note for the UI:** it edits the **media-library (attachment-level)
+  alt**, which is the correct site-wide *default*. The same image can legitimately
+  need different alt in different contexts, so this is the high-value default, not a
+  context-by-context fix — and the screen should say so rather than imply "done
+  everywhere, forever."
+- **Precedent:** PixelVault (same author) already ships a human bulk alt-text editor;
+  the pattern is proven and can be leaned on.
+- **Effort:** Small–Medium (a step up from the read-only audit, because of the editable, saveable grid).
+
+### B4. ACR / VPAT export
+
+**What:** generate a per-page or site accessibility report from stored scan results —
+the honest procurement artifact, with coverage and limitations stated, never a
+"compliant" claim.
+
+- **Reuse** ●● (scan store + the ACR format we already author by hand)
+- **On-brand test:** this is the honest inverse of the compliance badge we refuse to fake (ADR-004 §7). Passes — provided the copy never overstates coverage.
+- **Effort:** Medium–Large — the biggest item in the selected set, so it realistically lands last (see sequencing).
+
+### B5. Dashboard contrast suggestions — **already the one open item**
+
+**What:** surface `suggestAccessibleColor` in the dashboard, not just the inspector.
+
+- **Reuse** ●●● (solver exists; only blocker is persisting axe's colour data at scan time)
+- Carried over from [competitive-landscape.md](competitive-landscape.md) "Still open". Finishes the dashboard's v1 promise. **Small**, once the store captures the colour pair.
+- **Not in the 2026-07-23 build set** — deferred, but stays the open item in competitive-landscape so it isn't lost.
+
+---
+
+## Part C — Cross-cutting enhancements
+
+- **Schedule-based Conditional Display** — show/hide a block between two dates. Pairs naturally with Countdown; a small addition to the existing visibility logic. *Small.*
+- **More Motion presets** — scroll-triggered reveals, always gated on `reduced-motion` (already handled). *Small.*
+
+---
+
+## What stays out (the line, restated)
+
+Unchanged from [competitive-landscape.md](competitive-landscape.md), repeated so no
+future item drifts across it:
+
+- ❌ Overlays / accessibility widgets — the pattern we exist to be the opposite of.
+- ❌ AI-guessed alt text, or any automated fix that fakes a human judgement.
+- ❌ A compliance score or "you are accessible" badge.
+
+Every candidate above was checked against the **fix-not-mask** test before it earned
+a place on this list.
+
+---
+
+## Suggested sequencing (the selected eight)
+
+A default order for the selected set if nothing else steers it:
+
+1. **Focus-order/heading visualizer (B1)** — the tooling add that most sharpens the differentiator, on an inspector surface that already exists.
+2. **Alt-text audit & bulk editor (B3)** — high, immediate, everyday value; proven pattern.
+3. **Before/After (A1)** — the standout block; ship it when there's room for a Medium.
+4. **Scan trend (B2)** — rounds out the dashboard on top of the existing store.
+5. **Table of Contents (A2)** — self-contained Small–Medium block.
+6. **Schedule-based Conditional Display + more Motion presets (C)** — small, self-contained; slot them in wherever there's a gap.
+7. **ACR / VPAT export (B4)** — the largest item; lands last.
+
+The outstanding **screen-reader passes** on the six PARTIALLY VERIFIED blocks
+(Countdown, Video Popup, Testimonial, Testimonials, Product Card, Products) still
+gate submission and come *before* any new surface here.
