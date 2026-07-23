@@ -48,6 +48,21 @@
 	color: #757575; // WCAG-AA on the white inspector.
 }
 
+.ableblocks-visibility__schedule {
+	margin-block-start: 16px;
+}
+
+.ableblocks-visibility__schedule-field {
+	margin-block-end: 10px;
+}
+
+.ableblocks-visibility__schedule-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
 // Editor-canvas marker for a block that only some visitors will see, so a
 // rule set once stays obvious without opening the sidebar.
 .ableblocks-is-conditional {

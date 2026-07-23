@@ -114,8 +114,9 @@ final class AbleBlocks_Visibility {
 	 * @return string The content, or '' when the block is hidden.
 	 */
 	public function filter_block( $content, $block ) {
-		$rule  = '';
-		$roles = array();
+		$rule     = '';
+		$roles    = array();
+		$schedule = array();
 
 		if ( isset( $block['attrs'][ self::ATTRIBUTE ] ) && is_array( $block['attrs'][ self::ATTRIBUTE ] ) ) {
 			$visibility = $block['attrs'][ self::ATTRIBUTE ];
@@ -123,19 +124,72 @@ final class AbleBlocks_Visibility {
 			$roles      = ( isset( $visibility['roles'] ) && is_array( $visibility['roles'] ) )
 				? $visibility['roles']
 				: array();
+			$schedule   = ( isset( $visibility['schedule'] ) && is_array( $visibility['schedule'] ) )
+				? $visibility['schedule']
+				: array();
 		}
 
-		if ( '' === $rule ) {
+		$has_schedule = ! empty( $schedule['start'] ) || ! empty( $schedule['end'] );
+
+		// Nothing restricts this block — leave it entirely alone.
+		if ( '' === $rule && ! $has_schedule ) {
 			return $content;
 		}
 
-		// A rule was actually evaluated for this visitor. If they're logged in,
-		// this render is the only kind that could leak if cached — refuse it.
-		// (Backstop for conditions living in templates, patterns or widgets,
-		// which the early check below can't see.)
+		// A condition was actually evaluated for this visitor. If they're logged
+		// in, this render is the only kind that could leak an audience rule if
+		// cached — refuse it. (Backstop for conditions in templates, patterns or
+		// widgets, which the early check below can't see.) A schedule doesn't
+		// leak between users, so it doesn't need this — its only cache concern is
+		// staleness, which is bounded by the page cache's own TTL (see the
+		// editor notice).
 		$this->prevent_caching_if_privileged();
 
-		return $this->is_visible( $rule, $roles ) ? $content : '';
+		$visible = $this->is_visible( $rule, $roles ) && $this->schedule_allows( $schedule );
+
+		return $visible ? $content : '';
+	}
+
+	/**
+	 * Whether the current moment falls within a block's schedule window.
+	 *
+	 * Both bounds are optional and resolved in the site's timezone (so "9am"
+	 * means 9am where the site lives, for everyone). An unparseable date fails
+	 * open — a typo should never silently blank content.
+	 *
+	 * @param array $schedule { start?: string, end?: string } in site-local time.
+	 * @return bool Whether the block may show now.
+	 */
+	private function schedule_allows( $schedule ) {
+		if ( empty( $schedule ) || ! is_array( $schedule ) ) {
+			return true;
+		}
+		$start = isset( $schedule['start'] ) ? trim( (string) $schedule['start'] ) : '';
+		$end   = isset( $schedule['end'] ) ? trim( (string) $schedule['end'] ) : '';
+		if ( '' === $start && '' === $end ) {
+			return true;
+		}
+
+		try {
+			$tz  = wp_timezone();
+			$now = current_datetime();
+			if ( '' !== $start ) {
+				$start_dt = new DateTimeImmutable( $start, $tz );
+				if ( $now < $start_dt ) {
+					return false;
+				}
+			}
+			if ( '' !== $end ) {
+				$end_dt = new DateTimeImmutable( $end, $tz );
+				if ( $now > $end_dt ) {
+					return false;
+				}
+			}
+		} catch ( Exception $e ) {
+			return true;
+		}
+
+		return true;
 	}
 
 	/**

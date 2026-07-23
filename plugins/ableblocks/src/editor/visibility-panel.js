@@ -14,14 +14,39 @@ import {
 	SelectControl,
 	CheckboxControl,
 	Notice,
+	BaseControl,
+	Dropdown,
+	DateTimePicker,
+	Button,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+
+/**
+ * A short, readable label for a stored date/time string.
+ *
+ * @param {string} iso The value from DateTimePicker.
+ * @return {string} A short local date-time, or the raw value if unparseable.
+ */
+function formatShort( iso ) {
+	const d = new Date( iso );
+	if ( Number.isNaN( d.getTime() ) ) {
+		return iso;
+	}
+	return d.toLocaleString( undefined, {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric',
+		hour: 'numeric',
+		minute: '2-digit',
+	} );
+}
 
 import {
 	VISIBILITY_ATTRIBUTE,
 	RULES,
 	ruleOptions,
 	hasRule,
+	hasSchedule,
 	describeRule,
 } from './visibility';
 
@@ -65,6 +90,61 @@ function addAttribute( settings ) {
 }
 
 /**
+ * One end of the schedule window — a date/time picked in a popover, with a
+ * clear button once set. Mirrors core's "Publish" date pattern so the picker
+ * gets full width instead of being cramped in the sidebar.
+ *
+ * @param {Object}   props          Field props.
+ * @param {string}   props.label    Visible label.
+ * @param {string}   props.value    Current ISO date string, or ''.
+ * @param {Function} props.onChange Called with the new value ('' to clear).
+ * @return {Element} The field.
+ */
+function ScheduleField( { label, value, onChange } ) {
+	return (
+		<BaseControl
+			__nextHasNoMarginBottom
+			className="ableblocks-visibility__schedule-field"
+		>
+			<BaseControl.VisualLabel>{ label }</BaseControl.VisualLabel>
+			<div className="ableblocks-visibility__schedule-row">
+				<Dropdown
+					popoverProps={ { placement: 'bottom-start' } }
+					renderToggle={ ( { isOpen, onToggle } ) => (
+						<Button
+							variant="secondary"
+							onClick={ onToggle }
+							aria-expanded={ isOpen }
+							__next40pxDefaultSize
+						>
+							{ value
+								? formatShort( value )
+								: __( 'Not set', 'ableblocks' ) }
+						</Button>
+					) }
+					renderContent={ () => (
+						<DateTimePicker
+							currentDate={ value || undefined }
+							onChange={ ( v ) => onChange( v ) }
+							is12Hour
+						/>
+					) }
+				/>
+				{ value && (
+					<Button
+						variant="tertiary"
+						onClick={ () => onChange( '' ) }
+						__next40pxDefaultSize
+					>
+						{ __( 'Clear', 'ableblocks' ) }
+					</Button>
+				) }
+			</div>
+		</BaseControl>
+	);
+}
+
+/**
  * The Visibility inspector panel.
  *
  * @param {Object}   props               Panel props.
@@ -74,13 +154,27 @@ function addAttribute( settings ) {
 function VisibilityPanel( { visibility, setVisibility } ) {
 	const rule = visibility?.rule || RULES.ALL;
 	const roles = visibility?.roles || [];
+	const schedule = visibility?.schedule || {};
 	const available = getRoles();
+
+	// Merge, so setting one condition never wipes another (audience + schedule
+	// coexist).
+	const setPart = ( part ) => setVisibility( { ...visibility, ...part } );
 
 	const toggleRole = ( slug, checked ) => {
 		const next = checked
 			? [ ...roles, slug ]
 			: roles.filter( ( item ) => item !== slug );
-		setVisibility( { rule, roles: next } );
+		setPart( { roles: next } );
+	};
+
+	const setSchedule = ( key, value ) => {
+		const next = { ...schedule, [ key ]: value || '' };
+		// Drop the whole thing when both bounds are cleared, so the block markup
+		// stays clean.
+		setPart( {
+			schedule: next.start || next.end ? next : undefined,
+		} );
 	};
 
 	return (
@@ -99,9 +193,7 @@ function VisibilityPanel( { visibility, setVisibility } ) {
 					) }
 					value={ rule }
 					options={ ruleOptions() }
-					onChange={ ( value ) =>
-						setVisibility( { rule: value, roles } )
-					}
+					onChange={ ( value ) => setPart( { rule: value } ) }
 				/>
 
 				{ RULES.ROLES === rule && (
@@ -132,10 +224,44 @@ function VisibilityPanel( { visibility, setVisibility } ) {
 					</div>
 				) }
 
+				<BaseControl
+					__nextHasNoMarginBottom
+					className="ableblocks-visibility__schedule"
+				>
+					<BaseControl.VisualLabel>
+						{ __( 'Schedule', 'ableblocks' ) }
+					</BaseControl.VisualLabel>
+					<ScheduleField
+						label={ __( 'Show from', 'ableblocks' ) }
+						value={ schedule.start }
+						onChange={ ( v ) => setSchedule( 'start', v ) }
+					/>
+					<ScheduleField
+						label={ __( 'Show until', 'ableblocks' ) }
+						value={ schedule.end }
+						onChange={ ( v ) => setSchedule( 'end', v ) }
+					/>
+					<p className="ableblocks-visibility__hint">
+						{ __(
+							'Times use the site’s timezone. Leave a field empty for no bound.',
+							'ableblocks'
+						) }
+					</p>
+				</BaseControl>
+
 				{ hasRule( visibility ) && (
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
 							'This controls presentation, not access. The hidden text still exists in the post, so it can surface in site search or an export. Don’t use it to protect private content.',
+							'ableblocks'
+						) }
+					</Notice>
+				) }
+
+				{ hasSchedule( visibility ) && (
+					<Notice status="info" isDismissible={ false }>
+						{ __(
+							'With a page cache, a scheduled change can take until the cache refreshes to appear or disappear — purge the cache to apply it right away.',
 							'ableblocks'
 						) }
 					</Notice>

@@ -41,21 +41,42 @@ export function ruleOptions() {
 }
 
 /**
- * Whether a visibility setting actually restricts anything.
+ * Whether an audience rule (login state / roles) restricts anything.
  *
  * "Specific roles" with nothing ticked restricts nobody — treating it as a
  * live rule would silently hide the block from everyone, which is never what
  * an author means mid-edit. The server applies the same reading.
  *
  * @param {?Object} visibility The block's visibility attribute.
- * @return {boolean} True when the block is conditionally shown.
+ * @return {boolean} True when an audience rule is active.
  */
-export function hasRule( visibility ) {
+export function hasAudienceRule( visibility ) {
 	const rule = visibility?.rule || RULES.ALL;
 	if ( RULES.ROLES === rule ) {
 		return ( visibility?.roles || [] ).length > 0;
 	}
 	return RULES.LOGGED_IN === rule || RULES.LOGGED_OUT === rule;
+}
+
+/**
+ * Whether a start/end schedule is set (either bound counts).
+ *
+ * @param {?Object} visibility The block's visibility attribute.
+ * @return {boolean} True when a schedule window is set.
+ */
+export function hasSchedule( visibility ) {
+	const schedule = visibility?.schedule || {};
+	return !! ( schedule.start || schedule.end );
+}
+
+/**
+ * Whether the block is conditionally shown at all — by audience or by schedule.
+ *
+ * @param {?Object} visibility The block's visibility attribute.
+ * @return {boolean} True when anything restricts the block.
+ */
+export function hasRule( visibility ) {
+	return hasAudienceRule( visibility ) || hasSchedule( visibility );
 }
 
 /**
@@ -66,24 +87,43 @@ export function hasRule( visibility ) {
  * @return {string} Summary, or '' when nothing is restricted.
  */
 export function describeRule( visibility, roleLabels = {} ) {
-	if ( ! hasRule( visibility ) ) {
+	const parts = [];
+
+	if ( hasAudienceRule( visibility ) ) {
+		switch ( visibility.rule ) {
+			case RULES.LOGGED_IN:
+				parts.push( __( 'Logged-in visitors', 'ableblocks' ) );
+				break;
+			case RULES.LOGGED_OUT:
+				parts.push( __( 'Logged-out visitors', 'ableblocks' ) );
+				break;
+			case RULES.ROLES:
+				parts.push(
+					sprintf(
+						/* translators: %s: comma-separated list of role names. */
+						__( 'Roles: %s', 'ableblocks' ),
+						visibility.roles
+							.map( ( slug ) => roleLabels[ slug ] || slug )
+							.join( ', ' )
+					)
+				);
+				break;
+			default:
+				break;
+		}
+	}
+
+	if ( hasSchedule( visibility ) ) {
+		parts.push( __( 'On a schedule', 'ableblocks' ) );
+	}
+
+	if ( ! parts.length ) {
 		return '';
 	}
 
-	switch ( visibility.rule ) {
-		case RULES.LOGGED_IN:
-			return __( 'Shown to logged-in visitors', 'ableblocks' );
-		case RULES.LOGGED_OUT:
-			return __( 'Shown to logged-out visitors', 'ableblocks' );
-		case RULES.ROLES:
-			return sprintf(
-				/* translators: %s: comma-separated list of role names. */
-				__( 'Shown to: %s', 'ableblocks' ),
-				visibility.roles
-					.map( ( slug ) => roleLabels[ slug ] || slug )
-					.join( ', ' )
-			);
-		default:
-			return '';
-	}
+	return sprintf(
+		/* translators: %s: the visibility conditions, e.g. "Logged-in visitors · On a schedule". */
+		__( 'Shown to %s', 'ableblocks' ),
+		parts.join( ' · ' )
+	);
 }
