@@ -34,6 +34,14 @@ focus that actually moves to the section you pick.
   visually, and the heading levels already convey structure to assistive tech.
 - **Progressive enhancement.** The links work as plain anchors with no JavaScript;
   the view module only adds focus-move and active marking on top.
+- **Presentation presets don't cost accessibility.** Card, Bordered, and Plain
+  styles, an author accent colour, custom markers, a native `<details>` collapse,
+  and a sticky option are all presentation — the landmark, list, anchors, focus
+  move, and `aria-current` are the same underneath. The active link is carried by
+  weight **and** a background tint, not the accent colour alone, and the collapse
+  is a real `<summary>` disclosure with no bespoke ARIA. Whatever accent an author
+  picks, contrast of their own text/background remains their choice (as everywhere
+  in the plugin).
 
 With no headings in the chosen level range there's nothing to list, so it renders
 nothing on the front end (the editor preview prompts the author instead).

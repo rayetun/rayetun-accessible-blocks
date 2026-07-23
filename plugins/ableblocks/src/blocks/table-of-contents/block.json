@@ -22,7 +22,23 @@
 			"type": "number",
 			"default": 6
 		},
-		"ordered": {
+		"preset": {
+			"type": "string",
+			"default": "card"
+		},
+		"marker": {
+			"type": "string",
+			"default": "none"
+		},
+		"accentColor": {
+			"type": "string",
+			"default": ""
+		},
+		"collapsible": {
+			"type": "boolean",
+			"default": false
+		},
+		"sticky": {
 			"type": "boolean",
 			"default": false
 		}
@@ -45,7 +61,8 @@
 	},
 	"example": {
 		"attributes": {
-			"title": "On this page"
+			"title": "On this page",
+			"preset": "card"
 		}
 	},
 	"editorScript": "file:./index.js",

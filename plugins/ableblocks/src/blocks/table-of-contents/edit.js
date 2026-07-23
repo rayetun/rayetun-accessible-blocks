@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 import {
 	useBlockProps,
 	InspectorControls,
+	PanelColorSettings,
 	store as blockEditorStore,
 } from '@wordpress/block-editor';
 import {
@@ -9,6 +10,7 @@ import {
 	TextControl,
 	RangeControl,
 	ToggleControl,
+	SelectControl,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 
@@ -58,7 +60,16 @@ function collectHeadings( blocks ) {
  * @return {Element} The edit UI.
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { title, minLevel, maxLevel, ordered } = attributes;
+	const {
+		title,
+		minLevel,
+		maxLevel,
+		preset,
+		marker,
+		accentColor,
+		collapsible,
+		sticky,
+	} = attributes;
 
 	const headings = useSelect(
 		( select ) => collectHeadings( select( blockEditorStore ).getBlocks() ),
@@ -71,13 +82,105 @@ export default function Edit( { attributes, setAttributes } ) {
 		( h ) => h.text && h.level >= lo && h.level <= hi
 	);
 
-	const blockProps = useBlockProps( { className: 'ableblocks-toc' } );
-	const ListTag = ordered ? 'ol' : 'ul';
+	const style = accentColor ? { '--ab-toc-accent': accentColor } : {};
+	const blockProps = useBlockProps( {
+		className: `ableblocks-toc is-preset-${ preset } is-marker-${ marker }`,
+		style,
+	} );
+	const ListTag = 'number' === marker ? 'ol' : 'ul';
+	const titleText = title || __( 'Contents', 'ableblocks' );
+
+	const list = (
+		<ListTag className="ableblocks-toc__list">
+			{ items.map( ( h, i ) => (
+				<li
+					key={ i }
+					className="ableblocks-toc__item"
+					style={ { '--ab-toc-depth': h.level - lo } }
+				>
+					<span className="ableblocks-toc__link">{ h.text }</span>
+				</li>
+			) ) }
+		</ListTag>
+	);
+
+	// The preview body, chosen without a nested ternary in the JSX.
+	let body;
+	if ( items.length === 0 ) {
+		body = (
+			<p className="ableblocks-toc__empty">
+				{ __(
+					'Add headings to your content and they’ll appear here as a table of contents.',
+					'ableblocks'
+				) }
+			</p>
+		);
+	} else if ( collapsible ) {
+		body = (
+			<details className="ableblocks-toc__details" open>
+				<summary className="ableblocks-toc__summary">
+					<span className="ableblocks-toc__title-text">
+						{ titleText }
+					</span>
+				</summary>
+				{ list }
+			</details>
+		);
+	} else {
+		body = (
+			<>
+				{ title && <p className="ableblocks-toc__title">{ title }</p> }
+				{ list }
+			</>
+		);
+	}
 
 	return (
 		<>
 			<InspectorControls>
 				<PanelBody title={ __( 'Table of contents', 'ableblocks' ) }>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Style', 'ableblocks' ) }
+						value={ preset }
+						options={ [
+							{
+								label: __( 'Card', 'ableblocks' ),
+								value: 'card',
+							},
+							{
+								label: __( 'Bordered', 'ableblocks' ),
+								value: 'bordered',
+							},
+							{
+								label: __( 'Plain', 'ableblocks' ),
+								value: 'plain',
+							},
+						] }
+						onChange={ ( v ) => setAttributes( { preset: v } ) }
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Markers', 'ableblocks' ) }
+						value={ marker }
+						options={ [
+							{
+								label: __( 'None', 'ableblocks' ),
+								value: 'none',
+							},
+							{
+								label: __( 'Bullets', 'ableblocks' ),
+								value: 'bullet',
+							},
+							{
+								label: __( 'Numbers', 'ableblocks' ),
+								value: 'number',
+							},
+						] }
+						onChange={ ( v ) => setAttributes( { marker: v } ) }
+					/>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -89,6 +192,46 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ title }
 						onChange={ ( v ) => setAttributes( { title: v } ) }
 					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Collapsible', 'ableblocks' ) }
+						help={ __(
+							'Let readers fold the list away. The title becomes the toggle.',
+							'ableblocks'
+						) }
+						checked={ !! collapsible }
+						onChange={ ( v ) =>
+							setAttributes( { collapsible: v } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Stick while scrolling', 'ableblocks' ) }
+						help={ __(
+							'Keeps the box in view as the reader scrolls. Best in a sidebar column.',
+							'ableblocks'
+						) }
+						checked={ !! sticky }
+						onChange={ ( v ) => setAttributes( { sticky: v } ) }
+					/>
+				</PanelBody>
+
+				<PanelColorSettings
+					title={ __( 'Colour', 'ableblocks' ) }
+					colorSettings={ [
+						{
+							value: accentColor,
+							onChange: ( c ) =>
+								setAttributes( { accentColor: c || '' } ),
+							label: __( 'Accent', 'ableblocks' ),
+						},
+					] }
+				/>
+
+				<PanelBody
+					title={ __( 'Heading levels', 'ableblocks' ) }
+					initialOpen={ false }
+				>
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -119,12 +262,6 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { maxLevel: v ?? 6 } )
 						}
 					/>
-					<ToggleControl
-						__nextHasNoMarginBottom
-						label={ __( 'Numbered list', 'ableblocks' ) }
-						checked={ !! ordered }
-						onChange={ ( v ) => setAttributes( { ordered: v } ) }
-					/>
 				</PanelBody>
 			</InspectorControls>
 
@@ -132,33 +269,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ ...blockProps }
 				aria-label={ title || __( 'Table of contents', 'ableblocks' ) }
 			>
-				{ items.length === 0 ? (
-					<p className="ableblocks-toc__empty">
-						{ __(
-							'Add headings to your content and they’ll appear here as a table of contents.',
-							'ableblocks'
-						) }
-					</p>
-				) : (
-					<>
-						{ title && (
-							<p className="ableblocks-toc__title">{ title }</p>
-						) }
-						<ListTag className="ableblocks-toc__list">
-							{ items.map( ( h, i ) => (
-								<li
-									key={ i }
-									className="ableblocks-toc__item"
-									style={ { '--ab-toc-depth': h.level - lo } }
-								>
-									<span className="ableblocks-toc__link">
-										{ h.text }
-									</span>
-								</li>
-							) ) }
-						</ListTag>
-					</>
-				) }
+				{ body }
 			</nav>
 		</>
 	);
