@@ -30,7 +30,7 @@ final class AbleBlocks_Motion {
 	/**
 	 * Entrance animations we recognise.
 	 */
-	const ANIMATIONS = array( 'fade', 'fade-up', 'fade-down', 'fade-left', 'fade-right', 'zoom' );
+	const ANIMATIONS = array( 'fade', 'fade-up', 'fade-down', 'fade-left', 'fade-right', 'fade-up-left', 'fade-up-right', 'fade-down-left', 'fade-down-right', 'zoom', 'zoom-out' );
 
 	/**
 	 * Singleton instance.

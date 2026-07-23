@@ -33,8 +33,30 @@
 		transform: translateX(-24px);
 	}
 
+	// Diagonals — the cardinal fades combined. The x component follows reading
+	// direction (flipped for RTL below); the y component doesn't.
+	&.is-armed[data-ableblocks-animation="fade-up-left"] {
+		transform: translate(24px, 24px);
+	}
+
+	&.is-armed[data-ableblocks-animation="fade-up-right"] {
+		transform: translate(-24px, 24px);
+	}
+
+	&.is-armed[data-ableblocks-animation="fade-down-left"] {
+		transform: translate(24px, -24px);
+	}
+
+	&.is-armed[data-ableblocks-animation="fade-down-right"] {
+		transform: translate(-24px, -24px);
+	}
+
 	&.is-armed[data-ableblocks-animation="zoom"] {
 		transform: scale(0.96);
+	}
+
+	&.is-armed[data-ableblocks-animation="zoom-out"] {
+		transform: scale(1.04);
 	}
 
 	&.is-armed.is-revealed {
@@ -50,6 +72,22 @@
 
 [dir="rtl"] .ableblocks-motion.is-armed[data-ableblocks-animation="fade-right"] {
 	transform: translateX(24px);
+}
+
+[dir="rtl"] .ableblocks-motion.is-armed[data-ableblocks-animation="fade-up-left"] {
+	transform: translate(-24px, 24px);
+}
+
+[dir="rtl"] .ableblocks-motion.is-armed[data-ableblocks-animation="fade-up-right"] {
+	transform: translate(24px, 24px);
+}
+
+[dir="rtl"] .ableblocks-motion.is-armed[data-ableblocks-animation="fade-down-left"] {
+	transform: translate(-24px, -24px);
+}
+
+[dir="rtl"] .ableblocks-motion.is-armed[data-ableblocks-animation="fade-down-right"] {
+	transform: translate(24px, -24px);
 }
 
 // Sticky is positioning, not animation — it stays on under reduced motion.

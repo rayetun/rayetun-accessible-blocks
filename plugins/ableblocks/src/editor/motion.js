@@ -18,7 +18,12 @@ export const ANIMATIONS = [
 	'fade-down',
 	'fade-left',
 	'fade-right',
+	'fade-up-left',
+	'fade-up-right',
+	'fade-down-left',
+	'fade-down-right',
 	'zoom',
+	'zoom-out',
 ];
 
 export const DEFAULTS = {
@@ -43,7 +48,18 @@ export function animationOptions() {
 		{ label: __( 'Fade down', 'ableblocks' ), value: 'fade-down' },
 		{ label: __( 'Fade left', 'ableblocks' ), value: 'fade-left' },
 		{ label: __( 'Fade right', 'ableblocks' ), value: 'fade-right' },
+		{ label: __( 'Fade up-left', 'ableblocks' ), value: 'fade-up-left' },
+		{ label: __( 'Fade up-right', 'ableblocks' ), value: 'fade-up-right' },
+		{
+			label: __( 'Fade down-left', 'ableblocks' ),
+			value: 'fade-down-left',
+		},
+		{
+			label: __( 'Fade down-right', 'ableblocks' ),
+			value: 'fade-down-right',
+		},
 		{ label: __( 'Zoom in', 'ableblocks' ), value: 'zoom' },
+		{ label: __( 'Zoom out', 'ableblocks' ), value: 'zoom-out' },
 	];
 }
 

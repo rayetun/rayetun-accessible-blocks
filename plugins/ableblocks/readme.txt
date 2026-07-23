@@ -210,6 +210,8 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/a
 == Changelog ==
 
 = 0.1.0 =
+* New: Conditional Display can now schedule a block between two dates (show from / show until), in the site timezone — evaluated on the server like every other visibility rule.
+* New: More Motion entrance presets — diagonal fades (up-left, up-right, down-left, down-right) and zoom out, all skipped under prefers-reduced-motion.
 * New: Table of Contents block — auto-built from your headings as a navigation landmark, with automatic anchors, an active-section marker, and focus moved into the section on click.
 * New: Before / After block — an accessible image-comparison slider. Keyboard-operable (it's a real range input, not a mouse-only handle), draggable, and both images are described for screen readers. Horizontal or vertical.
 * New: Alt-text audit & bulk editor (dashboard) — every image missing alt text on one screen, so you can write the descriptions in bulk. You type every one; nothing is guessed.

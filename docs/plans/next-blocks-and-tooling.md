@@ -207,10 +207,17 @@ the honest procurement artifact, with coverage and limitations stated, never a
 
 ---
 
-## Part C — Cross-cutting enhancements
+## Part C — Cross-cutting enhancements — ✅ **shipped 2026-07-24**
 
-- **Schedule-based Conditional Display** — show/hide a block between two dates. Pairs naturally with Countdown; a small addition to the existing visibility logic. *Small.*
-- **More Motion presets** — scroll-triggered reveals, always gated on `reduced-motion` (already handled). *Small.*
+- ✅ **Schedule-based Conditional Display** — a start/end schedule in the Visibility
+  panel (show from / show until / between), evaluated server-side in the site
+  timezone and AND-combined with audience rules. A schedule doesn't leak between
+  users, so it keeps the existing logged-in-only no-cache; the panel notes the
+  page-cache TTL caveat. Verified against `filter_block`; 175 tests. Commit `92510e8`.
+- ✅ **More Motion presets** — four diagonal fades (up-left/up-right/down-left/
+  down-right) and zoom-out added to the entrance set (6 → 11), all transform-based
+  and still skipped under `prefers-reduced-motion`, with RTL-aware x travel. Verified
+  end-to-end on the front (armed + revealed). Commit `C`.
 
 ---
 

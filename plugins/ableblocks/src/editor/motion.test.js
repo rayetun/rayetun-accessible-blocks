@@ -17,6 +17,11 @@ describe( 'hasMotion', () => {
 	it( 'ignores an unknown animation name', () => {
 		expect( hasMotion( { animation: 'backflip' } ) ).toBe( false );
 	} );
+
+	it( 'recognises the diagonal and zoom-out presets', () => {
+		expect( hasMotion( { animation: 'fade-up-left' } ) ).toBe( true );
+		expect( hasMotion( { animation: 'zoom-out' } ) ).toBe( true );
+	} );
 } );
 
 describe( 'normalizeMotion', () => {
