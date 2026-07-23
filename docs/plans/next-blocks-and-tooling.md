@@ -15,10 +15,10 @@ The owner picked these eight, in no fixed order (see sequencing at the foot):
 - **C** Schedule-based Conditional Display
 - **C** More Motion presets
 
-**Deferred (not in this set):** Dismissible Notice/Alert, Accessible Search
-(combobox), and **B5** dashboard contrast suggestions. B5 stays carried as the open
-item in [competitive-landscape.md](competitive-landscape.md); the other two remain
-below as lower-priority candidates.
+**Second wave — in scope, not cut:** Dismissible Notice/Alert, Accessible Search
+(combobox), and **B5** dashboard contrast suggestions. These aren't in the first
+eight, but they stay on the roadmap and the second wave picks them up. B5 also
+remains the open item in [competitive-landscape.md](competitive-landscape.md).
 
 ---
 
@@ -83,10 +83,10 @@ block a screen-reader or keyboard user can actually operate.
 - **Core-overlap:** none (core has no ToC block).
 - **Effort:** Small–Medium.
 
-### Lower-priority blocks (on-theme, not yet worth committing)
+### Second-wave blocks (in scope, after the first eight)
 
 - **Dismissible Notice / Alert** — `role="status"`, announced, not colour-only, dismissal persisted. *Small.*
-- **Accessible Search (combobox)** — the biggest moat (combobox is the hardest ARIA pattern, and almost universally broken) but **Large**. Defer until after launch; do not start it as back-burner filler.
+- **Accessible Search (combobox)** — the biggest moat (combobox is the hardest ARIA pattern, and almost universally broken) but **Large**. Second wave, and best after launch — the one to schedule deliberately, never as back-burner filler.
 
 ---
 
@@ -148,7 +148,7 @@ the honest procurement artifact, with coverage and limitations stated, never a
 
 - **Reuse** ●●● (solver exists; only blocker is persisting axe's colour data at scan time)
 - Carried over from [competitive-landscape.md](competitive-landscape.md) "Still open". Finishes the dashboard's v1 promise. **Small**, once the store captures the colour pair.
-- **Not in the 2026-07-23 build set** — deferred, but stays the open item in competitive-landscape so it isn't lost.
+- **Second wave** (not in the first eight, not cut) — and stays the open item in competitive-landscape so it isn't lost.
 
 ---
 
@@ -183,7 +183,11 @@ A default order for the selected set if nothing else steers it:
 4. **Scan trend (B2)** — rounds out the dashboard on top of the existing store.
 5. **Table of Contents (A2)** — self-contained Small–Medium block.
 6. **Schedule-based Conditional Display + more Motion presets (C)** — small, self-contained; slot them in wherever there's a gap.
-7. **ACR / VPAT export (B4)** — the largest item; lands last.
+7. **ACR / VPAT export (B4)** — the largest of the first eight; lands last in the wave.
+
+**Second wave** (in scope, after the eight): **Dashboard contrast (B5)** and
+**Dismissible Notice/Alert** as they fit, and **Accessible Search (combobox)**
+scheduled deliberately after launch — the biggest of the lot.
 
 The outstanding **screen-reader passes** on the six PARTIALLY VERIFIED blocks
 (Countdown, Video Popup, Testimonial, Testimonials, Product Card, Products) still
