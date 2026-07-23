@@ -95,10 +95,19 @@ block a screen-reader or keyboard user can actually operate.
 More differentiated than any block: an honest, editor-side accessibility toolkit is
 rare, while blocks are a commodity. This is where depth beats breadth.
 
-### B1. Focus-order & heading/landmark visualizer — **highest-leverage**
+### B1. Focus-order & heading/landmark visualizer — ✅ **shipped 2026-07-23**
 
 **What:** extend the front-end inspector to overlay **tab-order numbers** and render
 a **heading/landmark outline** that flags skipped levels and missing landmarks.
+
+**Shipped:** three views behind an APG Tabs switcher (Issues / Focus order /
+Structure) in the front-end inspector. Focus order numbers every focusable in true
+tab order and flags positive tabindex (2.4.3); Structure draws the heading outline
+(skipped levels, missing/duplicate h1) and the landmark list (missing/duplicate
+main), click-to-highlight. Ordering + structure rules extracted to pure modules
+(`focus-order.js`, `structure.js`, 24 unit tests); reuses `getFocusables` +
+`createRovingTabindex` from a11y-core. Verified on LocalWP — axe over our own UI is
+clean, arrow keys switch views. Commit `e796956`.
 
 - **Reuse** ●●● (the inspector already outlines elements and draws popovers for editors — this is a new layer on an existing surface)
 - **Why it matters:** people install dedicated extensions (HeadingsMap, the axe/WAVE panels) for exactly this. Folding it into the editor-only inspector sharpens the thing that already makes us different, and stays firmly non-overlay (visitors never see it).
