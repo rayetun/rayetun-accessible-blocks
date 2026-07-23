@@ -17,6 +17,7 @@ import PostsTable from './PostsTable';
 import PostDetail from './PostDetail';
 import Helpers from './Helpers';
 import Statement from './Statement';
+import AltText from './AltText';
 import EmailReports from './EmailReports';
 import SupportCard from './SupportCard';
 
@@ -133,6 +134,18 @@ export default function App() {
 					<button
 						type="button"
 						className={ `ableblocks-dash__nav-item${
+							'alt-text' === view ? ' is-active' : ''
+						}` }
+						onClick={ () => {
+							setView( 'alt-text' );
+							setOpenPost( null );
+						} }
+					>
+						{ __( 'Alt text', 'ableblocks' ) }
+					</button>
+					<button
+						type="button"
+						className={ `ableblocks-dash__nav-item${
 							'statement' === view ? ' is-active' : ''
 						}` }
 						onClick={ () => {
@@ -166,6 +179,7 @@ export default function App() {
 			<div className="ableblocks-dash__main">
 				{ 'helpers' === view && ! openPost && <Helpers /> }
 				{ 'statement' === view && ! openPost && <Statement /> }
+				{ 'alt-text' === view && ! openPost && <AltText /> }
 				{ 'reports' === view && ! openPost && <EmailReports /> }
 				{ openPost && (
 					<PostDetail

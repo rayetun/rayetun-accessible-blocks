@@ -489,6 +489,78 @@
 		box-shadow: inset 3px 0 0 0 var(--ab-warning);
 	}
 
+	// --- Alt-text audit table -------------------------------------------
+	// Its rows are editable data, not links, so undo the clickable-row cues.
+	&__alt-table tbody tr {
+		cursor: default;
+
+		&:hover {
+			background: none;
+		}
+	}
+
+	&__alt-preview {
+		inline-size: 64px;
+
+		img {
+			display: block;
+			inline-size: 48px;
+			block-size: 48px;
+			object-fit: cover;
+			border-radius: 6px;
+			border: 1px solid var(--ab-border);
+			background: var(--ab-ground);
+		}
+	}
+
+	&__alt-noimg {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 48px;
+		block-size: 48px;
+		border-radius: 6px;
+		background: var(--ab-ground);
+		color: var(--ab-text-faint);
+	}
+
+	&__alt-file {
+		min-inline-size: 180px;
+	}
+
+	&__alt-filename {
+		display: block;
+		font-weight: 600;
+		word-break: break-word;
+	}
+
+	&__alt-editlink {
+		display: inline-block;
+		margin-block-start: 2px;
+		font-size: 12px;
+	}
+
+	&__alt-input {
+		min-inline-size: 280px;
+
+		input {
+			inline-size: 100%;
+		}
+	}
+
+	&__alt-actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 14px 20px;
+		border-block-start: 1px solid var(--ab-border);
+	}
+
+	&__pager {
+		display: flex;
+		gap: 8px;
+	}
+
 	&__post-link {
 		border: 0;
 		background: none;

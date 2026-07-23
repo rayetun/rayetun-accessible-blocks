@@ -84,6 +84,33 @@ export function saveEmailReport( settings ) {
 }
 
 /**
+ * A page of images whose alt text is missing or empty.
+ *
+ * @param {number} page    1-based page.
+ * @param {number} perPage Page size.
+ * @return {Promise<Object>} { items, total, pages, page, per_page }.
+ */
+export function fetchMissingAlt( page = 1, perPage = 20 ) {
+	return apiFetch( {
+		path: `/ableblocks/v1/alt-text?page=${ page }&per_page=${ perPage }`,
+	} );
+}
+
+/**
+ * Save alt text for many attachments at once (human-typed only).
+ *
+ * @param {Array<{id: number, alt: string}>} updates The edits.
+ * @return {Promise<Object>} { saved, errors }.
+ */
+export function saveAltText( updates ) {
+	return apiFetch( {
+		path: '/ableblocks/v1/alt-text',
+		method: 'POST',
+		data: { updates },
+	} );
+}
+
+/**
  * The saved statement inputs, and the current page's links if any.
  *
  * @return {Promise<Object>} { inputs, url, editUrl }.

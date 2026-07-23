@@ -78,6 +78,11 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-email-report.php';
 		AbleBlocks_Email_Report::init();
 
+		// Alt-text audit & bulk editor (dashboard) — a human editing surface,
+		// never AI-guessed. See the class.
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-alt-text.php';
+		AbleBlocks_Alt_Text::init();
+
 		// Statement generator — called from REST, no hooks of its own.
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-statement.php';
 
