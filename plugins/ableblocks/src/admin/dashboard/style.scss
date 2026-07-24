@@ -1026,11 +1026,32 @@
 		gap: 12px;
 		margin-block-start: 16px;
 
+		// The export buttons are <a> elements. Pin their text colour across
+		// every link state so wp-admin's own `a:hover` blue can't bleed
+		// through and repaint the label.
 		.ableblocks-dash__btn {
 			inline-size: auto;
-			text-decoration: none;
 			display: inline-flex;
 			align-items: center;
+
+			&,
+			&:hover,
+			&:focus,
+			&:active,
+			&:visited {
+				color: #fff;
+				text-decoration: none;
+			}
+
+			&.ableblocks-dash__btn--ghost {
+				&,
+				&:hover,
+				&:focus,
+				&:active,
+				&:visited {
+					color: var(--ab-brand);
+				}
+			}
 		}
 	}
 
