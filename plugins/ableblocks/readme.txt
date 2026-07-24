@@ -210,6 +210,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/a
 == Changelog ==
 
 = 0.1.0 =
+* New: Accessibility report export — a printable HTML report (overview, findings by WCAG criterion, per-page breakdown) and a CSV of the findings, from the dashboard. It states plainly that it is a coverage report, not a conformance claim.
 * New: Conditional Display can now schedule a block between two dates (show from / show until), in the site timezone — evaluated on the server like every other visibility rule.
 * New: More Motion entrance presets — diagonal fades (up-left, up-right, down-left, down-right) and zoom out, all skipped under prefers-reduced-motion.
 * New: Table of Contents block — auto-built from your headings as a navigation landmark, with automatic anchors, an active-section marker, and focus moved into the section on click.

@@ -67,6 +67,10 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-admin.php';
 		AbleBlocks_Scan_Admin::init();
 
+		// Accessibility report / CSV export (admin-post; honest coverage report).
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-report.php';
+		AbleBlocks_Report::init();
+
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-scan-column.php';
 		AbleBlocks_Scan_Column::init();
 

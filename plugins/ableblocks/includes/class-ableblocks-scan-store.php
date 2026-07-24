@@ -397,6 +397,121 @@ class AbleBlocks_Scan_Store {
 	}
 
 	/**
+	 * Live (non-dismissed) findings grouped by WCAG criterion and rule, for the
+	 * accessibility report. One row per rule, with how many times it fired and
+	 * how many pages it touched.
+	 *
+	 * @return array List of { wcag, rule_id, source, severity, count, pages, message }.
+	 */
+	public static function criteria_breakdown() {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom-table aggregate for an admin-only report; no core API and not cacheable across scans.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT wcag, rule_id, source, severity, COUNT(*) AS n, COUNT(DISTINCT post_id) AS pages, MIN(message) AS message
+				 FROM %i
+				 WHERE ignored = 0
+				 GROUP BY wcag, rule_id, source, severity
+				 ORDER BY wcag ASC, n DESC',
+				self::table()
+			),
+			ARRAY_A
+		);
+
+		return array_map(
+			static function ( $row ) {
+				return array(
+					'wcag'     => (string) $row['wcag'],
+					'rule_id'  => (string) $row['rule_id'],
+					'source'   => (string) $row['source'],
+					'severity' => (string) $row['severity'],
+					'count'    => (int) $row['n'],
+					'pages'    => (int) $row['pages'],
+					'message'  => (string) $row['message'],
+				);
+			},
+			$rows ? $rows : array()
+		);
+	}
+
+	/**
+	 * Every scanned post with its stored counts, for the report's per-page table.
+	 * Capped so a very large site can't generate an unbounded document.
+	 *
+	 * @param int $limit Maximum posts to include.
+	 * @return array List of { id, title, type, url, counts }.
+	 */
+	public static function report_posts( $limit = 500 ) {
+		$query = new WP_Query(
+			array(
+				'post_type'      => 'any',
+				'post_status'    => 'any',
+				'posts_per_page' => (int) $limit, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page
+				'no_found_rows'  => true,
+				'meta_key'       => self::META_SEVERITY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Indexed meta, admin-only.
+				'orderby'        => array(
+					'meta_value_num' => 'DESC',
+					'modified'       => 'DESC',
+				),
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Indexed meta, admin-only report.
+				'meta_query'     => array(
+					array(
+						'key'     => self::META_SEVERITY,
+						'compare' => 'EXISTS',
+					),
+				),
+			)
+		);
+
+		$posts = array();
+		foreach ( $query->posts as $post ) {
+			$counts  = get_post_meta( $post->ID, self::META_COUNTS, true );
+			$counts  = is_array( $counts ) ? $counts : array();
+			$posts[] = array(
+				'id'     => (int) $post->ID,
+				'title'  => '' !== get_the_title( $post ) ? get_the_title( $post ) : __( '(no title)', 'ableblocks' ),
+				'type'   => $post->post_type,
+				'url'    => (string) get_permalink( $post->ID ),
+				'counts' => array(
+					'error'   => isset( $counts['error'] ) ? (int) $counts['error'] : 0,
+					'warning' => isset( $counts['warning'] ) ? (int) $counts['warning'] : 0,
+					'notice'  => isset( $counts['notice'] ) ? (int) $counts['notice'] : 0,
+					'ignored' => isset( $counts['ignored'] ) ? (int) $counts['ignored'] : 0,
+				),
+			);
+		}
+
+		return $posts;
+	}
+
+	/**
+	 * Every live (non-dismissed) finding, flat, for the CSV export.
+	 *
+	 * @param int $limit Row cap.
+	 * @return array List of { post_id, title, url, source, rule_id, severity, wcag, message, context }.
+	 */
+	public static function all_findings( $limit = 5000 ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Admin-only report export from our own table.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT post_id, source, rule_id, severity, wcag, message, context
+				 FROM %i
+				 WHERE ignored = 0
+				 ORDER BY post_id ASC, severity ASC
+				 LIMIT %d',
+				self::table(),
+				(int) $limit
+			),
+			ARRAY_A
+		);
+
+		return $rows ? $rows : array();
+	}
+
+	/**
 	 * How many posts have stored scan results.
 	 *
 	 * Every scanned post carries META_SEVERITY, so counting it counts the

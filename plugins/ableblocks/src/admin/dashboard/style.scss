@@ -1019,6 +1019,21 @@
 		white-space: nowrap;
 	}
 
+	// --- Report export ---------------------------------------------------
+	&__report-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-block-start: 16px;
+
+		.ableblocks-dash__btn {
+			inline-size: auto;
+			text-decoration: none;
+			display: inline-flex;
+			align-items: center;
+		}
+	}
+
 	// --- Trend chart -----------------------------------------------------
 	&__trend {
 		margin-block-end: 20px;

@@ -187,11 +187,23 @@ axe over the dashboard clean, save round-trip writes through to the DB (7→6). 
   the pattern is proven and can be leaned on.
 - **Effort:** Small–Medium (a step up from the read-only audit, because of the editable, saveable grid).
 
-### B4. ACR / VPAT export
+### B4. ACR / VPAT export — ✅ **shipped 2026-07-24**
 
 **What:** generate a per-page or site accessibility report from stored scan results —
 the honest procurement artifact, with coverage and limitations stated, never a
 "compliant" claim.
+
+**Shipped:** a **Report** view on the dashboard exporting two artifacts via admin-post
+(`class-ableblocks-report.php`): a printable, self-contained **HTML report**
+(overview, findings grouped by WCAG criterion, per-page breakdown, methodology) and
+a **CSV** of the live findings. Both gated on capability + nonce. The report leads
+with a prominent disclaimer — *automated coverage report, not a conformance claim,
+audit, or VPAT; a clean automated result is a floor, not a finish line* (ADR-004 §7)
+— and its footer states AbleBlocks makes no compliance claim. Aggregation added to the
+scan store (`criteria_breakdown`, `report_posts`, `all_findings`). The report document
+is itself accessible: real `<th scope>` tables, heading hierarchy, `lang`, print styles.
+Verified on LocalWP — axe over the report reports **zero violations**; CSV downloads
+with the right headers; nonce/cap enforced. Commit `B4`.
 
 - **Reuse** ●● (scan store + the ACR format we already author by hand)
 - **On-brand test:** this is the honest inverse of the compliance badge we refuse to fake (ADR-004 §7). Passes — provided the copy never overstates coverage.

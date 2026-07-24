@@ -85,6 +85,10 @@ class AbleBlocks_Scan_Admin {
 				'reviewUrl'  => 'https://wordpress.org/support/plugin/ableblocks/reviews/#new-post',
 				'supportUrl' => 'https://wordpress.org/support/plugin/ableblocks/',
 				'donateUrl'  => esc_url_raw( apply_filters( 'ableblocks_donate_url', 'https://wise.com/pay/me/mdrayhanu2' ) ),
+				// Nonce-protected export links (whole HTML/CSV documents served
+				// via admin-post, so they open/download instead of returning JSON).
+				'reportUrl'  => esc_url_raw( AbleBlocks_Report::url( AbleBlocks_Report::ACTION ) ),
+				'csvUrl'     => esc_url_raw( AbleBlocks_Report::url( AbleBlocks_Report::CSV ) ),
 			)
 		);
 
