@@ -1,7 +1,7 @@
 === AbleBlocks — Accessible Blocks & Accessibility Checker ===
 Contributors:      rayetun
 Donate link:       https://wise.com/pay/me/mdrayhanu2
-Tags:              accessibility, wcag, accessibility checker, gutenberg blocks, slider
+Tags:              accessibility, accessibility checker, wcag, gutenberg blocks, accessibility audit
 Requires at least: 6.7
 Tested up to:      7.0
 Requires PHP:      7.4
@@ -9,15 +9,17 @@ Stable tag:        0.1.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Accessible-by-default blocks, an in-editor accessibility checker, and a site-wide WCAG 2.2 AA scan. Everything free, forever.
+Accessible-by-default blocks plus a complete accessibility toolkit — editor checks, a site-wide scan, an inspector, and reports. All free.
 
 == Description ==
 
-♿ **AbleBlocks** builds the interactive blocks that page builders get wrong — **accessible where they fail, fast where they bloat**. Modals, sliders, tables, mega menus, carousels: the components that break keyboard and screen-reader users most often, built correctly from the start.
+♿ **AbleBlocks is two things in one plugin — and all of it is free.**
 
-Every block ships keyboard-operable and screen-reader-correct, built against **WCAG 2.2 Level AA**, with a published Accessibility Conformance Report per block that you can hand to a compliance team.
+**1. Accessible blocks.** The interactive components page builders get wrong — modals, sliders, tables, mega menus, carousels, before/after, and more — built keyboard-operable and screen-reader-correct *from the start*, against **WCAG 2.2 Level AA**, each with a published Accessibility Conformance Report you can hand to a compliance team.
 
-Then it checks your work: an **accessibility panel in the editor** as you build, a **site-wide axe-core scan** in wp-admin, and a **front-end inspector** that outlines problems on the live page for logged-in editors.
+**2. A complete accessibility toolkit.** It doesn't just hand you accessible blocks — it helps you fix the rest of your site, whatever built it. An **accessibility panel in the editor** as you write, a **site-wide axe-core scan** with a dashboard and trend history, a **front-end inspector** that outlines problems on the live page, an **alt-text audit & bulk editor**, **readability** and **contrast** help, scheduled **email summaries**, and an exportable, honest **accessibility report**.
+
+That's the whole point of the name: **Able** (accessibility) meets **Blocks** (WordPress). Blocks that are accessible, and the tools to make everything else accessible too.
 
 **Everything is free. All of it. Always.**
 

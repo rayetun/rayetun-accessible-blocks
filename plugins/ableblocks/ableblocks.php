@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       AbleBlocks — Accessible Blocks & Accessibility Checker
  * Plugin URI:        https://wordpress.org/plugins/ableblocks/
- * Description:       Accessible-by-default blocks, an in-editor accessibility checker, and a site-wide WCAG 2.2 AA scan. Everything free, forever.
+ * Description:       Accessible-by-default blocks plus a complete accessibility toolkit — editor checks, a site-wide scan, an inspector, and reports. All free.
  * Version:           0.1.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
