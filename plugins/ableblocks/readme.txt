@@ -29,7 +29,7 @@ No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no ups
 
 * **Accessible by default** — WCAG 2.2 AA is the definition of done, not a setting you switch on
 * **Local first** — scan results, findings, and settings live in your own database; nothing is sent anywhere
-* **Performance-first** — built on the WordPress Interactivity API. No jQuery, no framework runtime; scripts load only on pages that use the blocks
+* **Built on core APIs** — the WordPress Interactivity API, Block API v3 (`block.json`), and server-side rendering. No jQuery, no framework runtime; each block's script loads only where it's used
 * **Honest by design** — it fixes markup, it never masks problems with an overlay, and it makes no compliance claim on your behalf
 
 ---
@@ -176,9 +176,9 @@ Because a meaningful accessibility check needs a real rendered page — computed
 
 No. Scan results, findings, dismissals, and settings are stored in your own WordPress database. There is no telemetry and no account. The only outbound requests come from the Video Popup block when a visitor chooses to play an embedded YouTube or Vimeo video — see the External Services section.
 
-= ⚡ Will it slow down my site? =
+= ⚡ Is it fast? What is it built on? =
 
-No. AbleBlocks is built on the WordPress Interactivity API — no jQuery and no framework runtime. Each block's script loads only on pages that actually use that block, and the Motion and inspector assets load only where they're needed.
+Built the modern WordPress way, on official core APIs: the **Interactivity API** for front-end behaviour, the **Block API v3** (`block.json`), and **server-side rendering**. So there's no jQuery and no extra framework runtime on your visitors' pages, and each block's script loads only where it's actually used (the Motion and inspector assets, too). And because every block is rendered on the server and only *enhanced* by a little JavaScript, the content works even before that script loads — or if it never does. That's good for speed, and it's the same reason the blocks hold up for screen readers and search engines.
 
 = 🛒 Do the Product blocks need WooCommerce? =
 
