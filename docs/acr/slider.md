@@ -1,47 +1,53 @@
 # Accessibility Conformance Report — Slider block
-**Blocks:** `ableblocks/slider` + `ableblocks/slide` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Optional/recommended follow-ups: VoiceOver (macOS), and a manual reduced-motion / RTL spot-check (see testing table).
 
-> Covers the blocks' generated markup and behavior. Site-level conformance also depends on the content authored into each slide (image alt text, contrast, link quality).
+**Blocks:** `ableblocks/slider` + `ableblocks/slide` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passes complete (Playwright, WP 7.0). Human screen-reader pass (gate 7) pending.
+
+> Covers the blocks' generated markup and behavior. Site-level conformance also depends on the blocks authored into each slide (image alt text, contrast, link quality). The Slider is a thin caller of the shared collection engine (`src/shared/`, `includes/class-ableblocks-collection.php`) — the same engine that powers the Products and Testimonials containers — so the container accessibility here is identical to docs/acr/product-carousel.md. What is unique to the Slider: each `ableblocks/slide` can hold **any** blocks, and the layout is always a carousel.
 
 ## Design pattern
 
-APG **Carousel**. The carousel is a labelled `group` with
-`aria-roledescription="carousel"`; each slide is a `group` with
-`aria-roledescription="slide"` and an "N of M" label. Auto-advance is opt-in and
-always exposes a real pause/play button; it pauses on hover and on focus, and it
-never starts for visitors who prefer reduced motion. Slide changes are announced
-politely via a live region and never move focus.
+The Slider is a **horizontally scrollable region, not an auto-rotating rotator.** Every slide stays in the DOM, in order, on screen — nothing is hidden and swapped, which sidesteps the whole class of carousel failures (content hidden from AT, "slide 3 of 8" bookkeeping, motion that can't be stopped).
+
+- **N whole slides per view** at any width (a CSS `flex-basis` calc off `--ab-col-per-*`), responsive across desktop / tablet / mobile — measured 3 / 2 / 1 at 1200 / 800 / 420 px. Never an orphaned sliver.
+- The scroller is a **labelled, focusable `role="group"`** (`tabindex="0"` + `aria-label`, default "Carousel", author-overridable). A keyboard user can arrow-scroll it even past a slide with no focusable content; each slide's own links/buttons stay tabbable and the browser keeps the focused content in view.
+- **Prev/next are real `<button>`s that scroll one page** (not rotate), `disabled` at each end; the control row is hidden when everything already fits.
+- **Dot pagination**: one real `<button>` per page, page count `ceil(slides / per-view)` at the current breakpoint, each jumping to its page and exposing `aria-current`.
+- Arrows can sit **below or on the sides**, in three sizes, and arrows and dots are each individually toggleable, so an author can rely on just one — or on autoplay.
+- **Autoplay** always ships a **pause button** (WCAG 2.2.2), and additionally pauses on hover, on focus within the carousel, when the tab is hidden, and **entirely under `prefers-reduced-motion`**. The pause button's accessible name flips between "Pause" and "Play". The in-editor checker flags an autoplay interval under 4 seconds.
+- **Reduced motion is respected**: scrolling uses `behavior: 'auto'` and CSS `scroll-behavior` resets to `auto`.
+
+## Editing model
+
+Slides are edited **stacked** (one under another at full width), each boxed and labelled "Slide N", with a single "Add slide" button — not crammed into a live carousel. The carousel layout is preview-on-the-front-end. A slide's inner block list is unlocked (`allowedBlocks` on the slider is `ableblocks/slide`; a slide itself takes any block), so authors build a slide as they would any content area.
 
 ## Testing environment
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☑ NVDA + Firefox (Windows): carousel roledescription + name, control names, pause state flip, dots group + `aria-current`, and per-change live-region announcement all confirmed. Live text improved "2 / 3" → "Slide 2 of 3" (translatable) as a direct result of this pass. · ☐ VoiceOver + Safari (macOS) |
-| Keyboard-only | ☑ Desktop (Playwright, WP 7.0): Tab to controls, Enter/Space activate, Arrow Left/Right + Home/End navigate (scoped to controls; ignored in slide content), dots navigate, pause toggle · ☐ Manual Tab-order sweep |
-| Automated | ☑ axe-core (scoped, 0 violations) · ☑ Plugin Check (0 errors, 0 warnings) |
-| SSR correctness | ☑ only slide 1 visible on load; slides 2..N render `hidden`; "N of M" labels correct (no flash of all slides) |
-| Motion | ☐ manual reduced-motion check (auto-advance suppressed) · ☑ auto-advance is opt-in with a pause control |
+| Screen readers | ☐ NVDA + Firefox (pending) · ☐ VoiceOver. Expected: "Carousel, group"; each slide's content reachable in order; prev/next named "Previous/Next slides". |
+| Keyboard | ☑ Desktop (Playwright, WP 7.0): the region is focusable (`tabindex="0"`); Next scrolls the row; card/slide links stay tabbable. |
+| Automated | ☑ axe-core (scoped to `.ableblocks-slider`, **0 violations**) · ☑ `role="group"` + `aria-label="Carousel"` confirmed; per-view measured 3 / 2 / 1 across desktop/tablet/mobile; Next scroll confirmed; no console errors. · ☐ Plugin Check (run below) |
+| Editor | ☑ Stacked slides render boxed + labelled "Slide 1/2"; "Add slide" inserts a slide (2 → 3); Layout / Navigation / Autoplay inspector panels present; no invalid blocks; no console errors. |
+| Motion | ☐ manual reduced-motion check · ☑ autoplay is opt-in with a pause control and is suppressed under reduced motion by the engine. |
 
 ## Conformance table
 
 | Criterion | Level | Status | Notes |
 |---|---|---|---|
-| 1.3.1 Info and Relationships | A | Supports | Carousel/slide groups, real `<button>` controls, live region. |
-| 1.4.3 Contrast (Minimum) | AA | Supports | Control buttons carry their own bg/fg pair (not inherited from slide colors), so the icon can't lose contrast against its button. Pagination dots share the same control color, so arrows, pause, and dots move together as one set. Light/Dark presets are contrast-safe by construction; optional custom control colors are guarded by the in-editor checker, which flags any pairing below the 3:1 minimum for UI components (1.4.11). |
-| 2.1.1 Keyboard | A | Supports | Prev/next, dots, and pause are native buttons (Enter/Space); Arrow Left/Right + Home/End also navigate when a control has focus. Verified operable. |
-| 2.2.2 Pause, Stop, Hide | A | Supports | Opt-in auto-advance exposes a visible pause button and auto-pauses on hover and focus. |
-| 2.3.3 Animation from Interactions | AAA (our default) | Supports | Auto-advance never starts under `prefers-reduced-motion`; transitions disabled. |
-| 2.4.7 Focus Visible | AA | Supports | 2px offset outline on every control. |
-| 2.5.7 Dragging Movements | AA (2.2) | Supports | Navigation is button-based; no drag-only interaction (touch swipe is a possible additive enhancement and would keep the buttons). |
-| 2.5.8 Target Size (Minimum) | AA (2.2) | Supports | Arrows/pause 44px; dots 24px targets with a smaller visual dot. |
-| 4.1.2 Name, Role, Value | A | Supports | Controls labelled; pause button's name reflects state; dots expose `aria-current`. |
-| 4.1.3 Status Messages | AA | Supports | Slide changes announced via a polite live region; focus never moved on change. |
+| 1.3.1 Info and Relationships | A | Supports | A named `role="group"` holds the slides in source order; nothing is hidden from AT. |
+| 2.1.1 Keyboard | A | Supports | The scroller is focusable and arrow-scrollable; prev/next/pause/dots are native buttons; slide content is tabbable. |
+| 2.4.3 Focus Order | A | Supports | Slides are in source order; focusing content inside a slide scrolls it into view. |
+| 2.4.7 Focus Visible | AA | Supports | Focus ring on the scroller and every nav button. |
+| 2.2.2 Pause, Stop, Hide | A | Supports | Autoplay always provides a pause button, and also pauses on hover / focus / tab-hidden; it never starts under reduced motion. |
+| 2.3.3 Animation from Interactions | AAA (our default) | Supports | Button scrolling honours `prefers-reduced-motion` (no smooth animation). |
+| 2.5.7 Dragging Movements | AA (2.2) | Supports | Navigation is button-based; native scroll is an addition, never the only path. |
+| 2.5.8 Target Size (Minimum) | AA (2.2) | Supports | Arrows/pause 44px; dot targets 24px. |
+| 4.1.2 Name, Role, Value | A | Supports | Group is named; buttons are named and expose their disabled/current state. |
 
-## Known limitations (v0.1, tracked)
+## Known limitations (tracked)
 
-- Slide changes are a hard cut (no crossfade); a reduced-motion-aware fade is a candidate enhancement.
-- Touch-swipe is not implemented in v0.1 (buttons cover all navigation); if added it will always keep the button alternative (2.5.7).
-- Thumbnail navigation and multi-slide-per-view layouts are deferred candidates.
-- Control colors: Light/Dark presets plus optional free custom colors (button background + icon). Custom pairings are guarded by the in-editor checker's contrast check (WCAG 1.4.11, 3:1) so a low-contrast combination is flagged as an error while authoring. Dot-vs-slider-background contrast still depends on the slider background the author chooses (general content contrast, out of this block's control).
+- Prev/next scroll left/right assuming a left-to-right layout; RTL inverts the visual direction and is a tracked follow-up (shared with the other collection blocks).
+- Slide changes are a scroll, not a crossfade; a reduced-motion-aware fade between pages is a candidate enhancement.
+- Touch-swipe rides on native scroll; the buttons always remain as the non-drag alternative (2.5.7).
 
-All conformance rows above are verified (automated + keyboard via Playwright + NVDA/Firefox screen-reader pass). Any deviation found in future testing (e.g. VoiceOver, RTL) is recorded here as "Partially supports" with a linked remediation issue.
+Rows above are verified by automated (axe 0) + keyboard + editor testing via Playwright on WP 7.0; conformance is **not** final until the gate-7 screen-reader pass (NVDA + Firefox). Any deviation found in future testing (e.g. VoiceOver, RTL) is recorded here as "Partially supports" with a linked remediation issue.

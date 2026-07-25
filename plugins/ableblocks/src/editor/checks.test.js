@@ -1,9 +1,4 @@
-import {
-	runChecks,
-	CHECKED_BLOCKS,
-	resolveControlColors,
-	resolvePanelColors,
-} from './checks';
+import { runChecks, CHECKED_BLOCKS, resolvePanelColors } from './checks';
 
 /**
  * Convenience: return the set of triggered check ids for a block/context.
@@ -241,87 +236,24 @@ describe( 'slide and slider checks', () => {
 	it( 'warns on fast autoplay but not on slow or disabled autoplay', () => {
 		expect(
 			ids( 'ableblocks/slider', {
-				attributes: { autoplay: true, intervalMs: 2000 },
+				attributes: { autoplay: true, autoplaySeconds: 2 },
 				innerBlockCount: 3,
 			} )
 		).toEqual( [ 'slider-fast-autoplay' ] );
 
 		expect(
 			ids( 'ableblocks/slider', {
-				attributes: { autoplay: true, intervalMs: 5000 },
+				attributes: { autoplay: true, autoplaySeconds: 5 },
 				innerBlockCount: 3,
 			} )
 		).toEqual( [] );
 
 		expect(
 			ids( 'ableblocks/slider', {
-				attributes: { autoplay: false, intervalMs: 1000 },
+				attributes: { autoplay: false, autoplaySeconds: 1 },
 				innerBlockCount: 3,
 			} )
 		).toEqual( [] );
-	} );
-} );
-
-describe( 'slider control-colour contrast', () => {
-	it( 'resolves to the Light preset when nothing is customised', () => {
-		expect( resolveControlColors( {} ) ).toEqual( {
-			bg: '#ffffff',
-			fg: '#1e1e1e',
-		} );
-	} );
-
-	it( 'resolves to the Dark preset', () => {
-		expect( resolveControlColors( { controlStyle: 'dark' } ) ).toEqual( {
-			bg: '#1e1e1e',
-			fg: '#ffffff',
-		} );
-	} );
-
-	it( 'lets custom colors override the preset', () => {
-		expect(
-			resolveControlColors( {
-				controlStyle: 'light',
-				controlBackground: '#4b2e83',
-				controlColor: '#ffffff',
-			} )
-		).toEqual( { bg: '#4b2e83', fg: '#ffffff' } );
-	} );
-
-	it( 'passes safe presets and a good custom pairing', () => {
-		expect(
-			ids( 'ableblocks/slider', { attributes: {}, innerBlockCount: 3 } )
-		).toEqual( [] );
-		expect(
-			ids( 'ableblocks/slider', {
-				attributes: {
-					controlBackground: '#4b2e83',
-					controlColor: '#ffffff',
-				},
-				innerBlockCount: 3,
-			} )
-		).toEqual( [] );
-	} );
-
-	it( 'flags a low-contrast custom pairing as an error', () => {
-		expect(
-			ids( 'ableblocks/slider', {
-				attributes: {
-					controlBackground: '#333333',
-					controlColor: '#555555',
-				},
-				innerBlockCount: 3,
-			} )
-		).toContain( 'slider-control-contrast' );
-	} );
-
-	it( 'flags a custom background left against the default dark icon', () => {
-		// User darkens the button but leaves the (light-preset) dark icon.
-		expect(
-			ids( 'ableblocks/slider', {
-				attributes: { controlBackground: '#222222' },
-				innerBlockCount: 3,
-			} )
-		).toContain( 'slider-control-contrast' );
 	} );
 } );
 

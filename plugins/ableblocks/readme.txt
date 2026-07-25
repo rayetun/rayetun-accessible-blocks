@@ -37,7 +37,7 @@ No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no ups
 = 🧱 The Blocks =
 
 * 🪟 **Modal** — built on the native `<dialog>` element: focus handled correctly, Escape always closes, focus returns to the trigger, background made inert. No focus-trap hacks.
-* 🎠 **Slider** (with Slide) — an accessible carousel: real prev/next and dot controls, a genuine pause button, auto-advance that pauses on hover and on focus and never runs under reduced motion, and slide changes announced to screen readers without stealing focus.
+* 🎠 **Slider** (with Slide) — an accessible carousel where each slide holds *any* blocks. Choose how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's a genuine keyboard-scrollable region (nothing hidden from screen readers), with real prev/next and dot controls, arrows below or on the sides, and opt-in auto-advance that ships a real pause button and never runs under reduced motion. Not a rotator that hides content.
 * 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens. Tables done right, not layout divs.
 * 💳 **Pricing Table** (with Pricing Plan) — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never colour alone.
 * 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Fills the gap core leaves — front-end filtering, done accessibly.
@@ -212,6 +212,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/a
 == Changelog ==
 
 = 0.1.0 =
+* Improved: Slider — reworked onto the shared collection engine. Each slide now holds any blocks; pick how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's now a keyboard-scrollable region (nothing hidden), with prev/next, dot pagination, and arrows below or on the sides, matching the Products and Testimonials carousels.
 * New: Accessibility report export — a printable HTML report (overview, findings by WCAG criterion, per-page breakdown) and a CSV of the findings, from the dashboard. It states plainly that it is a coverage report, not a conformance claim.
 * New: Conditional Display can now schedule a block between two dates (show from / show until), in the site timezone — evaluated on the server like every other visibility rule.
 * New: More Motion entrance presets — diagonal fades (up-left, up-right, down-left, down-right) and zoom out, all skipped under prefers-reduced-motion.

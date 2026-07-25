@@ -3,15 +3,19 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 	InspectorControls,
-	PanelColorSettings,
+	store as blockEditorStore,
 } from '@wordpress/block-editor';
 import {
 	PanelBody,
 	TextControl,
-	ToggleControl,
+	SelectControl,
 	RangeControl,
-	RadioControl,
+	ToggleControl,
+	Button,
 } from '@wordpress/components';
+import { useSelect, useDispatch } from '@wordpress/data';
+import { createBlock } from '@wordpress/blocks';
+import { plus } from '@wordpress/icons';
 
 const ALLOWED_BLOCKS = [ 'ableblocks/slide' ];
 const TEMPLATE = [
@@ -19,17 +23,65 @@ const TEMPLATE = [
 	[ 'ableblocks/slide', {} ],
 ];
 
-export default function Edit( { attributes, setAttributes } ) {
+/**
+ * The "Add slide" button shown under the stacked slides. Inserts a fresh slide
+ * at the end of this slider's inner blocks.
+ *
+ * @param {Object} props          Props.
+ * @param {string} props.clientId The slider's client id.
+ * @return {Element} The button.
+ */
+function AddSlide( { clientId } ) {
+	const { insertBlock } = useDispatch( blockEditorStore );
+	const count = useSelect(
+		( select ) => select( blockEditorStore ).getBlockCount( clientId ),
+		[ clientId ]
+	);
+	return (
+		<Button
+			variant="primary"
+			icon={ plus }
+			className="ableblocks-slider__add-slide"
+			onClick={ () =>
+				insertBlock(
+					createBlock( 'ableblocks/slide' ),
+					count,
+					clientId
+				)
+			}
+		>
+			{ __( 'Add slide', 'ableblocks' ) }
+		</Button>
+	);
+}
+
+/**
+ * The Slider editor.
+ *
+ * The slides are edited stacked, one under another, because a slide is easier to
+ * build at full width than crammed into a carousel column — the carousel itself
+ * is on the front end. The inspector controls how it lays out there.
+ *
+ * @param {Object}   props               Block props.
+ * @param {Object}   props.attributes    Block attributes.
+ * @param {Function} props.setAttributes Attribute setter.
+ * @param {string}   props.clientId      Block client id.
+ * @return {Element} The edit UI.
+ */
+export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
-		ariaLabel,
-		autoplay,
-		intervalMs,
+		perViewDesktop,
+		perViewTablet,
+		perViewMobile,
+		gap,
+		label,
+		navPosition,
+		navSize,
 		showArrows,
 		showDots,
-		loop,
-		controlStyle,
-		controlBackground,
-		controlColor,
+		showScrollbar,
+		autoplay,
+		autoplaySeconds,
 	} = attributes;
 
 	const blockProps = useBlockProps( { className: 'ableblocks-slider' } );
@@ -39,135 +91,184 @@ export default function Edit( { attributes, setAttributes } ) {
 			allowedBlocks: ALLOWED_BLOCKS,
 			template: TEMPLATE,
 			orientation: 'vertical',
+			renderAppender: () => <AddSlide clientId={ clientId } />,
 		}
 	);
 
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Slider settings', 'ableblocks' ) }>
+				<PanelBody title={ __( 'Layout', 'ableblocks' ) }>
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __(
+							'Slides per view — desktop',
+							'ableblocks'
+						) }
+						value={ perViewDesktop }
+						onChange={ ( v ) =>
+							setAttributes( { perViewDesktop: v ?? 1 } )
+						}
+						min={ 1 }
+						max={ 6 }
+					/>
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Slides per view — tablet', 'ableblocks' ) }
+						value={ perViewTablet }
+						onChange={ ( v ) =>
+							setAttributes( { perViewTablet: v ?? 1 } )
+						}
+						min={ 1 }
+						max={ 6 }
+					/>
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Slides per view — mobile', 'ableblocks' ) }
+						value={ perViewMobile }
+						onChange={ ( v ) =>
+							setAttributes( { perViewMobile: v ?? 1 } )
+						}
+						min={ 1 }
+						max={ 3 }
+					/>
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Space between slides', 'ableblocks' ) }
+						value={ gap }
+						onChange={ ( v ) => setAttributes( { gap: v ?? 16 } ) }
+						min={ 0 }
+						max={ 64 }
+						step={ 2 }
+					/>
+				</PanelBody>
+
+				<PanelBody title={ __( 'Navigation', 'ableblocks' ) }>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Show arrows', 'ableblocks' ) }
+						checked={ showArrows }
+						onChange={ ( v ) => setAttributes( { showArrows: v } ) }
+					/>
+					{ showArrows && (
+						<>
+							<SelectControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								label={ __( 'Arrow position', 'ableblocks' ) }
+								value={ navPosition }
+								options={ [
+									{
+										label: __( 'Below', 'ableblocks' ),
+										value: 'bottom',
+									},
+									{
+										label: __(
+											'On the sides',
+											'ableblocks'
+										),
+										value: 'sides',
+									},
+								] }
+								onChange={ ( v ) =>
+									setAttributes( { navPosition: v } )
+								}
+							/>
+							<SelectControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								label={ __( 'Arrow size', 'ableblocks' ) }
+								value={ navSize }
+								options={ [
+									{
+										label: __( 'Small', 'ableblocks' ),
+										value: 'small',
+									},
+									{
+										label: __( 'Medium', 'ableblocks' ),
+										value: 'medium',
+									},
+									{
+										label: __( 'Large', 'ableblocks' ),
+										value: 'large',
+									},
+								] }
+								onChange={ ( v ) =>
+									setAttributes( { navSize: v } )
+								}
+							/>
+						</>
+					) }
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Show dots', 'ableblocks' ) }
+						checked={ showDots }
+						onChange={ ( v ) => setAttributes( { showDots: v } ) }
+					/>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
 						label={ __( 'Accessible label', 'ableblocks' ) }
 						help={ __(
-							'Names the carousel for screen readers, e.g. "Featured projects".',
+							'Names the carousel for screen readers, e.g. “Featured projects”.',
 							'ableblocks'
 						) }
-						value={ ariaLabel }
-						onChange={ ( value ) =>
-							setAttributes( { ariaLabel: value } )
-						}
+						value={ label }
+						placeholder={ __( 'Carousel', 'ableblocks' ) }
+						onChange={ ( v ) => setAttributes( { label: v } ) }
 					/>
+				</PanelBody>
+
+				<PanelBody title={ __( 'Autoplay', 'ableblocks' ) }>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Auto-advance slides', 'ableblocks' ) }
+						label={ __( 'Autoplay', 'ableblocks' ) }
 						help={ __(
-							'A visible pause button is always shown while auto-advancing. Auto-advance never runs for visitors who prefer reduced motion.',
+							'Auto-advances, with a pause button; stops on hover, on focus, and never runs under reduced motion.',
 							'ableblocks'
 						) }
 						checked={ autoplay }
-						onChange={ ( value ) =>
-							setAttributes( { autoplay: value } )
-						}
+						onChange={ ( v ) => setAttributes( { autoplay: v } ) }
 					/>
 					{ autoplay && (
 						<RangeControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __(
-								'Seconds between slides',
-								'ableblocks'
-							) }
+							label={ __( 'Seconds per slide', 'ableblocks' ) }
+							value={ autoplaySeconds }
+							onChange={ ( v ) =>
+								setAttributes( { autoplaySeconds: v ?? 5 } )
+							}
 							min={ 2 }
 							max={ 15 }
-							value={ Math.round( intervalMs / 1000 ) }
-							onChange={ ( value ) =>
-								setAttributes( {
-									intervalMs: ( value || 5 ) * 1000,
-								} )
-							}
 						/>
 					) }
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __(
-							'Show previous / next arrows',
-							'ableblocks'
-						) }
-						checked={ showArrows }
-						onChange={ ( value ) =>
-							setAttributes( { showArrows: value } )
-						}
-					/>
-					<ToggleControl
-						__nextHasNoMarginBottom
-						label={ __( 'Show slide dots', 'ableblocks' ) }
-						checked={ showDots }
-						onChange={ ( value ) =>
-							setAttributes( { showDots: value } )
-						}
-					/>
-					<ToggleControl
-						__nextHasNoMarginBottom
-						label={ __( 'Loop back to start', 'ableblocks' ) }
-						checked={ loop }
-						onChange={ ( value ) =>
-							setAttributes( { loop: value } )
-						}
-					/>
-					<RadioControl
-						label={ __( 'Control buttons', 'ableblocks' ) }
+						label={ __( 'Show scrollbar', 'ableblocks' ) }
 						help={ __(
-							'Arrows and the pause button. Both options keep a contrast-safe icon — pick whichever suits your slide colors.',
+							'The arrows and keyboard still scroll when this is off.',
 							'ableblocks'
 						) }
-						selected={ controlStyle }
-						options={ [
-							{
-								label: __( 'Light', 'ableblocks' ),
-								value: 'light',
-							},
-							{
-								label: __( 'Dark', 'ableblocks' ),
-								value: 'dark',
-							},
-						] }
-						onChange={ ( value ) =>
-							setAttributes( { controlStyle: value } )
+						checked={ showScrollbar }
+						onChange={ ( v ) =>
+							setAttributes( { showScrollbar: v } )
 						}
 					/>
 				</PanelBody>
-				<PanelColorSettings
-					title={ __( 'Control colors (optional)', 'ableblocks' ) }
-					initialOpen={ false }
-					colorSettings={ [
-						{
-							value: controlBackground,
-							onChange: ( value ) =>
-								setAttributes( {
-									controlBackground: value || '',
-								} ),
-							label: __( 'Button background', 'ableblocks' ),
-						},
-						{
-							value: controlColor,
-							onChange: ( value ) =>
-								setAttributes( { controlColor: value || '' } ),
-							label: __( 'Icon color', 'ableblocks' ),
-						},
-					] }
-				>
-					<p className="ableblocks-slider__color-help">
-						{ __(
-							'Overrides the Light/Dark preset for the arrows, pause button, and dots. Leave empty to keep the preset. The Accessibility panel flags a pairing that falls below the 3:1 contrast minimum.',
-							'ableblocks'
-						) }
-					</p>
-				</PanelColorSettings>
 			</InspectorControls>
 
 			<div { ...blockProps }>
+				<p className="ableblocks-slider__editor-note">
+					{ __(
+						'Carousel — each slide can hold any blocks. Preview the carousel on the front end.',
+						'ableblocks'
+					) }
+				</p>
 				<div { ...innerBlocksProps } />
 			</div>
 		</>

@@ -1,15 +1,21 @@
 /**
- * Slide — editor-only styles. On the front end the parent slider controls
- * slide visibility; in the editor every slide is shown stacked so all
- * content is editable.
+ * Slide — editor-only styles. On the front end the parent slider lays out the
+ * slides in a carousel; in the editor every slide is shown stacked, boxed, and
+ * labelled so all content is editable and the slides are easy to tell apart.
  */
 
-.wp-block-ableblocks-slide {
+.wp-block-ableblocks-slide.ableblocks-slider__editor-slide {
 	padding: 1rem;
-	border: 1px dashed currentcolor;
+	border: 1px dashed #c3c4c7;
 	border-radius: 6px;
+}
 
-	& + & {
-		margin-block-start: 0.5rem;
-	}
+.ableblocks-slider__slide-label {
+	display: block;
+	margin-block-end: 0.5rem;
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #757575; // WCAG-AA on the white editor canvas.
 }

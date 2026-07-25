@@ -6,21 +6,41 @@
 	"title": "Slider",
 	"category": "ableblocks",
 	"icon": "slides",
-	"description": "An accessible carousel: keyboard-operable controls, a real pause button, auto-pause on hover and focus, and reduced-motion respected. Built to WCAG 2.2 AA.",
+	"description": "An accessible carousel of slides that can hold any blocks. Choose how many show per view on desktop, tablet, and mobile; keyboard-scrollable, with a pause button and reduced-motion respected. Built to WCAG 2.2 AA.",
 	"keywords": [ "slider", "carousel", "slideshow", "gallery", "accessible" ],
 	"textdomain": "ableblocks",
 	"attributes": {
-		"ariaLabel": {
+		"layout": {
 			"type": "string",
-			"default": "Carousel"
+			"default": "carousel"
 		},
-		"autoplay": {
-			"type": "boolean",
-			"default": false
-		},
-		"intervalMs": {
+		"perViewDesktop": {
 			"type": "number",
-			"default": 5000
+			"default": 1
+		},
+		"perViewTablet": {
+			"type": "number",
+			"default": 1
+		},
+		"perViewMobile": {
+			"type": "number",
+			"default": 1
+		},
+		"gap": {
+			"type": "number",
+			"default": 16
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"navPosition": {
+			"type": "string",
+			"default": "bottom"
+		},
+		"navSize": {
+			"type": "string",
+			"default": "medium"
 		},
 		"showArrows": {
 			"type": "boolean",
@@ -30,22 +50,17 @@
 			"type": "boolean",
 			"default": true
 		},
-		"loop": {
+		"showScrollbar": {
 			"type": "boolean",
-			"default": true
+			"default": false
 		},
-		"controlStyle": {
-			"type": "string",
-			"default": "light",
-			"enum": [ "light", "dark" ]
+		"autoplay": {
+			"type": "boolean",
+			"default": false
 		},
-		"controlBackground": {
-			"type": "string",
-			"default": ""
-		},
-		"controlColor": {
-			"type": "string",
-			"default": ""
+		"autoplaySeconds": {
+			"type": "number",
+			"default": 5
 		}
 	},
 	"supports": {
@@ -53,10 +68,6 @@
 		"anchor": true,
 		"interactivity": true,
 		"align": [ "wide", "full" ],
-		"color": {
-			"background": true,
-			"text": true
-		},
 		"spacing": {
 			"margin": true,
 			"padding": true
