@@ -19,6 +19,7 @@ import PostDetail from './PostDetail';
 import Helpers from './Helpers';
 import Statement from './Statement';
 import AltText from './AltText';
+import Blocks from './Blocks';
 import Reports from './Reports';
 import EmailReports from './EmailReports';
 import SupportCard from './SupportCard';
@@ -164,6 +165,18 @@ export default function App() {
 					<button
 						type="button"
 						className={ `ableblocks-dash__nav-item${
+							'blocks' === view ? ' is-active' : ''
+						}` }
+						onClick={ () => {
+							setView( 'blocks' );
+							setOpenPost( null );
+						} }
+					>
+						{ __( 'Blocks', 'ableblocks' ) }
+					</button>
+					<button
+						type="button"
+						className={ `ableblocks-dash__nav-item${
 							'report' === view ? ' is-active' : ''
 						}` }
 						onClick={ () => {
@@ -210,6 +223,7 @@ export default function App() {
 				{ 'helpers' === view && ! openPost && <Helpers /> }
 				{ 'statement' === view && ! openPost && <Statement /> }
 				{ 'alt-text' === view && ! openPost && <AltText /> }
+				{ 'blocks' === view && ! openPost && <Blocks /> }
 				{ 'report' === view && ! openPost && <Reports /> }
 				{ 'reports' === view && ! openPost && <EmailReports /> }
 				{ openPost && (

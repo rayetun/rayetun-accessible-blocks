@@ -133,6 +133,31 @@ export function saveAltText( updates ) {
 }
 
 /**
+ * The toggleable (top-level) AbleBlocks blocks: title, description, whether
+ * they're enabled, and how many published posts already use each.
+ *
+ * @return {Promise<Object>} { blocks }.
+ */
+export function fetchBlocks() {
+	return apiFetch( { path: '/ableblocks/v1/blocks' } );
+}
+
+/**
+ * Save the list of blocks to hide from the inserter (by name). The server
+ * validates each name against the registered top-level blocks.
+ *
+ * @param {string[]} disabled Block names to disable.
+ * @return {Promise<Object>} { disabled }.
+ */
+export function saveBlocks( disabled ) {
+	return apiFetch( {
+		path: '/ableblocks/v1/blocks',
+		method: 'POST',
+		data: { disabled },
+	} );
+}
+
+/**
  * The saved statement inputs, and the current page's links if any.
  *
  * @return {Promise<Object>} { inputs, url, editUrl }.

@@ -98,6 +98,11 @@ final class AbleBlocks {
 		// Statement generator — called from REST, no hooks of its own.
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-statement.php';
 
+		// Block toggles — hide individual blocks from the inserter (safe: they
+		// stay registered, so existing pages keep rendering). See the class.
+		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-block-toggles.php';
+		AbleBlocks_Block_Toggles::init();
+
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_checker' ) );

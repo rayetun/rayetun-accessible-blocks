@@ -656,6 +656,25 @@
 		&.is-disabled {
 			background: var(--ab-ground);
 		}
+
+		// A block switched off in the Blocks tab: same tint-not-opacity approach,
+		// so the "still works on existing pages" note stays fully legible.
+		&.is-off {
+			background: var(--ab-ground);
+		}
+	}
+
+	// "In use on N pages" — a quiet amber flag so an author sees, before
+	// switching a block off, that content already depends on it.
+	&__block-usage {
+		display: inline-block;
+		margin-block-start: 4px;
+		padding: 1px 7px;
+		font-size: 11px;
+		font-weight: 600;
+		color: #8a5a00;
+		background: #fcf3e3;
+		border-radius: 4px;
 	}
 
 	&__helper-top {
