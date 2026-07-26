@@ -137,8 +137,13 @@ const bannerSvg = ( w, h ) => `<svg xmlns="http://www.w3.org/2000/svg" width="${
 	await render( bannerSvg( 1544, 500 ), 1544, 500, OUTDIR + '/banner-1544x500.png', false );
 	await render( bannerSvg( 772, 250 ), 772, 250, OUTDIR + '/banner-772x250.png', false );
 
-	// Keep the vector sources alongside for future edits.
-	fs.writeFileSync( OUTDIR + '/icon.svg', iconSvg( 256 ) );
+	// Keep the vector sources alongside for future edits. The icon source is
+	// dimension-agnostic (viewBox only) so it scales to any size — that's the
+	// form WordPress.org accepts as icon.svg. (Don't overwrite it here if a
+	// hand-tuned icon.svg already exists.)
+	if ( ! fs.existsSync( OUTDIR + '/icon.svg' ) ) {
+		fs.writeFileSync( OUTDIR + '/icon.svg', iconSvg( 256 ).replace( ' width="256" height="256"', '' ) );
+	}
 	fs.writeFileSync( OUTDIR + '/banner.svg', bannerSvg( 1544, 500 ) );
 
 	await browser.close();

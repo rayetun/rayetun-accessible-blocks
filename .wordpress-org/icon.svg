@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="AbleBlocks">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#5b21b6"/>
+    <linearGradient id="ab-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#5b21b6"/>
     </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="ab-sheen" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
       <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect x="46" y="46" width="176" height="176" rx="42" fill="#4c1d95" opacity="0.5"/>
-  <rect x="30" y="30" width="176" height="176" rx="42" fill="url(#bg)"/>
-  <rect x="30" y="30" width="176" height="176" rx="42" fill="url(#sheen)"/>
+  <rect x="30" y="30" width="176" height="176" rx="42" fill="url(#ab-bg)"/>
+  <rect x="30" y="30" width="176" height="176" rx="42" fill="url(#ab-sheen)"/>
   <g fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
     <path d="M80 116 H156"/>
     <path d="M118 106 V150"/>
