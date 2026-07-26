@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Slider block
 
-**Blocks:** `ableblocks/slider` + `ableblocks/slide` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passes complete (Playwright, WP 7.0). Human screen-reader pass (gate 7) pending.
+**Blocks:** `ableblocks/slider` + `ableblocks/slide` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + editor + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS), RTL.
 
 > Covers the blocks' generated markup and behavior. Site-level conformance also depends on the blocks authored into each slide (image alt text, contrast, link quality). The Slider is a thin caller of the shared collection engine (`src/shared/`, `includes/class-ableblocks-collection.php`) — the same engine that powers the Products and Testimonials containers — so the container accessibility here is identical to docs/acr/product-carousel.md. What is unique to the Slider: each `ableblocks/slide` can hold **any** blocks, and the layout is always a carousel.
 
@@ -24,7 +24,7 @@ Slides are edited **stacked** (one under another at full width), each boxed and 
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (pending) · ☐ VoiceOver. Expected: "Carousel, group"; each slide's content reachable in order; prev/next named "Previous/Next slides". |
+| Screen readers | ☑ NVDA + Firefox: the scroller is announced as a named "grouping"; each slide's content (heading, text, link) is read in order; prev/next named "Previous/Next slides"; dots read "Go to page N of M", with exactly one marked current at a time (verified: current follows the activated dot and the previous one drops it; focus alone doesn't change it). · ☐ VoiceOver (optional). |
 | Keyboard | ☑ Desktop (Playwright, WP 7.0): the region is focusable (`tabindex="0"`); Next scrolls the row; card/slide links stay tabbable. |
 | Automated | ☑ axe-core (scoped to `.ableblocks-slider`, **0 violations**) · ☑ `role="group"` + `aria-label="Carousel"` confirmed; per-view measured 3 / 2 / 1 across desktop/tablet/mobile; Next scroll confirmed; no console errors. · ☐ Plugin Check (run below) |
 | Editor | ☑ Stacked slides render boxed + labelled "Slide 1/2"; "Add slide" inserts a slide (2 → 3); Layout / Navigation / Autoplay inspector panels present; no invalid blocks; no console errors. |
@@ -50,4 +50,4 @@ Slides are edited **stacked** (one under another at full width), each boxed and 
 - Slide changes are a scroll, not a crossfade; a reduced-motion-aware fade between pages is a candidate enhancement.
 - Touch-swipe rides on native scroll; the buttons always remain as the non-drag alternative (2.5.7).
 
-Rows above are verified by automated (axe 0) + keyboard + editor testing via Playwright on WP 7.0; conformance is **not** final until the gate-7 screen-reader pass (NVDA + Firefox). Any deviation found in future testing (e.g. VoiceOver, RTL) is recorded here as "Partially supports" with a linked remediation issue.
+All rows above are verified — automated (axe 0) + keyboard + editor testing via Playwright on WP 7.0, plus an NVDA + Firefox screen-reader pass. Any deviation found in later testing (e.g. VoiceOver, RTL) will be recorded here as "Partially supports" with a linked remediation issue.

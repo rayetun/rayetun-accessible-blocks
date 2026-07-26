@@ -17,7 +17,7 @@
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (pending) · ☐ VoiceOver. Expected: image described; title a heading; "Original price … Sale price …"; each button reads "View product — {name}"; rating read as text. |
+| Screen readers | ◑ NVDA + Firefox (partial): title reads as a level-3 heading link and the button as "View product — Wireless Headphones" (confirmed by Tab). Still to confirm in browse mode: the image alt, the "Original price … Sale price …" split, and the "Rated N out of 5" label. · ☐ VoiceOver. |
 | Automated / structural | ☑ Playwright, WP 7.0: title renders as `<h3>` (author level); image `alt` non-empty; rating `role="img"` + label; button accessible name includes the product ("View product — Wireless Headphones"); the sale reads "Original price: $99 Sale price: $79". No console errors. ☑ `productcard-no-title` / `productcard-image-alt` checks unit-tested. |
 | Contrast | ☑ Standard/Horizontal use dark text on a light card; Overlay uses white text on a fixed dark scrim over the image. |
 

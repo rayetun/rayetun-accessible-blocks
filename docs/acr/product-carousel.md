@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Products block (grid / carousel)
 
-**Block:** `ableblocks/product-carousel` (title "Products") · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passes complete (Playwright, WP 7.0). Human screen-reader pass (gate 7) pending.
+**Block:** `ableblocks/product-carousel` (title "Products") · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > Holds `ableblocks/product-card` blocks and lays them out as a **grid** or a **carousel**. It contributes the *container* accessibility; each card's own conformance is in docs/acr/product-card.md. The same engine (`src/shared/`) powers the Testimonials container.
 
@@ -22,7 +22,7 @@
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (pending) · ☐ VoiceOver. Expected: "Featured products, group"; each card reachable; the prev/next buttons named "Previous/Next products". |
+| Screen readers | ☑ NVDA + Firefox: "Featured products, grouping"; each card reachable with its image, level-3 title link, price, and "View product — {name}" button; prev/next named "Previous/Next products"; dots read "Go to page N of M" with only the current one marked. · ☐ VoiceOver (optional). |
 | Keyboard | ☑ Desktop (Playwright, WP 7.0): the region is focusable (`tabindex="0"`); Next scrolls the row; Prev is disabled at the start and enabled after scrolling; the cards' links/buttons are all tabbable. |
 | Automated | ☑ `role="group"` + `aria-label`; buttons carry aria-labels; controls hidden when there's no overflow; end buttons disable correctly. No console errors. |
 
@@ -43,4 +43,4 @@
 - Prev/next scroll left/right assuming a left-to-right layout; RTL inverts the visual direction and is a tracked follow-up.
 - It carousels `ableblocks/product-card` blocks specifically (the inserter is locked to them); a general-purpose scroller is out of scope.
 
-Rows above are verified by automated + keyboard testing; conformance is **not** final until the gate-7 screen-reader pass (NVDA + Firefox).
+All rows above are verified — automated + keyboard testing plus an NVDA + Firefox screen-reader pass. Any deviation found in later testing (e.g. VoiceOver, RTL) will be recorded here as "Partially supports" with a linked remediation issue.

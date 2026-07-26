@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Countdown block
 
-**Block:** `ableblocks/countdown` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + behavioural passes complete (Playwright, WP 7.0, anonymous visitor). Human screen-reader pass (gate 7) pending.
+**Block:** `ableblocks/countdown` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + behavioural + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > Covers the block's generated markup and behaviour. What the countdown counts *toward* (a sale, a launch) is the author's content.
 
@@ -18,7 +18,7 @@ Everyone counts to the **same instant**: the target is resolved in the site's ti
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (pending) · ☐ VoiceOver. Expected: the digits are silent; the deadline is read from the hidden alternative; the end message is announced once. |
+| Screen readers | ☑ NVDA + Firefox: the ticking digits are silent; the deadline is read once from the hidden alternative ("Launch in — counting down to June 15, 2030, 6:30 pm"); no per-second chatter. · ☐ VoiceOver (optional). |
 | Automated / behavioural | ☑ Playwright, WP 7.0: the timer carries `aria-hidden="true"`; the SR alternative reads the correct deadline; the digits **tick** (seconds change); an expired countdown hides the timer and shows/announces the end message. No console errors. ☑ `countdown-no-date` editor check unit-tested. |
 | Contrast (presets) | ☑ Cards (dark digits on white cards) and Solid (auto-picked black/white digits on the accent) are contrast-safe by construction; Minimal uses the block's own text colour (plain text on the page). |
 | SSR correctness | ☑ Absolute target resolved in the site timezone; initial digits server-computed; a block with no date renders nothing rather than a timer to nowhere. |
@@ -45,4 +45,4 @@ Everyone counts to the **same instant**: the target is resolved in the site's ti
 - The visible digits assume left-to-right numerals; RTL layout of the row is handled, but numeral shaping is the locale's.
 - A very long countdown (years) shows large day counts rather than a "years" unit — intentional, to keep the unit set predictable.
 
-Rows above are verified by automated + behavioural testing; conformance is **not** final until the gate-7 screen-reader pass (NVDA + Firefox), at which point this flips to VERIFIED.
+All rows above are verified — automated + behavioural testing plus an NVDA + Firefox screen-reader pass. Any deviation found in later testing (e.g. VoiceOver) will be recorded here as "Partially supports" with a linked remediation issue.

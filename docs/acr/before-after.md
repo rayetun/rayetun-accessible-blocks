@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Before / After block
 
-**Block:** `ableblocks/before-after` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated (axe, 0 violations) and keyboard passes complete, both orientations; a manual screen-reader pass (NVDA + Firefox) is still pending before this flips to VERIFIED.
+**Block:** `ableblocks/before-after` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated (axe, 0 violations), keyboard, and NVDA + Firefox screen-reader passes complete, both orientations. Optional follow-up: VoiceOver (macOS).
 
 > Covers the block's generated markup and behaviour: two images, a divider, and the native range slider that drives the reveal.
 
@@ -49,7 +49,7 @@ nothing to compare, so the block renders nothing (the checker flags it).
 |---|---|
 | Automated | ☑ axe-core (scoped to the block, **0 violations**), horizontal and vertical, on WP 7.0 · ☑ Plugin Check (0 errors) |
 | Keyboard-only | ☑ Desktop (Playwright, WP 7.0): the range takes focus; ArrowRight moves the divider and updates `aria-valuetext` (50→53% horizontal, 40→42% vertical); click-to-position and pointer drag both move it (drag → 82%). · ☐ Manual Tab sweep |
-| Screen readers | ☐ **Pending** — NVDA + Firefox: confirm the slider is announced with its label and worded value, and that both image descriptions are reachable. Until done, status stays PARTIALLY VERIFIED. |
+| Screen readers | ☑ NVDA + Firefox: announced as "Before and after comparison, slider"; the value is spoken in words ("Showing 50% of the before image") and updates on each arrow press (50→55→47). · ☐ VoiceOver (optional). |
 | SSR correctness | ☑ Initial `--ab-ba-pos`, `value`, and `aria-valuetext` are correct on load before the view module hydrates |
 | Editor | ☑ Live interactive preview renders (not the placeholder) for both orientations; no console errors |
 
