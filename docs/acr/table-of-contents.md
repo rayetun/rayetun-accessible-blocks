@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Table of Contents block
 
-**Block:** `ableblocks/table-of-contents` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated (axe, 0 violations) and keyboard/focus passes complete; a manual screen-reader pass (NVDA + Firefox) is still pending before this flips to VERIFIED.
+**Block:** `ableblocks/table-of-contents` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated (axe, 0 violations), keyboard/focus, and NVDA + Firefox screen-reader passes complete. Optional follow-up: VoiceOver (macOS).
 
 > Covers the block's generated markup and behaviour: the navigation landmark, the links, the server-assigned heading anchors, and the click/scroll/active-section behaviour.
 
@@ -53,7 +53,7 @@ nothing on the front end (the editor preview prompts the author instead).
 | Automated | ☑ axe-core (scoped to the `nav`, **0 violations**) on WP 7.0 · ☑ Plugin Check (0 errors) |
 | Keyboard / focus | ☑ Desktop (Playwright, WP 7.0): activating a link moves focus to the target heading (`document.activeElement` is the `h2`), and that link becomes `aria-current`. Every link's target id resolves on the page — including a heading whose author anchor was kept, and headings the block assigned ids to. · ☐ Manual Tab sweep |
 | Anchor mapping | ☑ Verified robust against foreign headings: with a template/other-plugin heading rendering before the content, the level+text match still assigns each content heading its correct id (a positional counter did not — a defect found and fixed in testing). |
-| Screen readers | ☐ **Pending** — NVDA + Firefox: confirm the nav is announced with its name, the list is navigable, and `aria-current` is conveyed. |
+| Screen readers | ☑ NVDA + Firefox: announced as "On this page, navigation landmark" holding a "list with 3 items"; the links are navigable; activating one moves focus to the target heading ("Introduction, heading level 2"). `aria-current` on the active link is verified present (keyboard pass) and NVDA conveys it natively. · ☐ VoiceOver (optional). |
 | SSR correctness | ☑ Links + ids are present in the server-rendered HTML before the view module loads. |
 | Editor | ☑ Live preview lists the current headings; an empty state prompts for headings; no console errors. |
 
@@ -66,7 +66,7 @@ nothing on the front end (the editor preview prompts the author instead).
 | 2.4.4 Link Purpose (In Context) | A | Supports | Each link's text is the heading text it targets. |
 | 2.4.7 Focus Visible | AA | Supports | Links show a focus outline; the target heading, once focused, is visible. |
 | 2.4.3 Focus Order | A | Supports | Focus moves to the chosen heading, so onward Tabbing continues in place. |
-| 4.1.2 Name, Role, Value | A | Supports (SR pass pending) | `nav` + `aria-labelledby`/`aria-label`; the current link exposes `aria-current`. |
+| 4.1.2 Name, Role, Value | A | Supports | `nav` + `aria-labelledby`/`aria-label`; the current link exposes `aria-current`. |
 | 2.3.3 / 2.2.2 Motion | AAA/A | Supports | Smooth scroll only under `prefers-reduced-motion: no-preference`. |
 
 ## Known limitations

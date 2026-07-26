@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Video Popup block
 
-**Block:** `ableblocks/video-popup` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + keyboard passes complete (Playwright, WP 7.0, anonymous visitor). Human screen-reader pass (gate 7) pending, as with every block before its NVDA/VoiceOver run.
+**Block:** `ableblocks/video-popup` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > Covers the block's generated markup and behaviour. The video content itself (captions, audio description, the provider's own player accessibility) is the video's responsibility, not the block's — the block's job is an accessible trigger, an accessible dialog, and a correctly named player frame.
 
@@ -20,7 +20,7 @@ Core has no video-lightbox block as of WP 7.0 (`core/video` plays inline; `core/
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (pending) · ☐ VoiceOver. Expected: trigger announces "Play video: {title}, button"; on open, dialog named by {title}; the player frame is named by {title} (not a bare "frame"); Escape returns to the trigger. |
+| Screen readers | ☑ NVDA + Firefox: trigger announces "Play video: Product demo, button, opens dialog"; on open, a dialog named "Product demo" with a "Close video" button; the player frame is named "Product demo" (not a bare "frame") and the youtube-nocookie embed is loaded on open; Escape returns focus to the trigger. · ☐ VoiceOver (optional). |
 | Keyboard-only | ☑ Desktop (Playwright, WP 7.0): trigger opens; `showModal()` moves focus into the dialog; Escape closes and focus returns to the trigger. |
 | Automated / behavioural | ☑ Lazy-load verified — **zero `<iframe>` in the server HTML and before open; exactly one after open, removed again after close**. Embed src is the canonical `youtube-nocookie.com/embed/…` with the frame `title` set. No console errors. ☑ provider parsing unit-tested (`provider.test.js`); the `videopopup-no-title` editor check unit-tested. |
 | SSR correctness | ☑ Trigger button, dialog, and empty player container present on load; no player, no third-party request until opened. An unrecognised/empty URL renders nothing rather than a popup onto an empty dialog. |
@@ -55,4 +55,4 @@ No request reaches YouTube or Vimeo until a visitor opens the popup — no playe
 - Extreme aspect ratios on short viewports may letterbox within the player's black frame; 16:9 (the default) does not.
 - The provider's own player accessibility (captions, its controls) is outside this block's control; authors should upload captions at the source.
 
-Rows above are verified by automated + keyboard testing; the conformance claims are **not** final until the gate-7 screen-reader pass (NVDA + Firefox) is done, at which point this flips to VERIFIED like the other blocks.
+All rows above are verified — automated + keyboard testing plus an NVDA + Firefox screen-reader pass. Any deviation found in later testing (e.g. VoiceOver) will be recorded here as "Partially supports" with a linked remediation issue.

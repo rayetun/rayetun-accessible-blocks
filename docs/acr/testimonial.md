@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Testimonial block
 
-**Block:** `ableblocks/testimonial` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + structural passes complete (Playwright, WP 7.0). Human screen-reader pass (gate 7) pending.
+**Block:** `ableblocks/testimonial` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + structural + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > A static content block (no interactivity), so the accessibility work is entirely in the markup: correct quotation semantics and a rating that reads as text.
 
@@ -16,7 +16,7 @@
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (pending) · ☐ VoiceOver. Expected: the quote is read as a quotation with its source; the rating is announced as "Rated N out of 5"; the avatar is silent. |
+| Screen readers | ☑ NVDA + Firefox: read as a figure — "Rated 5 out of 5, graphic", the quote as a block quote, and the source in the caption ("Jordan Lee, Product Manager"); the avatar is silent. · ☐ VoiceOver (optional). |
 | Automated / structural | ☑ Playwright, WP 7.0: every preset renders `figure > blockquote + figcaption`; the review preset's `figcaption` is the first child, the card preset's is the last; the rating exposes `role="img"` + `aria-label`; the avatar's `alt` is empty. No console errors. ☑ `testimonial-no-quote` editor check unit-tested. |
 | Contrast | ☑ Presets ship on light surfaces with dark text; the accent (stars / quote mark) defaults to a warm gold and is author-overridable. Author-set text/background colours are the block's standard colour support. |
 
@@ -34,4 +34,4 @@
 - Ratings are whole stars (0–5); half-star display is not offered in v1.
 - The block styles a testimonial *like* a review card (the "Google review" look). It is the author's own content — it does not, and must not be used to, present fabricated reviews as if verified by a third party.
 
-Rows above are verified by automated + structural testing; conformance is **not** final until the gate-7 screen-reader pass (NVDA + Firefox), at which point this flips to VERIFIED.
+All rows above are verified — automated + structural testing plus an NVDA + Firefox screen-reader pass. Any deviation found in later testing (e.g. VoiceOver) will be recorded here as "Partially supports" with a linked remediation issue.
