@@ -1,0 +1,246 @@
+/**
+ * Image Hotspot — front-end styles.
+ *
+ * Markers are real buttons sized to meet the WCAG 2.2 target-size minimum
+ * (2.5.8, 24px) even at "small". The pulse animation only ever runs when the
+ * visitor has NOT asked for reduced motion — the media query wins over the
+ * per-hotspot toggle, never the other way round.
+ */
+
+.ableblocks-hotspot {
+	--ab-hotspot-accent: #5b21b6;
+	margin: 0;
+
+	&__viewport {
+		position: relative;
+	}
+
+	&__stage {
+		position: relative;
+		display: block;
+		line-height: 0;
+	}
+
+	&__image {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+
+	/* ---- Pins ---------------------------------------------------------- */
+	&__pin {
+		position: absolute;
+		transform: translate(-50%, -50%);
+		z-index: 2;
+	}
+
+	&__marker {
+		--ab-hotspot-marker-color: var(--ab-hotspot-accent);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 24px; // WCAG 2.5.8 target size, even for "small".
+		min-height: 24px;
+		width: 32px;
+		height: 32px;
+		padding: 0;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		background: var(--ab-hotspot-marker-color);
+		color: #fff;
+		font-size: 15px;
+		font-weight: 700;
+		line-height: 1;
+		cursor: pointer;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+		transition: transform 0.12s ease;
+
+		&:hover {
+			transform: scale(1.12);
+		}
+
+		&:focus-visible {
+			outline: 3px solid #fff;
+			outline-offset: 2px;
+			box-shadow: 0 0 0 5px var(--ab-hotspot-marker-color);
+		}
+
+		&.is-size-small {
+			width: 24px;
+			height: 24px;
+			font-size: 12px;
+		}
+		&.is-size-large {
+			width: 42px;
+			height: 42px;
+			font-size: 19px;
+		}
+
+		// The dot style is a small solid marker; give it a bigger invisible hit
+		// area so the touch target still clears 24px.
+		&.is-style-dot {
+			width: 18px;
+			height: 18px;
+			outline-offset: 4px;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: -8px; // pads the tap target out past 24px.
+			}
+			&.is-size-large {
+				width: 24px;
+				height: 24px;
+			}
+		}
+	}
+
+	// Pulse: a soft attention ring. Runs ONLY without reduced-motion.
+	@media (prefers-reduced-motion: no-preference) {
+		&__marker.has-pulse::before {
+			content: "";
+			position: absolute;
+			inset: -4px;
+			border-radius: 50%;
+			border: 2px solid var(--ab-hotspot-marker-color);
+			animation: ableblocks-hotspot-pulse 2s ease-out infinite;
+		}
+	}
+
+	/* ---- Tooltip ------------------------------------------------------- */
+	&__tooltip {
+		position: absolute;
+		left: 50%;
+		bottom: calc(100% + 12px);
+		z-index: 5;
+		width: var(--ab-hotspot-tip-width, 280px);
+		max-width: min(88vw, var(--ab-hotspot-tip-width, 280px));
+		transform: translateX(-50%) translateX(var(--ab-hotspot-shift-x, 0));
+		padding: 14px 16px;
+		border-radius: 10px;
+		background: #fff;
+		color: #1e1e1e;
+		text-align: start;
+		line-height: 1.5;
+		box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+
+		&[data-placement="bottom"],
+		&.is-placement-bottom {
+			top: calc(100% + 12px);
+			bottom: auto;
+		}
+		&.is-placement-left {
+			left: auto;
+			right: calc(100% + 12px);
+			bottom: 50%;
+			transform: translateY(50%);
+		}
+		&.is-placement-right {
+			left: calc(100% + 12px);
+			bottom: 50%;
+			transform: translateY(50%);
+		}
+	}
+
+	&__tooltip-media {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-block-end: 10px;
+		border-radius: 6px;
+	}
+
+	&__tooltip-title {
+		display: block;
+		font-size: 15px;
+		font-weight: 700;
+	}
+
+	&__tooltip-desc {
+		margin: 4px 0 0;
+		font-size: 14px;
+	}
+
+	&__tooltip-cta {
+		display: inline-block;
+		margin-block-start: 10px;
+		font-weight: 600;
+	}
+
+	// Dark theme tooltip.
+	&.is-theme-dark &__tooltip {
+		background: #1e1e2e;
+		color: #f3f3f7;
+	}
+	&.is-theme-dark &__tooltip-cta {
+		color: #c4b5fd;
+	}
+
+	/* ---- Accessible list ----------------------------------------------- */
+	&__list-wrap {
+		margin-block-start: 1rem;
+	}
+
+	&__list-heading {
+		margin: 0 0 0.5rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		opacity: 0.7;
+	}
+
+	&__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	&__list-item {
+		display: flex;
+		gap: 0.75rem;
+		align-items: flex-start;
+	}
+
+	&__list-num {
+		flex: 0 0 auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 26px;
+		height: 26px;
+		border-radius: 50%;
+		background: var(--ab-hotspot-marker-color, var(--ab-hotspot-accent));
+		color: #fff;
+		font-size: 13px;
+		font-weight: 700;
+	}
+
+	&__list-title {
+		display: block;
+	}
+
+	&__list-desc {
+		display: block;
+		font-size: 0.9rem;
+	}
+
+	&__list-link {
+		display: inline-block;
+		margin-block-start: 2px;
+		font-weight: 600;
+	}
+}
+
+@keyframes ableblocks-hotspot-pulse {
+	0% {
+		transform: scale(1);
+		opacity: 0.9;
+	}
+	100% {
+		transform: scale(1.8);
+		opacity: 0;
+	}
+}

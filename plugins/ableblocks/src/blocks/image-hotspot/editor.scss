@@ -1,0 +1,105 @@
+/**
+ * Image Hotspot — editor-only styles. The front-end style.scss already styles
+ * the markers; this adds the authoring affordances (placement cursor, selected
+ * ring, drag state) and the sidebar bits.
+ */
+
+.wp-block-ableblocks-image-hotspot {
+	.ableblocks-hotspot__canvas {
+		position: relative;
+		display: block;
+		line-height: 0;
+	}
+
+	.ableblocks-hotspot__image {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+
+	&.is-placing .ableblocks-hotspot__canvas {
+		cursor: crosshair;
+	}
+
+	.ableblocks-hotspot__marker {
+		&.is-selected {
+			outline: 3px solid #fff;
+			outline-offset: 2px;
+			box-shadow: 0 0 0 5px var(--ab-hotspot-marker-color, #5b21b6);
+		}
+		&.is-dragging {
+			cursor: grabbing;
+			opacity: 0.85;
+		}
+	}
+
+	.ableblocks-hotspot__placing-notice {
+		margin: 0 0 8px;
+	}
+}
+
+/* Sidebar bits. */
+.ableblocks-hotspot__media-field {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin-block-end: 8px;
+}
+
+.ableblocks-hotspot__media-preview {
+	display: block;
+	width: 100%;
+	max-height: 140px;
+	object-fit: cover;
+	border-radius: 4px;
+	margin-block-end: 4px;
+}
+
+.ableblocks-hotspot__remove {
+	margin-block-start: 8px;
+}
+
+.ableblocks-hotspot__empty {
+	margin: 0 0 8px;
+	color: #757575;
+	font-style: italic;
+}
+
+.ableblocks-hotspot__panel-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ableblocks-hotspot__panel-item {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 0;
+	border-block-end: 1px solid #f0f0f0;
+
+	&.is-selected {
+		background: #f3f0fb;
+	}
+}
+
+.ableblocks-hotspot__panel-num {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #5b21b6;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.ableblocks-hotspot__panel-title {
+	flex: 1 1 auto;
+	justify-content: flex-start;
+	text-align: start;
+}

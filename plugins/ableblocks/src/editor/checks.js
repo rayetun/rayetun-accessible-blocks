@@ -364,6 +364,35 @@ export const CHECKS = [
 		run: ( { attributes } ) =>
 			!! attributes.afterUrl && isBlank( attributes.afterAlt ),
 	},
+
+	// --- Image Hotspot ---------------------------------------------------
+	{
+		id: 'imagehotspot-no-alt',
+		block: 'ableblocks/image-hotspot',
+		level: 'warning',
+		title: __( 'Hotspot image has no alt text', 'ableblocks' ),
+		message: __(
+			'Describe the image the hotspots sit on. A screen-reader user needs to know what the picture shows before the pins mean anything.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) =>
+			!! attributes.imageUrl && isBlank( attributes.imageAlt ),
+	},
+	{
+		id: 'imagehotspot-hotspot-no-title',
+		block: 'ableblocks/image-hotspot',
+		level: 'warning',
+		title: __( 'A hotspot has no title', 'ableblocks' ),
+		message: __(
+			'Give every hotspot a title — it is the pin’s accessible name. Without one the pin announces only as “Hotspot N”, which tells a screen-reader user nothing.',
+			'ableblocks'
+		),
+		run: ( { attributes } ) =>
+			Array.isArray( attributes.hotspots ) &&
+			attributes.hotspots.some(
+				( hotspot ) => hotspot && isBlank( hotspot.title )
+			),
+	},
 ];
 
 /**

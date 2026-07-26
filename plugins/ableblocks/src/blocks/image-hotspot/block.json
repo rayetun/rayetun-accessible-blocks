@@ -1,0 +1,83 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/image-hotspot",
+	"version": "0.1.0",
+	"title": "Image Hotspot",
+	"category": "ableblocks",
+	"icon": "location",
+	"description": "Pin accessible hotspots on an image. Each pin is a real keyboard-operable button that opens a titled tooltip, and every hotspot is also listed as readable text — so the information never depends on a mouse or on seeing the image.",
+	"keywords": [ "hotspot", "image map", "pin", "tooltip", "interactive", "accessible" ],
+	"textdomain": "ableblocks",
+	"attributes": {
+		"imageId": {
+			"type": "number"
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"imageWidth": {
+			"type": "number"
+		},
+		"imageHeight": {
+			"type": "number"
+		},
+		"globalTrigger": {
+			"type": "string",
+			"default": "click"
+		},
+		"globalTheme": {
+			"type": "string",
+			"default": "light"
+		},
+		"tooltipWidth": {
+			"type": "number",
+			"default": 280
+		},
+		"showList": {
+			"type": "boolean",
+			"default": true
+		},
+		"listHeading": {
+			"type": "string",
+			"default": ""
+		},
+		"hotspots": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [ "wide", "full" ],
+		"interactivity": true,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"imageUrl": "",
+			"showList": true,
+			"hotspots": [
+				{ "id": "hs-a", "x": 32, "y": 40, "title": "Noise-cancelling mics", "description": "A six-mic array tuned for calls." },
+				{ "id": "hs-b", "x": 68, "y": 62, "title": "40-hour battery", "description": "Two weeks of everyday listening." }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

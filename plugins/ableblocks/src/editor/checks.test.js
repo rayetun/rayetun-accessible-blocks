@@ -28,6 +28,7 @@ describe( 'CHECKED_BLOCKS', () => {
 				'ableblocks/testimonial',
 				'ableblocks/product-card',
 				'ableblocks/before-after',
+				'ableblocks/image-hotspot',
 			].sort()
 		);
 	} );
@@ -426,6 +427,43 @@ describe( 'product-card checks', () => {
 					title: 'Widget',
 					imageUrl: 'x.png',
 					imageAlt: 'A blue widget',
+				},
+			} )
+		).toEqual( [] );
+	} );
+} );
+
+describe( 'image-hotspot checks', () => {
+	it( 'warns when the base image has no alt text', () => {
+		expect(
+			ids( 'ableblocks/image-hotspot', {
+				attributes: { imageUrl: 'map.jpg', imageAlt: '', hotspots: [] },
+			} )
+		).toContain( 'imagehotspot-no-alt' );
+	} );
+
+	it( 'warns when any hotspot has no title', () => {
+		expect(
+			ids( 'ableblocks/image-hotspot', {
+				attributes: {
+					imageUrl: 'map.jpg',
+					imageAlt: 'A city map',
+					hotspots: [
+						{ id: 'a', title: 'Station', x: 10, y: 20 },
+						{ id: 'b', title: '', x: 30, y: 40 },
+					],
+				},
+			} )
+		).toContain( 'imagehotspot-hotspot-no-title' );
+	} );
+
+	it( 'passes a described image with titled hotspots', () => {
+		expect(
+			ids( 'ableblocks/image-hotspot', {
+				attributes: {
+					imageUrl: 'map.jpg',
+					imageAlt: 'A city map',
+					hotspots: [ { id: 'a', title: 'Station', x: 10, y: 20 } ],
 				},
 			} )
 		).toEqual( [] );
