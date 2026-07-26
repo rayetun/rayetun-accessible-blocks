@@ -42,6 +42,10 @@ const copyAxe = new CopyWebpackPlugin( {
 		{
 			from: require.resolve( 'axe-core/axe.min.js' ),
 			to: 'axe.min.js',
+			// Mark as already-minimized so webpack's Terser doesn't re-process it
+			// and strip axe's `/*! axe … Mozilla Public License 2.0 … */` banner.
+			// Preserving that legal notice is required by MPL-2.0 §3.3.
+			info: { minimized: true },
 		},
 	],
 } );

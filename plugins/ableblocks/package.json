@@ -4,6 +4,19 @@
 	"private": true,
 	"description": "AbleBlocks — interactive blocks built accessible-by-default to WCAG 2.2 AA.",
 	"license": "GPL-2.0-or-later",
+	"files": [
+		"ableblocks.php",
+		"uninstall.php",
+		"index.php",
+		"readme.txt",
+		"license.txt",
+		"build",
+		"includes",
+		"patterns",
+		"assets",
+		"languages",
+		"src"
+	],
 	"scripts": {
 		"build": "wp-scripts build --experimental-modules",
 		"start": "wp-scripts start --experimental-modules",

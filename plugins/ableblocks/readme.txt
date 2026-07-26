@@ -1,7 +1,7 @@
 === AbleBlocks — Accessible Blocks & Accessibility Checker ===
 Contributors:      rayetun
 Donate link:       https://wise.com/pay/me/mdrayhanu2
-Tags:              accessibility, accessibility checker, wcag, gutenberg blocks, accessibility audit
+Tags:              accessibility, accessibility checker, wcag, block editor, accessibility audit
 Requires at least: 6.7
 Tested up to:      7.0
 Requires PHP:      7.4
@@ -267,3 +267,17 @@ Privacy Policy: https://policies.google.com/privacy — https://vimeo.com/privac
 
 **Video thumbnail import (optional, editor-initiated)**
 If you use the Video Popup block's optional **"Use video thumbnail"** button in the editor, your site fetches the poster image from the provider once, server-side, and saves it to your Media Library. The poster is then served from your own site, so visitors' browsers do not contact the provider on page load. This request happens only when you click that button.
+
+== Development ==
+
+AbleBlocks is open source and built with the official [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) toolchain (webpack). The complete, unminified source — every block, the editor checks, and the dashboard — ships in the plugin's `src/` directory; the files in `build/` are compiled from it. Nothing is obfuscated.
+
+To build from source:
+
+`npm install && npm run build`
+
+That regenerates everything in `build/`. `npm test` runs the unit suite. No build step is needed to *use* the plugin — the compiled output is included.
+
+== Credits ==
+
+AbleBlocks bundles [axe-core](https://github.com/dequelabs/axe-core) by Deque Systems, Inc., which powers the accessibility scan. axe-core is licensed under the Mozilla Public License 2.0 (MPL-2.0); its copyright and license notice are preserved in `build/axe.min.js`. Everything else is original work under GPL-2.0-or-later.
