@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Product Card block
 
-**Block:** `ableblocks/product-card` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated + structural passes complete (Playwright, WP 7.0). Human screen-reader pass (gate 7) pending.
+**Block:** `ableblocks/product-card` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + structural + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > A static, author-populated product card (no WooCommerce dependency in v1). The accessibility work is in the markup.
 
@@ -17,7 +17,7 @@
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ◑ NVDA + Firefox (partial): title reads as a level-3 heading link and the button as "View product — Wireless Headphones" (confirmed by Tab). Still to confirm in browse mode: the image alt, the "Original price … Sale price …" split, and the "Rated N out of 5" label. · ☐ VoiceOver. |
+| Screen readers | ☑ NVDA + Firefox: image announced ("Wireless headphones, graphic"); rating read as one label ("Rated 4 out of 5, graphic"); title a level-3 heading link; the sale reads "Original price: $99" (deleted) then "Sale price: $79"; the button reads "View product — Wireless Headphones". · ☐ VoiceOver (optional). |
 | Automated / structural | ☑ Playwright, WP 7.0: title renders as `<h3>` (author level); image `alt` non-empty; rating `role="img"` + label; button accessible name includes the product ("View product — Wireless Headphones"); the sale reads "Original price: $99 Sale price: $79". No console errors. ☑ `productcard-no-title` / `productcard-image-alt` checks unit-tested. |
 | Contrast | ☑ Standard/Horizontal use dark text on a light card; Overlay uses white text on a fixed dark scrim over the image. |
 
@@ -38,4 +38,4 @@
 - v1 has no WooCommerce data source; products are author-entered (dynamic sourcing is a candidate follow-up).
 - Ratings are whole stars (0–5).
 
-Rows above are verified by automated + structural testing; conformance is **not** final until the gate-7 screen-reader pass (NVDA + Firefox).
+All rows above are verified — automated + structural testing plus an NVDA + Firefox screen-reader pass. Any deviation found in later testing (e.g. VoiceOver) will be recorded here as "Partially supports" with a linked remediation issue.
