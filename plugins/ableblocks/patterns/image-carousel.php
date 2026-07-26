@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:ableblocks/slider {"perViewDesktop":3,"perViewTablet":2,"label":"Product gallery","navPosition":"sides"} -->
+<!-- wp:ableblocks/slider {"align":"wide","perViewDesktop":3,"perViewTablet":2,"label":"Product gallery","navPosition":"sides"} -->
 <!-- wp:ableblocks/slide -->
 <div class="wp-block-ableblocks-slide ableblocks-slider__slide-inner"><!-- wp:image {"sizeSlug":"large"} -->
 <figure class="wp-block-image size-large"><img src="<?php echo esc_url( ABLEBLOCKS_URL . 'assets/patterns/carousel-1.svg' ); ?>" alt=""/></figure>
