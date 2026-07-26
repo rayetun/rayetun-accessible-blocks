@@ -9,7 +9,8 @@
 A **disclosure**, not a tooltip-on-hover-only rotator.
 
 - The image carries author-provided **alt text** (the editor checker warns when it is blank).
-- Each pin is a real **`<button>`** absolutely positioned over the image, with an **accessible name** (the hotspot's title; the checker warns on any pin with no title, which would otherwise announce only as "Hotspot N"). It exposes **`aria-expanded`** and **`aria-controls`** for its tooltip.
+- Each pin is a real **`<button>`** absolutely positioned over the image, with an **accessible name** (the hotspot's title; the checker warns on any pin with no title, which would otherwise announce only as "Hotspot N"). It exposes **`aria-expanded`** and **`aria-controls`** for its tooltip. The marker's glyph (a number, +, i, ?) is drawn in **CSS**, not as a text node, so the visible marker never conflicts with the button's accessible name (WCAG 2.5.3, Label in Name) — the pin behaves like any icon-only button.
+- A hotspot image can open in an **accessible lightbox**: `role="dialog"` + `aria-modal`, focus moves to the close button on open, **Escape closes and returns focus** to the image that opened it, and the backdrop dismisses it.
 - The **tooltip is a named region** (`role="group"` + `aria-labelledby` its title) that **follows the button in the DOM**, so a screen reader reads it in place. Only **one is open per block** at a time.
 - **Escape closes the open tooltip and returns focus to its pin** (dismissible without losing your place).
 - **Click is the default trigger** (the robust path). Optional **hover** also opens on **keyboard focus** (`focusin`), stays open long enough to move the pointer into the tooltip (a 300 ms grace period), and is still dismissible with Escape — the three requirements of WCAG 1.4.13.
@@ -39,12 +40,13 @@ A **disclosure**, not a tooltip-on-hover-only rotator.
 | 2.4.7 Focus Visible | AA | Supports | Focus ring on pins, links, and the CTA. |
 | 2.5.7 Dragging Movements | AA (2.2) | Supports | No drag interaction on the front end; pins open by click/keyboard. |
 | 2.5.8 Target Size (Minimum) | AA (2.2) | Supports | Markers ≥24 px at every size; the dot style pads its hit area. |
+| 2.5.3 Label in Name | A | Supports | The marker glyph is drawn in CSS, not as text, so a pin has no visible text to conflict with its aria-label — the same pattern as any icon button. |
 | 2.3.3 Animation from Interactions | AAA (our default) | Supports | The pulse never runs under `prefers-reduced-motion`. |
-| 4.1.2 Name, Role, Value | A | Supports | Pins are named buttons exposing `aria-expanded`; the tooltip is a named group. |
+| 4.1.2 Name, Role, Value | A | Supports | Pins are named buttons exposing `aria-expanded`; the tooltip is a named group; the lightbox is a named `role="dialog"` (`aria-modal`). |
 
 ## Known limitations (v0.1, tracked)
 
-- Zoom / pan, an image lightbox, and video-in-tooltip are deliberately out of scope for v0.1 (the plugin's Video Popup block covers accessible video). Zoom with a keyboard story is a candidate follow-up.
+- Zoom / pan and video-in-tooltip are deliberately out of scope for v0.1 (the plugin's Video Popup block covers accessible video). Zoom with a keyboard story is a candidate follow-up.
 - Tooltip placement flips top/bottom and clamps horizontally; a full collision solver against arbitrary siblings is a possible enhancement.
 
 Rows above are verified by automated (axe 0) + keyboard/behaviour testing on WP 7.0; conformance is **not** final until the NVDA + Firefox screen-reader pass, after which this flips to VERIFIED.

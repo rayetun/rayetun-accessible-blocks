@@ -14,6 +14,10 @@ import { store, getContext, getElement } from '@wordpress/interactivity';
 const hoverTimers = new Map();
 const HOVER_CLOSE_DELAY = 300;
 
+// The element to return focus to when the lightbox closes (the tooltip image
+// button that opened it). Transient, non-reactive.
+let lightboxTrigger = null;
+
 store(
 	'ableblocks/image-hotspot',
 	{
@@ -21,6 +25,15 @@ store(
 			get isOpen() {
 				const { id, openId } = getContext();
 				return openId === id;
+			},
+			get lightboxOpen() {
+				return '' !== getContext().lightboxSrc;
+			},
+			get lightboxSrc() {
+				return getContext().lightboxSrc || null;
+			},
+			get lightboxAlt() {
+				return getContext().lightboxAlt || '';
 			},
 		},
 		actions: {
@@ -72,11 +85,56 @@ store(
 			closeAll() {
 				getContext().openId = '';
 			},
+			// Open the enlarged image. `mediaFull` is the hotspot's own image
+			// URL; `lightboxSrc` lives on the block context (inherited here), so
+			// writing it propagates up and the single block-level dialog shows.
+			openLightbox( event ) {
+				event.stopPropagation();
+				const context = getContext();
+				if ( ! context.mediaFull ) {
+					return;
+				}
+				lightboxTrigger = getElement().ref;
+				context.lightboxSrc = context.mediaFull;
+				context.lightboxAlt = context.mediaFullAlt || '';
+				// Move focus into the dialog once it's shown.
+				const root = lightboxTrigger.closest( '.ableblocks-hotspot' );
+				window.requestAnimationFrame( () => {
+					const close = root?.querySelector(
+						'.ableblocks-hotspot__lightbox-close'
+					);
+					if ( close ) {
+						close.focus();
+					}
+				} );
+			},
+			closeLightbox( event ) {
+				if ( event ) {
+					event.stopPropagation();
+				}
+				const context = getContext();
+				context.lightboxSrc = '';
+				context.lightboxAlt = '';
+				if ( lightboxTrigger ) {
+					lightboxTrigger.focus();
+					lightboxTrigger = null;
+				}
+			},
 			onKeydown( event ) {
 				if ( 'Escape' !== event.key ) {
 					return;
 				}
 				const context = getContext();
+				// The lightbox is on top, so Escape closes it first.
+				if ( context.lightboxSrc ) {
+					context.lightboxSrc = '';
+					context.lightboxAlt = '';
+					if ( lightboxTrigger ) {
+						lightboxTrigger.focus();
+						lightboxTrigger = null;
+					}
+					return;
+				}
 				if ( ! context.openId ) {
 					return;
 				}

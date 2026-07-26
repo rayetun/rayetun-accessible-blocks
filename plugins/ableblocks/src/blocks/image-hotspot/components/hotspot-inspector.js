@@ -164,17 +164,33 @@ export default function HotspotInspector( {
 					/>
 				</MediaUploadCheck>
 				{ hotspot.mediaUrl && (
-					<TextControl
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-						label={ __( 'Image alt text', 'ableblocks' ) }
-						value={ hotspot.mediaAlt || '' }
-						onChange={ ( mediaAlt ) => onChange( { mediaAlt } ) }
-						help={ __(
-							'Leave blank only if the image is decorative and the title/description already say everything.',
-							'ableblocks'
-						) }
-					/>
+					<>
+						<TextControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							label={ __( 'Image alt text', 'ableblocks' ) }
+							value={ hotspot.mediaAlt || '' }
+							onChange={ ( mediaAlt ) =>
+								onChange( { mediaAlt } )
+							}
+							help={ __(
+								'Leave blank only if the image is decorative and the title/description already say everything.',
+								'ableblocks'
+							) }
+						/>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __( 'Open in a lightbox', 'ableblocks' ) }
+							checked={ !! hotspot.lightbox }
+							onChange={ ( lightbox ) =>
+								onChange( { lightbox } )
+							}
+							help={ __(
+								'Clicking the tooltip image opens it full-size in an accessible dialog (Escape closes and returns focus).',
+								'ableblocks'
+							) }
+						/>
+					</>
 				) }
 			</PanelBody>
 

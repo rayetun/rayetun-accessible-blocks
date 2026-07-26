@@ -46,13 +46,6 @@ $ableblocks_desc_tags = array(
 	'br'     => array(),
 );
 
-$ableblocks_glyphs = array(
-	'plus'     => '+',
-	'info'     => 'i',
-	'question' => '?',
-	'dot'      => '',
-);
-
 $ableblocks_wrapper = get_block_wrapper_attributes(
 	array(
 		'class' => 'ableblocks-hotspot is-theme-' . $ableblocks_theme,
@@ -63,7 +56,7 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 <figure
 	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
 	data-wp-interactive="ableblocks/image-hotspot"
-	<?php echo wp_kses_data( wp_interactivity_data_wp_context( array( 'openId' => '' ) ) ); ?>
+	<?php echo wp_kses_data( wp_interactivity_data_wp_context( array( 'openId' => '', 'lightboxSrc' => '', 'lightboxAlt' => '' ) ) ); ?>
 	data-wp-on-document--click="actions.closeAll"
 	data-wp-on-document--keydown="actions.onKeydown"
 >
@@ -110,12 +103,11 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 
 				$ableblocks_media_url = isset( $ableblocks_hs['mediaUrl'] ) ? (string) $ableblocks_hs['mediaUrl'] : '';
 				$ableblocks_media_alt = isset( $ableblocks_hs['mediaAlt'] ) ? (string) $ableblocks_hs['mediaAlt'] : '';
+				$ableblocks_lightbox  = ! empty( $ableblocks_hs['lightbox'] ) && '' !== $ableblocks_media_url;
 
 				$ableblocks_link_url  = isset( $ableblocks_hs['linkUrl'] ) ? (string) $ableblocks_hs['linkUrl'] : '';
 				$ableblocks_link_text = isset( $ableblocks_hs['linkText'] ) ? (string) $ableblocks_hs['linkText'] : '';
 				$ableblocks_link_new  = ! empty( $ableblocks_hs['linkNewTab'] );
-
-				$ableblocks_glyph = isset( $ableblocks_glyphs[ $ableblocks_style ] ) ? $ableblocks_glyphs[ $ableblocks_style ] : (string) $ableblocks_num;
 
 				/* translators: %d: hotspot number. */
 				$ableblocks_label = '' !== $ableblocks_title ? $ableblocks_title : sprintf( __( 'Hotspot %d', 'ableblocks' ), $ableblocks_num );
@@ -135,9 +127,11 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 
 				$ableblocks_hs_context = wp_interactivity_data_wp_context(
 					array(
-						'id'        => $ableblocks_id,
-						'trigger'   => $ableblocks_hs_trigger,
-						'placement' => $ableblocks_placement,
+						'id'           => $ableblocks_id,
+						'trigger'      => $ableblocks_hs_trigger,
+						'placement'    => $ableblocks_placement,
+						'mediaFull'    => $ableblocks_lightbox ? $ableblocks_media_url : '',
+						'mediaFullAlt' => $ableblocks_media_alt,
 					)
 				);
 				?>
@@ -163,9 +157,9 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 						data-wp-bind--aria-expanded="state.isOpen"
 						aria-controls="<?php echo esc_attr( $ableblocks_tip ); ?>"
 						aria-label="<?php echo esc_attr( $ableblocks_label ); ?>"
-					>
-						<span aria-hidden="true"><?php echo esc_html( $ableblocks_glyph ); ?></span>
-					</button>
+					><?php /* The marker glyph (number/+/i/?) is drawn with CSS, not
+						a text node, so the button has no visible text to conflict
+						with its aria-label (WCAG 2.5.3 label-in-name). */ ?></button>
 					<div
 						id="<?php echo esc_attr( $ableblocks_tip ); ?>"
 						class="<?php echo esc_attr( $ableblocks_tip_classes ); ?>"
@@ -181,7 +175,13 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 						hidden
 					>
 						<?php if ( '' !== $ableblocks_media_url ) : ?>
-							<img class="ableblocks-hotspot__tooltip-media" src="<?php echo esc_url( $ableblocks_media_url ); ?>" alt="<?php echo esc_attr( $ableblocks_media_alt ); ?>" loading="lazy" />
+							<?php if ( $ableblocks_lightbox ) : ?>
+								<button type="button" class="ableblocks-hotspot__media-btn" data-wp-on--click="actions.openLightbox" aria-label="<?php esc_attr_e( 'View image full size', 'ableblocks' ); ?>">
+									<img class="ableblocks-hotspot__tooltip-media" src="<?php echo esc_url( $ableblocks_media_url ); ?>" alt="<?php echo esc_attr( $ableblocks_media_alt ); ?>" loading="lazy" />
+								</button>
+							<?php else : ?>
+								<img class="ableblocks-hotspot__tooltip-media" src="<?php echo esc_url( $ableblocks_media_url ); ?>" alt="<?php echo esc_attr( $ableblocks_media_alt ); ?>" loading="lazy" />
+							<?php endif; ?>
 						<?php endif; ?>
 						<?php if ( '' !== $ableblocks_title ) : ?>
 							<strong id="<?php echo esc_attr( $ableblocks_ttl ); ?>" class="ableblocks-hotspot__tooltip-title"><?php echo esc_html( $ableblocks_title ); ?></strong>
@@ -242,4 +242,17 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 			</ol>
 		</div>
 	<?php endif; ?>
+
+	<div
+		class="ableblocks-hotspot__lightbox"
+		role="dialog"
+		aria-modal="true"
+		aria-label="<?php esc_attr_e( 'Enlarged image', 'ableblocks' ); ?>"
+		data-wp-bind--hidden="!state.lightboxOpen"
+		data-wp-on--click="actions.closeLightbox"
+		hidden
+	>
+		<img class="ableblocks-hotspot__lightbox-img" data-wp-bind--src="state.lightboxSrc" data-wp-bind--alt="state.lightboxAlt" data-wp-on--click="actions.stop" alt="" />
+		<button type="button" class="ableblocks-hotspot__lightbox-close" data-wp-on--click="actions.closeLightbox" aria-label="<?php esc_attr_e( 'Close', 'ableblocks' ); ?>">&times;</button>
+	</div>
 </figure>
