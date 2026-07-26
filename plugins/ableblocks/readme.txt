@@ -212,6 +212,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/a
 == Changelog ==
 
 = 0.1.0 =
+* New: Starter patterns — a curated set of ready-made layouts built from the blocks (a feature carousel, a three-up testimonials grid, a three-plan pricing table, a countdown promo section, and an article with a table of contents), in their own "AbleBlocks" category in the inserter's Patterns tab. Drop one in already filled, then edit. Text- and layout-driven, so they read the same in any theme.
 * New: Blocks tab (dashboard) — turn any AbleBlocks block on or off in the inserter, so you can ship only the blocks you use. "Off" is the safe kind: the block stays registered, so pages already using it keep rendering — it just won't appear in the inserter. Each block shows how many pages already use it before you switch it off.
 * Improved: Slider — reworked onto the shared collection engine. Each slide now holds any blocks; pick how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's now a keyboard-scrollable region (nothing hidden), with prev/next, dot pagination, and arrows below or on the sides, matching the Products and Testimonials carousels.
 * New: Accessibility report export — a printable HTML report (overview, findings by WCAG criterion, per-page breakdown) and a CSV of the findings, from the dashboard. It states plainly that it is a coverage report, not a conformance claim.
