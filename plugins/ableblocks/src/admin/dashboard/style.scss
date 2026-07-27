@@ -189,7 +189,9 @@
 	}
 
 	&__rail-foot {
-		margin-block-start: auto;
+		// No auto margin here: the theme toggle already carries margin-top:auto,
+		// which pushes it *and* this foot to the bottom as one cluster. A second
+		// auto margin would split the free space and strand the toggle mid-rail.
 		padding-inline: 12px;
 		font-size: 12px;
 		color: var(--ab-rail-fg-dim);
