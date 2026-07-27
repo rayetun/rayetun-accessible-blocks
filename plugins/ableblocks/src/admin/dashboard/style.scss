@@ -16,10 +16,27 @@
    grouped with their component than reordered by specificity. Same call the
    slider and query-grid stylesheets make. */
 
+/* This stylesheet loads only on the AbleBlocks admin page, so it's safe to
+   make wp-admin's content area full-bleed for the dashboard shell — removing
+   the top/left gap and the page-level horizontal scrollbar the old negative
+   margin caused. */
+#wpcontent {
+	padding-inline-start: 0;
+}
+
+#wpbody-content {
+	padding: 0;
+}
+
+.wrap {
+	margin: 0;
+}
+
 .ableblocks-dash {
 	// --- Tokens ----------------------------------------------------------
-	--ab-brand: #5b21b6; // AAA on white
+	--ab-brand: #5b21b6; // AAA on white — used as button background (keeps white text).
 	--ab-brand-hover: #6d28d9;
+	--ab-link: var(--ab-brand); // Brand used as *foreground* (links, active states). Lightens on dark.
 	--ab-rail: #2e1065;
 	--ab-rail-2: #3b1178;
 	--ab-rail-fg: #ede9fb;
@@ -52,9 +69,9 @@
 	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	color: var(--ab-text);
 	display: grid;
-	grid-template-columns: 236px minmax(0, 1fr);
+	grid-template-columns: 186px minmax(0, 1fr);
 	min-block-size: calc(100vh - 32px);
-	margin-inline-start: -20px; // Bleed into wp-admin's content padding.
+	inline-size: 100%;
 	background: var(--ab-ground);
 
 	*,
@@ -67,7 +84,7 @@
 	&__rail {
 		background: linear-gradient(180deg, var(--ab-rail) 0%, var(--ab-rail-2) 100%);
 		color: var(--ab-rail-fg);
-		padding: 24px 16px;
+		padding: 24px 0;
 		display: flex;
 		flex-direction: column;
 		gap: 28px;
@@ -106,7 +123,7 @@
 		inline-size: 100%;
 		padding: 9px 12px;
 		border: 0;
-		border-radius: 8px;
+		border-radius: 0;
 		background: none;
 		color: var(--ab-rail-fg-dim);
 		font: inherit;
@@ -124,6 +141,8 @@
 			background: rgb(255 255 255 / 14%);
 			color: #fff;
 			font-weight: 600;
+			// A flush left accent now that the item spans the full rail width.
+			box-shadow: inset 3px 0 0 #fff;
 		}
 
 		&:focus-visible {
@@ -316,7 +335,7 @@
 
 	&__btn--ghost {
 		background: none;
-		color: var(--ab-brand);
+		color: var(--ab-link);
 		border: 1px solid var(--ab-border);
 
 		&:hover:not(:disabled) {
@@ -366,6 +385,7 @@
 		margin: 0;
 		font-size: 15px;
 		font-weight: 700;
+		color: var(--ab-text); // else it inherits wp-admin's dark heading colour.
 	}
 
 	&__filter {
@@ -390,7 +410,7 @@
 
 		&.is-active {
 			background: var(--ab-card);
-			color: var(--ab-brand);
+			color: var(--ab-link);
 			font-weight: 600;
 			box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
 		}
@@ -567,7 +587,7 @@
 		padding: 0;
 		font: inherit;
 		font-weight: 600;
-		color: var(--ab-brand);
+		color: var(--ab-link);
 		text-align: start;
 		cursor: pointer;
 
@@ -692,7 +712,7 @@
 	&__helper-wcag {
 		font-size: 11px;
 		font-weight: 600;
-		color: var(--ab-brand);
+		color: var(--ab-link);
 		background: #f3f0fb;
 		padding: 1px 7px;
 		border-radius: 4px;
@@ -801,7 +821,7 @@
 		padding: 4px 0;
 		font: inherit;
 		font-size: 13px;
-		color: var(--ab-brand);
+		color: var(--ab-link);
 		cursor: pointer;
 		margin-block-end: 12px;
 
@@ -855,7 +875,7 @@
 		border-radius: 6px;
 		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 		font-size: 12px;
-		color: #443c5e;
+		color: var(--ab-text);
 		overflow-x: auto;
 		white-space: pre;
 		max-inline-size: 100%;
@@ -906,15 +926,15 @@
 		margin-block-start: var(--ab-gap);
 		padding: 12px 16px;
 		background: #f3f0fb;
-		border: 1px solid #e2d9f7;
+		border: 1px solid var(--ab-border);
 		border-radius: 8px;
 		font-size: 13px;
-		color: #4a3b6b;
+		color: var(--ab-text-dim);
 		line-height: 1.5;
 	}
 
 	&__caveat strong {
-		color: var(--ab-brand);
+		color: var(--ab-link);
 	}
 
 	// --- Support / donate card -------------------------------------------
@@ -941,7 +961,7 @@
 		block-size: 44px;
 		border-radius: 50%;
 		background: #fff;
-		color: var(--ab-brand);
+		color: var(--ab-link);
 		flex-shrink: 0;
 	}
 
@@ -1003,7 +1023,7 @@
 
 		&.is-support {
 			background: #fff;
-			color: var(--ab-brand);
+			color: var(--ab-link);
 			border-color: #e2d9f7;
 
 			&:hover {
@@ -1063,12 +1083,13 @@
 			}
 
 			&.ableblocks-dash__btn--ghost {
+
 				&,
 				&:hover,
 				&:focus,
 				&:active,
 				&:visited {
-					color: var(--ab-brand);
+					color: var(--ab-link);
 				}
 			}
 		}
@@ -1096,6 +1117,7 @@
 	}
 
 	&__trend-chart {
+
 		svg {
 			display: block;
 			inline-size: 100%;
@@ -1116,5 +1138,52 @@
 		margin: 10px 0 0;
 		font-size: 12px;
 		color: var(--ab-text-dim);
+	}
+}
+
+/* Dark mode. The dashboard is a full-bleed shell that sits between wp-admin's
+   dark admin bar and dark menu, so a dark treatment reads cohesively here. Pure
+   token overrides — the violet rail already works in both. Severity chips flip
+   to light text on a dark tint of their own colour. Verified axe-clean. */
+@media (prefers-color-scheme: dark) {
+
+	.ableblocks-dash {
+		--ab-ground: #16131f;
+		--ab-card: #201c2b;
+		--ab-border: #322c42;
+		--ab-text: #f2f0f8;
+		--ab-text-dim: #bcb5cc;
+		--ab-text-faint: #a79fba;
+		--ab-link: #c4b5fd;
+
+		--ab-error: #f6a9ac;
+		--ab-error-bg: rgb(154 27 32 / 24%);
+		--ab-warning: #edc06a;
+		--ab-warning-bg: rgb(138 97 0 / 26%);
+		--ab-notice: #bcc5d4;
+		--ab-notice-bg: rgb(74 85 104 / 30%);
+		--ab-pass: #78dd9a;
+		--ab-pass-bg: rgb(10 107 31 / 26%);
+
+		// A few surfaces hardcode a light lavender/white background; flip them so
+		// the adaptive foreground keeps its contrast on dark.
+		&__helper-wcag,
+		&__caveat {
+			background: rgb(196 181 253 / 12%);
+		}
+
+		&__support {
+			background: linear-gradient(120deg, #241f33 0%, #201c2b 100%);
+			border-color: var(--ab-border);
+		}
+
+		&__support-btn.is-support {
+			background: var(--ab-card);
+			border-color: var(--ab-border);
+		}
+
+		&__issue-code {
+			background: rgb(255 255 255 / 6%);
+		}
 	}
 }

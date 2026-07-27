@@ -62,9 +62,20 @@ function deltaPhrase( label, prev, curr ) {
 	return `${ label } ${ prev } → ${ curr } (${ tail })`;
 }
 
+// Colours reference the dashboard's severity tokens so the chart adapts to
+// light/dark along with everything else (dark uses lighter, still-visible reds
+// and ambers).
 const SERIES = [
-	{ key: 'error', color: '#9a1b20', label: __( 'Errors', 'ableblocks' ) },
-	{ key: 'warning', color: '#8a6100', label: __( 'Warnings', 'ableblocks' ) },
+	{
+		key: 'error',
+		color: 'var(--ab-error)',
+		label: __( 'Errors', 'ableblocks' ),
+	},
+	{
+		key: 'warning',
+		color: 'var(--ab-warning)',
+		label: __( 'Warnings', 'ableblocks' ),
+	},
 ];
 
 /**
@@ -194,7 +205,7 @@ export default function Trend( { refreshKey } ) {
 						y1={ padY + plotH }
 						x2={ w - padX }
 						y2={ padY + plotH }
-						stroke="#ece9f3"
+						stroke="var(--ab-border)"
 						strokeWidth="1"
 					/>
 					{ SERIES.map( ( s ) => (
@@ -223,7 +234,7 @@ export default function Trend( { refreshKey } ) {
 						x={ padX }
 						y={ padY - 6 }
 						fontSize="11"
-						fill="#6b6580"
+						fill="var(--ab-text-dim)"
 					>
 						{ sprintf(
 							/* translators: %d: highest count on the chart. */
@@ -238,30 +249,38 @@ export default function Trend( { refreshKey } ) {
 				</div>
 			</div>
 
-			{ /* The real numbers, for assistive tech. */ }
-			<table className="ableblocks-dash__sr-only">
-				<caption>{ __( 'Scan history', 'ableblocks' ) }</caption>
-				<thead>
-					<tr>
-						<th scope="col">{ __( 'Date', 'ableblocks' ) }</th>
-						<th scope="col">{ __( 'Errors', 'ableblocks' ) }</th>
-						<th scope="col">{ __( 'Warnings', 'ableblocks' ) }</th>
-						<th scope="col">
-							{ __( 'Pages scanned', 'ableblocks' ) }
-						</th>
-					</tr>
-				</thead>
-				<tbody>
-					{ history.map( ( snap, i ) => (
-						<tr key={ i }>
-							<td>{ shortDate( snap.t ) }</td>
-							<td>{ snap.error || 0 }</td>
-							<td>{ snap.warning || 0 }</td>
-							<td>{ snap.scanned || 0 }</td>
+			{ /* The real numbers, for assistive tech. The clipping lives on this
+			     wrapping div — a <table> ignores width:1px (table layout sizes to
+			     its content) and would otherwise extend the page's scroll area. */ }
+			<div className="ableblocks-dash__sr-only">
+				<table>
+					<caption>{ __( 'Scan history', 'ableblocks' ) }</caption>
+					<thead>
+						<tr>
+							<th scope="col">{ __( 'Date', 'ableblocks' ) }</th>
+							<th scope="col">
+								{ __( 'Errors', 'ableblocks' ) }
+							</th>
+							<th scope="col">
+								{ __( 'Warnings', 'ableblocks' ) }
+							</th>
+							<th scope="col">
+								{ __( 'Pages scanned', 'ableblocks' ) }
+							</th>
 						</tr>
-					) ) }
-				</tbody>
-			</table>
+					</thead>
+					<tbody>
+						{ history.map( ( snap, i ) => (
+							<tr key={ i }>
+								<td>{ shortDate( snap.t ) }</td>
+								<td>{ snap.error || 0 }</td>
+								<td>{ snap.warning || 0 }</td>
+								<td>{ snap.scanned || 0 }</td>
+							</tr>
+						) ) }
+					</tbody>
+				</table>
+			</div>
 
 			<p className="ableblocks-dash__trend-count">
 				{ sprintf(
