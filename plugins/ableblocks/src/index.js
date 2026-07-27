@@ -14,7 +14,7 @@ import { PanelBody, Notice } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
-import { runChecks, CHECKED_BLOCKS } from './editor/checks';
+import { runChecks, getCheckedBlocks } from './editor/checks';
 import { registerVisibilityExtension } from './editor/visibility-panel';
 import { registerMotionExtension } from './editor/motion-panel';
 import './editor/content-panel';
@@ -81,7 +81,7 @@ function AccessibilityPanel( { name, attributes, clientId } ) {
 
 const withAccessibilityChecks = createHigherOrderComponent(
 	( BlockEdit ) => ( props ) => {
-		if ( ! CHECKED_BLOCKS.includes( props.name ) ) {
+		if ( ! getCheckedBlocks().includes( props.name ) ) {
 			return <BlockEdit { ...props } />;
 		}
 		return (

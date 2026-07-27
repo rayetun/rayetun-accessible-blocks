@@ -46,10 +46,22 @@ class AbleBlocks_Scan_Rest {
 	/**
 	 * Shared permission callback.
 	 *
+	 * The capability is filterable so an add-on can, for example, let editors
+	 * (not just administrators) dismiss issues under a role-based policy. The
+	 * default — `manage_options` — is unchanged for everyone else.
+	 *
 	 * @return bool Whether the current user may use the scan.
 	 */
 	public static function can_scan() {
-		return current_user_can( self::CAPABILITY );
+		/**
+		 * Filters the capability required to run scans and dismiss issues.
+		 *
+		 * @since 0.1.0
+		 *
+		 * @param string $capability Default `manage_options`.
+		 */
+		$capability = apply_filters( 'ableblocks_manage_capability', self::CAPABILITY );
+		return current_user_can( $capability );
 	}
 
 	/**

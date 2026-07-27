@@ -21,9 +21,11 @@ Accessible-by-default blocks plus a complete accessibility toolkit — editor ch
 
 That's the whole point of the name: **Able** (accessibility) meets **Blocks** (WordPress). Blocks that are accessible, and the tools to make everything else accessible too.
 
-**Everything is free. All of it. Always.**
+**This plugin is free, in full.**
 
-No Pro version. No paid add-on. No locked panels, no "upgrade to unlock", no upsell notices, no nag screens. The motion effects, the visibility logic, the site scan — features other block plugins charge for — are simply included, because an accessible web shouldn't be a paid extra. This is a contribution to the WordPress community, not a funnel.
+No locked panels, no "upgrade to unlock", no upsell notices, no nag screens, no paywall — every feature described here works for everyone. The motion effects, the visibility logic, the site scan, the reports — things other block plugins charge for — are simply included, because an accessible web shouldn't be a paid extra.
+
+To be upfront: a separate add-on aimed at agencies (managing many client sites from one place, branded client reports, and the like) may follow one day. It would only ever *add* to this — nothing you see here will move behind a paywall. What's in this plugin is free, and stays free.
 
 = How AbleBlocks is organised =
 

@@ -14,6 +14,7 @@
  */
 
 import { __ } from '@wordpress/i18n';
+import { applyFilters } from '@wordpress/hooks';
 
 import { contrastRatio, TEXT_CONTRAST_MIN } from './contrast';
 
@@ -396,7 +397,35 @@ export const CHECKS = [
 ];
 
 /**
- * Block names the checker knows about (deduplicated from the registry).
+ * The active check registry, with any add-on rules merged in.
+ *
+ * An extension can add its own checks (e.g. WooCommerce-specific rules) with:
+ *
+ *     wp.hooks.addFilter( 'ableblocks.editorChecks', 'my-addon', ( checks ) =>
+ *         [ ...checks, myRule ] );
+ *
+ * Each rule keeps the same shape: { id, block, level, title, message, run }.
+ * Applied per-call so a filter registered after this module loads still counts.
+ *
+ * @return {Array} The full check list.
+ */
+function getChecks() {
+	return applyFilters( 'ableblocks.editorChecks', CHECKS );
+}
+
+/**
+ * Block names the checker knows about (deduplicated from the active registry).
+ *
+ * @return {string[]} Block type names that have at least one check.
+ */
+export function getCheckedBlocks() {
+	return [ ...new Set( getChecks().map( ( check ) => check.block ) ) ];
+}
+
+/**
+ * The built-in checked blocks (no add-on filters applied). Kept for the unit
+ * suite and callers that only need the core set; runtime code should prefer
+ * getCheckedBlocks() so add-on blocks are covered too.
  *
  * @type {string[]}
  */
@@ -412,7 +441,7 @@ export const CHECKED_BLOCKS = [
  * @return {Array} Matching check objects (the active issues).
  */
 export function runChecks( blockName, context ) {
-	return CHECKS.filter(
+	return getChecks().filter(
 		( check ) => check.block === blockName && check.run( context )
 	);
 }
