@@ -23,8 +23,23 @@ import Blocks from './Blocks';
 import Reports from './Reports';
 import EmailReports from './EmailReports';
 import SupportCard from './SupportCard';
+import ThemeToggle from './ThemeToggle';
 
 const PAGE_SIZE = 25;
+const THEME_KEY = 'ableblocksDashTheme';
+
+/**
+ * Read the saved theme preference ('auto' | 'light' | 'dark').
+ *
+ * @return {string} The stored theme, or 'auto'.
+ */
+function readTheme() {
+	try {
+		return window.localStorage.getItem( THEME_KEY ) || 'auto';
+	} catch {
+		return 'auto';
+	}
+}
 
 /**
  * @return {Element} The dashboard.
@@ -37,6 +52,25 @@ export default function App() {
 	const [ openPost, setOpenPost ] = useState( null );
 	const [ view, setView ] = useState( 'overview' ); // overview | helpers
 	const [ trendKey, setTrendKey ] = useState( 0 );
+
+	// Theme: 'auto' follows the OS; 'light'/'dark' force it. Stamped as
+	// data-theme on the root so the stylesheet can override the OS default.
+	const [ theme, setTheme ] = useState( readTheme );
+	const prefersDark =
+		typeof window !== 'undefined' &&
+		window.matchMedia &&
+		window.matchMedia( '(prefers-color-scheme: dark)' ).matches;
+	const isDark = 'dark' === theme || ( 'auto' === theme && prefersDark );
+	const toggleTheme = () => {
+		const next = isDark ? 'light' : 'dark';
+		setTheme( next );
+		try {
+			window.localStorage.setItem( THEME_KEY, next );
+		} catch {
+			// Storage unavailable (private mode etc.) — the choice just won't
+			// persist across reloads; not worth surfacing.
+		}
+	};
 
 	// Load the first page for a filter (or reload after a scan/dismiss). Totals
 	// and scannedCount come back uncapped; posts is just this first slice.
@@ -96,7 +130,10 @@ export default function App() {
 	const withIssues = posts.filter( ( p ) => 'issues' === p.status ).length;
 
 	return (
-		<div className="ableblocks-dash">
+		<div
+			className="ableblocks-dash"
+			data-theme={ 'auto' === theme ? undefined : theme }
+		>
 			<nav
 				className="ableblocks-dash__rail"
 				aria-label={ __( 'Accessibility', 'ableblocks' ) }
@@ -211,6 +248,7 @@ export default function App() {
 						{ __( 'Email reports', 'ableblocks' ) }
 					</button>
 				</div>
+				<ThemeToggle isDark={ isDark } onToggle={ toggleTheme } />
 				<div className="ableblocks-dash__rail-foot">
 					{ __( 'WCAG 2.2 AA · axe-core', 'ableblocks' ) }
 				</div>
