@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Image Hotspot block
 
-**Block:** `ableblocks/image-hotspot` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** PARTIALLY VERIFIED — automated (axe, 0 violations) + keyboard/behaviour passes complete (Playwright, WP 7.0). Human screen-reader pass (NVDA + Firefox) pending.
+**Block:** `ableblocks/image-hotspot` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated (axe, 0 violations), keyboard/behaviour, and NVDA + Firefox screen-reader passes complete (WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > Image hotspots are one of the least accessible widgets on the web: mouse-only pins whose meaning lives entirely in where they sit on a picture. This block is built the opposite way — every pin is a real button, and every hotspot's content is also plain text — so nothing depends on a mouse or on seeing the image. Site-level conformance still depends on the content authored into each hotspot (image alt text, titles, link quality).
 
@@ -22,7 +22,7 @@ A **disclosure**, not a tooltip-on-hover-only rotator.
 
 | Layer | Tested with |
 |---|---|
-| Screen readers | ☐ NVDA + Firefox (pending) · ☐ VoiceOver. Expected: each pin announced as a button by its title with expanded/collapsed state; on open, the tooltip read as a named group; Escape returns to the pin; the list read as an ordered list of the same content. |
+| Screen readers | ☑ NVDA + Firefox: each pin announced as a button by its title with collapsed/expanded state (no glyph in the name — 2.5.3 confirmed); the tooltip read as a named "grouping"; the lightbox as "Enlarged image, dialog" with focus on Close and focus returned on close; the list read as a 3-item list of the same content. · ☐ VoiceOver (optional). |
 | Keyboard / behaviour | ☑ Desktop (Playwright, WP 7.0): pins are tabbable buttons; click opens (`aria-expanded` → true); opening another closes the first (one at a time); Escape closes and focus returns to a pin; the accessible list renders every hotspot. |
 | Automated | ☑ axe-core (scoped to `.ableblocks-hotspot`, **0 violations**); tooltips start `hidden`; each pin carries `aria-label` + `aria-controls`. No console errors. · ☑ Plugin Check (0 errors). |
 | Editor | ☑ Click-to-place, drag-to-reposition, and arrow-key nudge; pins are real buttons in the editor too; block valid, no console errors. |
@@ -49,4 +49,4 @@ A **disclosure**, not a tooltip-on-hover-only rotator.
 - Zoom / pan and video-in-tooltip are deliberately out of scope for v0.1 (the plugin's Video Popup block covers accessible video). Zoom with a keyboard story is a candidate follow-up.
 - Tooltip placement flips top/bottom and clamps horizontally; a full collision solver against arbitrary siblings is a possible enhancement.
 
-Rows above are verified by automated (axe 0) + keyboard/behaviour testing on WP 7.0; conformance is **not** final until the NVDA + Firefox screen-reader pass, after which this flips to VERIFIED.
+All rows above are verified — automated (axe 0) + keyboard/behaviour + an NVDA + Firefox screen-reader pass on WP 7.0. Any deviation found in later testing (e.g. VoiceOver) will be recorded here as "Partially supports" with a linked remediation issue.
