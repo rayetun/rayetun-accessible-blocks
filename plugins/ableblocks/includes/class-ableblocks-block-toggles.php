@@ -129,9 +129,21 @@ class AbleBlocks_Block_Toggles {
 			if ( 0 !== strpos( $name, 'ableblocks/' ) ) {
 				continue;
 			}
-			// Child blocks live inside a parent; they aren't independently
-			// insertable, so they aren't independently toggleable.
-			if ( ! empty( $type->parent ) ) {
+			// Skip our own sub-components — a Slide, a Pricing Plan — that only
+			// exist inside another AbleBlocks block and have no independent
+			// inserter presence. A block parented to a *core* block (Mega Menu
+			// lives in core/navigation) is still a top-level feature the author
+			// chose to add, so it stays toggleable.
+			$parents = array_filter( (array) $type->parent, 'is_string' );
+			if ( $parents && ! array_diff(
+				$parents,
+				array_filter(
+					$parents,
+					static function ( $parent ) {
+						return 0 === strpos( $parent, 'ableblocks/' );
+					}
+				)
+			) ) {
 				continue;
 			}
 
