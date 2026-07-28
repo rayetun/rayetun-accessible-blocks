@@ -15,7 +15,7 @@ Accessible-by-default blocks plus a complete accessibility toolkit — editor ch
 
 ♿ **AbleBlocks is two things in one plugin — and all of it is free.**
 
-**1. Accessible blocks.** The interactive components page builders get wrong — modals, sliders, tables, mega menus, carousels, before/after, and more — built keyboard-operable and screen-reader-correct *from the start*, against **WCAG 2.2 Level AA**, each with a published Accessibility Conformance Report you can hand to a compliance team.
+**1. Accessible blocks.** The interactive components that are hardest to get right — modals, sliders, tables, mega menus, carousels, before/after, and more — built keyboard-operable and screen-reader-correct *from the start*, against **WCAG 2.2 Level AA**, each with a published Accessibility Conformance Report you can hand to a compliance team.
 
 **2. A complete accessibility toolkit.** It doesn't just hand you accessible blocks — it helps you fix the rest of your site, whatever built it. An **accessibility panel in the editor** as you write, a **site-wide axe-core scan** with a dashboard and trend history, a **front-end inspector** that outlines problems on the live page, an **alt-text audit & bulk editor**, **readability** and **contrast** help, scheduled **email summaries**, and an exportable, honest **accessibility report**.
 
@@ -23,9 +23,9 @@ That's the whole point of the name: **Able** (accessibility) meets **Blocks** (W
 
 **This plugin is free, in full.**
 
-No locked panels, no "upgrade to unlock", no upsell notices, no nag screens, no paywall — every feature described here works for everyone. The motion effects, the visibility logic, the site scan, the reports are all simply included, because an accessible web shouldn't be a paid extra.
+No locked panels, no "upgrade to unlock", no upsell notices, no nag screens, no paywall — every feature described here works for everyone.
 
-To be upfront: a separate add-on aimed at agencies (managing many client sites from one place, branded client reports, and the like) may follow one day. It would only ever *add* to this — nothing you see here will move behind a paywall. What's in this plugin is free, and stays free.
+To be upfront: a separate add-on aimed at agencies (managing many client sites from one place, branded client reports, and the like) may follow one day. It would only ever *add* to this — nothing you see here will move behind a paywall.
 
 = How AbleBlocks is organised =
 
