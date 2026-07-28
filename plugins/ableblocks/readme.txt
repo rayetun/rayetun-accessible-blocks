@@ -23,7 +23,7 @@ That's the whole point of the name: **Able** (accessibility) meets **Blocks** (W
 
 **This plugin is free, in full.**
 
-No locked panels, no "upgrade to unlock", no upsell notices, no nag screens, no paywall — every feature described here works for everyone. The motion effects, the visibility logic, the site scan, the reports — things other block plugins charge for — are simply included, because an accessible web shouldn't be a paid extra.
+No locked panels, no "upgrade to unlock", no upsell notices, no nag screens, no paywall — every feature described here works for everyone. The motion effects, the visibility logic, the site scan, the reports are all simply included, because an accessible web shouldn't be a paid extra.
 
 To be upfront: a separate add-on aimed at agencies (managing many client sites from one place, branded client reports, and the like) may follow one day. It would only ever *add* to this — nothing you see here will move behind a paywall. What's in this plugin is free, and stays free.
 
@@ -39,20 +39,20 @@ To be upfront: a separate add-on aimed at agencies (managing many client sites f
 = 🧱 The Blocks =
 
 * 🪟 **Modal** — built on the native `<dialog>` element: focus handled correctly, Escape always closes, focus returns to the trigger, background made inert. No focus-trap hacks.
-* 🎠 **Slider** (with Slide) — an accessible carousel where each slide holds *any* blocks. Choose how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's a genuine keyboard-scrollable region (nothing hidden from screen readers), with real prev/next and dot controls, arrows below or on the sides, and opt-in auto-advance that ships a real pause button and never runs under reduced motion. Not a rotator that hides content.
-* 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens. Tables done right, not layout divs.
+* 🎠 **Slider** (with Slide) — an accessible carousel where each slide holds *any* blocks. Choose how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's a genuine keyboard-scrollable region (nothing hidden from screen readers), with real prev/next and dot controls, arrows below or on the sides, and opt-in auto-advance that ships a real pause button and never runs under reduced motion.
+* 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens.
 * 💳 **Pricing Table** (with Pricing Plan) — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never colour alone.
 * 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Fills the gap core leaves — front-end filtering, done accessibly.
 * 🧭 **Mega Menu** (with Mega Menu Section) — a mega menu that goes *inside* core's Navigation block rather than replacing it. Two layouts: a single disclosure panel, or a category rail built as a real ARIA Tabs widget with arrow-key navigation. Deliberately **not** `role="menu"` — that role promises application-menu keyboard behaviour a panel of links can't honour. Core has no mega menu, so this fills a real gap instead of duplicating one.
 * 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
 * ⏳ **Countdown** — a countdown timer with three presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers**, so a screen-reader user isn't read a new number every second, while a text alternative gives the real deadline and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
-* 🔀 **Before / After** — an image comparison you can operate with the **keyboard**, not just the mouse. It's built on a real range slider, so arrow keys move the divider, dragging works, and a screen reader announces the position — and both images are described, so a blind user gets the comparison too. Horizontal or vertical. Most before/after widgets are mouse-only; this one isn't.
-* 📍 **Image Hotspot** — pin clickable spots on an image, each opening a titled tooltip with optional text, an image (with an accessible lightbox), and a link. Every pin is a real **keyboard-operable button** (Escape closes and returns you to the pin), and — optional, on by default — every hotspot is *also* listed as plain text below the image, so the information never depends on a mouse or on seeing the picture. Markers clear the 24px target-size minimum; the optional pulse never runs under reduced motion. Hotspot widgets are usually the least accessible thing on a page; this one is the opposite.
+* 🔀 **Before / After** — an image comparison you can operate with the **keyboard**, not just the mouse. It's built on a real range slider, so arrow keys move the divider, dragging works, and a screen reader announces the position — and both images are described, so a blind user gets the comparison too. Horizontal or vertical.
+* 📍 **Image Hotspot** — pin clickable spots on an image, each opening a titled tooltip with optional text, an image (with an accessible lightbox), and a link. Every pin is a real **keyboard-operable button** (Escape closes and returns you to the pin), and — optional, on by default — every hotspot is *also* listed as plain text below the image, so the information never depends on a mouse or on seeing the picture. Markers clear the 24px target-size minimum; the optional pulse never runs under reduced motion.
 * 🧭 **Table of Contents** — built automatically from your headings, as a real navigation landmark. Three styles (Card, Bordered, Plain) with an accent colour, bullet/number markers, an optional collapse toggle, and a sticky option. Headings get anchors on their own, the current section is marked as you scroll, and clicking a link **moves focus into that section** — so keyboard users land where they meant to, not back at the list.
 * 💬 **Testimonial** — a testimonial or review in three presets (Card, Review, Quote). Built on a real `<figure>`/`<blockquote>`/`<figcaption>`, with the star rating exposed to screen readers as **"Rated 5 out of 5"** rather than five unlabelled symbols.
 * 🗣️ **Testimonials** — lay out Testimonial items as a grid or carousel: choose how many show per view, with prev/next, dot pagination, and arrows below or on the sides.
 * 🛍️ **Product Card** — a product card in three presets (Standard, Horizontal, Overlay). The title is a real heading, the image has proper alt text, a sale is announced as "Original price … Sale price …", and each button's name includes its product so identical "View product" links stay distinct. Author-populated — no WooCommerce needed.
-* 🎠 **Products** — lay out Product Cards as a **grid** or a **carousel**. Grid wraps into rows (choose how many per view, per breakpoint). Carousel is a genuine scroll region — labelled, keyboard-scrollable, nothing hidden — with prev/next buttons, dot pagination, and arrows below or on the sides. Not a rotator that hides content from screen readers.
+* 🎠 **Products** — lay out Product Cards as a **grid** or a **carousel**. Grid wraps into rows (choose how many per view, per breakpoint). Carousel is a genuine scroll region — labelled, keyboard-scrollable, nothing hidden — with prev/next buttons, dot pagination, and arrows below or on the sides.
 
 Both carousels respect `prefers-reduced-motion`, and every dot and arrow meets the WCAG 2.2 24×24px target-size minimum.
 
@@ -124,10 +124,10 @@ Blocks tested with a real screen reader (NVDA + Firefox) are marked **VERIFIED**
 
 = 🧭 What AbleBlocks Will Not Do =
 
-Worth stating plainly, because a lot of accessibility plugins do these:
+Worth stating plainly, so you know what to expect:
 
 * ❌ **No overlay or accessibility widget** — no floating toolbar, no "profiles" for blindness or dyslexia. Overlays are widely rejected by disabled users and don't fix the underlying markup
-* ❌ **No compliance claim** — no plugin can make a site ADA or EAA compliant, and any that says otherwise is selling you risk
+* ❌ **No compliance claim** — no plugin can make a site ADA or EAA compliant, and AbleBlocks does not claim to
 * ❌ **No auto-fix of your content** — the inspector suggests; you decide. Silent rewrites hide problems instead of solving them
 * ❌ **No data collection** — no telemetry, no phone-home, no account
 
@@ -216,7 +216,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/a
 
 = 0.1.0 =
 * New: Image Hotspot block — pin accessible spots on an image. Each pin is a real keyboard-operable button with a titled tooltip (Escape closes and returns focus to the pin), and every hotspot is also rendered as a plain text list, so nothing depends on a mouse or on seeing the image. Markers meet the 24px target-size minimum; the pulse animation respects reduced motion.
-* New: Starter patterns — ready-made showcase layouts built from the blocks (an image carousel, a testimonials carousel, a wide three-plan pricing table, a countdown promo banner, a filterable post grid, a navigation bar with a mega menu, and a map with location hotspots), in their own "AbleBlocks" category in the inserter's Patterns tab. Drop one in already filled, then edit. Each shows the block at its best — handy as a starting point, and as a template for your own layouts.
+* New: Starter patterns — ready-made showcase layouts built from the blocks (an image carousel, a testimonials carousel, a wide three-plan pricing table, a countdown promo banner, a filterable post grid, a navigation bar with a mega menu, and a map with location hotspots), in their own "AbleBlocks" category in the inserter's Patterns tab. Drop one in already filled, then edit. Each is a finished layout — handy as a starting point, and as a template for your own.
 * New: Blocks tab (dashboard) — turn any AbleBlocks block on or off in the inserter, so you can ship only the blocks you use. "Off" is the safe kind: the block stays registered, so pages already using it keep rendering — it just won't appear in the inserter. Each block shows how many pages already use it before you switch it off.
 * Improved: Slider — reworked onto the shared collection engine. Each slide now holds any blocks; pick how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's now a keyboard-scrollable region (nothing hidden), with prev/next, dot pagination, and arrows below or on the sides, matching the Products and Testimonials carousels.
 * New: Accessibility report export — a printable HTML report (overview, findings by WCAG criterion, per-page breakdown) and a CSV of the findings, from the dashboard. It states plainly that it is a coverage report, not a conformance claim.
