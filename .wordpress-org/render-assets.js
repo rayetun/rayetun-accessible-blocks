@@ -106,15 +106,18 @@ const bannerSvg = ( w, h ) => `<svg xmlns="http://www.w3.org/2000/svg" width="${
 
   <!-- chips -->
   <g font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="600" fill="#ede9fe" text-anchor="middle">
-    <rect x="301" y="346" width="158" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
-    <rect x="301.75" y="346.75" width="156.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
-    <text x="380" y="370">WCAG 2.2 AA</text>
-    <rect x="471" y="346" width="120" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
-    <rect x="471.75" y="346.75" width="118.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
-    <text x="531" y="370">axe-core</text>
-    <rect x="603" y="346" width="150" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
-    <rect x="603.75" y="346.75" width="148.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
-    <text x="678" y="370">Free, in full</text>
+    <rect x="301" y="346" width="206" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
+    <rect x="301.75" y="346.75" width="204.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="404" y="370">Accessible blocks</text>
+    <rect x="519" y="346" width="252" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
+    <rect x="519.75" y="346.75" width="250.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="645" y="370">Accessibility checker</text>
+    <rect x="783" y="346" width="158" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
+    <rect x="783.75" y="346.75" width="156.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="862" y="370">WCAG 2.2 AA</text>
+    <rect x="953" y="346" width="120" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
+    <rect x="953.75" y="346.75" width="118.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="1013" y="370">axe-core</text>
   </g>
 </svg>`;
 
