@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       AbleBlocks — Accessible Blocks & Accessibility Checker
  * Plugin URI:        https://wordpress.org/plugins/ableblocks/
- * Description:       Accessible-by-default blocks plus a complete accessibility toolkit — editor checks, a site-wide scan, an inspector, and reports. All free.
- * Version:           0.1.0
+ * Description:       Accessible-by-default blocks plus an accessibility toolkit: editor checks, a site-wide scan, a front-end inspector, and reports.
+ * Version:           1.0.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Rayetun
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ABLEBLOCKS_VERSION', '0.1.0' );
+define( 'ABLEBLOCKS_VERSION', '1.0.0' );
 define( 'ABLEBLOCKS_FILE', __FILE__ );
 define( 'ABLEBLOCKS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ABLEBLOCKS_URL', plugin_dir_url( __FILE__ ) );

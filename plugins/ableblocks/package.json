@@ -1,6 +1,6 @@
 {
 	"name": "ableblocks",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"private": true,
 	"description": "AbleBlocks — interactive blocks built accessible-by-default to WCAG 2.2 AA.",
 	"license": "GPL-2.0-or-later",

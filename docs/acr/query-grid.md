@@ -1,5 +1,5 @@
 # Accessibility Conformance Report — Query Grid block
-**Block:** `ableblocks/query-grid` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Optional follow-up: VoiceOver.
+**Block:** `ableblocks/query-grid` · **Plugin version:** 1.0.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Optional follow-up: VoiceOver.
 
 > Covers the block's generated markup and behavior. Site-level conformance also depends on the queried content (post titles, excerpt quality, featured-image alt text set on the media itself).
 

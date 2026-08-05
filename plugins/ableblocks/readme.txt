@@ -5,27 +5,23 @@ Tags:              accessibility, accessibility checker, wcag, block editor, acc
 Requires at least: 6.7
 Tested up to:      7.0
 Requires PHP:      7.4
-Stable tag:        0.1.0
+Stable tag:        1.0.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Accessible-by-default blocks plus a complete accessibility toolkit — editor checks, a site-wide scan, an inspector, and reports. All free.
+Accessible-by-default blocks plus an accessibility toolkit: editor checks, a site-wide scan, a front-end inspector, and reports.
 
 == Description ==
 
-♿ **AbleBlocks is two things in one plugin — and all of it is free.**
+AbleBlocks combines two things in one plugin: accessible blocks, and a toolkit for checking and improving the accessibility of your whole site.
 
-**1. Accessible blocks.** The interactive components that are hardest to get right — modals, sliders, tables, mega menus, carousels, before/after, and more — built keyboard-operable and screen-reader-correct *from the start*, against **WCAG 2.2 Level AA**, each with a published Accessibility Conformance Report you can hand to a compliance team.
+**Accessible blocks.** Interactive components — modals, sliders, tables, mega menus, carousels, before/after, and more — built to be keyboard-operable and screen-reader-correct against **WCAG 2.2 Level AA**, each with a published Accessibility Conformance Report you can hand to a compliance team.
 
-**2. A complete accessibility toolkit.** It doesn't just hand you accessible blocks — it helps you fix the rest of your site, whatever built it. An **accessibility panel in the editor** as you write, a **site-wide axe-core scan** with a dashboard and trend history, a **front-end inspector** that outlines problems on the live page, an **alt-text audit & bulk editor**, **readability** and **contrast** help, scheduled **email summaries**, and an exportable, honest **accessibility report**.
+**An accessibility toolkit.** An **accessibility panel in the editor** as you write, a **site-wide axe-core scan** with a dashboard and trend history, a **front-end inspector** that outlines problems on the live page, an **image alt-text audit and bulk editor**, **readability** and **contrast** help, scheduled **email summaries**, and an exportable **accessibility report**.
 
-That's the whole point of the name: **Able** (accessibility) meets **Blocks** (WordPress). Blocks that are accessible, and the tools to make everything else accessible too.
+The name says it: **Able** (accessibility) meets **Blocks** (WordPress).
 
-**This plugin is free, in full.**
-
-No locked panels, no "upgrade to unlock", no upsell notices, no nag screens, no paywall — every feature described here works for everyone.
-
-To be upfront: a separate add-on aimed at agencies (managing many client sites from one place, branded client reports, and the like) may follow one day. It would only ever *add* to this — nothing you see here will move behind a paywall.
+Every feature described here is included in the plugin — there are no locked panels or upgrade prompts. A separate add-on aimed at agencies (managing many client sites from one place, branded client reports, and the like) may follow later; it would only add to what is already here.
 
 = How AbleBlocks is organised =
 
@@ -42,8 +38,8 @@ To be upfront: a separate add-on aimed at agencies (managing many client sites f
 * 🎠 **Slider** (with Slide) — an accessible carousel where each slide holds *any* blocks. Choose how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's a genuine keyboard-scrollable region (nothing hidden from screen readers), with real prev/next and dot controls, arrows below or on the sides, and opt-in auto-advance that ships a real pause button and never runs under reduced motion.
 * 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens.
 * 💳 **Pricing Table** (with Pricing Plan) — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never colour alone.
-* 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Fills the gap core leaves — front-end filtering, done accessibly.
-* 🧭 **Mega Menu** (with Mega Menu Section) — a mega menu that goes *inside* core's Navigation block rather than replacing it. Two layouts: a single disclosure panel, or a category rail built as a real ARIA Tabs widget with arrow-key navigation. Deliberately **not** `role="menu"` — that role promises application-menu keyboard behaviour a panel of links can't honour. Core has no mega menu, so this fills a real gap instead of duplicating one.
+* 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Adds front-end post filtering, done accessibly.
+* 🧭 **Mega Menu** (with Mega Menu Section) — a mega menu that goes *inside* core's Navigation block rather than replacing it. Two layouts: a single disclosure panel, or a category rail built as a real ARIA Tabs widget with arrow-key navigation. Deliberately **not** `role="menu"` — that role promises application-menu keyboard behaviour a panel of links can't honour.
 * 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
 * ⏳ **Countdown** — a countdown timer with three presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers**, so a screen-reader user isn't read a new number every second, while a text alternative gives the real deadline and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
 * 🔀 **Before / After** — an image comparison you can operate with the **keyboard**, not just the mouse. It's built on a real range slider, so arrow keys move the divider, dragging works, and a screen reader announces the position — and both images are described, so a blind user gets the comparison too. Horizontal or vertical.
@@ -118,7 +114,7 @@ The email reports your **last stored scan** — it does not run a new one, becau
 
 Each block ships a published ACR documenting how it meets each relevant WCAG 2.2 AA success criterion, the testing environment, and any known limitations — including defects found and fixed during screen-reader testing.
 
-Blocks tested with a real screen reader (NVDA + Firefox) are marked **VERIFIED**. Blocks that have passed automated and keyboard testing but are still awaiting their manual screen-reader pass are marked **PARTIALLY VERIFIED**, and say so. We publish the status honestly rather than rounding it up.
+Each block has been tested with a real screen reader (NVDA + Firefox), and its report records the testing environment along with any defects found and fixed during that testing.
 
 ---
 
@@ -126,7 +122,7 @@ Blocks tested with a real screen reader (NVDA + Firefox) are marked **VERIFIED**
 
 Worth stating plainly, so you know what to expect:
 
-* ❌ **No overlay or accessibility widget** — no floating toolbar, no "profiles" for blindness or dyslexia. Overlays are widely rejected by disabled users and don't fix the underlying markup
+* ❌ **No overlay or accessibility widget** — no floating toolbar, no "profiles" for blindness or dyslexia. AbleBlocks fixes the underlying markup rather than layering a widget over it
 * ❌ **No compliance claim** — no plugin can make a site ADA or EAA compliant, and AbleBlocks does not claim to
 * ❌ **No auto-fix of your content** — the inspector suggests; you decide. Silent rewrites hide problems instead of solving them
 * ❌ **No data collection** — no telemetry, no phone-home, no account
@@ -165,7 +161,7 @@ WCAG 2.2 Level AA — the version cited by EN 301 549 (European Accessibility Ac
 
 = 🚫 Is this an accessibility overlay or widget? =
 
-No, and deliberately so. Overlays add a floating toolbar that changes what visitors see while leaving the underlying markup broken; they are widely rejected by the disabled users they claim to help. AbleBlocks fixes the markup instead, and its front-end inspector is visible only to logged-in editors — never to visitors.
+No. An overlay adds a floating toolbar that changes what visitors see while leaving the underlying markup unchanged. AbleBlocks works on the markup itself, and its front-end inspector is visible only to logged-in editors — never to visitors.
 
 = 🎨 Does it work with my theme? =
 
@@ -214,7 +210,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/a
 
 == Changelog ==
 
-= 0.1.0 =
+= 1.0.0 =
 * New: Image Hotspot block — pin accessible spots on an image. Each pin is a real keyboard-operable button with a titled tooltip (Escape closes and returns focus to the pin), and every hotspot is also rendered as a plain text list, so nothing depends on a mouse or on seeing the image. Markers meet the 24px target-size minimum; the pulse animation respects reduced motion.
 * New: Starter patterns — ready-made showcase layouts built from the blocks (an image carousel, a testimonials carousel, a wide three-plan pricing table, a countdown promo banner, a filterable post grid, a navigation bar with a mega menu, and a map with location hotspots), in their own "AbleBlocks" category in the inserter's Patterns tab. Drop one in already filled, then edit. Each is a finished layout — handy as a starting point, and as a template for your own.
 * New: Blocks tab (dashboard) — turn any AbleBlocks block on or off in the inserter, so you can ship only the blocks you use. "Off" is the safe kind: the block stays registered, so pages already using it keep rendering — it just won't appear in the inserter. Each block shows how many pages already use it before you switch it off.
@@ -252,7 +248,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/a
 
 == Upgrade Notice ==
 
-= 0.1.0 =
+= 1.0.0 =
 First public release of AbleBlocks.
 
 == External Services ==

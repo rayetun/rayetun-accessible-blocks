@@ -1,0 +1,21 @@
+# Files and folders excluded from the distributed plugin zip.
+# The unminified source in /src stays in the package for GPL source availability,
+# along with package.json and webpack.config.js so the build is reproducible
+# (readme.txt "Development" section: `npm install && npm run build`).
+# Only VCS metadata, dev tooling, and node_modules are stripped. The small unit
+# tests under /src are left in place — they are harmless and support the
+# "human-readable code" guideline; Plugin Check passes with them present.
+
+/node_modules
+/.git
+/.github
+.distignore
+.editorconfig
+.gitattributes
+.gitignore
+.nvmrc
+jest.config.js
+*.zip
+*.log
+.DS_Store
+Thumbs.db

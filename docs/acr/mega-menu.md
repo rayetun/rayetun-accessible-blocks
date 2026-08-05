@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Mega Menu block
 
-**Block:** `ableblocks/mega-menu` (+ child `ableblocks/mega-section`) · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete, both layouts. Optional follow-up: VoiceOver.
+**Block:** `ableblocks/mega-menu` (+ child `ableblocks/mega-section`) · **Plugin version:** 1.0.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete, both layouts. Optional follow-up: VoiceOver.
 
 > Covers the block's generated markup and behaviour. The block is inserted **inside `core/navigation`** (ADR-006), alongside core's links; it does not ship its own navigation block.
 

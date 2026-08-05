@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Before / After block
 
-**Block:** `ableblocks/before-after` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated (axe, 0 violations), keyboard, and NVDA + Firefox screen-reader passes complete, both orientations. Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/before-after` · **Plugin version:** 1.0.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated (axe, 0 violations), keyboard, and NVDA + Firefox screen-reader passes complete, both orientations. Optional follow-up: VoiceOver (macOS).
 
 > Covers the block's generated markup and behaviour: two images, a divider, and the native range slider that drives the reveal.
 

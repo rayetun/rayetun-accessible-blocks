@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Testimonial block
 
-**Block:** `ableblocks/testimonial` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + structural + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/testimonial` · **Plugin version:** 1.0.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + structural + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > A static content block (no interactivity), so the accessibility work is entirely in the markup: correct quotation semantics and a rating that reads as text.
 

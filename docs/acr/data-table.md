@@ -1,5 +1,5 @@
 # Accessibility Conformance Report — Data Table block
-**Block:** `ableblocks/data-table` · **Plugin version:** 0.1.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Remaining manual spot-checks (not blockers): 320px reflow, 200% zoom, VoiceOver.
+**Block:** `ableblocks/data-table` · **Plugin version:** 1.0.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Remaining manual spot-checks (not blockers): 320px reflow, 200% zoom, VoiceOver.
 
 > Covers the block's generated markup and behavior. Site-level conformance also depends on the data the author enters (meaningful headers, sensible cell content).
 
