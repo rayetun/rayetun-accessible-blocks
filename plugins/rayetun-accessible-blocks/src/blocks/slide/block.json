@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/slide",
+	"version": "1.0.0",
+	"title": "Slide",
+	"category": "ableblocks",
+	"icon": "images-alt2",
+	"description": "A single slide inside an AbleBlocks Slider.",
+	"keywords": [ "slide", "carousel", "slider" ],
+	"textdomain": "rayetun-accessible-blocks",
+	"parent": [ "ableblocks/slider" ],
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css"
+}

@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/mega-section",
+	"title": "Mega Menu Section",
+	"category": "design",
+	"parent": [ "ableblocks/mega-menu" ],
+	"icon": "list-view",
+	"description": "One category in a mega menu's rail, with the pane of content it reveals.",
+	"textdomain": "rayetun-accessible-blocks",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"badgeText": {
+			"type": "string",
+			"default": ""
+		},
+		"iconUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"iconId": {
+			"type": "number"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"inserter": false,
+		"spacing": {
+			"blockGap": true
+		}
+	},
+	"example": {},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php"
+}

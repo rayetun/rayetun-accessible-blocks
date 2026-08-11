@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/table-of-contents",
+	"version": "1.0.0",
+	"title": "Table of Contents",
+	"category": "ableblocks",
+	"icon": "list-view",
+	"description": "A table of contents built from your headings — a real navigation landmark, with the current section marked and focus moved to it on click. Headings get anchors automatically. Built to WCAG 2.2 AA.",
+	"keywords": [ "toc", "contents", "outline", "navigation", "anchor" ],
+	"textdomain": "rayetun-accessible-blocks",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "On this page"
+		},
+		"minLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"maxLevel": {
+			"type": "number",
+			"default": 6
+		},
+		"preset": {
+			"type": "string",
+			"default": "card"
+		},
+		"marker": {
+			"type": "string",
+			"default": "none"
+		},
+		"accentColor": {
+			"type": "string",
+			"default": ""
+		},
+		"collapsible": {
+			"type": "boolean",
+			"default": false
+		},
+		"sticky": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": {
+			"text": true,
+			"background": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"title": "On this page",
+			"preset": "card"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

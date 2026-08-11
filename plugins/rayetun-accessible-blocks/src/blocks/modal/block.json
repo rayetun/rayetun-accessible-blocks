@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/modal",
+	"version": "1.0.0",
+	"title": "Modal",
+	"category": "ableblocks",
+	"icon": "editor-expand",
+	"description": "An accessible modal dialog: focus handled natively, Escape closes, focus returns to the trigger. Built to WCAG 2.2 AA.",
+	"keywords": [ "modal", "popup", "dialog", "lightbox", "accessible" ],
+	"textdomain": "rayetun-accessible-blocks",
+	"attributes": {
+		"triggerText": {
+			"type": "string",
+			"default": ""
+		},
+		"dialogTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"showCloseButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"closeOnBackdrop": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"color": {
+			"background": true,
+			"text": true,
+			"button": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"example": { "attributes": { "triggerText": "Open dialog", "dialogTitle": "Join the newsletter" } },
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

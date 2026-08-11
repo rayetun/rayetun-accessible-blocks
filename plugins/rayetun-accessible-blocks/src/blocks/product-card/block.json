@@ -1,0 +1,91 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/product-card",
+	"version": "1.0.0",
+	"title": "Product Card",
+	"category": "ableblocks",
+	"icon": "products",
+	"description": "An accessible product card: image, title, price, and a link — in three presets. The title is a real heading, the price change is spelled out, and each button names its product. Built to WCAG 2.2 AA.",
+	"keywords": [ "product", "card", "shop", "price", "store" ],
+	"textdomain": "rayetun-accessible-blocks",
+	"attributes": {
+		"imageId": {
+			"type": "number"
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"titleLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"price": {
+			"type": "string",
+			"default": ""
+		},
+		"originalPrice": {
+			"type": "string",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonText": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonSize": {
+			"type": "string",
+			"default": "medium"
+		},
+		"badge": {
+			"type": "string",
+			"default": ""
+		},
+		"rating": {
+			"type": "number",
+			"default": 0
+		},
+		"preset": {
+			"type": "string",
+			"default": "standard"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide" ],
+		"color": {
+			"background": true,
+			"text": true,
+			"button": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"example": { "attributes": { "title": "Wireless headphones", "price": "$129", "originalPrice": "$159", "rating": 4, "buttonText": "View product", "preset": "standard" } },
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

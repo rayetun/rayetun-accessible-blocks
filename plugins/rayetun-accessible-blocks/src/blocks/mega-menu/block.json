@@ -1,0 +1,121 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/mega-menu",
+	"title": "Mega Menu",
+	"category": "design",
+	"parent": [ "core/navigation" ],
+	"icon": "menu-alt",
+	"description": "A navigation item with a panel that holds real content — columns, images, headings, any block. Opens as an accessible disclosure, not a fake ARIA menu.",
+	"keywords": [ "mega", "menu", "navigation", "dropdown", "flyout" ],
+	"textdomain": "rayetun-accessible-blocks",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "panel"
+		},
+		"railTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"opensInNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"badgeText": {
+			"type": "string",
+			"default": ""
+		},
+		"panelWidth": {
+			"type": "string",
+			"default": "content"
+		},
+		"panelAlign": {
+			"type": "string",
+			"default": "start"
+		},
+		"panelMaxWidth": {
+			"type": "number",
+			"default": 0
+		},
+		"openAnimation": {
+			"type": "string",
+			"default": "fade"
+		},
+		"trigger": {
+			"type": "string",
+			"default": "inherit"
+		},
+		"showIcon": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"usesContext": [
+		"openSubmenusOnClick",
+		"showSubmenuIcon",
+		"textColor",
+		"customTextColor",
+		"fontSize",
+		"customFontSize",
+		"style"
+	],
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"interactivity": true,
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": true,
+			"__experimentalDefaultControls": {
+				"background": true
+			}
+		},
+		"spacing": {
+			"padding": true,
+			"blockGap": true,
+			"__experimentalDefaultControls": {
+				"padding": true
+			}
+		},
+		"border": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"shadow": true
+	},
+	"selectors": {
+		"root": ".ableblocks-mega-menu",
+		"color": {
+			"text": ".ableblocks-mega-menu__panel",
+			"background": ".ableblocks-mega-menu__panel"
+		},
+		"spacing": {
+			"padding": ".ableblocks-mega-menu__panel",
+			"blockGap": ".ableblocks-mega-menu__panel"
+		},
+		"border": ".ableblocks-mega-menu__panel",
+		"shadow": ".ableblocks-mega-menu__panel"
+	},
+	"example": {},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

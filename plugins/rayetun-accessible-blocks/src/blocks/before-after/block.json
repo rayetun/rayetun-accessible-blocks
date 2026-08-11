@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ableblocks/before-after",
+	"version": "1.0.0",
+	"title": "Before / After",
+	"category": "ableblocks",
+	"icon": "image-flip-horizontal",
+	"description": "An accessible before-and-after image comparison. Drag the handle, or use the keyboard — it's a real range slider, not a mouse-only widget. Both images are described for screen readers. Built to WCAG 2.2 AA.",
+	"keywords": [ "before", "after", "comparison", "slider", "reveal" ],
+	"textdomain": "rayetun-accessible-blocks",
+	"attributes": {
+		"beforeId": {
+			"type": "number"
+		},
+		"beforeUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"afterId": {
+			"type": "number"
+		},
+		"afterUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"afterAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeLabel": {
+			"type": "string",
+			"default": "Before"
+		},
+		"afterLabel": {
+			"type": "string",
+			"default": "After"
+		},
+		"showLabels": {
+			"type": "boolean",
+			"default": true
+		},
+		"orientation": {
+			"type": "string",
+			"default": "horizontal"
+		},
+		"startPosition": {
+			"type": "number",
+			"default": 50
+		},
+		"sliderLabel": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"example": {},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
