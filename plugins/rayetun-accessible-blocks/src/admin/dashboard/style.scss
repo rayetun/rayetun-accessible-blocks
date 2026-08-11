@@ -105,13 +105,10 @@
 		letter-spacing: -0.01em;
 	}
 
-	&__brand-mark {
-		display: grid;
-		place-items: center;
-		inline-size: 30px;
-		block-size: 30px;
-		border-radius: 8px;
-		background: rgb(255 255 255 / 12%);
+	&__brand-logo {
+		display: block;
+		inline-size: 48px;
+		block-size: 48px;
 		flex-shrink: 0;
 	}
 

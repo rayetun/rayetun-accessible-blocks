@@ -139,26 +139,84 @@ export default function App() {
 				aria-label={ __( 'Accessibility', 'rayetun-accessible-blocks' ) }
 			>
 				<div className="ableblocks-dash__brand">
-					<span
-						className="ableblocks-dash__brand-mark"
-						aria-hidden="true"
+					<svg
+						className="ableblocks-dash__brand-logo"
+						viewBox="18 18 216 216"
+						role="img"
+						aria-label={ __(
+							'Rayetun Accessible Blocks',
+							'rayetun-accessible-blocks'
+						) }
 					>
-						<svg
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
+						<defs>
+							<linearGradient
+								id="ab-logo-bg"
+								x1="0"
+								y1="0"
+								x2="1"
+								y2="1"
+							>
+								<stop offset="0" stopColor="#7c3aed" />
+								<stop offset="1" stopColor="#5b21b6" />
+							</linearGradient>
+							<linearGradient
+								id="ab-logo-sheen"
+								x1="0"
+								y1="0"
+								x2="0"
+								y2="1"
+							>
+								<stop
+									offset="0"
+									stopColor="#ffffff"
+									stopOpacity="0.22"
+								/>
+								<stop
+									offset="0.55"
+									stopColor="#ffffff"
+									stopOpacity="0"
+								/>
+							</linearGradient>
+						</defs>
+						<rect
+							x="46"
+							y="46"
+							width="176"
+							height="176"
+							rx="42"
+							fill="#4c1d95"
+							opacity="0.5"
+						/>
+						<rect
+							x="30"
+							y="30"
+							width="176"
+							height="176"
+							rx="42"
+							fill="url(#ab-logo-bg)"
+						/>
+						<rect
+							x="30"
+							y="30"
+							width="176"
+							height="176"
+							rx="42"
+							fill="url(#ab-logo-sheen)"
+						/>
+						<g
 							fill="none"
+							stroke="#ffffff"
+							strokeWidth="15"
+							strokeLinecap="round"
+							strokeLinejoin="round"
 						>
-							<circle cx="12" cy="4" r="2" fill="#fff" />
-							<path
-								d="M4 8h16M12 8v6m0 0l-3 6m3-6l3 6"
-								stroke="#fff"
-								strokeWidth="2"
-								strokeLinecap="round"
-							/>
-						</svg>
-					</span>
-					Rayetun Accessible Blocks
+							<path d="M80 116 H156" />
+							<path d="M118 106 V150" />
+							<path d="M118 150 L98 194" />
+							<path d="M118 150 L138 194" />
+						</g>
+						<circle cx="118" cy="82" r="16" fill="#ffffff" />
+					</svg>
 				</div>
 				<div className="ableblocks-dash__nav">
 					<button
