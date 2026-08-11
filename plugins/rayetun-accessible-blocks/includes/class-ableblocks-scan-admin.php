@@ -82,8 +82,8 @@ class AbleBlocks_Scan_Admin {
 				// own WordPress.org pages; the donate URL is the author's,
 				// overridable via the `ableblocks_donate_url` filter. An empty
 				// value hides the button, so it's never a dead link.
-				'reviewUrl'  => 'https://wordpress.org/support/plugin/ableblocks/reviews/#new-post',
-				'supportUrl' => 'https://wordpress.org/support/plugin/ableblocks/',
+				'reviewUrl'  => 'https://wordpress.org/support/plugin/rayetun-accessible-blocks/reviews/#new-post',
+				'supportUrl' => 'https://wordpress.org/support/plugin/rayetun-accessible-blocks/',
 				'donateUrl'  => esc_url_raw( apply_filters( 'ableblocks_donate_url', 'https://wise.com/pay/me/mdrayhanu2' ) ),
 				// Nonce-protected export links (whole HTML/CSV documents served
 				// via admin-post, so they open/download instead of returning JSON).

@@ -138,7 +138,7 @@ Worth stating plainly, so you know what to expect:
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/ableblocks/`, or install via **Plugins → Add New**.
+1. Upload the plugin folder to `/wp-content/plugins/rayetun-accessible-blocks/`, or install via **Plugins → Add New**.
 2. Activate Rayetun Accessible Blocks through the **Plugins** screen.
 3. Add any of the plugin's blocks from the inserter — look for the **Rayetun Accessible Blocks** category.
 4. Open the **Accessibility** panel in the block sidebar to see live checks as you build.
@@ -191,7 +191,7 @@ Everything is removed cleanly: the scan table, its schema option, per-post scan 
 
 = 💬 Get Support =
 
-Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/ableblocks/).
+Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/rayetun-accessible-blocks/).
 
 == Screenshots ==
 
