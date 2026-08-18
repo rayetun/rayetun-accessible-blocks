@@ -26,7 +26,7 @@ class AbleBlocks_Scan_Column {
 	 */
 	public static function init() {
 		add_action( 'admin_init', array( __CLASS__, 'register_columns' ) );
-		add_action( 'admin_print_styles-edit.php', array( __CLASS__, 'styles' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_styles' ) );
 	}
 
 	/**
@@ -149,17 +149,28 @@ class AbleBlocks_Scan_Column {
 	}
 
 	/**
-	 * Minimal badge styling. Colour is never the only signal — every badge
-	 * carries its text (1.4.1), and the palette clears contrast on the list
-	 * table's white background.
+	 * Minimal badge styling, attached to a registered handle via
+	 * wp_add_inline_style() so it goes through the enqueue pipeline rather than a
+	 * raw <style> echo. Only the post-list screen (edit.php) needs it.
+	 *
+	 * Colour is never the only signal — every badge carries its text (1.4.1),
+	 * and the palette clears contrast on the list table's white background.
+	 *
+	 * @param string $hook Current admin page.
 	 */
-	public static function styles() {
-		echo '<style>
-			.ableblocks-a11y-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;line-height:1.6;white-space:nowrap}
-			.ableblocks-a11y-badge.is-pass{background:#edfaef;color:#0a6b1f}
-			.ableblocks-a11y-badge.is-warning{background:#fcf4e4;color:#8a6100}
-			.ableblocks-a11y-badge.is-error{background:#fcf0f1;color:#9a1b20}
-			.ableblocks-a11y-badge.is-unscanned{background:#f0f0f1;color:#646970}
-		</style>';
+	public static function enqueue_styles( $hook ) {
+		if ( 'edit.php' !== $hook ) {
+			return;
+		}
+
+		$css = '.ableblocks-a11y-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;line-height:1.6;white-space:nowrap}'
+			. '.ableblocks-a11y-badge.is-pass{background:#edfaef;color:#0a6b1f}'
+			. '.ableblocks-a11y-badge.is-warning{background:#fcf4e4;color:#8a6100}'
+			. '.ableblocks-a11y-badge.is-error{background:#fcf0f1;color:#9a1b20}'
+			. '.ableblocks-a11y-badge.is-unscanned{background:#f0f0f1;color:#646970}';
+
+		wp_register_style( 'ableblocks-scan-column', false, array(), ABLEBLOCKS_VERSION );
+		wp_enqueue_style( 'ableblocks-scan-column' );
+		wp_add_inline_style( 'ableblocks-scan-column', $css );
 	}
 }

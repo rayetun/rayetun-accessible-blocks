@@ -143,7 +143,7 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 );
 ?>
 <div
-	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
+	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
 	data-wp-interactive="ableblocks/query-grid"
 	<?php if ( $ableblocks_facets ) : ?>
 		<?php
@@ -316,7 +316,7 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 				 */
 				?>
 				<button
-					type="<?php echo $ableblocks_preview ? 'button' : 'submit'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static strings. ?>"
+					type="<?php echo esc_attr( $ableblocks_preview ? 'button' : 'submit' ); ?>"
 					class="ableblocks-query-grid__facet-submit"
 				>
 					<?php esc_html_e( 'Filter', 'rayetun-accessible-blocks' ); ?>
@@ -424,7 +424,7 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 						if ( $ableblocks_fb_id && wp_attachment_is_image( $ableblocks_fb_id ) ) :
 							?>
 							<a class="ableblocks-query-grid__image" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-								<?php echo wp_get_attachment_image( $ableblocks_fb_id, 'large', false, array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core helper returns escaped markup. ?>
+								<?php echo wp_kses_post( wp_get_attachment_image( $ableblocks_fb_id, 'large', false, array( 'alt' => '' ) ) ); ?>
 							</a>
 							<?php
 						else :
@@ -481,7 +481,7 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 						}
 					}
 					if ( ! empty( $ableblocks_meta ) ) {
-						echo '<p class="ableblocks-query-grid__meta">' . implode( ' <span aria-hidden="true">&middot;</span> ', $ableblocks_meta ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each part escaped when built above.
+						echo wp_kses_post( '<p class="ableblocks-query-grid__meta">' . implode( ' <span aria-hidden="true">&middot;</span> ', $ableblocks_meta ) . '</p>' );
 					}
 					?>
 

@@ -81,7 +81,7 @@ class AbleBlocks_Helpers {
 	 */
 	public static function init() {
 		add_action( 'wp_body_open', array( __CLASS__, 'skip_link' ) );
-		add_action( 'wp_head', array( __CLASS__, 'front_styles' ), 20 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'front_styles' ) );
 		add_action( 'wp_footer', array( __CLASS__, 'skip_link_script' ) );
 	}
 
@@ -109,8 +109,9 @@ class AbleBlocks_Helpers {
 	/**
 	 * Inline styles for the enabled helpers.
 	 *
-	 * Kept inline and tiny (and only printed when something is on) rather than a
-	 * stylesheet request — this is a handful of rules, not an asset.
+	 * A handful of rules, emitted only when a helper is on, attached to an
+	 * inline-only style handle via wp_add_inline_style() — no separate asset
+	 * request, but routed through the enqueue pipeline rather than echoed.
 	 */
 	public static function front_styles() {
 		$settings = self::get();
@@ -149,7 +150,11 @@ class AbleBlocks_Helpers {
 			return;
 		}
 
-		printf( "<style id='ableblocks-helpers'>%s</style>\n", $css ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static CSS assembled above; no user input.
+		// Inline-only handle (src false) so the CSS goes through the enqueue
+		// pipeline via wp_add_inline_style() instead of a raw <style> echo.
+		wp_register_style( 'ableblocks-helpers', false, array(), ABLEBLOCKS_VERSION );
+		wp_enqueue_style( 'ableblocks-helpers' );
+		wp_add_inline_style( 'ableblocks-helpers', $css );
 	}
 
 	/**

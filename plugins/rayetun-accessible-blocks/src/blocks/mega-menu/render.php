@@ -108,12 +108,6 @@ $ableblocks_context = wp_json_encode(
 	)
 );
 
-$ableblocks_style = $ableblocks_max_width ? ' style="--ableblocks-mega-max-width:' . absint( $ableblocks_max_width ) . 'px"' : '';
-
-$ableblocks_icon = '<span class="wp-block-navigation__submenu-icon ableblocks-mega-menu__icon" aria-hidden="true">'
-	. '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" focusable="false"><path d="M1.5 4L6 8.5L10.5 4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>'
-	. '</span>';
-
 $ableblocks_badge_html = '' !== $ableblocks_badge
 	? '<span class="ableblocks-mega-menu__badge">' . esc_html( $ableblocks_badge ) . '</span>'
 	: '';
@@ -148,7 +142,7 @@ $ableblocks_rail_title_id = $ableblocks_panel_id . '-rail-title';
 ?>
 <li
 	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
-	<?php echo $ableblocks_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from absint() above. ?>
+	<?php if ( $ableblocks_max_width ) : ?> style="--ableblocks-mega-max-width:<?php echo absint( $ableblocks_max_width ); ?>px"<?php endif; ?>
 	data-wp-interactive="ableblocks/mega-menu"
 	data-wp-context='<?php echo esc_attr( $ableblocks_context ); ?>'
 	data-wp-class--is-open="context.isOpen"
@@ -169,11 +163,11 @@ $ableblocks_rail_title_id = $ableblocks_panel_id . '-rail-title';
 		<a
 			class="wp-block-navigation-item__content ableblocks-mega-menu__link"
 			href="<?php echo esc_url( $ableblocks_url ); ?>"
-			<?php echo $ableblocks_new_tab ? 'target="_blank" rel="noreferrer noopener"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string. ?>
+			<?php if ( $ableblocks_new_tab ) : ?>target="_blank" rel="noreferrer noopener"<?php endif; ?>
 		>
 			<span class="wp-block-navigation-item__label"><?php echo esc_html( $ableblocks_label ); ?></span>
-			<?php echo $ableblocks_badge_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
-			<?php echo $ableblocks_description_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+			<?php echo wp_kses_post( $ableblocks_badge_html ); ?>
+			<?php echo wp_kses_post( $ableblocks_description_html ); ?>
 		</a>
 		<button
 			class="ableblocks-mega-menu__toggle is-icon-only"
@@ -183,7 +177,7 @@ $ableblocks_rail_title_id = $ableblocks_panel_id . '-rail-title';
 			data-wp-bind--aria-expanded="context.isOpen"
 			data-wp-on--click="actions.toggle"
 		>
-			<?php echo $ableblocks_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+			<span class="wp-block-navigation__submenu-icon ableblocks-mega-menu__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" focusable="false"><path d="M1.5 4L6 8.5L10.5 4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span>
 		</button>
 	<?php else : ?>
 		<button
@@ -194,9 +188,9 @@ $ableblocks_rail_title_id = $ableblocks_panel_id . '-rail-title';
 			data-wp-on--click="actions.toggle"
 		>
 			<span class="wp-block-navigation-item__label"><?php echo esc_html( $ableblocks_label ); ?></span>
-			<?php echo $ableblocks_badge_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
-			<?php echo $ableblocks_description_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
-			<?php echo $ableblocks_show_icon ? $ableblocks_icon : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+			<?php echo wp_kses_post( $ableblocks_badge_html ); ?>
+			<?php echo wp_kses_post( $ableblocks_description_html ); ?>
+			<?php if ( $ableblocks_show_icon ) : ?><span class="wp-block-navigation__submenu-icon ableblocks-mega-menu__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" focusable="false"><path d="M1.5 4L6 8.5L10.5 4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span><?php endif; ?>
 		</button>
 	<?php endif; ?>
 

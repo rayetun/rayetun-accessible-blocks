@@ -253,7 +253,7 @@ class AbleBlocks_Report {
 			<tbody>
 				<?php foreach ( $criteria as $row ) : ?>
 					<tr>
-						<td><?php echo '' !== $row['wcag'] ? esc_html( $row['wcag'] ) : '<span class="muted">' . esc_html__( 'Best practice', 'rayetun-accessible-blocks' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Both branches escape. ?></td>
+						<td><?php echo wp_kses_post( '' !== $row['wcag'] ? esc_html( $row['wcag'] ) : '<span class="muted">' . esc_html__( 'Best practice', 'rayetun-accessible-blocks' ) . '</span>' ); ?></td>
 						<td>
 							<?php echo esc_html( $row['message'] ); ?>
 							<br><span class="muted"><?php echo esc_html( ( 'axe' === $row['source'] ? 'axe-core' : 'Rayetun Accessible Blocks' ) . ' · ' . $row['rule_id'] ); ?></span>

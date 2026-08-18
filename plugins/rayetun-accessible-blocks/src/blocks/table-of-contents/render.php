@@ -126,8 +126,8 @@ $ableblocks_render_list = static function () use ( $ableblocks_items, $ableblock
 };
 ?>
 <nav
-	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
-	<?php echo $ableblocks_nav_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute string built from esc_attr() above. ?>
+	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
+	<?php echo wp_kses_data( $ableblocks_nav_attrs ); ?>
 >
 	<?php if ( $ableblocks_collapsible ) : ?>
 		<details class="ableblocks-toc__details" open>

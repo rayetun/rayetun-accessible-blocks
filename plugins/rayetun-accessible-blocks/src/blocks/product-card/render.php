@@ -140,9 +140,9 @@ if ( '' !== $ableblocks_url ) {
 $ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => 'ableblocks-product-card is-preset-' . $ableblocks_preset ) );
 ?>
 <div
-	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
+	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
 >
-	<?php echo $ableblocks_media; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assembled from escaped parts above. ?>
+	<?php echo wp_kses_post( $ableblocks_media ); ?>
 	<div class="ableblocks-product-card__body">
 		<?php
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- each part is escaped where built above.

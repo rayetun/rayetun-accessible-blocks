@@ -34,7 +34,7 @@ $ableblocks_class = 'ableblocks-pricing-plan' . ( $ableblocks_featured ? ' is-fe
 $ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => $ableblocks_class ) );
 $ableblocks_target  = $ableblocks_cta_new_tab ? ' target="_blank" rel="noreferrer noopener"' : '';
 ?>
-<div <?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>>
+<div <?php echo wp_kses_data( $ableblocks_wrapper ); ?>>
 	<?php if ( $ableblocks_featured && '' !== trim( (string) $ableblocks_badge ) ) : ?>
 		<p class="ableblocks-pricing-plan__badge"><?php echo esc_html( $ableblocks_badge ); ?></p>
 	<?php endif; ?>
@@ -56,7 +56,7 @@ $ableblocks_target  = $ableblocks_cta_new_tab ? ' target="_blank" rel="noreferre
 		<a
 			class="ableblocks-pricing-plan__cta wp-element-button"
 			href="<?php echo esc_url( $ableblocks_cta_url ); ?>"
-			<?php echo $ableblocks_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute string. ?>
+			<?php echo wp_kses_data( $ableblocks_target ); ?>
 		><?php echo esc_html( $ableblocks_cta_label ); ?></a>
 	<?php endif; ?>
 </div>
