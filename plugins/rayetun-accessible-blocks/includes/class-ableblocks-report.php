@@ -149,6 +149,10 @@ class AbleBlocks_Report {
 
 		// From here down is a complete, self-contained document. Every dynamic
 		// value is escaped at output; the static markup and CSS carry no input.
+		// The stylesheet is registered/enqueued and emitted with wp_print_styles()
+		// in the <head> below — no inline CSS and no hardcoded <link>.
+		wp_register_style( 'ableblocks-report', ABLEBLOCKS_URL . 'assets/report.css', array(), ABLEBLOCKS_VERSION );
+		wp_enqueue_style( 'ableblocks-report' );
 		?>
 <!DOCTYPE html>
 <html lang="<?php echo esc_attr( str_replace( '_', '-', get_locale() ) ); ?>">
@@ -156,40 +160,7 @@ class AbleBlocks_Report {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?php echo esc_html( sprintf( /* translators: %s: site name. */ __( 'Accessibility report — %s', 'rayetun-accessible-blocks' ), $site ) ); ?></title>
-<style>
-	:root { color-scheme: light; }
-	* { box-sizing: border-box; }
-	body { margin: 0; padding: 2rem 1rem 4rem; background: #f6f5f9; color: #1e1b2e; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-	main { max-width: 60rem; margin: 0 auto; }
-	h1 { font-size: 1.7rem; margin: 0 0 .25rem; }
-	h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; padding-block-end: .3rem; border-block-end: 2px solid #e3e0ec; }
-	.sub { color: #4a4560; margin: 0 0 1.5rem; }
-	.disclaimer { border: 2px solid #8a6100; background: #fdf6e7; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
-	.disclaimer strong { color: #6b4c00; }
-	.stats { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0; }
-	.stats li { flex: 1 1 8rem; background: #fff; border: 1px solid #e3e0ec; border-radius: 10px; padding: .8rem 1rem; }
-	.stats .n { display: block; font-size: 1.6rem; font-weight: 700; }
-	.stats .l { color: #4a4560; font-size: .85rem; }
-	table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e3e0ec; border-radius: 10px; overflow: hidden; }
-	caption { text-align: start; color: #4a4560; padding: 0 0 .5rem; }
-	th, td { text-align: start; padding: .6rem .8rem; border-block-end: 1px solid #ece9f3; vertical-align: top; }
-	th { background: #f2f0f8; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
-	tbody tr:last-child td { border-block-end: 0; }
-	.tag { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
-	.tag--error { background: #fdecec; color: #9a1b20; }
-	.tag--warning { background: #fbf1dc; color: #8a6100; }
-	.tag--notice { background: #eef0f4; color: #3a4453; }
-	.muted { color: #4a4560; }
-	.actions { margin: 1rem 0 0; }
-	.btn { font: inherit; font-weight: 600; padding: .5rem 1rem; border: 1px solid #5b21b6; border-radius: 8px; background: #5b21b6; color: #fff; cursor: pointer; }
-	footer { margin-top: 3rem; color: #4a4560; font-size: .85rem; }
-	a { color: #5b21b6; }
-	@media print {
-		body { background: #fff; padding: 0; }
-		.actions { display: none; }
-		.stats li, table { border-color: #bbb; }
-	}
-</style>
+<?php wp_print_styles( 'ableblocks-report' ); ?>
 </head>
 <body>
 <main>
