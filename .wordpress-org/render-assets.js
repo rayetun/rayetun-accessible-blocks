@@ -88,36 +88,28 @@ const bannerSvg = ( w, h ) => `<svg xmlns="http://www.w3.org/2000/svg" width="${
     <rect x="1424" y="276" width="58" height="10" rx="5" fill="#ffffff" opacity="0.26"/>
   </g>
 
-  <!-- Left: logo lockup -->
-  <g transform="translate(100 172) scale(0.609)">
-    <rect x="46" y="46" width="176" height="176" rx="42" fill="#3b1178" opacity="0.5"/>
-    <rect x="30" y="30" width="176" height="176" rx="42" fill="url(#ibg)"/>
-    <rect x="30" y="30" width="176" height="176" rx="42" fill="url(#isheen)"/>
-    <g fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M80 116 H156"/><path d="M118 106 V150"/><path d="M118 150 L98 194"/><path d="M118 150 L138 194"/>
-    </g>
-    <circle cx="118" cy="82" r="16" fill="#ffffff"/>
-  </g>
-
-  <text x="298" y="258" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="94" font-weight="800" letter-spacing="-1">
-    <tspan fill="#ffffff">Able</tspan><tspan fill="#c4b5fd">Blocks</tspan>
-  </text>
-  <text x="301" y="312" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="29" font-weight="400" fill="#e9d5ff">Accessible blocks &amp; a complete accessibility toolkit</text>
+  <text x="106" y="126" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="6" fill="#c4b5fd">RAYETUN</text>
+  <text x="104" y="198" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#ffffff">Accessible Blocks</text>
+  <text x="104" y="268" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#c4b5fd">+ Accessibility Toolkit</text>
+  <text x="106" y="310" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="25" font-weight="400" fill="#e9d5ff">Build accessible pages, then check your whole site.</text>
 
   <!-- chips -->
   <g font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="600" fill="#ede9fe" text-anchor="middle">
-    <rect x="301" y="346" width="206" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
-    <rect x="301.75" y="346.75" width="204.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
-    <text x="404" y="370">Accessible blocks</text>
-    <rect x="519" y="346" width="252" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
-    <rect x="519.75" y="346.75" width="250.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
-    <text x="645" y="370">Accessibility checker</text>
-    <rect x="783" y="346" width="158" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
-    <rect x="783.75" y="346.75" width="156.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
-    <text x="862" y="370">WCAG 2.2 AA</text>
-    <rect x="953" y="346" width="120" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
-    <rect x="953.75" y="346.75" width="118.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
-    <text x="1013" y="370">axe-core</text>
+    <rect x="106" y="340" width="176" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
+    <rect x="106.75" y="340.75" width="174.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="194" y="364">Site-wide scan</text>
+    <rect x="294" y="340" width="152" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
+    <rect x="294.75" y="340.75" width="150.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="370" y="364">Editor checks</text>
+    <rect x="458" y="340" width="202" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
+    <rect x="458.75" y="340.75" width="200.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="559" y="364">Front-end inspector</text>
+    <rect x="672" y="340" width="158" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
+    <rect x="672.75" y="340.75" width="156.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="751" y="364">WCAG 2.2 AA</text>
+    <rect x="842" y="340" width="120" height="36" rx="18" fill="#ffffff" opacity="0.12"/>
+    <rect x="842.75" y="340.75" width="118.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="902" y="364">axe-core</text>
   </g>
 </svg>`;
 
