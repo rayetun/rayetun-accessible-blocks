@@ -1,0 +1,39 @@
+name: Update WordPress.org assets
+
+# Syncs the plugin page art (banner, icon, screenshots in .wordpress-org/) and
+# the readme to the WordPress.org SVN — without needing a full release. Runs
+# when those files change on the default branch, or on demand.
+#
+# Uses the same SVN_USERNAME / SVN_PASSWORD secrets as deploy.yml.
+
+on:
+  push:
+    branches: [main, trunk]
+    paths:
+      - ".wordpress-org/**"
+      - "plugins/rayetun-accessible-blocks/readme.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    name: Sync banner, icon, screenshots, and readme
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Stage readme at repo root for the asset action
+        # The asset action reads the readme from the repo root, but in this
+        # monorepo it lives in the plugin subfolder — copy it up (CI only).
+        run: cp plugins/rayetun-accessible-blocks/readme.txt ./readme.txt
+
+      - name: Update plugin assets and readme
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: rayetun-accessible-blocks
+          ASSETS_DIR: .wordpress-org

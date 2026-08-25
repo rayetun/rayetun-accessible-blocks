@@ -1,0 +1,82 @@
+name: Deploy to WordPress.org
+
+# Publishes a release to the WordPress.org SVN repository.
+#
+# Trigger it by publishing a GitHub Release (tag = the version, e.g. 1.0.0).
+# Or run it manually (workflow_dispatch) with dry-run on to rehearse without
+# committing to SVN.
+#
+# Requires two repository secrets (Settings -> Secrets and variables ->
+# Actions): SVN_USERNAME and SVN_PASSWORD — your WordPress.org account
+# username and password (an application password also works).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Dry run — build and package, but do NOT commit to SVN"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build, package, and deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the plugin
+        run: npm run build
+
+      - name: Package the clean plugin folder
+        # Reuse the exact zip we ship/test (driven by the plugin's package.json
+        # "files" list), then unpack it so BUILD_DIR points at a clean tree.
+        # BUILD_DIR bypasses .distignore, so it must contain ONLY shippable files.
+        run: |
+          npm run plugin-zip
+          mkdir -p dist
+          unzip -q plugins/rayetun-accessible-blocks/rayetun-accessible-blocks.zip -d dist
+          echo "Packaged tree:" && ls dist/rayetun-accessible-blocks
+
+      - name: Resolve version from readme Stable tag
+        id: ver
+        run: |
+          VERSION=$(grep -m1 '^Stable tag:' plugins/rayetun-accessible-blocks/readme.txt | awk '{print $NF}')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Deploying version $VERSION"
+
+      - name: WordPress.org plugin deploy
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run || false }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: rayetun-accessible-blocks
+          VERSION: ${{ steps.ver.outputs.version }}
+          BUILD_DIR: dist/rayetun-accessible-blocks
+          ASSETS_DIR: .wordpress-org
+
+      - name: Upload the built zip as a workflow artifact
+        if: ${{ steps.deploy.outputs.zip-path != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rayetun-accessible-blocks
+          path: ${{ steps.deploy.outputs.zip-path }}
