@@ -128,7 +128,7 @@ $ableblocks_sr_text  = '' !== $ableblocks_heading
 $ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => 'ableblocks-countdown is-preset-' . $ableblocks_preset . ' is-size-' . $ableblocks_size ) );
 ?>
 <div
-	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
+	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
 	data-wp-interactive="ableblocks/countdown"
 	data-wp-init="callbacks.init"
 	<?php

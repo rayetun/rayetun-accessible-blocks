@@ -32,7 +32,7 @@ $ableblocks_group = wp_unique_id( 'ableblocks-billing-' );
 $ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => 'ableblocks-pricing-table' ) );
 ?>
 <div
-	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
+	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
 	role="group"
 	aria-label="<?php echo esc_attr( $ableblocks_label ); ?>"
 	data-billing="<?php echo esc_attr( $ableblocks_default ); ?>"

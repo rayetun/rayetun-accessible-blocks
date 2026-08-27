@@ -33,7 +33,7 @@ $ableblocks_on_backdrop = ! isset( $attributes['closeOnBackdrop'] ) || $attribut
 $ableblocks_wrapper = get_block_wrapper_attributes( array( 'class' => 'ableblocks-modal' ) );
 ?>
 <div
-	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
+	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
 	data-wp-interactive="ableblocks/modal"
 	<?php
 	echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Function returns an escaped data attribute.

@@ -101,7 +101,7 @@ $ableblocks_wrapper = get_block_wrapper_attributes(
 );
 ?>
 <figure
-	<?php echo $ableblocks_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output is pre-escaped by core. ?>
+	<?php echo wp_kses_data( $ableblocks_wrapper ); ?>
 >
 	<?php
 	if ( 'review' === $ableblocks_preset ) {
