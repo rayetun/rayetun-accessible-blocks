@@ -47,6 +47,27 @@ class AbleBlocks_Scan_Admin {
 
 		// Enqueue only on our own screen.
 		add_action( 'admin_print_scripts-' . $hook, array( __CLASS__, 'enqueue' ) );
+
+		// Keep this full-screen dashboard clean: drop other plugins'/core admin
+		// notices on THIS screen only. Scoped by the page's hook suffix, so no
+		// other admin page is affected. The plugin adds no notices of its own.
+		add_action( 'admin_head-' . $hook, array( __CLASS__, 'hide_foreign_notices' ) );
+	}
+
+	/**
+	 * Remove other plugins' and core's admin notices — on our dashboard only.
+	 *
+	 * WordPress prints every registered admin notice on every admin screen,
+	 * which clutters this focused, app-like page with unrelated warnings (a
+	 * security plugin's password nag, another plugin's review prompt, and so
+	 * on). This runs on `admin_head-{hook}`, before core prints the notices in
+	 * admin-header.php, and is scoped to this page's hook suffix — so every
+	 * other admin screen still shows its notices normally. The plugin registers
+	 * no admin notices of its own, so nothing of ours is lost.
+	 */
+	public static function hide_foreign_notices() {
+		remove_all_actions( 'admin_notices' );
+		remove_all_actions( 'all_admin_notices' );
 	}
 
 	/**
