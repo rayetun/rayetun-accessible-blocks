@@ -10,3 +10,8 @@ Thumbs.db
 .idea/
 vendor/
 .wp-env.override.json
+
+# Repo-root docs kept local, not published to GitHub
+/README.md
+/accessible-blocks-pitch.md
+/development-workflow.md
