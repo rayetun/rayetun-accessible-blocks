@@ -3,7 +3,7 @@ Contributors:      rayetun
 Donate link:       https://wise.com/pay/me/mdrayhanu2
 Tags:              accessibility, accessibility checker, wcag, block editor, accessibility audit
 Requires at least: 6.7
-Tested up to:      7.0
+Tested up to:      7.1
 Requires PHP:      7.4
 Stable tag:        1.0.0
 License:           GPL-2.0-or-later
