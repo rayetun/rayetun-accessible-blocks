@@ -198,13 +198,11 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/r
 1. Accessibility dashboard — site-wide totals, severity breakdown, and the worst-first page list.
 2. In-editor accessibility panel — live checks on a block as you build, with an all-clear state.
 3. Front-end inspector — accessibility issues outlined in place on the live page, with an explanation popover.
-4. Contrast fix suggestion — the nearest passing colour offered with a swatch.
-5. Per-page findings — every finding with its rule, severity, and offending markup.
-6. Email reports — schedule a weekly or monthly summary of your stored scan.
-7. Mega Menu — category rail layout, built as a real ARIA Tabs widget.
-8. Products — grid and carousel layouts with per-view controls and dot pagination.
-9. Countdown — the three presets (Cards, Solid, Minimal).
-10. Testimonials — Card, Review, and Quote presets in a carousel.
+4. Per-page findings — every finding with its rule, severity, and offending markup.
+5. Email reports — schedule a weekly or monthly summary of your stored scan.
+6. Post Grid — grid view
+7. Countdown — An accessible countdown timer to a date and time (Cards, Solid, Minimal view)
+8. Image Before / After — An accessible before-and-after image comparison.
 
 == Changelog ==
 
