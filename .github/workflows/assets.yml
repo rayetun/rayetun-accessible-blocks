@@ -37,3 +37,7 @@ jobs:
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: rayetun-accessible-blocks
           ASSETS_DIR: .wordpress-org
+          # Monorepo: sync ONLY the .wordpress-org assets and the readme, rather
+          # than treating the repo root as the plugin trunk (which would sweep in
+          # every monorepo file and abort with "Other files have been modified").
+          IGNORE_OTHER_FILES: true
