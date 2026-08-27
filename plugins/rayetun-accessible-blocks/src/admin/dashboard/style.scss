@@ -299,6 +299,17 @@
 		flex-shrink: 0;
 	}
 
+	// The centred count + label are SVG <text>; drive their fill from the theme
+	// tokens so they flip with light/dark (a hardcoded fill was invisible on the
+	// dark ground).
+	&__donut-total {
+		fill: var(--ab-text);
+	}
+
+	&__donut-label {
+		fill: var(--ab-text-dim);
+	}
+
 	&__legend {
 		display: flex;
 		flex-direction: column;

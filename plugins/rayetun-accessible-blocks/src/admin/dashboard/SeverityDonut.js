@@ -94,7 +94,7 @@ export default function SeverityDonut( { totals } ) {
 					textAnchor="middle"
 					fontSize="26"
 					fontWeight="700"
-					fill="#1e1b2e"
+					className="ableblocks-dash__donut-total"
 				>
 					{ total }
 				</text>
@@ -103,7 +103,7 @@ export default function SeverityDonut( { totals } ) {
 					y="63%"
 					textAnchor="middle"
 					fontSize="11"
-					fill="#6b6580"
+					className="ableblocks-dash__donut-label"
 				>
 					{ total === 1
 						? __( 'finding', 'rayetun-accessible-blocks' )
