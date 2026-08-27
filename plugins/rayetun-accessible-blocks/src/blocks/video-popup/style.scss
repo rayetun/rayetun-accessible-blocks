@@ -2,8 +2,9 @@
  * Video Popup — front-end styles.
  *
  * The trigger is a poster with a play badge; the dialog is a native <dialog>
- * holding the lazily-injected player. Colours here are structural (a dark badge,
- * a dimmed backdrop) — no brand colour is assumed, so it sits inside any theme.
+ * holding the lazily-injected player. Colours here are structural (a dark
+ * badge, a dimmed backdrop) — no brand colour is assumed, so it sits inside
+ * any theme.
  */
 
 .ableblocks-video-popup {
@@ -17,7 +18,7 @@
 		cursor: pointer;
 
 		&:focus-visible {
-			outline: 3px solid currentColor;
+			outline: 3px solid currentcolor;
 			outline-offset: 3px;
 		}
 	}
@@ -190,13 +191,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.ableblocks-video-popup__play {
 		transition: none;
 	}
 
 	.ableblocks-video-popup__trigger:hover .ableblocks-video-popup__play,
 	.ableblocks-video-popup__trigger:focus-visible
-		.ableblocks-video-popup__play {
+	.ableblocks-video-popup__play {
 		transform: none;
 	}
 }

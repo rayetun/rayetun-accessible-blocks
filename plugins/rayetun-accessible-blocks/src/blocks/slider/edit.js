@@ -98,7 +98,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Layout', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Layout', 'rayetun-accessible-blocks' ) }
+				>
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -116,7 +118,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Slides per view — tablet', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Slides per view — tablet',
+							'rayetun-accessible-blocks'
+						) }
 						value={ perViewTablet }
 						onChange={ ( v ) =>
 							setAttributes( { perViewTablet: v ?? 1 } )
@@ -127,7 +132,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Slides per view — mobile', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Slides per view — mobile',
+							'rayetun-accessible-blocks'
+						) }
 						value={ perViewMobile }
 						onChange={ ( v ) =>
 							setAttributes( { perViewMobile: v ?? 1 } )
@@ -138,7 +146,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Space between slides', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Space between slides',
+							'rayetun-accessible-blocks'
+						) }
 						value={ gap }
 						onChange={ ( v ) => setAttributes( { gap: v ?? 16 } ) }
 						min={ 0 }
@@ -147,10 +158,15 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 
-				<PanelBody title={ __( 'Navigation', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Navigation', 'rayetun-accessible-blocks' ) }
+				>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show arrows', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Show arrows',
+							'rayetun-accessible-blocks'
+						) }
 						checked={ showArrows }
 						onChange={ ( v ) => setAttributes( { showArrows: v } ) }
 					/>
@@ -159,11 +175,17 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<SelectControl
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize
-								label={ __( 'Arrow position', 'rayetun-accessible-blocks' ) }
+								label={ __(
+									'Arrow position',
+									'rayetun-accessible-blocks'
+								) }
 								value={ navPosition }
 								options={ [
 									{
-										label: __( 'Below', 'rayetun-accessible-blocks' ),
+										label: __(
+											'Below',
+											'rayetun-accessible-blocks'
+										),
 										value: 'bottom',
 									},
 									{
@@ -181,19 +203,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<SelectControl
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize
-								label={ __( 'Arrow size', 'rayetun-accessible-blocks' ) }
+								label={ __(
+									'Arrow size',
+									'rayetun-accessible-blocks'
+								) }
 								value={ navSize }
 								options={ [
 									{
-										label: __( 'Small', 'rayetun-accessible-blocks' ),
+										label: __(
+											'Small',
+											'rayetun-accessible-blocks'
+										),
 										value: 'small',
 									},
 									{
-										label: __( 'Medium', 'rayetun-accessible-blocks' ),
+										label: __(
+											'Medium',
+											'rayetun-accessible-blocks'
+										),
 										value: 'medium',
 									},
 									{
-										label: __( 'Large', 'rayetun-accessible-blocks' ),
+										label: __(
+											'Large',
+											'rayetun-accessible-blocks'
+										),
 										value: 'large',
 									},
 								] }
@@ -212,18 +246,26 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Accessible label', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Accessible label',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Names the carousel for screen readers, e.g. “Featured projects”.',
 							'rayetun-accessible-blocks'
 						) }
 						value={ label }
-						placeholder={ __( 'Carousel', 'rayetun-accessible-blocks' ) }
+						placeholder={ __(
+							'Carousel',
+							'rayetun-accessible-blocks'
+						) }
 						onChange={ ( v ) => setAttributes( { label: v } ) }
 					/>
 				</PanelBody>
 
-				<PanelBody title={ __( 'Autoplay', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Autoplay', 'rayetun-accessible-blocks' ) }
+				>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __( 'Autoplay', 'rayetun-accessible-blocks' ) }
@@ -238,7 +280,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<RangeControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Seconds per slide', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Seconds per slide',
+								'rayetun-accessible-blocks'
+							) }
 							value={ autoplaySeconds }
 							onChange={ ( v ) =>
 								setAttributes( { autoplaySeconds: v ?? 5 } )
@@ -249,7 +294,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					) }
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show scrollbar', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Show scrollbar',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'The arrows and keyboard still scroll when this is off.',
 							'rayetun-accessible-blocks'

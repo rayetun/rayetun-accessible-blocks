@@ -89,7 +89,10 @@ export default function AltText() {
 			} )
 			.catch( () =>
 				setStatus(
-					__( 'Could not save those descriptions.', 'rayetun-accessible-blocks' )
+					__(
+						'Could not save those descriptions.',
+						'rayetun-accessible-blocks'
+					)
 				)
 			)
 			.finally( () => setSaving( false ) );
@@ -127,7 +130,10 @@ export default function AltText() {
 				{ ! initialLoading && total === 0 && (
 					<div className="ableblocks-dash__empty">
 						<div className="ableblocks-dash__empty-title">
-							{ __( 'Every image has alt text', 'rayetun-accessible-blocks' ) }
+							{ __(
+								'Every image has alt text',
+								'rayetun-accessible-blocks'
+							) }
 						</div>
 						{ __(
 							'No images are missing alt text. Remember that decorative images are meant to have empty alt.',
@@ -157,13 +163,22 @@ export default function AltText() {
 								<thead>
 									<tr>
 										<th scope="col">
-											{ __( 'Preview', 'rayetun-accessible-blocks' ) }
+											{ __(
+												'Preview',
+												'rayetun-accessible-blocks'
+											) }
 										</th>
 										<th scope="col">
-											{ __( 'Image', 'rayetun-accessible-blocks' ) }
+											{ __(
+												'Image',
+												'rayetun-accessible-blocks'
+											) }
 										</th>
 										<th scope="col">
-											{ __( 'Alt text', 'rayetun-accessible-blocks' ) }
+											{ __(
+												'Alt text',
+												'rayetun-accessible-blocks'
+											) }
 										</th>
 									</tr>
 								</thead>
@@ -243,7 +258,10 @@ export default function AltText() {
 							<span className="ableblocks-dash__showing">
 								{ sprintf(
 									/* translators: 1: current page, 2: total pages. */
-									__( 'Page %1$d of %2$d', 'rayetun-accessible-blocks' ),
+									__(
+										'Page %1$d of %2$d',
+										'rayetun-accessible-blocks'
+									),
 									page,
 									pages
 								) }
@@ -257,7 +275,10 @@ export default function AltText() {
 									}
 									disabled={ page <= 1 || loading }
 								>
-									{ __( '← Previous', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'← Previous',
+										'rayetun-accessible-blocks'
+									) }
 								</button>
 								<button
 									type="button"
@@ -269,7 +290,10 @@ export default function AltText() {
 									}
 									disabled={ page >= pages || loading }
 								>
-									{ __( 'Next →', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Next →',
+										'rayetun-accessible-blocks'
+									) }
 								</button>
 							</div>
 						</div>
@@ -293,7 +317,10 @@ export default function AltText() {
 											),
 											pending.length
 									  )
-									: __( 'Save descriptions', 'rayetun-accessible-blocks' ) }
+									: __(
+											'Save descriptions',
+											'rayetun-accessible-blocks'
+									  ) }
 							</Button>
 							<span role="status" aria-live="polite">
 								{ status }

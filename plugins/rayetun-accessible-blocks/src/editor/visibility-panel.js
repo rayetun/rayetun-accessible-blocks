@@ -186,7 +186,10 @@ function VisibilityPanel( { visibility, setVisibility } ) {
 				<SelectControl
 					__nextHasNoMarginBottom
 					__next40pxDefaultSize
-					label={ __( 'Show this block to', 'rayetun-accessible-blocks' ) }
+					label={ __(
+						'Show this block to',
+						'rayetun-accessible-blocks'
+					) }
 					help={ __(
 						'Hidden blocks are removed on the server, so screen readers and search engines see the same page a visitor does — not hidden with CSS.',
 						'rayetun-accessible-blocks'
@@ -211,7 +214,12 @@ function VisibilityPanel( { visibility, setVisibility } ) {
 								/>
 							) )
 						) : (
-							<p>{ __( 'No roles available.', 'rayetun-accessible-blocks' ) }</p>
+							<p>
+								{ __(
+									'No roles available.',
+									'rayetun-accessible-blocks'
+								) }
+							</p>
 						) }
 						{ ! roles.length && (
 							<p className="ableblocks-visibility__hint">
@@ -237,7 +245,10 @@ function VisibilityPanel( { visibility, setVisibility } ) {
 						onChange={ ( v ) => setSchedule( 'start', v ) }
 					/>
 					<ScheduleField
-						label={ __( 'Show until', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Show until',
+							'rayetun-accessible-blocks'
+						) }
 						value={ schedule.end }
 						onChange={ ( v ) => setSchedule( 'end', v ) }
 					/>

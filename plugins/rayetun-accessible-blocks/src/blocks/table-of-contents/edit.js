@@ -138,7 +138,12 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Table of contents', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __(
+						'Table of contents',
+						'rayetun-accessible-blocks'
+					) }
+				>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -146,15 +151,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ preset }
 						options={ [
 							{
-								label: __( 'Card', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Card',
+									'rayetun-accessible-blocks'
+								),
 								value: 'card',
 							},
 							{
-								label: __( 'Bordered', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Bordered',
+									'rayetun-accessible-blocks'
+								),
 								value: 'bordered',
 							},
 							{
-								label: __( 'Plain', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Plain',
+									'rayetun-accessible-blocks'
+								),
 								value: 'plain',
 							},
 						] }
@@ -167,15 +181,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ marker }
 						options={ [
 							{
-								label: __( 'None', 'rayetun-accessible-blocks' ),
+								label: __(
+									'None',
+									'rayetun-accessible-blocks'
+								),
 								value: 'none',
 							},
 							{
-								label: __( 'Bullets', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Bullets',
+									'rayetun-accessible-blocks'
+								),
 								value: 'bullet',
 							},
 							{
-								label: __( 'Numbers', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Numbers',
+									'rayetun-accessible-blocks'
+								),
 								value: 'number',
 							},
 						] }
@@ -194,7 +217,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Collapsible', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Collapsible',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Let readers fold the list away. The title becomes the toggle.',
 							'rayetun-accessible-blocks'
@@ -206,7 +232,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Stick while scrolling', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Stick while scrolling',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Keeps the box in view as the reader scrolls. Best in a sidebar column.',
 							'rayetun-accessible-blocks'
@@ -229,13 +258,19 @@ export default function Edit( { attributes, setAttributes } ) {
 				/>
 
 				<PanelBody
-					title={ __( 'Heading levels', 'rayetun-accessible-blocks' ) }
+					title={ __(
+						'Heading levels',
+						'rayetun-accessible-blocks'
+					) }
 					initialOpen={ false }
 				>
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Smallest heading (from)', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Smallest heading (from)',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'2 = H2. Headings above this level are left out.',
 							'rayetun-accessible-blocks'
@@ -250,7 +285,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Deepest heading (to)', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Deepest heading (to)',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'6 = H6. Headings below this level are left out.',
 							'rayetun-accessible-blocks'
@@ -267,7 +305,10 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<nav
 				{ ...blockProps }
-				aria-label={ title || __( 'Table of contents', 'rayetun-accessible-blocks' ) }
+				aria-label={
+					title ||
+					__( 'Table of contents', 'rayetun-accessible-blocks' )
+				}
 			>
 				{ body }
 			</nav>

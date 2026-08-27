@@ -141,7 +141,10 @@ export default function Edit( { attributes, setAttributes } ) {
 								? postTypeOptions
 								: [
 										{
-											label: __( 'Posts', 'rayetun-accessible-blocks' ),
+											label: __(
+												'Posts',
+												'rayetun-accessible-blocks'
+											),
 											value: 'post',
 										},
 								  ]
@@ -153,7 +156,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Number of items', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Number of items',
+							'rayetun-accessible-blocks'
+						) }
 						min={ 1 }
 						max={ 24 }
 						value={ numberOfItems }
@@ -173,10 +179,15 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				</PanelBody>
-				<PanelBody title={ __( 'Filters', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Filters', 'rayetun-accessible-blocks' ) }
+				>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show filters', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Show filters',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Adds accessible filters, with results announced to screen readers.',
 							'rayetun-accessible-blocks'
@@ -190,7 +201,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Filter style', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Filter style',
+								'rayetun-accessible-blocks'
+							) }
 							help={
 								isFacets
 									? __(
@@ -228,7 +242,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						<>
 							<ToggleControl
 								__nextHasNoMarginBottom
-								label={ __( 'Search box', 'rayetun-accessible-blocks' ) }
+								label={ __(
+									'Search box',
+									'rayetun-accessible-blocks'
+								) }
 								help={ __(
 									'Searches every post, not only the ones shown.',
 									'rayetun-accessible-blocks'
@@ -241,7 +258,10 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ taxonomyOptions.length > 0 && (
 								<fieldset className="ableblocks-facet-taxonomies">
 									<legend>
-										{ __( 'Facet by', 'rayetun-accessible-blocks' ) }
+										{ __(
+											'Facet by',
+											'rayetun-accessible-blocks'
+										) }
 									</legend>
 									{ taxonomyOptions.map( ( tax ) => (
 										<CheckboxControl
@@ -287,7 +307,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Filter by', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Filter by',
+								'rayetun-accessible-blocks'
+							) }
 							value={ filterTaxonomy }
 							options={
 								taxonomyOptions.length
@@ -308,11 +331,16 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Card design', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Card design', 'rayetun-accessible-blocks' ) }
+				>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Title heading level', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Title heading level',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Each card title is a heading. Pick the level that follows the heading above this grid — skipping a level breaks the page’s heading order for screen-reader users.',
 							'rayetun-accessible-blocks'
@@ -320,23 +348,38 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ String( titleLevel ) }
 						options={ [
 							{
-								label: __( 'Heading 2', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Heading 2',
+									'rayetun-accessible-blocks'
+								),
 								value: '2',
 							},
 							{
-								label: __( 'Heading 3', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Heading 3',
+									'rayetun-accessible-blocks'
+								),
 								value: '3',
 							},
 							{
-								label: __( 'Heading 4', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Heading 4',
+									'rayetun-accessible-blocks'
+								),
 								value: '4',
 							},
 							{
-								label: __( 'Heading 5', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Heading 5',
+									'rayetun-accessible-blocks'
+								),
 								value: '5',
 							},
 							{
-								label: __( 'Heading 6', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Heading 6',
+									'rayetun-accessible-blocks'
+								),
 								value: '6',
 							},
 						] }
@@ -349,7 +392,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Card style', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Card style',
+							'rayetun-accessible-blocks'
+						) }
 						value={ cardStyle }
 						options={ [
 							{
@@ -360,7 +406,10 @@ export default function Edit( { attributes, setAttributes } ) {
 								value: 'boxed',
 							},
 							{
-								label: __( 'Plain', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Plain',
+									'rayetun-accessible-blocks'
+								),
 								value: 'plain',
 							},
 						] }
@@ -371,7 +420,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Image shape', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Image shape',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Crops every featured image to the same shape for a tidy grid.',
 							'rayetun-accessible-blocks'
@@ -379,15 +431,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ imageRatio }
 						options={ [
 							{
-								label: __( 'Landscape (3:2)', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Landscape (3:2)',
+									'rayetun-accessible-blocks'
+								),
 								value: 'landscape',
 							},
 							{
-								label: __( 'Square (1:1)', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Square (1:1)',
+									'rayetun-accessible-blocks'
+								),
 								value: 'square',
 							},
 							{
-								label: __( 'Portrait (3:4)', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Portrait (3:4)',
+									'rayetun-accessible-blocks'
+								),
 								value: 'portrait',
 							},
 							{
@@ -406,7 +467,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						<div className="ableblocks-focal-control">
 							<FocalPointPicker
 								__nextHasNoMarginBottom
-								label={ __( 'Focal point', 'rayetun-accessible-blocks' ) }
+								label={ __(
+									'Focal point',
+									'rayetun-accessible-blocks'
+								) }
 								help={ __(
 									'Sets the point every image is cropped around — drag it up to keep faces in frame. Arrow keys nudge it.',
 									'rayetun-accessible-blocks'
@@ -441,7 +505,10 @@ export default function Edit( { attributes, setAttributes } ) {
 									value: 'placeholder',
 								},
 								{
-									label: __( 'Skip the image', 'rayetun-accessible-blocks' ),
+									label: __(
+										'Skip the image',
+										'rayetun-accessible-blocks'
+									),
 									value: 'none',
 								},
 							] }
@@ -499,14 +566,20 @@ export default function Edit( { attributes, setAttributes } ) {
 										} )
 									}
 								>
-									{ __( 'Use the default', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Use the default',
+										'rayetun-accessible-blocks'
+									) }
 								</Button>
 							) }
 						</div>
 					) }
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Hover effect', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Hover effect',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'A gentle lift and image zoom on hover and keyboard focus. Disabled automatically for reduced-motion visitors.',
 							'rayetun-accessible-blocks'
@@ -518,12 +591,18 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Each item shows', 'rayetun-accessible-blocks' ) }
+					title={ __(
+						'Each item shows',
+						'rayetun-accessible-blocks'
+					) }
 					initialOpen={ false }
 				>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Featured image', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Featured image',
+							'rayetun-accessible-blocks'
+						) }
 						checked={ showFeaturedImage }
 						onChange={ ( value ) =>
 							setAttributes( { showFeaturedImage: value } )
@@ -531,7 +610,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Category badge', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Category badge',
+							'rayetun-accessible-blocks'
+						) }
 						checked={ showCategoryBadge }
 						onChange={ ( value ) =>
 							setAttributes( { showCategoryBadge: value } )

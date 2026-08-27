@@ -72,7 +72,9 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Product', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Product', 'rayetun-accessible-blocks' ) }
+				>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -80,15 +82,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ preset }
 						options={ [
 							{
-								label: __( 'Standard', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Standard',
+									'rayetun-accessible-blocks'
+								),
 								value: 'standard',
 							},
 							{
-								label: __( 'Horizontal', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Horizontal',
+									'rayetun-accessible-blocks'
+								),
 								value: 'horizontal',
 							},
 							{
-								label: __( 'Overlay', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Overlay',
+									'rayetun-accessible-blocks'
+								),
 								value: 'overlay',
 							},
 						] }
@@ -108,7 +119,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Title heading level', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Title heading level',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Keeps the card in your page’s heading order.',
 							'rayetun-accessible-blocks'
@@ -125,7 +139,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Link (product URL)', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Link (product URL)',
+							'rayetun-accessible-blocks'
+						) }
 						value={ url }
 						onChange={ ( value ) =>
 							setAttributes( { url: value } )
@@ -134,8 +151,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Star rating', 'rayetun-accessible-blocks' ) }
-						help={ __( '0 hides the rating.', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Star rating',
+							'rayetun-accessible-blocks'
+						) }
+						help={ __(
+							'0 hides the rating.',
+							'rayetun-accessible-blocks'
+						) }
 						value={ rating }
 						onChange={ ( value ) =>
 							setAttributes( { rating: value ?? 0 } )
@@ -191,7 +214,10 @@ export default function Edit( { attributes, setAttributes } ) {
 										} )
 									}
 								>
-									{ __( 'Remove', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Remove',
+										'rayetun-accessible-blocks'
+									) }
 								</Button>
 							) }
 						</div>
@@ -200,7 +226,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						<TextControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Image alt text', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Image alt text',
+								'rayetun-accessible-blocks'
+							) }
 							help={ __(
 								'Describe the product image for screen readers.',
 								'rayetun-accessible-blocks'
@@ -214,8 +243,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Badge (optional)', 'rayetun-accessible-blocks' ) }
-						help={ __( 'e.g. “Sale” or “New”.', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Badge (optional)',
+							'rayetun-accessible-blocks'
+						) }
+						help={ __(
+							'e.g. “Sale” or “New”.',
+							'rayetun-accessible-blocks'
+						) }
 						value={ badge }
 						onChange={ ( value ) =>
 							setAttributes( { badge: value } )
@@ -223,7 +258,12 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 
-				<PanelBody title={ __( 'Price & button', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __(
+						'Price & button',
+						'rayetun-accessible-blocks'
+					) }
+				>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -252,13 +292,19 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Button text', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Button text',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Shown only when a link is set. The product name is added for screen readers.',
 							'rayetun-accessible-blocks'
 						) }
 						value={ buttonText }
-						placeholder={ __( 'View product', 'rayetun-accessible-blocks' ) }
+						placeholder={ __(
+							'View product',
+							'rayetun-accessible-blocks'
+						) }
 						onChange={ ( value ) =>
 							setAttributes( { buttonText: value } )
 						}
@@ -266,19 +312,31 @@ export default function Edit( { attributes, setAttributes } ) {
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Button size', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Button size',
+							'rayetun-accessible-blocks'
+						) }
 						value={ buttonSize }
 						options={ [
 							{
-								label: __( 'Small', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Small',
+									'rayetun-accessible-blocks'
+								),
 								value: 'small',
 							},
 							{
-								label: __( 'Medium', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Medium',
+									'rayetun-accessible-blocks'
+								),
 								value: 'medium',
 							},
 							{
-								label: __( 'Large', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Large',
+									'rayetun-accessible-blocks'
+								),
 								value: 'large',
 							},
 						] }
@@ -294,7 +352,10 @@ export default function Edit( { attributes, setAttributes } ) {
 				>
 					<TextareaControl
 						__nextHasNoMarginBottom
-						label={ __( 'Short description', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Short description',
+							'rayetun-accessible-blocks'
+						) }
 						value={ description }
 						onChange={ ( value ) =>
 							setAttributes( { description: value } )
@@ -325,7 +386,10 @@ export default function Edit( { attributes, setAttributes } ) {
 							role="img"
 							aria-label={ sprintf(
 								/* translators: %d: star rating out of 5. */
-								__( 'Rated %d out of 5', 'rayetun-accessible-blocks' ),
+								__(
+									'Rated %d out of 5',
+									'rayetun-accessible-blocks'
+								),
 								rating
 							) }
 						>
@@ -335,7 +399,8 @@ export default function Edit( { attributes, setAttributes } ) {
 						</span>
 					) }
 					<TitleTag className="ableblocks-product-card__title">
-						{ title || __( 'Product title', 'rayetun-accessible-blocks' ) }
+						{ title ||
+							__( 'Product title', 'rayetun-accessible-blocks' ) }
 					</TitleTag>
 					{ ( price || originalPrice ) && (
 						<div className="ableblocks-product-card__prices">
@@ -360,7 +425,11 @@ export default function Edit( { attributes, setAttributes } ) {
 						<span
 							className={ `ableblocks-product-card__button wp-element-button is-btn-${ buttonSize }` }
 						>
-							{ buttonText || __( 'View product', 'rayetun-accessible-blocks' ) }
+							{ buttonText ||
+								__(
+									'View product',
+									'rayetun-accessible-blocks'
+								) }
 						</span>
 					) }
 				</div>

@@ -99,7 +99,10 @@ export default function Edit( { attributes, setAttributes } ) {
 			className="ableblocks-testimonial__quote"
 			value={ quote }
 			onChange={ ( value ) => setAttributes( { quote: value } ) }
-			placeholder={ __( 'Write the testimonial…', 'rayetun-accessible-blocks' ) }
+			placeholder={ __(
+				'Write the testimonial…',
+				'rayetun-accessible-blocks'
+			) }
 			allowedFormats={ [ 'core/bold', 'core/italic', 'core/link' ] }
 		/>
 	);
@@ -133,7 +136,9 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Testimonial', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Testimonial', 'rayetun-accessible-blocks' ) }
+				>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -141,7 +146,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ preset }
 						options={ [
 							{
-								label: __( 'Card', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Card',
+									'rayetun-accessible-blocks'
+								),
 								value: 'card',
 							},
 							{
@@ -152,7 +160,10 @@ export default function Edit( { attributes, setAttributes } ) {
 								value: 'review',
 							},
 							{
-								label: __( 'Quote', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Quote',
+									'rayetun-accessible-blocks'
+								),
 								value: 'quote',
 							},
 						] }
@@ -163,8 +174,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Star rating', 'rayetun-accessible-blocks' ) }
-						help={ __( '0 hides the rating.', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Star rating',
+							'rayetun-accessible-blocks'
+						) }
+						help={ __(
+							'0 hides the rating.',
+							'rayetun-accessible-blocks'
+						) }
 						value={ rating }
 						onChange={ ( value ) =>
 							setAttributes( { rating: value ?? 0 } )
@@ -175,7 +192,9 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 
-				<PanelBody title={ __( 'Author', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Author', 'rayetun-accessible-blocks' ) }
+				>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -188,7 +207,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Role or company', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Role or company',
+							'rayetun-accessible-blocks'
+						) }
 						value={ authorRole }
 						onChange={ ( value ) =>
 							setAttributes( { authorRole: value } )
@@ -252,7 +274,10 @@ export default function Edit( { attributes, setAttributes } ) {
 										} )
 									}
 								>
-									{ __( 'Remove', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Remove',
+										'rayetun-accessible-blocks'
+									) }
 								</Button>
 							) }
 						</div>
@@ -271,7 +296,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						) }
 					>
 						<BaseControl.VisualLabel>
-							{ __( 'Accent color', 'rayetun-accessible-blocks' ) }
+							{ __(
+								'Accent color',
+								'rayetun-accessible-blocks'
+							) }
 						</BaseControl.VisualLabel>
 						<ColorPalette
 							colors={ palette || [] }

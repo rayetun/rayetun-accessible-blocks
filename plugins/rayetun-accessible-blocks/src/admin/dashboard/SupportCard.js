@@ -27,7 +27,10 @@ export default function SupportCard() {
 			</span>
 			<div className="ableblocks-dash__support-body">
 				<div className="ableblocks-dash__support-title">
-					{ __( 'Enjoying Rayetun Accessible Blocks?', 'rayetun-accessible-blocks' ) }
+					{ __(
+						'Enjoying Rayetun Accessible Blocks?',
+						'rayetun-accessible-blocks'
+					) }
 				</div>
 				<p className="ableblocks-dash__support-text">
 					{ __(

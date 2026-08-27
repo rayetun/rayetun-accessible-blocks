@@ -15,9 +15,9 @@
 import { __, sprintf, _n } from '@wordpress/i18n';
 /* WordPress provides these as script-module externals; the build resolves them,
    eslint's resolver can't (same as @wordpress/interactivity-router elsewhere). */
-// eslint-disable-next-line import/no-unresolved
+
 import { registerPlugin } from '@wordpress/plugins';
-// eslint-disable-next-line import/no-unresolved
+
 import { PluginSidebar, PluginSidebarMoreMenuItem } from '@wordpress/editor';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { useMemo } from '@wordpress/element';
@@ -45,7 +45,10 @@ function bandLabel( id ) {
 		case 'demanding':
 			return __( 'Fairly demanding', 'rayetun-accessible-blocks' );
 		default:
-			return __( 'Complex — consider simplifying', 'rayetun-accessible-blocks' );
+			return __(
+				'Complex — consider simplifying',
+				'rayetun-accessible-blocks'
+			);
 	}
 }
 
@@ -213,14 +216,23 @@ function ContentPanel() {
 									className={ `ableblocks-content-check__badge is-${ f.severity }` }
 								>
 									{ 'error' === f.severity
-										? __( 'Error', 'rayetun-accessible-blocks' )
-										: __( 'Warning', 'rayetun-accessible-blocks' ) }
+										? __(
+												'Error',
+												'rayetun-accessible-blocks'
+										  )
+										: __(
+												'Warning',
+												'rayetun-accessible-blocks'
+										  ) }
 								</span>
 								{ f.wcag && (
 									<span className="ableblocks-content-check__wcag">
 										{ sprintf(
 											/* translators: %s: WCAG criterion. */
-											__( 'WCAG %s', 'rayetun-accessible-blocks' ),
+											__(
+												'WCAG %s',
+												'rayetun-accessible-blocks'
+											),
 											f.wcag
 										) }
 									</span>
@@ -235,7 +247,10 @@ function ContentPanel() {
 									className="ableblocks-content-check__locate"
 									onClick={ () => selectBlock( f.clientId ) }
 								>
-									{ __( 'Show the block', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Show the block',
+										'rayetun-accessible-blocks'
+									) }
 								</Button>
 							) }
 						</li>
@@ -263,7 +278,10 @@ registerPlugin( 'ableblocks-content-check', {
 			</PluginSidebarMoreMenuItem>
 			<PluginSidebar
 				name="ableblocks-content-check"
-				title={ __( 'Accessibility check', 'rayetun-accessible-blocks' ) }
+				title={ __(
+					'Accessibility check',
+					'rayetun-accessible-blocks'
+				) }
 				icon="universal-access-alt"
 			>
 				<ContentPanel />

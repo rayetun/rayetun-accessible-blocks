@@ -32,8 +32,11 @@ import { fetchEmailReport, saveEmailReport } from './api';
  */
 function lastScannedNote( lastScanned, count ) {
 	if ( lastScanned ) {
-		/* translators: %s: date and time of the last scan. */
-		return sprintf( __( 'Last scan: %s.', 'rayetun-accessible-blocks' ), lastScanned );
+		return sprintf(
+			/* translators: %s: date and time of the last scan. */
+			__( 'Last scan: %s.', 'rayetun-accessible-blocks' ),
+			lastScanned
+		);
 	}
 	if ( count > 0 ) {
 		return sprintf(
@@ -82,11 +85,16 @@ export default function EmailReports() {
 			.then( ( data ) => {
 				setSettings( data.settings );
 				setNextRun( data.nextRun || '' );
-				setStatus( __( 'Settings saved.', 'rayetun-accessible-blocks' ) );
+				setStatus(
+					__( 'Settings saved.', 'rayetun-accessible-blocks' )
+				);
 			} )
 			.catch( () => {
 				setStatus(
-					__( 'Could not save those settings.', 'rayetun-accessible-blocks' )
+					__(
+						'Could not save those settings.',
+						'rayetun-accessible-blocks'
+					)
 				);
 			} )
 			.finally( () => setSaving( false ) );
@@ -119,7 +127,10 @@ export default function EmailReports() {
 			<div className="ableblocks-dash__card">
 				<ToggleControl
 					__nextHasNoMarginBottom
-					label={ __( 'Email me a summary', 'rayetun-accessible-blocks' ) }
+					label={ __(
+						'Email me a summary',
+						'rayetun-accessible-blocks'
+					) }
 					checked={ !! settings.enabled }
 					onChange={ ( value ) => change( 'enabled', value ) }
 				/>
@@ -132,11 +143,17 @@ export default function EmailReports() {
 						value={ settings.frequency }
 						options={ [
 							{
-								label: __( 'Weekly', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Weekly',
+									'rayetun-accessible-blocks'
+								),
 								value: 'weekly',
 							},
 							{
-								label: __( 'Monthly', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Monthly',
+									'rayetun-accessible-blocks'
+								),
 								value: 'monthly',
 							},
 						] }
@@ -148,7 +165,10 @@ export default function EmailReports() {
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
 							type="email"
-							label={ __( 'Send to', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Send to',
+								'rayetun-accessible-blocks'
+							) }
 							value={ settings.recipient }
 							onChange={ ( value ) =>
 								change( 'recipient', value )

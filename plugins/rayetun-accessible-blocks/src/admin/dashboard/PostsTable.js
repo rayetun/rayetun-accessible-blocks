@@ -49,7 +49,10 @@ export default function PostsTable( {
 				<div
 					className="ableblocks-dash__filter"
 					role="group"
-					aria-label={ __( 'Filter pages', 'rayetun-accessible-blocks' ) }
+					aria-label={ __(
+						'Filter pages',
+						'rayetun-accessible-blocks'
+					) }
 				>
 					<button
 						type="button"
@@ -79,7 +82,10 @@ export default function PostsTable( {
 					{ scannedCount === 0 ? (
 						<>
 							<div className="ableblocks-dash__empty-title">
-								{ __( 'Nothing scanned yet', 'rayetun-accessible-blocks' ) }
+								{ __(
+									'Nothing scanned yet',
+									'rayetun-accessible-blocks'
+								) }
 							</div>
 							{ __(
 								'Run a site scan to check your published pages.',
@@ -94,7 +100,10 @@ export default function PostsTable( {
 											'No pages need attention',
 											'rayetun-accessible-blocks'
 									  )
-									: __( 'No scanned pages', 'rayetun-accessible-blocks' ) }
+									: __(
+											'No scanned pages',
+											'rayetun-accessible-blocks'
+									  ) }
 							</div>
 							{ 'attention' === filter
 								? sprintf(
@@ -119,13 +128,23 @@ export default function PostsTable( {
 							<thead>
 								<tr>
 									<th scope="col">
-										{ __( 'Page', 'rayetun-accessible-blocks' ) }
+										{ __(
+											'Page',
+											'rayetun-accessible-blocks'
+										) }
 									</th>
 									<th scope="col">
-										{ __( 'Type', 'rayetun-accessible-blocks' ) }
+										{ __(
+											'Type',
+											'rayetun-accessible-blocks'
+										) }
 									</th>
 									<th scope="col" aria-sort="descending">
-										{ __( 'Issues', 'rayetun-accessible-blocks' ) } ↓
+										{ __(
+											'Issues',
+											'rayetun-accessible-blocks'
+										) }{ ' ' }
+										↓
 									</th>
 								</tr>
 							</thead>
@@ -195,8 +214,14 @@ export default function PostsTable( {
 								disabled={ loadingMore }
 							>
 								{ loadingMore
-									? __( 'Loading…', 'rayetun-accessible-blocks' )
-									: __( 'Show more', 'rayetun-accessible-blocks' ) }
+									? __(
+											'Loading…',
+											'rayetun-accessible-blocks'
+									  )
+									: __(
+											'Show more',
+											'rayetun-accessible-blocks'
+									  ) }
 							</button>
 						) }
 					</div>

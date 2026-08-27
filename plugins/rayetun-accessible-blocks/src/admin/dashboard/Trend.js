@@ -176,7 +176,10 @@ export default function Trend( { refreshKey } ) {
 
 			<p className="ableblocks-dash__trend-delta">
 				<span className="ableblocks-dash__trend-since">
-					{ __( 'Since your last scan:', 'rayetun-accessible-blocks' ) }
+					{ __(
+						'Since your last scan:',
+						'rayetun-accessible-blocks'
+					) }
 				</span>{ ' ' }
 				{ deltaPhrase(
 					__( 'errors', 'rayetun-accessible-blocks' ),
@@ -254,18 +257,28 @@ export default function Trend( { refreshKey } ) {
 			     its content) and would otherwise extend the page's scroll area. */ }
 			<div className="ableblocks-dash__sr-only">
 				<table>
-					<caption>{ __( 'Scan history', 'rayetun-accessible-blocks' ) }</caption>
+					<caption>
+						{ __( 'Scan history', 'rayetun-accessible-blocks' ) }
+					</caption>
 					<thead>
 						<tr>
-							<th scope="col">{ __( 'Date', 'rayetun-accessible-blocks' ) }</th>
+							<th scope="col">
+								{ __( 'Date', 'rayetun-accessible-blocks' ) }
+							</th>
 							<th scope="col">
 								{ __( 'Errors', 'rayetun-accessible-blocks' ) }
 							</th>
 							<th scope="col">
-								{ __( 'Warnings', 'rayetun-accessible-blocks' ) }
+								{ __(
+									'Warnings',
+									'rayetun-accessible-blocks'
+								) }
 							</th>
 							<th scope="col">
-								{ __( 'Pages scanned', 'rayetun-accessible-blocks' ) }
+								{ __(
+									'Pages scanned',
+									'rayetun-accessible-blocks'
+								) }
 							</th>
 						</tr>
 					</thead>

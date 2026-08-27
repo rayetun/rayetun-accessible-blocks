@@ -40,15 +40,19 @@
 	// has no visible text to conflict with its aria-label (WCAG 2.5.3). Scoped
 	// to the stage so the editor's own glyphs (real text) aren't doubled.
 	&__stage &__marker {
+
 		&.is-style-number::after {
 			content: counter(ab-hotspot);
 		}
+
 		&.is-style-plus::after {
 			content: "+";
 		}
+
 		&.is-style-info::after {
 			content: "i";
 		}
+
 		&.is-style-question::after {
 			content: "?";
 		}
@@ -90,6 +94,7 @@
 			height: 24px;
 			font-size: 12px;
 		}
+
 		&.is-size-large {
 			width: 42px;
 			height: 42px;
@@ -108,6 +113,7 @@
 				position: absolute;
 				inset: -8px; // pads the tap target out past 24px.
 			}
+
 			&.is-size-large {
 				width: 24px;
 				height: 24px;
@@ -117,6 +123,7 @@
 
 	// Pulse: a soft attention ring. Runs ONLY without reduced-motion.
 	@media (prefers-reduced-motion: no-preference) {
+
 		&__marker.has-pulse::before {
 			content: "";
 			position: absolute;
@@ -149,12 +156,14 @@
 			top: calc(100% + 12px);
 			bottom: auto;
 		}
+
 		&.is-placement-left {
 			left: auto;
 			right: calc(100% + 12px);
 			bottom: 50%;
 			transform: translateY(50%);
 		}
+
 		&.is-placement-right {
 			left: calc(100% + 12px);
 			bottom: 50%;
@@ -236,6 +245,7 @@
 		&:hover {
 			background: rgba(255, 255, 255, 0.28);
 		}
+
 		&:focus-visible {
 			outline: 3px solid #fff;
 			outline-offset: 2px;
@@ -264,6 +274,7 @@
 		background: #1e1e2e;
 		color: #f3f3f7;
 	}
+
 	&.is-theme-dark &__tooltip-cta {
 		color: #c4b5fd;
 	}
@@ -327,10 +338,12 @@
 }
 
 @keyframes ableblocks-hotspot-pulse {
+
 	0% {
 		transform: scale(1);
 		opacity: 0.9;
 	}
+
 	100% {
 		transform: scale(1.8);
 		opacity: 0;

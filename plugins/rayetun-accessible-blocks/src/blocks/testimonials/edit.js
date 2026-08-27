@@ -78,19 +78,30 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Layout', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Layout', 'rayetun-accessible-blocks' ) }
+				>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Display as', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Display as',
+							'rayetun-accessible-blocks'
+						) }
 						value={ layout }
 						options={ [
 							{
-								label: __( 'Grid', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Grid',
+									'rayetun-accessible-blocks'
+								),
 								value: 'grid',
 							},
 							{
-								label: __( 'Carousel', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Carousel',
+									'rayetun-accessible-blocks'
+								),
 								value: 'carousel',
 							},
 						] }
@@ -101,7 +112,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Per view — desktop', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Per view — desktop',
+							'rayetun-accessible-blocks'
+						) }
 						value={ perViewDesktop }
 						onChange={ ( value ) =>
 							setAttributes( { perViewDesktop: value ?? 3 } )
@@ -112,7 +126,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Per view — tablet', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Per view — tablet',
+							'rayetun-accessible-blocks'
+						) }
 						value={ perViewTablet }
 						onChange={ ( value ) =>
 							setAttributes( { perViewTablet: value ?? 2 } )
@@ -123,7 +140,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Per view — mobile', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Per view — mobile',
+							'rayetun-accessible-blocks'
+						) }
 						value={ perViewMobile }
 						onChange={ ( value ) =>
 							setAttributes( { perViewMobile: value ?? 1 } )
@@ -134,7 +154,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Space between items', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Space between items',
+							'rayetun-accessible-blocks'
+						) }
 						value={ gap }
 						onChange={ ( value ) =>
 							setAttributes( { gap: value ?? 24 } )
@@ -146,17 +169,25 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				{ isCarousel && (
-					<PanelBody title={ __( 'Carousel', 'rayetun-accessible-blocks' ) }>
+					<PanelBody
+						title={ __( 'Carousel', 'rayetun-accessible-blocks' ) }
+					>
 						<TextControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Accessible label', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Accessible label',
+								'rayetun-accessible-blocks'
+							) }
 							help={ __(
 								'Names the carousel for screen readers, e.g. “What our customers say”.',
 								'rayetun-accessible-blocks'
 							) }
 							value={ label }
-							placeholder={ __( 'Testimonials', 'rayetun-accessible-blocks' ) }
+							placeholder={ __(
+								'Testimonials',
+								'rayetun-accessible-blocks'
+							) }
 							onChange={ ( value ) =>
 								setAttributes( { label: value } )
 							}
@@ -164,15 +195,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Arrow position', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Arrow position',
+								'rayetun-accessible-blocks'
+							) }
 							value={ navPosition }
 							options={ [
 								{
-									label: __( 'Below', 'rayetun-accessible-blocks' ),
+									label: __(
+										'Below',
+										'rayetun-accessible-blocks'
+									),
 									value: 'bottom',
 								},
 								{
-									label: __( 'On the sides', 'rayetun-accessible-blocks' ),
+									label: __(
+										'On the sides',
+										'rayetun-accessible-blocks'
+									),
 									value: 'sides',
 								},
 							] }
@@ -183,19 +223,31 @@ export default function Edit( { attributes, setAttributes } ) {
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Arrow size', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Arrow size',
+								'rayetun-accessible-blocks'
+							) }
 							value={ navSize }
 							options={ [
 								{
-									label: __( 'Small', 'rayetun-accessible-blocks' ),
+									label: __(
+										'Small',
+										'rayetun-accessible-blocks'
+									),
 									value: 'small',
 								},
 								{
-									label: __( 'Medium', 'rayetun-accessible-blocks' ),
+									label: __(
+										'Medium',
+										'rayetun-accessible-blocks'
+									),
 									value: 'medium',
 								},
 								{
-									label: __( 'Large', 'rayetun-accessible-blocks' ),
+									label: __(
+										'Large',
+										'rayetun-accessible-blocks'
+									),
 									value: 'large',
 								},
 							] }
@@ -205,7 +257,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Show arrows', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Show arrows',
+								'rayetun-accessible-blocks'
+							) }
 							checked={ showArrows }
 							onChange={ ( value ) =>
 								setAttributes( { showArrows: value } )
@@ -213,7 +268,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Show dots', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Show dots',
+								'rayetun-accessible-blocks'
+							) }
 							checked={ showDots }
 							onChange={ ( value ) =>
 								setAttributes( { showDots: value } )
@@ -221,7 +279,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Autoplay', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Autoplay',
+								'rayetun-accessible-blocks'
+							) }
 							help={ __(
 								'Auto-advances, with a pause button; stops on hover, on focus, and under reduced motion.',
 								'rayetun-accessible-blocks'
@@ -251,7 +312,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						) }
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Show scrollbar', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Show scrollbar',
+								'rayetun-accessible-blocks'
+							) }
 							help={ __(
 								'The arrows and keyboard still scroll when this is off.',
 								'rayetun-accessible-blocks'

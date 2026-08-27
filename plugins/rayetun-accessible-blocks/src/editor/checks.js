@@ -135,7 +135,10 @@ export const CHECKS = [
 		id: 'modal-generic-name',
 		block: 'ableblocks/modal',
 		level: 'warning',
-		title: __( 'Dialog has only a generic name', 'rayetun-accessible-blocks' ),
+		title: __(
+			'Dialog has only a generic name',
+			'rayetun-accessible-blocks'
+		),
 		message: __(
 			'With no dialog title and no button text, screen readers announce this dialog as the generic “Open dialog”. Add a dialog title or button text so its purpose is clear.',
 			'rayetun-accessible-blocks'
@@ -148,7 +151,10 @@ export const CHECKS = [
 		id: 'modal-close-only-escape',
 		block: 'ableblocks/modal',
 		level: 'warning',
-		title: __( 'Only the Escape key closes this dialog', 'rayetun-accessible-blocks' ),
+		title: __(
+			'Only the Escape key closes this dialog',
+			'rayetun-accessible-blocks'
+		),
 		message: __(
 			'The close button and click-outside-to-close are both off. Escape still works, but pointer and touch users have no visible way to close the dialog. Turn on at least one.',
 			'rayetun-accessible-blocks'
@@ -191,7 +197,10 @@ export const CHECKS = [
 		id: 'datatable-empty',
 		block: 'ableblocks/data-table',
 		level: 'error',
-		title: __( 'Table has no columns or rows', 'rayetun-accessible-blocks' ),
+		title: __(
+			'Table has no columns or rows',
+			'rayetun-accessible-blocks'
+		),
 		message: __(
 			'Add at least one column and one row — an empty table conveys nothing to any reader.',
 			'rayetun-accessible-blocks'
@@ -282,7 +291,10 @@ export const CHECKS = [
 		id: 'countdown-no-date',
 		block: 'ableblocks/countdown',
 		level: 'error',
-		title: __( 'Countdown has no target date', 'rayetun-accessible-blocks' ),
+		title: __(
+			'Countdown has no target date',
+			'rayetun-accessible-blocks'
+		),
 		message: __(
 			'Pick the date and time to count down to — without one the countdown shows nothing on the front end.',
 			'rayetun-accessible-blocks'
@@ -319,7 +331,10 @@ export const CHECKS = [
 		id: 'productcard-image-alt',
 		block: 'ableblocks/product-card',
 		level: 'warning',
-		title: __( 'Product image has no alt text', 'rayetun-accessible-blocks' ),
+		title: __(
+			'Product image has no alt text',
+			'rayetun-accessible-blocks'
+		),
 		message: __(
 			'Describe the product image so screen-reader users know what it shows. A product photo is content, not decoration.',
 			'rayetun-accessible-blocks'
@@ -345,7 +360,10 @@ export const CHECKS = [
 		id: 'beforeafter-before-alt',
 		block: 'ableblocks/before-after',
 		level: 'warning',
-		title: __( 'Before image has no alt text', 'rayetun-accessible-blocks' ),
+		title: __(
+			'Before image has no alt text',
+			'rayetun-accessible-blocks'
+		),
 		message: __(
 			'Describe the before image. A screen-reader user perceives the comparison through the two descriptions, not the visual wipe.',
 			'rayetun-accessible-blocks'
@@ -371,7 +389,10 @@ export const CHECKS = [
 		id: 'imagehotspot-no-alt',
 		block: 'ableblocks/image-hotspot',
 		level: 'warning',
-		title: __( 'Hotspot image has no alt text', 'rayetun-accessible-blocks' ),
+		title: __(
+			'Hotspot image has no alt text',
+			'rayetun-accessible-blocks'
+		),
 		message: __(
 			'Describe the image the hotspots sit on. A screen-reader user needs to know what the picture shows before the pins mean anything.',
 			'rayetun-accessible-blocks'

@@ -44,12 +44,30 @@ export function animationOptions() {
 	return [
 		{ label: __( 'None', 'rayetun-accessible-blocks' ), value: '' },
 		{ label: __( 'Fade in', 'rayetun-accessible-blocks' ), value: 'fade' },
-		{ label: __( 'Fade up', 'rayetun-accessible-blocks' ), value: 'fade-up' },
-		{ label: __( 'Fade down', 'rayetun-accessible-blocks' ), value: 'fade-down' },
-		{ label: __( 'Fade left', 'rayetun-accessible-blocks' ), value: 'fade-left' },
-		{ label: __( 'Fade right', 'rayetun-accessible-blocks' ), value: 'fade-right' },
-		{ label: __( 'Fade up-left', 'rayetun-accessible-blocks' ), value: 'fade-up-left' },
-		{ label: __( 'Fade up-right', 'rayetun-accessible-blocks' ), value: 'fade-up-right' },
+		{
+			label: __( 'Fade up', 'rayetun-accessible-blocks' ),
+			value: 'fade-up',
+		},
+		{
+			label: __( 'Fade down', 'rayetun-accessible-blocks' ),
+			value: 'fade-down',
+		},
+		{
+			label: __( 'Fade left', 'rayetun-accessible-blocks' ),
+			value: 'fade-left',
+		},
+		{
+			label: __( 'Fade right', 'rayetun-accessible-blocks' ),
+			value: 'fade-right',
+		},
+		{
+			label: __( 'Fade up-left', 'rayetun-accessible-blocks' ),
+			value: 'fade-up-left',
+		},
+		{
+			label: __( 'Fade up-right', 'rayetun-accessible-blocks' ),
+			value: 'fade-up-right',
+		},
 		{
 			label: __( 'Fade down-left', 'rayetun-accessible-blocks' ),
 			value: 'fade-down-left',
@@ -59,7 +77,10 @@ export function animationOptions() {
 			value: 'fade-down-right',
 		},
 		{ label: __( 'Zoom in', 'rayetun-accessible-blocks' ), value: 'zoom' },
-		{ label: __( 'Zoom out', 'rayetun-accessible-blocks' ), value: 'zoom-out' },
+		{
+			label: __( 'Zoom out', 'rayetun-accessible-blocks' ),
+			value: 'zoom-out',
+		},
 	];
 }
 

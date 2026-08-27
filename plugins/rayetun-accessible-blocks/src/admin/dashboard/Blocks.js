@@ -105,7 +105,10 @@ export default function Blocks() {
 								label=""
 								aria-label={ sprintf(
 									/* translators: %s: block title. */
-									__( 'Enable the %s block', 'rayetun-accessible-blocks' ),
+									__(
+										'Enable the %s block',
+										'rayetun-accessible-blocks'
+									),
 									block.title
 								) }
 							/>

@@ -140,7 +140,10 @@ export default function PostDetail( { post, onBack, onChange } ) {
 							  )
 							: sprintf(
 									/* translators: %d: open finding count. */
-									__( '%d open findings.', 'rayetun-accessible-blocks' ),
+									__(
+										'%d open findings.',
+										'rayetun-accessible-blocks'
+									),
 									live.length
 							  ) }
 					</p>
@@ -171,7 +174,10 @@ export default function PostDetail( { post, onBack, onChange } ) {
 				{ live.length === 0 && dismissed.length === 0 && (
 					<div className="ableblocks-dash__empty">
 						<div className="ableblocks-dash__empty-title">
-							{ __( 'No automated issues found', 'rayetun-accessible-blocks' ) }
+							{ __(
+								'No automated issues found',
+								'rayetun-accessible-blocks'
+							) }
 						</div>
 						{ __(
 							'This is a floor, not a certificate — please still test with a keyboard and a screen reader.',
@@ -199,7 +205,10 @@ export default function PostDetail( { post, onBack, onChange } ) {
 
 			{ dialog && (
 				<Modal
-					title={ __( 'Dismiss this finding', 'rayetun-accessible-blocks' ) }
+					title={ __(
+						'Dismiss this finding',
+						'rayetun-accessible-blocks'
+					) }
 					onRequestClose={ () => setDialog( null ) }
 				>
 					<p style={ { marginTop: 0, maxWidth: '46ch' } }>
@@ -243,7 +252,10 @@ export default function PostDetail( { post, onBack, onChange } ) {
 							isBusy={ busy }
 							disabled={ busy }
 						>
-							{ __( 'Dismiss finding', 'rayetun-accessible-blocks' ) }
+							{ __(
+								'Dismiss finding',
+								'rayetun-accessible-blocks'
+							) }
 						</Button>
 					</div>
 				</Modal>
@@ -283,7 +295,10 @@ function Issue( { issue, onDismiss, onRestore } ) {
 					<span className="ableblocks-dash__source-tag">
 						{ 'axe' === issue.source
 							? __( 'axe-core', 'rayetun-accessible-blocks' )
-							: __( 'Rayetun Accessible Blocks', 'rayetun-accessible-blocks' ) }
+							: __(
+									'Rayetun Accessible Blocks',
+									'rayetun-accessible-blocks'
+							  ) }
 					</span>
 					<span>{ issue.ruleId }</span>
 					{ issue.wcag && (
@@ -305,7 +320,10 @@ function Issue( { issue, onDismiss, onRestore } ) {
 					<div className="ableblocks-dash__issue-note">
 						{ sprintf(
 							/* translators: 1: user, 2: note. */
-							__( 'Dismissed by %1$s: “%2$s”', 'rayetun-accessible-blocks' ),
+							__(
+								'Dismissed by %1$s: “%2$s”',
+								'rayetun-accessible-blocks'
+							),
 							issue.ignoredByName ||
 								__( 'someone', 'rayetun-accessible-blocks' ),
 							issue.ignoreNote

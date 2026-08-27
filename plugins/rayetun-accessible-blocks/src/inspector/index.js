@@ -347,19 +347,28 @@ class Inspector {
 			{
 				class: 'ableblocks-inspector__panel',
 				role: 'region',
-				'aria-label': __( 'Accessibility inspector', 'rayetun-accessible-blocks' ),
+				'aria-label': __(
+					'Accessibility inspector',
+					'rayetun-accessible-blocks'
+				),
 				hidden: true,
 			},
 			[
 				el( 'div', { class: 'ableblocks-inspector__panel-head' }, [
 					el( 'h2', {
 						class: 'ableblocks-inspector__panel-title',
-						text: __( 'Accessibility', 'rayetun-accessible-blocks' ),
+						text: __(
+							'Accessibility',
+							'rayetun-accessible-blocks'
+						),
 					} ),
 					el( 'button', {
 						type: 'button',
 						class: 'ableblocks-inspector__close',
-						'aria-label': __( 'Close', 'rayetun-accessible-blocks' ),
+						'aria-label': __(
+							'Close',
+							'rayetun-accessible-blocks'
+						),
 						html: '&times;',
 						onclick: () => this.closePanel(),
 					} ),
@@ -399,9 +408,18 @@ class Inspector {
 	 */
 	buildTabs() {
 		const defs = [
-			{ view: 'issues', label: __( 'Issues', 'rayetun-accessible-blocks' ) },
-			{ view: 'focus', label: __( 'Focus order', 'rayetun-accessible-blocks' ) },
-			{ view: 'structure', label: __( 'Structure', 'rayetun-accessible-blocks' ) },
+			{
+				view: 'issues',
+				label: __( 'Issues', 'rayetun-accessible-blocks' ),
+			},
+			{
+				view: 'focus',
+				label: __( 'Focus order', 'rayetun-accessible-blocks' ),
+			},
+			{
+				view: 'structure',
+				label: __( 'Structure', 'rayetun-accessible-blocks' ),
+			},
 		];
 
 		this.tabs = defs.map( ( def ) =>
@@ -423,7 +441,10 @@ class Inspector {
 			{
 				class: 'ableblocks-inspector__tabs',
 				role: 'tablist',
-				'aria-label': __( 'Inspector views', 'rayetun-accessible-blocks' ),
+				'aria-label': __(
+					'Inspector views',
+					'rayetun-accessible-blocks'
+				),
 			},
 			this.tabs
 		);
@@ -469,7 +490,10 @@ class Inspector {
 					el( 'button', {
 						type: 'button',
 						class: 'ableblocks-inspector__close',
-						'aria-label': __( 'Close', 'rayetun-accessible-blocks' ),
+						'aria-label': __(
+							'Close',
+							'rayetun-accessible-blocks'
+						),
 						html: '&times;',
 						onclick: () => this.closePopover(),
 					} ),
@@ -591,7 +615,10 @@ class Inspector {
 
 	async scan() {
 		this.scanning = true;
-		this.setSummary( __( 'Scanning this page…', 'rayetun-accessible-blocks' ), 'issues' );
+		this.setSummary(
+			__( 'Scanning this page…', 'rayetun-accessible-blocks' ),
+			'issues'
+		);
 		this.clearItems();
 
 		let findings;
@@ -602,11 +629,17 @@ class Inspector {
 			this.scanning = false;
 			// Honest failure: say we could not check, never imply "all clear".
 			this.setSummary(
-				__( 'The checker could not run on this page.', 'rayetun-accessible-blocks' ),
+				__(
+					'The checker could not run on this page.',
+					'rayetun-accessible-blocks'
+				),
 				'issues'
 			);
 			this.announce(
-				__( 'Accessibility check could not run.', 'rayetun-accessible-blocks' )
+				__(
+					'Accessibility check could not run.',
+					'rayetun-accessible-blocks'
+				)
 			);
 			return;
 		}
@@ -744,7 +777,10 @@ class Inspector {
 		this.setSummary(
 			sprintf(
 				/* translators: 1: errors, 2: warnings, 3: notices. */
-				__( '%1$d errors, %2$d warnings, %3$d notices.', 'rayetun-accessible-blocks' ),
+				__(
+					'%1$d errors, %2$d warnings, %3$d notices.',
+					'rayetun-accessible-blocks'
+				),
 				counts.error,
 				counts.warning,
 				counts.notice
@@ -864,7 +900,10 @@ class Inspector {
 				class: 'ableblocks-inspector__pop-fix-label',
 				text: sprintf(
 					/* translators: 1: measured ratio, 2: required ratio. */
-					__( 'Contrast %1$s:1, needs %2$s:1. Try:', 'rayetun-accessible-blocks' ),
+					__(
+						'Contrast %1$s:1, needs %2$s:1. Try:',
+						'rayetun-accessible-blocks'
+					),
 					ratio,
 					required
 				),
@@ -1158,7 +1197,10 @@ class Inspector {
 										class: 'ableblocks-inspector__row-msg',
 										text:
 											entry.name ||
-											__( '(no name)', 'rayetun-accessible-blocks' ),
+											__(
+												'(no name)',
+												'rayetun-accessible-blocks'
+											),
 									} ),
 									el( 'span', {
 										class: 'ableblocks-inspector__row-meta',
@@ -1216,7 +1258,10 @@ class Inspector {
 		this.setSummary(
 			sprintf(
 				/* translators: 1: landmark count, 2: heading count. */
-				__( '%1$d landmarks · %2$d headings.', 'rayetun-accessible-blocks' ),
+				__(
+					'%1$d landmarks · %2$d headings.',
+					'rayetun-accessible-blocks'
+				),
 				landmarks.length,
 				headings.length
 			)
@@ -1250,7 +1295,10 @@ class Inspector {
 		if ( 0 === landmarks.length ) {
 			landmarkList.append(
 				this.mutedRow(
-					__( 'No landmark regions found.', 'rayetun-accessible-blocks' )
+					__(
+						'No landmark regions found.',
+						'rayetun-accessible-blocks'
+					)
 				)
 			);
 		}
@@ -1292,7 +1340,9 @@ class Inspector {
 		}
 		if ( 0 === headings.length ) {
 			headingList.append(
-				this.mutedRow( __( 'No headings found.', 'rayetun-accessible-blocks' ) )
+				this.mutedRow(
+					__( 'No headings found.', 'rayetun-accessible-blocks' )
+				)
 			);
 		}
 		headings.forEach( ( h ) => {
@@ -1304,7 +1354,9 @@ class Inspector {
 					badgeClass: `ableblocks-inspector__level${
 						h.warning ? ' is-warning' : ''
 					}`,
-					title: h.text || __( '(empty heading)', 'rayetun-accessible-blocks' ),
+					title:
+						h.text ||
+						__( '(empty heading)', 'rayetun-accessible-blocks' ),
 					meta: warn,
 					metaWarning: !! warn,
 					level: h.level,
@@ -1526,7 +1578,10 @@ function landmarkRoleLabel( role ) {
 		banner: __( 'Banner (header)', 'rayetun-accessible-blocks' ),
 		navigation: __( 'Navigation', 'rayetun-accessible-blocks' ),
 		main: __( 'Main', 'rayetun-accessible-blocks' ),
-		complementary: __( 'Complementary (aside)', 'rayetun-accessible-blocks' ),
+		complementary: __(
+			'Complementary (aside)',
+			'rayetun-accessible-blocks'
+		),
 		contentinfo: __( 'Content info (footer)', 'rayetun-accessible-blocks' ),
 		form: __( 'Form', 'rayetun-accessible-blocks' ),
 		search: __( 'Search', 'rayetun-accessible-blocks' ),

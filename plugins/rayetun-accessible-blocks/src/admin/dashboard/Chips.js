@@ -50,7 +50,12 @@ export default function Chips( { counts } ) {
 				<span className="ableblocks-dash__chip ableblocks-dash__chip--error">
 					{ sprintf(
 						/* translators: %d: error count. */
-						_n( '%d error', '%d errors', error, 'rayetun-accessible-blocks' ),
+						_n(
+							'%d error',
+							'%d errors',
+							error,
+							'rayetun-accessible-blocks'
+						),
 						error
 					) }
 				</span>
@@ -73,7 +78,12 @@ export default function Chips( { counts } ) {
 				<span className="ableblocks-dash__chip ableblocks-dash__chip--notice">
 					{ sprintf(
 						/* translators: %d: notice count. */
-						_n( '%d notice', '%d notices', notice, 'rayetun-accessible-blocks' ),
+						_n(
+							'%d notice',
+							'%d notices',
+							notice,
+							'rayetun-accessible-blocks'
+						),
 						notice
 					) }
 				</span>

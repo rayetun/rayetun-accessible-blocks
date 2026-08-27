@@ -4,9 +4,9 @@
  * Three presets over one card:
  *   - standard   — image on top, details below.
  *   - horizontal — image beside the details.
- *   - overlay    — details over the image, on a fixed dark gradient scrim so the
- *                  white text always has contrast (never text straight on an
- *                  arbitrary photo).
+ *   - overlay    — details over the image, on a fixed dark gradient scrim
+ *                  so the white text always has contrast (never text straight
+ *                  on an arbitrary photo).
  * The button leans on the theme's `.wp-element-button` styles and the block's
  * button-colour support; a zero-specificity fallback keeps it legible if the
  * theme styles neither.
@@ -208,12 +208,7 @@
 			position: absolute;
 			inset: 0;
 			z-index: 0;
-			background: linear-gradient(
-				to top,
-				rgba(0, 0, 0, 0.85) 0%,
-				rgba(0, 0, 0, 0.35) 40%,
-				rgba(0, 0, 0, 0) 70%
-			);
+			background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0) 70%);
 		}
 
 		.ableblocks-product-card__body {

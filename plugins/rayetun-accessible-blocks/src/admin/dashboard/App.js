@@ -136,7 +136,10 @@ export default function App() {
 		>
 			<nav
 				className="ableblocks-dash__rail"
-				aria-label={ __( 'Accessibility', 'rayetun-accessible-blocks' ) }
+				aria-label={ __(
+					'Accessibility',
+					'rayetun-accessible-blocks'
+				) }
 			>
 				<div className="ableblocks-dash__brand">
 					<svg
@@ -308,7 +311,10 @@ export default function App() {
 				</div>
 				<ThemeToggle isDark={ isDark } onToggle={ toggleTheme } />
 				<div className="ableblocks-dash__rail-foot">
-					{ __( 'WCAG 2.2 AA · axe-core', 'rayetun-accessible-blocks' ) }
+					{ __(
+						'WCAG 2.2 AA · axe-core',
+						'rayetun-accessible-blocks'
+					) }
 				</div>
 			</nav>
 
@@ -337,7 +343,10 @@ export default function App() {
 						<div className="ableblocks-dash__head">
 							<div>
 								<h1 className="ableblocks-dash__title">
-									{ __( 'Accessibility', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Accessibility',
+										'rayetun-accessible-blocks'
+									) }
 								</h1>
 								<p className="ableblocks-dash__subtitle">
 									{ __(
@@ -350,7 +359,10 @@ export default function App() {
 						<div className="ableblocks-dash__grid">
 							<div className="ableblocks-dash__card ableblocks-dash__stat">
 								<span className="ableblocks-dash__stat-label">
-									{ __( 'Pages scanned', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Pages scanned',
+										'rayetun-accessible-blocks'
+									) }
 								</span>
 								<span className="ableblocks-dash__stat-value">
 									{ overview?.scannedCount ?? '—' }
@@ -358,7 +370,10 @@ export default function App() {
 							</div>
 							<div className="ableblocks-dash__card ableblocks-dash__stat ableblocks-dash__stat--error">
 								<span className="ableblocks-dash__stat-label">
-									{ __( 'Errors', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Errors',
+										'rayetun-accessible-blocks'
+									) }
 								</span>
 								<span className="ableblocks-dash__stat-value">
 									{ totals.error }
@@ -366,14 +381,20 @@ export default function App() {
 								<span className="ableblocks-dash__stat-sub">
 									{ sprintf(
 										/* translators: %d: pages with issues. */
-										__( 'across %d pages', 'rayetun-accessible-blocks' ),
+										__(
+											'across %d pages',
+											'rayetun-accessible-blocks'
+										),
 										withIssues
 									) }
 								</span>
 							</div>
 							<div className="ableblocks-dash__card ableblocks-dash__stat ableblocks-dash__stat--warning">
 								<span className="ableblocks-dash__stat-label">
-									{ __( 'Warnings', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Warnings',
+										'rayetun-accessible-blocks'
+									) }
 								</span>
 								<span className="ableblocks-dash__stat-value">
 									{ totals.warning }
@@ -381,7 +402,10 @@ export default function App() {
 							</div>
 							<div className="ableblocks-dash__card ableblocks-dash__stat">
 								<span className="ableblocks-dash__stat-label">
-									{ __( 'Dismissed', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Dismissed',
+										'rayetun-accessible-blocks'
+									) }
 								</span>
 								<span className="ableblocks-dash__stat-value">
 									{ totals.ignored }
@@ -394,7 +418,10 @@ export default function App() {
 									className="ableblocks-dash__stat-label"
 									style={ { marginBottom: '12px' } }
 								>
-									{ __( 'Finding mix', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'Finding mix',
+										'rayetun-accessible-blocks'
+									) }
 								</div>
 								<SeverityDonut totals={ totals } />
 							</div>

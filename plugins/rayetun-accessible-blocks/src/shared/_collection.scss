@@ -58,11 +58,11 @@
 			padding-block: 6px;
 
 			> * {
-				flex: 0 0
-					calc(
-						(100% - (var(--ab-col-per) - 1) * var(--ab-col-gap)) /
-							var(--ab-col-per)
-					);
+				// A division can't wrap (operator-no-newline-*), and the whole
+				// expression is over the line-length limit, so disable that one
+				// rule for this line rather than write an unwrappable operator.
+				// stylelint-disable-next-line @stylistic/max-line-length
+				flex: 0 0 calc((100% - (var(--ab-col-per) - 1) * var(--ab-col-gap)) / var(--ab-col-per));
 				// Without this, flex items default to min-width:auto (min-content)
 				// and text-heavy cards refuse to shrink to the per-view basis,
 				// so fewer than N end up fitting.
@@ -71,7 +71,7 @@
 			}
 
 			&:focus-visible {
-				outline: 2px solid currentColor;
+				outline: 2px solid currentcolor;
 				outline-offset: 2px;
 			}
 		}
@@ -138,7 +138,7 @@
 		}
 
 		&:focus-visible {
-			outline: 2px solid currentColor;
+			outline: 2px solid currentcolor;
 			outline-offset: -3px;
 		}
 	}
@@ -159,18 +159,18 @@
 		line-height: 1;
 		cursor: pointer;
 
-		&:hover:not( :disabled ) {
-			background: #f3f4f6;
-		}
-
 		&:disabled {
 			opacity: 0.4;
 			cursor: default;
 		}
 
 		&:focus-visible {
-			outline: 2px solid currentColor;
+			outline: 2px solid currentcolor;
 			outline-offset: 2px;
+		}
+
+		&:hover:not(:disabled) {
+			background: #f3f4f6;
 		}
 	}
 
@@ -220,6 +220,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.ableblocks-collection.is-layout-carousel .ableblocks-collection__viewport {
 		scroll-behavior: auto;
 	}

@@ -5,6 +5,7 @@
  */
 
 .wp-block-ableblocks-image-hotspot {
+
 	.ableblocks-hotspot__canvas {
 		position: relative;
 		display: block;
@@ -22,11 +23,13 @@
 	}
 
 	.ableblocks-hotspot__marker {
+
 		&.is-selected {
 			outline: 3px solid #fff;
 			outline-offset: 2px;
 			box-shadow: 0 0 0 5px var(--ab-hotspot-marker-color, #5b21b6);
 		}
+
 		&.is-dragging {
 			cursor: grabbing;
 			opacity: 0.85;

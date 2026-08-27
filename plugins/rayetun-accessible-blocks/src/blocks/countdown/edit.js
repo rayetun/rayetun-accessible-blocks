@@ -159,10 +159,15 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Countdown', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Countdown', 'rayetun-accessible-blocks' ) }
+				>
 					<BaseControl __nextHasNoMarginBottom>
 						<BaseControl.VisualLabel>
-							{ __( 'Counts down to', 'rayetun-accessible-blocks' ) }
+							{ __(
+								'Counts down to',
+								'rayetun-accessible-blocks'
+							) }
 						</BaseControl.VisualLabel>
 						{ /* The picker opens in a popover — core's own "Publish"
 						     date pattern — so it gets full width instead of being
@@ -199,7 +204,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Heading (optional)', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Heading (optional)',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Shown above the timer, and used in the screen-reader text.',
 							'rayetun-accessible-blocks'
@@ -254,15 +262,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ preset }
 						options={ [
 							{
-								label: __( 'Cards', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Cards',
+									'rayetun-accessible-blocks'
+								),
 								value: 'cards',
 							},
 							{
-								label: __( 'Solid', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Solid',
+									'rayetun-accessible-blocks'
+								),
 								value: 'solid',
 							},
 							{
-								label: __( 'Minimal', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Minimal',
+									'rayetun-accessible-blocks'
+								),
 								value: 'minimal',
 							},
 						] }
@@ -277,15 +294,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ size }
 						options={ [
 							{
-								label: __( 'Small', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Small',
+									'rayetun-accessible-blocks'
+								),
 								value: 'small',
 							},
 							{
-								label: __( 'Medium', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Medium',
+									'rayetun-accessible-blocks'
+								),
 								value: 'medium',
 							},
 							{
-								label: __( 'Large', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Large',
+									'rayetun-accessible-blocks'
+								),
 								value: 'large',
 							},
 						] }
@@ -302,7 +328,10 @@ export default function Edit( { attributes, setAttributes } ) {
 							) }
 						>
 							<BaseControl.VisualLabel>
-								{ __( 'Accent color', 'rayetun-accessible-blocks' ) }
+								{ __(
+									'Accent color',
+									'rayetun-accessible-blocks'
+								) }
 							</BaseControl.VisualLabel>
 							<ColorPalette
 								colors={ palette || [] }
@@ -329,11 +358,17 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ expiryAction }
 						options={ [
 							{
-								label: __( 'Show a message', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Show a message',
+									'rayetun-accessible-blocks'
+								),
 								value: 'message',
 							},
 							{
-								label: __( 'Hide the countdown', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Hide the countdown',
+									'rayetun-accessible-blocks'
+								),
 								value: 'hide',
 							},
 						] }
@@ -345,7 +380,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						<TextControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'End message', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'End message',
+								'rayetun-accessible-blocks'
+							) }
 							value={ expiryMessage }
 							placeholder={ __(
 								'This countdown has ended.',

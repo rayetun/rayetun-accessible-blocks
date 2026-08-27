@@ -13,7 +13,7 @@
 	--ab-toc-indent: 18px;
 	--ab-toc-surface: #f7f6fb;
 	--ab-toc-border: #e6e2f0;
-	--ab-toc-tint: color-mix( in srgb, var( --ab-toc-accent ) 10%, transparent );
+	--ab-toc-tint: color-mix(in srgb, var(--ab-toc-accent) 10%, transparent);
 
 	font-size: 0.95em;
 	line-height: 1.5;
@@ -25,7 +25,7 @@
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		color: var( --ab-toc-accent );
+		color: var(--ab-toc-accent);
 	}
 
 	// --- List + items ----------------------------------------------------
@@ -37,26 +37,24 @@
 
 	&__item {
 		margin: 0;
-		padding-inline-start: calc( var( --ab-toc-depth, 0 ) * var( --ab-toc-indent ) );
+		padding-inline-start: calc(var(--ab-toc-depth, 0) * var(--ab-toc-indent));
 	}
 
 	// Markers (custom, so they can carry the accent and align with our links).
 	&.is-marker-bullet &__item {
 		position: relative;
-		padding-inline-start: calc(
-			14px + var( --ab-toc-depth, 0 ) * var( --ab-toc-indent )
-		);
+		padding-inline-start: calc(14px + var(--ab-toc-depth, 0) * var(--ab-toc-indent));
 	}
 
 	&.is-marker-bullet &__item::before {
 		content: "";
 		position: absolute;
 		inset-block-start: 0.85em;
-		inset-inline-start: calc( var( --ab-toc-depth, 0 ) * var( --ab-toc-indent ) );
+		inset-inline-start: calc(var(--ab-toc-depth, 0) * var(--ab-toc-indent));
 		inline-size: 5px;
 		block-size: 5px;
 		border-radius: 50%;
-		background: var( --ab-toc-accent );
+		background: var(--ab-toc-accent);
 	}
 
 	&.is-marker-number &__list {
@@ -65,19 +63,17 @@
 
 	&.is-marker-number &__item {
 		position: relative;
-		padding-inline-start: calc(
-			24px + var( --ab-toc-depth, 0 ) * var( --ab-toc-indent )
-		);
+		padding-inline-start: calc(24px + var(--ab-toc-depth, 0) * var(--ab-toc-indent));
 		counter-increment: ab-toc;
 	}
 
 	&.is-marker-number &__item::before {
-		content: counter( ab-toc ) ".";
+		content: counter(ab-toc) ".";
 		position: absolute;
-		inset-inline-start: calc( var( --ab-toc-depth, 0 ) * var( --ab-toc-indent ) );
+		inset-inline-start: calc(var(--ab-toc-depth, 0) * var(--ab-toc-indent));
 		inset-block-start: 0.15em;
 		min-inline-size: 20px;
-		color: var( --ab-toc-accent );
+		color: var(--ab-toc-accent);
 		font-weight: 700;
 		font-size: 0.85em;
 	}
@@ -92,25 +88,26 @@
 		text-decoration: none;
 
 		&:hover {
-			background: var( --ab-toc-tint );
+			background: var(--ab-toc-tint);
 			text-decoration: underline;
 		}
 
 		&:focus-visible {
-			outline: 2px solid var( --ab-toc-accent );
+			outline: 2px solid var(--ab-toc-accent);
 			outline-offset: 1px;
 		}
 
 		// Where the reader is now — accent + weight + a soft tint, never colour
 		// alone (the weight and background carry it too).
 		&[aria-current="true"] {
-			color: var( --ab-toc-accent );
+			color: var(--ab-toc-accent);
 			font-weight: 700;
-			background: var( --ab-toc-tint );
+			background: var(--ab-toc-tint);
 		}
 	}
 
 	@media ( prefers-reduced-motion: no-preference ) {
+
 		&__link {
 			transition: background 0.12s ease;
 		}
@@ -132,33 +129,33 @@
 			content: "";
 			inline-size: 8px;
 			block-size: 8px;
-			border-inline-end: 2px solid currentColor;
-			border-block-end: 2px solid currentColor;
-			transform: rotate( 45deg );
+			border-inline-end: 2px solid currentcolor;
+			border-block-end: 2px solid currentcolor;
+			transform: rotate(45deg);
 			margin-inline-start: auto;
 		}
 
 		&:focus-visible {
-			outline: 2px solid var( --ab-toc-accent );
+			outline: 2px solid var(--ab-toc-accent);
 			outline-offset: 3px;
 		}
 	}
 
 	&__details[open] &__summary::after {
-		transform: rotate( -135deg );
+		transform: rotate(-135deg);
 	}
 
 	// --- Presets ---------------------------------------------------------
 	&.is-preset-card {
 		padding: 20px 22px;
-		background: var( --ab-toc-surface );
-		border: 1px solid var( --ab-toc-border );
+		background: var(--ab-toc-surface);
+		border: 1px solid var(--ab-toc-border);
 		border-radius: 12px;
 	}
 
 	&.is-preset-bordered {
 		padding-inline-start: 18px;
-		border-inline-start: 3px solid var( --ab-toc-accent );
+		border-inline-start: 3px solid var(--ab-toc-accent);
 	}
 
 	&.is-preset-plain &__title,

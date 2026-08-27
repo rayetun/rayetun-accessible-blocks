@@ -74,7 +74,10 @@ export default function Helpers() {
 		},
 		{
 			key: 'underline_links',
-			title: __( 'Underline links in content', 'rayetun-accessible-blocks' ),
+			title: __(
+				'Underline links in content',
+				'rayetun-accessible-blocks'
+			),
 			wcag: '1.4.1',
 			desc: __(
 				'Underlines links inside your posts and pages, so they’re not signalled by colour alone — which colour-blind readers can miss. Buttons are left as they are.',

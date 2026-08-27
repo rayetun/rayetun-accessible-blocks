@@ -37,7 +37,13 @@ const PANEL_TEMPLATE = [
 				[
 					[
 						'core/heading',
-						{ level: 3, content: __( 'Column one', 'rayetun-accessible-blocks' ) },
+						{
+							level: 3,
+							content: __(
+								'Column one',
+								'rayetun-accessible-blocks'
+							),
+						},
 					],
 					[ 'core/paragraph', {} ],
 				],
@@ -48,7 +54,13 @@ const PANEL_TEMPLATE = [
 				[
 					[
 						'core/heading',
-						{ level: 3, content: __( 'Column two', 'rayetun-accessible-blocks' ) },
+						{
+							level: 3,
+							content: __(
+								'Column two',
+								'rayetun-accessible-blocks'
+							),
+						},
 					],
 					[ 'core/paragraph', {} ],
 				],
@@ -137,11 +149,16 @@ export default function Edit( {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Menu item', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Menu item', 'rayetun-accessible-blocks' ) }
+				>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Link (optional)', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Link (optional)',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'With a link, the label stays a link and the arrow becomes the toggle — the same as a core submenu.',
 							'rayetun-accessible-blocks'
@@ -154,7 +171,10 @@ export default function Edit( {
 					{ !! url && (
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Open in new tab', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Open in new tab',
+								'rayetun-accessible-blocks'
+							) }
 							checked={ opensInNewTab }
 							onChange={ ( value ) =>
 								setAttributes( { opensInNewTab: value } )
@@ -164,7 +184,10 @@ export default function Edit( {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Description', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Description',
+							'rayetun-accessible-blocks'
+						) }
 						value={ description }
 						onChange={ ( value ) =>
 							setAttributes( { description: value } )
@@ -185,7 +208,10 @@ export default function Edit( {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show arrow icon', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Show arrow icon',
+							'rayetun-accessible-blocks'
+						) }
 						checked={ showIcon }
 						onChange={ ( value ) =>
 							setAttributes( { showIcon: value } )
@@ -212,11 +238,17 @@ export default function Edit( {
 						value={ layout }
 						options={ [
 							{
-								label: __( 'Single panel', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Single panel',
+									'rayetun-accessible-blocks'
+								),
 								value: 'panel',
 							},
 							{
-								label: __( 'Category rail', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Category rail',
+									'rayetun-accessible-blocks'
+								),
 								value: 'rail',
 							},
 						] }
@@ -228,7 +260,10 @@ export default function Edit( {
 						<TextControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Rail heading', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Rail heading',
+								'rayetun-accessible-blocks'
+							) }
 							help={ __(
 								'Optional, e.g. “Solutions”. Also names the category list for screen readers.',
 								'rayetun-accessible-blocks'
@@ -246,19 +281,31 @@ export default function Edit( {
 						value={ panelWidth }
 						options={ [
 							{
-								label: __( 'Fit content', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Fit content',
+									'rayetun-accessible-blocks'
+								),
 								value: 'content',
 							},
 							{
-								label: __( 'Match navigation', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Match navigation',
+									'rayetun-accessible-blocks'
+								),
 								value: 'nav',
 							},
 							{
-								label: __( 'Wide', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Wide',
+									'rayetun-accessible-blocks'
+								),
 								value: 'wide',
 							},
 							{
-								label: __( 'Full width', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Full width',
+									'rayetun-accessible-blocks'
+								),
 								value: 'full',
 							},
 						] }
@@ -270,19 +317,31 @@ export default function Edit( {
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Alignment', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Alignment',
+								'rayetun-accessible-blocks'
+							) }
 							value={ panelAlign }
 							options={ [
 								{
-									label: __( 'Start', 'rayetun-accessible-blocks' ),
+									label: __(
+										'Start',
+										'rayetun-accessible-blocks'
+									),
 									value: 'start',
 								},
 								{
-									label: __( 'Center', 'rayetun-accessible-blocks' ),
+									label: __(
+										'Center',
+										'rayetun-accessible-blocks'
+									),
 									value: 'center',
 								},
 								{
-									label: __( 'End', 'rayetun-accessible-blocks' ),
+									label: __(
+										'End',
+										'rayetun-accessible-blocks'
+									),
 									value: 'end',
 								},
 							] }
@@ -294,8 +353,14 @@ export default function Edit( {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Maximum width (px)', 'rayetun-accessible-blocks' ) }
-						help={ __( '0 uses the default.', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Maximum width (px)',
+							'rayetun-accessible-blocks'
+						) }
+						help={ __(
+							'0 uses the default.',
+							'rayetun-accessible-blocks'
+						) }
 						min={ 0 }
 						max={ 2400 }
 						step={ 20 }
@@ -307,7 +372,10 @@ export default function Edit( {
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Open animation', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Open animation',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Skipped automatically for visitors who ask for reduced motion.',
 							'rayetun-accessible-blocks'
@@ -315,15 +383,24 @@ export default function Edit( {
 						value={ openAnimation }
 						options={ [
 							{
-								label: __( 'None', 'rayetun-accessible-blocks' ),
+								label: __(
+									'None',
+									'rayetun-accessible-blocks'
+								),
 								value: 'none',
 							},
 							{
-								label: __( 'Fade', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Fade',
+									'rayetun-accessible-blocks'
+								),
 								value: 'fade',
 							},
 							{
-								label: __( 'Slide', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Slide',
+									'rayetun-accessible-blocks'
+								),
 								value: 'slide',
 							},
 						] }
@@ -345,11 +422,17 @@ export default function Edit( {
 								value: 'inherit',
 							},
 							{
-								label: __( 'Click', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Click',
+									'rayetun-accessible-blocks'
+								),
 								value: 'click',
 							},
 							{
-								label: __( 'Hover', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Hover',
+									'rayetun-accessible-blocks'
+								),
 								value: 'hover',
 							},
 						] }
@@ -383,7 +466,10 @@ export default function Edit( {
 						onChange={ ( value ) =>
 							setAttributes( { label: value } )
 						}
-						placeholder={ __( 'Menu item…', 'rayetun-accessible-blocks' ) }
+						placeholder={ __(
+							'Menu item…',
+							'rayetun-accessible-blocks'
+						) }
 						allowedFormats={ [] }
 					/>
 					{ !! badgeText && (

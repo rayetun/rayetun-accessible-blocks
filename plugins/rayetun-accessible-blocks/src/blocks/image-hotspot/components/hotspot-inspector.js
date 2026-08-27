@@ -35,9 +35,15 @@ const SIZE_OPTIONS = [
 	{ label: __( 'Large', 'rayetun-accessible-blocks' ), value: 'large' },
 ];
 const TRIGGER_OPTIONS = [
-	{ label: __( 'Inherit from block', 'rayetun-accessible-blocks' ), value: '' },
+	{
+		label: __( 'Inherit from block', 'rayetun-accessible-blocks' ),
+		value: '',
+	},
 	{ label: __( 'Click', 'rayetun-accessible-blocks' ), value: 'click' },
-	{ label: __( 'Hover / focus', 'rayetun-accessible-blocks' ), value: 'hover' },
+	{
+		label: __( 'Hover / focus', 'rayetun-accessible-blocks' ),
+		value: 'hover',
+	},
 ];
 const PLACEMENT_OPTIONS = [
 	{ label: __( 'Auto', 'rayetun-accessible-blocks' ), value: 'auto' },
@@ -141,8 +147,14 @@ export default function HotspotInspector( {
 								) }
 								<Button variant="secondary" onClick={ open }>
 									{ hotspot.mediaUrl
-										? __( 'Replace image', 'rayetun-accessible-blocks' )
-										: __( 'Add image', 'rayetun-accessible-blocks' ) }
+										? __(
+												'Replace image',
+												'rayetun-accessible-blocks'
+										  )
+										: __(
+												'Add image',
+												'rayetun-accessible-blocks'
+										  ) }
 								</Button>
 								{ hotspot.mediaUrl && (
 									<Button
@@ -156,7 +168,10 @@ export default function HotspotInspector( {
 											} )
 										}
 									>
-										{ __( 'Clear', 'rayetun-accessible-blocks' ) }
+										{ __(
+											'Clear',
+											'rayetun-accessible-blocks'
+										) }
 									</Button>
 								) }
 							</div>
@@ -168,7 +183,10 @@ export default function HotspotInspector( {
 						<TextControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
-							label={ __( 'Image alt text', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Image alt text',
+								'rayetun-accessible-blocks'
+							) }
 							value={ hotspot.mediaAlt || '' }
 							onChange={ ( mediaAlt ) =>
 								onChange( { mediaAlt } )
@@ -180,7 +198,10 @@ export default function HotspotInspector( {
 						/>
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Open in a lightbox', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Open in a lightbox',
+								'rayetun-accessible-blocks'
+							) }
 							checked={ !! hotspot.lightbox }
 							onChange={ ( lightbox ) =>
 								onChange( { lightbox } )
@@ -215,7 +236,10 @@ export default function HotspotInspector( {
 				/>
 				<ToggleControl
 					__nextHasNoMarginBottom
-					label={ __( 'Open in new tab', 'rayetun-accessible-blocks' ) }
+					label={ __(
+						'Open in new tab',
+						'rayetun-accessible-blocks'
+					) }
 					checked={ !! hotspot.linkNewTab }
 					onChange={ ( linkNewTab ) => onChange( { linkNewTab } ) }
 				/>
@@ -257,7 +281,10 @@ export default function HotspotInspector( {
 				</BaseControl>
 				<ToggleControl
 					__nextHasNoMarginBottom
-					label={ __( 'Pulse animation', 'rayetun-accessible-blocks' ) }
+					label={ __(
+						'Pulse animation',
+						'rayetun-accessible-blocks'
+					) }
 					checked={ !! hotspot.pulse }
 					onChange={ ( pulse ) => onChange( { pulse } ) }
 					help={ __(
@@ -282,7 +309,10 @@ export default function HotspotInspector( {
 				<SelectControl
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
-					label={ __( 'Tooltip placement', 'rayetun-accessible-blocks' ) }
+					label={ __(
+						'Tooltip placement',
+						'rayetun-accessible-blocks'
+					) }
 					value={ hotspot.placement || 'auto' }
 					options={ PLACEMENT_OPTIONS }
 					onChange={ ( placement ) => onChange( { placement } ) }

@@ -37,7 +37,9 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Category', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Category', 'rayetun-accessible-blocks' ) }
+				>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -54,7 +56,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Description', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Description',
+							'rayetun-accessible-blocks'
+						) }
 						value={ description }
 						onChange={ ( value ) =>
 							setAttributes( { description: value } )
@@ -99,8 +104,14 @@ export default function Edit( { attributes, setAttributes } ) {
 									__next40pxDefaultSize
 								>
 									{ iconUrl
-										? __( 'Replace icon', 'rayetun-accessible-blocks' )
-										: __( 'Choose icon', 'rayetun-accessible-blocks' ) }
+										? __(
+												'Replace icon',
+												'rayetun-accessible-blocks'
+										  )
+										: __(
+												'Choose icon',
+												'rayetun-accessible-blocks'
+										  ) }
 								</Button>
 							) }
 						/>

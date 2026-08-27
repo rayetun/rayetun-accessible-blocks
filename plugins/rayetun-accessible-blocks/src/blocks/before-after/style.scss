@@ -107,13 +107,13 @@
 		&::before {
 			inset-inline-start: 9px;
 			border-width: 5px 6px 5px 0;
-			border-color: transparent currentColor transparent transparent;
+			border-color: transparent currentcolor transparent transparent;
 		}
 
 		&::after {
 			inset-inline-end: 9px;
 			border-width: 5px 0 5px 6px;
-			border-color: transparent transparent transparent currentColor;
+			border-color: transparent transparent transparent currentcolor;
 		}
 	}
 
@@ -193,6 +193,7 @@
 
 	// The handle grows a touch on hover/focus — motion only where it's welcome.
 	@media (prefers-reduced-motion: no-preference) {
+
 		&__handle {
 			transition: box-shadow 0.15s ease;
 		}

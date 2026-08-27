@@ -85,7 +85,10 @@ function MotionPanel( { motion, setMotion } ) {
 				<SelectControl
 					__nextHasNoMarginBottom
 					__next40pxDefaultSize
-					label={ __( 'Entrance animation', 'rayetun-accessible-blocks' ) }
+					label={ __(
+						'Entrance animation',
+						'rayetun-accessible-blocks'
+					) }
 					help={ __(
 						'Plays once when the block scrolls into view.',
 						'rayetun-accessible-blocks'
@@ -100,7 +103,10 @@ function MotionPanel( { motion, setMotion } ) {
 						<RangeControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Duration (ms)', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Duration (ms)',
+								'rayetun-accessible-blocks'
+							) }
 							min={ 100 }
 							max={ 2000 }
 							step={ 50 }
@@ -112,7 +118,10 @@ function MotionPanel( { motion, setMotion } ) {
 						<RangeControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Delay (ms)', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Delay (ms)',
+								'rayetun-accessible-blocks'
+							) }
 							min={ 0 }
 							max={ 2000 }
 							step={ 50 }
@@ -143,7 +152,10 @@ function MotionPanel( { motion, setMotion } ) {
 
 				<ToggleControl
 					__nextHasNoMarginBottom
-					label={ __( 'Stick on scroll', 'rayetun-accessible-blocks' ) }
+					label={ __(
+						'Stick on scroll',
+						'rayetun-accessible-blocks'
+					) }
 					help={ __(
 						'Keeps the block in view as the page scrolls. Its height is reserved automatically so keyboard focus never lands behind it.',
 						'rayetun-accessible-blocks'
@@ -156,7 +168,10 @@ function MotionPanel( { motion, setMotion } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Stick below (px)', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Stick below (px)',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Leave room for a fixed admin bar or site header.',
 							'rayetun-accessible-blocks'

@@ -1,11 +1,12 @@
 /**
  * Front-end accessibility inspector.
  *
- * This renders on the *live site*, inside whatever theme the owner runs, so it is
- * defensive: everything is scoped under #ableblocks-inspector, positions are
- * `fixed` (the JS feeds viewport coordinates straight from getBoundingClientRect),
- * and the z-index sits below WordPress's own admin bar. Violet is the accent;
- * red/amber/slate carry severity only, matching the dashboard's meaning.
+ * This renders on the *live site*, inside whatever theme the owner runs, so
+ * it is defensive: everything is scoped under #ableblocks-inspector,
+ * positions are `fixed` (the JS feeds viewport coordinates straight from
+ * getBoundingClientRect), and the z-index sits below WordPress's own admin
+ * bar. Violet is the accent; red/amber/slate carry severity only, matching
+ * the dashboard's meaning.
  *
  * It is only ever shown to a logged-in editor — never a visitor — so it is fine
  * for it to look like a developer tool laid over the page.
@@ -605,6 +606,7 @@
 
 // The inspector is a screen tool; it must never end up in a printout.
 @media print {
+
 	.ableblocks-inspector {
 		display: none !important;
 	}

@@ -65,21 +65,30 @@ export default function HotspotList( {
 							{ ( hotspot.title || '' ).trim() ||
 								sprintf(
 									/* translators: %d: hotspot number. */
-									__( 'Hotspot %d (no title)', 'rayetun-accessible-blocks' ),
+									__(
+										'Hotspot %d (no title)',
+										'rayetun-accessible-blocks'
+									),
 									index + 1
 								) }
 						</Button>
 						<Button
 							size="small"
 							icon={ chevronUp }
-							label={ __( 'Move up', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Move up',
+								'rayetun-accessible-blocks'
+							) }
 							disabled={ 0 === index }
 							onClick={ () => move( index, index - 1 ) }
 						/>
 						<Button
 							size="small"
 							icon={ chevronDown }
-							label={ __( 'Move down', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Move down',
+								'rayetun-accessible-blocks'
+							) }
 							disabled={ index === hotspots.length - 1 }
 							onClick={ () => move( index, index + 1 ) }
 						/>

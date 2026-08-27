@@ -27,7 +27,10 @@ export const RULES = {
  */
 export function ruleOptions() {
 	return [
-		{ label: __( 'Everyone', 'rayetun-accessible-blocks' ), value: RULES.ALL },
+		{
+			label: __( 'Everyone', 'rayetun-accessible-blocks' ),
+			value: RULES.ALL,
+		},
 		{
 			label: __( 'Logged-in visitors', 'rayetun-accessible-blocks' ),
 			value: RULES.LOGGED_IN,
@@ -36,7 +39,10 @@ export function ruleOptions() {
 			label: __( 'Logged-out visitors', 'rayetun-accessible-blocks' ),
 			value: RULES.LOGGED_OUT,
 		},
-		{ label: __( 'Specific roles', 'rayetun-accessible-blocks' ), value: RULES.ROLES },
+		{
+			label: __( 'Specific roles', 'rayetun-accessible-blocks' ),
+			value: RULES.ROLES,
+		},
 	];
 }
 
@@ -92,10 +98,14 @@ export function describeRule( visibility, roleLabels = {} ) {
 	if ( hasAudienceRule( visibility ) ) {
 		switch ( visibility.rule ) {
 			case RULES.LOGGED_IN:
-				parts.push( __( 'Logged-in visitors', 'rayetun-accessible-blocks' ) );
+				parts.push(
+					__( 'Logged-in visitors', 'rayetun-accessible-blocks' )
+				);
 				break;
 			case RULES.LOGGED_OUT:
-				parts.push( __( 'Logged-out visitors', 'rayetun-accessible-blocks' ) );
+				parts.push(
+					__( 'Logged-out visitors', 'rayetun-accessible-blocks' )
+				);
 				break;
 			case RULES.ROLES:
 				parts.push(

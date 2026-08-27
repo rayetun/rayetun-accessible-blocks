@@ -25,11 +25,19 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Modal settings', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __(
+						'Modal settings',
+						'rayetun-accessible-blocks'
+					) }
+				>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Accessible dialog title', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Accessible dialog title',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Announced by screen readers when the dialog opens. Falls back to the trigger label if empty.',
 							'rayetun-accessible-blocks'
@@ -41,7 +49,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show close button', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Show close button',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'The Escape key always closes the dialog regardless of this setting.',
 							'rayetun-accessible-blocks'
@@ -73,7 +84,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					onChange={ ( value ) =>
 						setAttributes( { triggerText: value } )
 					}
-					placeholder={ __( 'Open dialog…', 'rayetun-accessible-blocks' ) }
+					placeholder={ __(
+						'Open dialog…',
+						'rayetun-accessible-blocks'
+					) }
 					allowedFormats={ [] }
 					withoutInteractiveFormatting
 				/>

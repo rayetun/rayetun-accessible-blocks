@@ -50,7 +50,10 @@ export default function Reports() {
 
 			<div className="ableblocks-dash__card">
 				<h2 className="ableblocks-dash__table-title">
-					{ __( 'Accessibility coverage report', 'rayetun-accessible-blocks' ) }
+					{ __(
+						'Accessibility coverage report',
+						'rayetun-accessible-blocks'
+					) }
 				</h2>
 				<p className="ableblocks-dash__subtitle">
 					{ __(
@@ -65,13 +68,19 @@ export default function Reports() {
 						target="_blank"
 						rel="noreferrer"
 					>
-						{ __( 'View / print report', 'rayetun-accessible-blocks' ) }
+						{ __(
+							'View / print report',
+							'rayetun-accessible-blocks'
+						) }
 					</a>
 					<a
 						className="ableblocks-dash__btn ableblocks-dash__btn--ghost"
 						href={ csvUrl }
 					>
-						{ __( 'Download findings (CSV)', 'rayetun-accessible-blocks' ) }
+						{ __(
+							'Download findings (CSV)',
+							'rayetun-accessible-blocks'
+						) }
 					</a>
 				</div>
 			</div>

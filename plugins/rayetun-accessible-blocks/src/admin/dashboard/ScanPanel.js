@@ -47,7 +47,10 @@ export default function ScanPanel( { onDone } ) {
 					setLive(
 						sprintf(
 							/* translators: 1: scanned count, 2: total. */
-							__( 'Scanned %1$d of %2$d pages.', 'rayetun-accessible-blocks' ),
+							__(
+								'Scanned %1$d of %2$d pages.',
+								'rayetun-accessible-blocks'
+							),
 							done,
 							total
 						)
@@ -61,7 +64,10 @@ export default function ScanPanel( { onDone } ) {
 			summary.stopped
 				? sprintf(
 						/* translators: %d: scanned count. */
-						__( 'Scan stopped after %d pages.', 'rayetun-accessible-blocks' ),
+						__(
+							'Scan stopped after %d pages.',
+							'rayetun-accessible-blocks'
+						),
 						summary.scanned
 				  )
 				: sprintf(
@@ -141,7 +147,10 @@ export default function ScanPanel( { onDone } ) {
 						aria-valuenow={ pct }
 						aria-valuemin={ 0 }
 						aria-valuemax={ 100 }
-						aria-label={ __( 'Scan progress', 'rayetun-accessible-blocks' ) }
+						aria-label={ __(
+							'Scan progress',
+							'rayetun-accessible-blocks'
+						) }
 					>
 						<div
 							className="ableblocks-dash__progress-bar"

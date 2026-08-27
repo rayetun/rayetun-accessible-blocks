@@ -48,12 +48,18 @@ export default function Edit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls>
 				<PanelBody
-					title={ __( 'Pricing table settings', 'rayetun-accessible-blocks' ) }
+					title={ __(
+						'Pricing table settings',
+						'rayetun-accessible-blocks'
+					) }
 				>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Accessible label', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Accessible label',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Names this pricing group for screen readers, e.g. "Subscription plans".',
 							'rayetun-accessible-blocks'
@@ -66,7 +72,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Monthly label', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Monthly label',
+							'rayetun-accessible-blocks'
+						) }
 						value={ monthlyLabel }
 						onChange={ ( value ) =>
 							setAttributes( { monthlyLabel: value } )
@@ -75,22 +84,34 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Annual label', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Annual label',
+							'rayetun-accessible-blocks'
+						) }
 						value={ annualLabel }
 						onChange={ ( value ) =>
 							setAttributes( { annualLabel: value } )
 						}
 					/>
 					<RadioControl
-						label={ __( 'Show by default', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Show by default',
+							'rayetun-accessible-blocks'
+						) }
 						selected={ defaultBilling }
 						options={ [
 							{
-								label: __( 'Monthly prices', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Monthly prices',
+									'rayetun-accessible-blocks'
+								),
 								value: 'monthly',
 							},
 							{
-								label: __( 'Annual prices', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Annual prices',
+									'rayetun-accessible-blocks'
+								),
 								value: 'annual',
 							},
 						] }

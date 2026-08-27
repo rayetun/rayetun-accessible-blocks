@@ -205,7 +205,10 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 				<MediaPlaceholder
 					icon="location"
 					labels={ {
-						title: __( 'Image Hotspot', 'rayetun-accessible-blocks' ),
+						title: __(
+							'Image Hotspot',
+							'rayetun-accessible-blocks'
+						),
 						instructions: __(
 							'Upload or choose the image you want to annotate with hotspots.',
 							'rayetun-accessible-blocks'
@@ -262,15 +265,24 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Open tooltips on', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Open tooltips on',
+							'rayetun-accessible-blocks'
+						) }
 						value={ globalTrigger }
 						options={ [
 							{
-								label: __( 'Click', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Click',
+									'rayetun-accessible-blocks'
+								),
 								value: 'click',
 							},
 							{
-								label: __( 'Hover / focus', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Hover / focus',
+									'rayetun-accessible-blocks'
+								),
 								value: 'hover',
 							},
 						] }
@@ -285,15 +297,24 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Tooltip theme', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Tooltip theme',
+							'rayetun-accessible-blocks'
+						) }
 						value={ globalTheme }
 						options={ [
 							{
-								label: __( 'Light', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Light',
+									'rayetun-accessible-blocks'
+								),
 								value: 'light',
 							},
 							{
-								label: __( 'Dark', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Dark',
+									'rayetun-accessible-blocks'
+								),
 								value: 'dark',
 							},
 						] }
@@ -304,7 +325,10 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					<RangeControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Tooltip width (px)', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Tooltip width (px)',
+							'rayetun-accessible-blocks'
+						) }
 						value={ tooltipWidth }
 						min={ 180 }
 						max={ 480 }
@@ -332,9 +356,15 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						<TextControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
-							label={ __( 'List heading', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'List heading',
+								'rayetun-accessible-blocks'
+							) }
 							value={ listHeading || '' }
-							placeholder={ __( 'On this image', 'rayetun-accessible-blocks' ) }
+							placeholder={ __(
+								'On this image',
+								'rayetun-accessible-blocks'
+							) }
 							onChange={ ( value ) =>
 								setAttributes( { listHeading: value } )
 							}
@@ -404,7 +434,10 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 									hotspot.title ||
 									sprintf(
 										/* translators: %d: hotspot number. */
-										__( 'Hotspot %d', 'rayetun-accessible-blocks' ),
+										__(
+											'Hotspot %d',
+											'rayetun-accessible-blocks'
+										),
 										index + 1
 									)
 								}

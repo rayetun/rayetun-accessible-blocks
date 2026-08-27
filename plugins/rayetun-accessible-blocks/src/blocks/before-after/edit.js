@@ -55,8 +55,14 @@ function ImageField( {
 								__next40pxDefaultSize
 							>
 								{ url
-									? __( 'Replace image', 'rayetun-accessible-blocks' )
-									: __( 'Add image', 'rayetun-accessible-blocks' ) }
+									? __(
+											'Replace image',
+											'rayetun-accessible-blocks'
+									  )
+									: __(
+											'Add image',
+											'rayetun-accessible-blocks'
+									  ) }
 							</Button>
 						) }
 					/>
@@ -121,9 +127,14 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Images', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Images', 'rayetun-accessible-blocks' ) }
+				>
 					<ImageField
-						label={ __( 'Before image', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Before image',
+							'rayetun-accessible-blocks'
+						) }
 						url={ beforeUrl }
 						id={ beforeId }
 						alt={ beforeAlt }
@@ -145,7 +156,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<ImageField
-						label={ __( 'After image', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'After image',
+							'rayetun-accessible-blocks'
+						) }
 						url={ afterUrl }
 						id={ afterId }
 						alt={ afterAlt }
@@ -168,11 +182,16 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 
-				<PanelBody title={ __( 'Layout', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Layout', 'rayetun-accessible-blocks' ) }
+				>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Orientation', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Orientation',
+							'rayetun-accessible-blocks'
+						) }
 						value={ orientation }
 						options={ [
 							{
@@ -197,7 +216,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Start position', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Start position',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Where the divider sits when the page loads.',
 							'rayetun-accessible-blocks'
@@ -225,7 +247,10 @@ export default function Edit( { attributes, setAttributes } ) {
 							<TextControl
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize
-								label={ __( 'Before label', 'rayetun-accessible-blocks' ) }
+								label={ __(
+									'Before label',
+									'rayetun-accessible-blocks'
+								) }
 								value={ beforeLabel }
 								onChange={ ( v ) =>
 									setAttributes( { beforeLabel: v } )
@@ -234,7 +259,10 @@ export default function Edit( { attributes, setAttributes } ) {
 							<TextControl
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize
-								label={ __( 'After label', 'rayetun-accessible-blocks' ) }
+								label={ __(
+									'After label',
+									'rayetun-accessible-blocks'
+								) }
 								value={ afterLabel }
 								onChange={ ( v ) =>
 									setAttributes( { afterLabel: v } )
@@ -251,7 +279,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Slider label', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Slider label',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'The accessible name a screen reader gives the slider. Defaults to “Before and after comparison”.',
 							'rayetun-accessible-blocks'
@@ -328,7 +359,10 @@ export default function Edit( { attributes, setAttributes } ) {
 				) : (
 					<div className="ableblocks-before-after__placeholder">
 						<span className="ableblocks-before-after__placeholder-title">
-							{ __( 'Before / After comparison', 'rayetun-accessible-blocks' ) }
+							{ __(
+								'Before / After comparison',
+								'rayetun-accessible-blocks'
+							) }
 						</span>
 						<span className="ableblocks-before-after__placeholder-help">
 							{ __(

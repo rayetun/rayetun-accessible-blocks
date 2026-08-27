@@ -59,10 +59,18 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Table settings', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __(
+						'Table settings',
+						'rayetun-accessible-blocks'
+					) }
+				>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Sortable columns', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Sortable columns',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Adds a sort button to each column header, with the sort state announced to screen readers.',
 							'rayetun-accessible-blocks'
@@ -149,7 +157,10 @@ export default function Edit( { attributes, setAttributes } ) {
 										size="small"
 										onClick={ addColumn }
 									>
-										{ __( '+ Column', 'rayetun-accessible-blocks' ) }
+										{ __(
+											'+ Column',
+											'rayetun-accessible-blocks'
+										) }
 									</Button>
 								</th>
 							</tr>
@@ -209,7 +220,10 @@ export default function Edit( { attributes, setAttributes } ) {
 										size="small"
 										onClick={ addRow }
 									>
-										{ __( '+ Row', 'rayetun-accessible-blocks' ) }
+										{ __(
+											'+ Row',
+											'rayetun-accessible-blocks'
+										) }
 									</Button>
 								</td>
 							</tr>

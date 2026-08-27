@@ -85,7 +85,10 @@ export default function Edit( { attributes, setAttributes } ) {
 		} catch ( e ) {
 			setImportError(
 				e.message ||
-					__( 'Could not import the thumbnail.', 'rayetun-accessible-blocks' )
+					__(
+						'Could not import the thumbnail.',
+						'rayetun-accessible-blocks'
+					)
 			);
 		}
 		setImporting( false );
@@ -111,7 +114,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Video title', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Video title',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Names the video for screen readers — on the play button and the player itself. Describe the video, e.g. “Product demo”.',
 							'rayetun-accessible-blocks'
@@ -123,7 +129,9 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 
-				<PanelBody title={ __( 'Poster', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Poster', 'rayetun-accessible-blocks' ) }
+				>
 					<div className="ableblocks-video-popup__poster-actions">
 						<MediaUploadCheck>
 							<MediaUpload
@@ -162,7 +170,10 @@ export default function Edit( { attributes, setAttributes } ) {
 								disabled={ importing }
 								__next40pxDefaultSize
 							>
-								{ __( 'Use video thumbnail', 'rayetun-accessible-blocks' ) }
+								{ __(
+									'Use video thumbnail',
+									'rayetun-accessible-blocks'
+								) }
 							</Button>
 						) }
 						{ posterUrl && (
@@ -176,7 +187,10 @@ export default function Edit( { attributes, setAttributes } ) {
 									} )
 								}
 							>
-								{ __( 'Remove poster', 'rayetun-accessible-blocks' ) }
+								{ __(
+									'Remove poster',
+									'rayetun-accessible-blocks'
+								) }
 							</Button>
 						) }
 					</div>
@@ -193,7 +207,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						<TextControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Play button text', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Play button text',
+								'rayetun-accessible-blocks'
+							) }
 							help={ __(
 								'Used when there is no poster image.',
 								'rayetun-accessible-blocks'
@@ -207,7 +224,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Poster tint', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Poster tint',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Darkens the poster behind the play button.',
 							'rayetun-accessible-blocks'
@@ -222,7 +242,9 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 
-				<PanelBody title={ __( 'Play button', 'rayetun-accessible-blocks' ) }>
+				<PanelBody
+					title={ __( 'Play button', 'rayetun-accessible-blocks' ) }
+				>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -230,11 +252,17 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ playStyle }
 						options={ [
 							{
-								label: __( 'Dark', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Dark',
+									'rayetun-accessible-blocks'
+								),
 								value: 'dark',
 							},
 							{
-								label: __( 'Light', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Light',
+									'rayetun-accessible-blocks'
+								),
 								value: 'light',
 							},
 						] }
@@ -249,15 +277,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ playSize }
 						options={ [
 							{
-								label: __( 'Small', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Small',
+									'rayetun-accessible-blocks'
+								),
 								value: 'small',
 							},
 							{
-								label: __( 'Medium', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Medium',
+									'rayetun-accessible-blocks'
+								),
 								value: 'medium',
 							},
 							{
-								label: __( 'Large', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Large',
+									'rayetun-accessible-blocks'
+								),
 								value: 'large',
 							},
 						] }
@@ -274,7 +311,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Aspect ratio', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Aspect ratio',
+							'rayetun-accessible-blocks'
+						) }
 						value={ aspectRatio }
 						options={ ASPECT_OPTIONS }
 						onChange={ ( value ) =>
@@ -298,7 +338,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Captions on by default', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Captions on by default',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Turns on the caption track for YouTube videos that have one. No effect on videos without captions.',
 							'rayetun-accessible-blocks'
@@ -310,7 +353,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show close button', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Show close button',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'Escape always closes the popup regardless of this setting.',
 							'rayetun-accessible-blocks'
@@ -343,7 +389,11 @@ export default function Edit( { attributes, setAttributes } ) {
 						<img src={ posterUrl } alt="" />
 					) : (
 						<span className="ableblocks-video-popup__poster-fallback">
-							{ triggerText || __( 'Play video', 'rayetun-accessible-blocks' ) }
+							{ triggerText ||
+								__(
+									'Play video',
+									'rayetun-accessible-blocks'
+								) }
 						</span>
 					) }
 					{ posterTint > 0 && (

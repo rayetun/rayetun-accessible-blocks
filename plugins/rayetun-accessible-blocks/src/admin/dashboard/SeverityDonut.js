@@ -10,9 +10,21 @@
 import { __ } from '@wordpress/i18n';
 
 const SEGMENTS = [
-	{ key: 'error', color: '#9a1b20', label: __( 'Errors', 'rayetun-accessible-blocks' ) },
-	{ key: 'warning', color: '#8a6100', label: __( 'Warnings', 'rayetun-accessible-blocks' ) },
-	{ key: 'notice', color: '#4a5568', label: __( 'Notices', 'rayetun-accessible-blocks' ) },
+	{
+		key: 'error',
+		color: '#9a1b20',
+		label: __( 'Errors', 'rayetun-accessible-blocks' ),
+	},
+	{
+		key: 'warning',
+		color: '#8a6100',
+		label: __( 'Warnings', 'rayetun-accessible-blocks' ),
+	},
+	{
+		key: 'notice',
+		color: '#4a5568',
+		label: __( 'Notices', 'rayetun-accessible-blocks' ),
+	},
 	{
 		key: 'ignored',
 		color: '#c3bdd4',
@@ -62,8 +74,14 @@ export default function SeverityDonut( { totals } ) {
 				role="img"
 				aria-label={
 					total === 0
-						? __( 'No issues found yet.', 'rayetun-accessible-blocks' )
-						: __( 'Issue breakdown by severity.', 'rayetun-accessible-blocks' )
+						? __(
+								'No issues found yet.',
+								'rayetun-accessible-blocks'
+						  )
+						: __(
+								'Issue breakdown by severity.',
+								'rayetun-accessible-blocks'
+						  )
 				}
 			>
 				<circle

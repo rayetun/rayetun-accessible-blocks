@@ -80,7 +80,10 @@ export default function Statement() {
 			<div className="ableblocks-dash__head">
 				<div>
 					<h1 className="ableblocks-dash__title">
-						{ __( 'Accessibility statement', 'rayetun-accessible-blocks' ) }
+						{ __(
+							'Accessibility statement',
+							'rayetun-accessible-blocks'
+						) }
 					</h1>
 					<p className="ableblocks-dash__subtitle">
 						{ __(
@@ -96,7 +99,10 @@ export default function Statement() {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Organisation name', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Organisation name',
+							'rayetun-accessible-blocks'
+						) }
 						value={ inputs.orgName }
 						onChange={ ( v ) => set( 'orgName', v ) }
 					/>
@@ -105,7 +111,10 @@ export default function Statement() {
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
 							type="email"
-							label={ __( 'Contact email', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Contact email',
+								'rayetun-accessible-blocks'
+							) }
 							help={ __(
 								'Where people report barriers. Required.',
 								'rayetun-accessible-blocks'
@@ -128,7 +137,10 @@ export default function Statement() {
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Conformance status', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Conformance status',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'“Partially” is the honest status for almost every real site. Only choose “Fully” after a formal audit.',
 							'rayetun-accessible-blocks'
@@ -143,7 +155,10 @@ export default function Statement() {
 								value: 'partial',
 							},
 							{
-								label: __( 'Not yet conformant', 'rayetun-accessible-blocks' ),
+								label: __(
+									'Not yet conformant',
+									'rayetun-accessible-blocks'
+								),
 								value: 'none',
 							},
 							{
@@ -159,7 +174,10 @@ export default function Statement() {
 
 					<TextareaControl
 						__nextHasNoMarginBottom
-						label={ __( 'Known limitations', 'rayetun-accessible-blocks' ) }
+						label={ __(
+							'Known limitations',
+							'rayetun-accessible-blocks'
+						) }
 						help={ __(
 							'One per line. What isn’t fully accessible yet — being upfront builds trust. Leave blank if you know of none.',
 							'rayetun-accessible-blocks'
@@ -188,7 +206,10 @@ export default function Statement() {
 						</legend>
 						<CheckboxControl
 							__nextHasNoMarginBottom
-							label={ __( 'Our own review', 'rayetun-accessible-blocks' ) }
+							label={ __(
+								'Our own review',
+								'rayetun-accessible-blocks'
+							) }
 							checked={ methods.includes( 'self' ) }
 							onChange={ ( on ) => toggleMethod( 'self', on ) }
 						/>
@@ -237,7 +258,10 @@ export default function Statement() {
 							disabled={ saving || ! inputs.contactEmail }
 						>
 							{ hasPage
-								? __( 'Update the page', 'rayetun-accessible-blocks' )
+								? __(
+										'Update the page',
+										'rayetun-accessible-blocks'
+								  )
 								: __(
 										'Create the statement page',
 										'rayetun-accessible-blocks'
@@ -265,7 +289,10 @@ export default function Statement() {
 
 				<div className="ableblocks-dash__card ableblocks-dash__statement-side">
 					<div className="ableblocks-dash__stat-label">
-						{ __( 'Your statement page', 'rayetun-accessible-blocks' ) }
+						{ __(
+							'Your statement page',
+							'rayetun-accessible-blocks'
+						) }
 					</div>
 					{ hasPage ? (
 						<>
@@ -282,14 +309,20 @@ export default function Statement() {
 									target="_blank"
 									rel="noreferrer"
 								>
-									{ __( 'View page', 'rayetun-accessible-blocks' ) }
+									{ __(
+										'View page',
+										'rayetun-accessible-blocks'
+									) }
 								</a>
 								{ page.editUrl && (
 									<a
 										className="ableblocks-dash__btn ableblocks-dash__btn--ghost"
 										href={ page.editUrl }
 									>
-										{ __( 'Edit page', 'rayetun-accessible-blocks' ) }
+										{ __(
+											'Edit page',
+											'rayetun-accessible-blocks'
+										) }
 									</a>
 								) }
 							</div>
