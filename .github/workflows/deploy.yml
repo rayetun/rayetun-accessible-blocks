@@ -15,7 +15,7 @@ on:
     types: [published]
   workflow_dispatch:
     inputs:
-      dry-run:
+      dry_run:
         description: "Dry run — build and package, but do NOT commit to SVN"
         type: boolean
         default: true
@@ -65,7 +65,7 @@ jobs:
         uses: 10up/action-wordpress-plugin-deploy@stable
         with:
           generate-zip: true
-          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run || false }}
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
