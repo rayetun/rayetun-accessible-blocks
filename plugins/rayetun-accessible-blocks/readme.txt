@@ -9,11 +9,11 @@ Stable tag:        1.0.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Check and improve your whole site's accessibility: editor checks, a WCAG 2.2 site scan, a front-end inspector and reports. Plus 16 accessible blocks.
+Check and improve your whole site's accessibility: editor checks, a WCAG 2.2 site scan, a front-end inspector and reports. Plus 15 accessible blocks.
 
 == Description ==
 
-RayEtun Accessibility Toolkit helps you check and improve the accessibility of your whole site: as you write in the editor, across every published page, and on the live front end. It also adds 16 accessible-by-default blocks.
+RayEtun Accessibility Toolkit helps you check and improve the accessibility of your whole site: as you write in the editor, across every published page, and on the live front end. It also adds 15 accessible-by-default blocks.
 
 **An accessibility toolkit.** An **accessibility panel in the editor** as you write, a **site-wide axe-core scan** with a dashboard and trend history, a **front-end inspector** that outlines problems on the live page, an **image alt-text audit and bulk editor**, **readability** and **contrast** help, scheduled **email summaries**, and an exportable **accessibility report**.
 

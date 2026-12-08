@@ -25,6 +25,7 @@ import { __, sprintf, _n } from '@wordpress/i18n';
 import { createRovingTabindex } from '@ableblocks/a11y-core';
 
 import { axeToFindings } from '../admin/findings';
+import { revealMotion } from '../shared/reveal-motion';
 import { suggestAccessibleColor } from '../editor/contrast';
 
 import { collectFocusOrder } from './focus-order';
@@ -152,6 +153,9 @@ async function runAxe( axe ) {
 			return acc;
 		}, {} )
 	).concat( BEST_PRACTICE_ALLOW );
+
+	// Entrances below the fold are still at opacity 0; check what readers see.
+	revealMotion( document );
 
 	const results = await axe.run( document, {
 		runOnly: { type: 'rule', values: ruleIds },
