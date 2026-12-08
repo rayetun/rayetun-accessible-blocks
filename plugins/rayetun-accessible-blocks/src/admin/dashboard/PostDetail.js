@@ -296,7 +296,7 @@ function Issue( { issue, onDismiss, onRestore } ) {
 						{ 'axe' === issue.source
 							? __( 'axe-core', 'rayetun-accessible-blocks' )
 							: __(
-									'Rayetun Accessible Blocks',
+									'RayEtun Accessible Blocks',
 									'rayetun-accessible-blocks'
 							  ) }
 					</span>

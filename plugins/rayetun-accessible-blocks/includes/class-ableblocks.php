@@ -107,6 +107,7 @@ final class AbleBlocks {
 		require_once ABLEBLOCKS_DIR . 'includes/class-ableblocks-patterns.php';
 		AbleBlocks_Patterns::init();
 
+		add_filter( 'block_type_metadata', array( $this, 'version_block_metadata' ) );
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_checker' ) );
@@ -181,6 +182,24 @@ final class AbleBlocks {
 	}
 
 	/**
+	 * Use the plugin version as our blocks' asset version.
+	 *
+	 * WordPress uses block.json's "version" as the ?ver= of the block's
+	 * stylesheets. Tying it to the plugin version means every update gives
+	 * browsers and page caches a new URL, so nobody keeps stale block CSS.
+	 *
+	 * @param array $metadata Block metadata read from block.json.
+	 * @return array
+	 */
+	public function version_block_metadata( $metadata ) {
+		if ( isset( $metadata['name'] ) && 0 === strpos( $metadata['name'], 'ableblocks/' ) ) {
+			$metadata['version'] = ABLEBLOCKS_VERSION;
+		}
+
+		return $metadata;
+	}
+
+	/**
 	 * Register every built block from its block.json metadata.
 	 *
 	 * @return void
@@ -208,7 +227,7 @@ final class AbleBlocks {
 			array(
 				array(
 					'slug'  => 'ableblocks',
-					'title' => __( 'Rayetun Accessible Blocks', 'rayetun-accessible-blocks' ),
+					'title' => __( 'RayEtun Accessible Blocks', 'rayetun-accessible-blocks' ),
 					'icon'  => null,
 				),
 			),

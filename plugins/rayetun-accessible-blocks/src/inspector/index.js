@@ -1536,7 +1536,7 @@ class Inspector {
 function metaLine( finding ) {
 	const parts = [
 		SEVERITY_LABEL[ finding.severity ] || finding.severity,
-		'axe' === finding.source ? 'axe-core' : 'Rayetun Accessible Blocks',
+		'axe' === finding.source ? 'axe-core' : 'RayEtun Accessible Blocks',
 		finding.rule_id,
 	];
 	if ( finding.wcag ) {

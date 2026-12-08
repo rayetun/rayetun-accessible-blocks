@@ -1,68 +1,32 @@
-=== Rayetun Accessible Blocks & Accessibility Toolkit ===
+=== RayEtun Accessibility Toolkit – WCAG Checker & Accessible Blocks ===
 Contributors:      rayetun
 Donate link:       https://wise.com/pay/me/mdrayhanu2
-Tags:              accessibility, accessibility checker, wcag, block editor, accessibility audit
+Tags:              accessibility, accessibility audit, accessibility checker, ada, web accessibility
 Requires at least: 6.7
-Tested up to:      7.1
+Tested up to:      7.2
 Requires PHP:      7.4
 Stable tag:        1.0.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Accessible-by-default blocks plus an accessibility toolkit: editor checks, a site-wide scan, a front-end inspector, and reports.
+Check and improve your whole site's accessibility: editor checks, a WCAG 2.2 site scan, a front-end inspector and reports. Plus 16 accessible blocks.
 
 == Description ==
 
-Rayetun Accessible Blocks combines two things in one plugin: accessible blocks, and a toolkit for checking and improving the accessibility of your whole site.
-
-**Accessible blocks.** Interactive components — modals, sliders, tables, mega menus, carousels, before/after, and more — built to be keyboard-operable and screen-reader-correct against **WCAG 2.2 Level AA**, each with a published Accessibility Conformance Report you can hand to a compliance team.
+RayEtun Accessibility Toolkit helps you check and improve the accessibility of your whole site: as you write in the editor, across every published page, and on the live front end. It also adds 16 accessible-by-default blocks.
 
 **An accessibility toolkit.** An **accessibility panel in the editor** as you write, a **site-wide axe-core scan** with a dashboard and trend history, a **front-end inspector** that outlines problems on the live page, an **image alt-text audit and bulk editor**, **readability** and **contrast** help, scheduled **email summaries**, and an exportable **accessibility report**.
 
+**Accessible blocks.** Interactive components — modals, sliders, tables, mega menus, carousels, before/after, and more — built to be keyboard-operable and screen-reader-correct against **WCAG 2.2 Level AA**, each with a published Accessibility Conformance Report you can hand to a compliance team.
+
 Every feature described here is included in the plugin — there are no locked panels or upgrade prompts. A separate add-on aimed at agencies (managing many client sites from one place, branded client reports, and the like) may follow later; it would only add to what is already here.
 
-= How Rayetun Accessible Blocks is organised =
+= How RayEtun Accessibility Toolkit is organised =
 
 * **Accessible by default** — WCAG 2.2 AA is the definition of done, not a setting you switch on
 * **Local first** — scan results, findings, and settings live in your own database; nothing is sent anywhere
 * **Built on core APIs** — the WordPress Interactivity API, Block API v3 (`block.json`), and server-side rendering. No jQuery, no framework runtime; each block's script loads only where it's used
 * **Honest by design** — it fixes markup, it never masks problems with an overlay, and it makes no compliance claim on your behalf
-
----
-
-= 🧱 The Blocks =
-
-* 🪟 **Modal** — built on the native `<dialog>` element: focus handled correctly, Escape always closes, focus returns to the trigger, background made inert. No focus-trap hacks.
-* 🎠 **Slider** (with Slide) — an accessible carousel where each slide holds *any* blocks. Choose how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's a genuine keyboard-scrollable region (nothing hidden from screen readers), with real prev/next and dot controls, arrows below or on the sides, and opt-in auto-advance that ships a real pause button and never runs under reduced motion.
-* 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens.
-* 💳 **Pricing Table** (with Pricing Plan) — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never colour alone.
-* 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Adds front-end post filtering, done accessibly.
-* 🧭 **Mega Menu** (with Mega Menu Section) — a mega menu that goes *inside* core's Navigation block rather than replacing it. Two layouts: a single disclosure panel, or a category rail built as a real ARIA Tabs widget with arrow-key navigation. Deliberately **not** `role="menu"` — that role promises application-menu keyboard behaviour a panel of links can't honour.
-* 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
-* ⏳ **Countdown** — a countdown timer with three presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers**, so a screen-reader user isn't read a new number every second, while a text alternative gives the real deadline and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
-* 🔀 **Before / After** — an image comparison you can operate with the **keyboard**, not just the mouse. It's built on a real range slider, so arrow keys move the divider, dragging works, and a screen reader announces the position — and both images are described, so a blind user gets the comparison too. Horizontal or vertical.
-* 📍 **Image Hotspot** — pin clickable spots on an image, each opening a titled tooltip with optional text, an image (with an accessible lightbox), and a link. Every pin is a real **keyboard-operable button** (Escape closes and returns you to the pin), and — optional, on by default — every hotspot is *also* listed as plain text below the image, so the information never depends on a mouse or on seeing the picture. Markers clear the 24px target-size minimum; the optional pulse never runs under reduced motion.
-* 🧭 **Table of Contents** — built automatically from your headings, as a real navigation landmark. Three styles (Card, Bordered, Plain) with an accent colour, bullet/number markers, an optional collapse toggle, and a sticky option. Headings get anchors on their own, the current section is marked as you scroll, and clicking a link **moves focus into that section** — so keyboard users land where they meant to, not back at the list.
-* 💬 **Testimonial** — a testimonial or review in three presets (Card, Review, Quote). Built on a real `<figure>`/`<blockquote>`/`<figcaption>`, with the star rating exposed to screen readers as **"Rated 5 out of 5"** rather than five unlabelled symbols.
-* 🗣️ **Testimonials** — lay out Testimonial items as a grid or carousel: choose how many show per view, with prev/next, dot pagination, and arrows below or on the sides.
-* 🛍️ **Product Card** — a product card in three presets (Standard, Horizontal, Overlay). The title is a real heading, the image has proper alt text, a sale is announced as "Original price … Sale price …", and each button's name includes its product so identical "View product" links stay distinct. Author-populated — no WooCommerce needed.
-* 🎠 **Products** — lay out Product Cards as a **grid** or a **carousel**. Grid wraps into rows (choose how many per view, per breakpoint). Carousel is a genuine scroll region — labelled, keyboard-scrollable, nothing hidden — with prev/next buttons, dot pagination, and arrows below or on the sides.
-
-Both carousels respect `prefers-reduced-motion`, and every dot and arrow meets the WCAG 2.2 24×24px target-size minimum.
-
----
-
-= 🎛️ Works on Every Block =
-
-These apply to *any* block — ours or WordPress's own.
-
-**👁️ Conditional Display**
-Show or hide any block by login state or user role. Hidden blocks are removed **on the server**, so screen readers, search engines, and feeds all see the same page a visitor does — not content hidden with CSS that assistive tech still reads out.
-
-*A note on Conditional Display:* it controls **presentation, not access**. Hidden text still exists in the post, so it can surface in site search or an export. It's stronger than CSS-hiding and weaker than a membership plugin — please don't use it to protect genuinely private content.
-
-**✨ Motion**
-Entrance animations, parallax, and sticky positioning on any block. Every effect is skipped entirely for visitors who ask their system for reduced motion, and the code loads only on pages that actually use it.
 
 ---
 
@@ -108,6 +72,42 @@ The email reports your **last stored scan** — it does not run a new one, becau
 
 ---
 
+= 🧱 The Blocks =
+
+* 🪟 **Modal** — built on the native `<dialog>` element: focus handled correctly, Escape always closes, focus returns to the trigger, background made inert. No focus-trap hacks.
+* 🎠 **Slider** (with Slide) — an accessible carousel where each slide holds *any* blocks. Choose how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's a genuine keyboard-scrollable region (nothing hidden from screen readers), with real prev/next and dot controls, arrows below or on the sides, and opt-in auto-advance that ships a real pause button and never runs under reduced motion.
+* 📊 **Data Table** — a real, optionally sortable table with a caption, proper column and row header scopes, sort changes announced to screen readers, and a focusable scroll region for narrow screens.
+* 💳 **Pricing Table** (with Pricing Plan) — plans with a real monthly/annual toggle (a keyboard-operable radio group, not a fake switch), the price change announced to screen readers, and the recommended plan marked with a text badge — never colour alone.
+* 🗂️ **Query Grid** — a post grid with accessible filters: real labelled filter buttons (not clickable spans), the result count announced to screen readers, and a semantic list. Adds front-end post filtering, done accessibly.
+* 🧭 **Mega Menu** (with Mega Menu Section) — a mega menu that goes *inside* core's Navigation block rather than replacing it. Two layouts: a single disclosure panel, or a category rail built as a real ARIA Tabs widget with arrow-key navigation. Deliberately **not** `role="menu"` — that role promises application-menu keyboard behaviour a panel of links can't honour.
+* 🎬 **Video Popup** — a video lightbox in a native `<dialog>`: the player loads **only when the visitor opens it** — no third-party requests, cookies, or autoplay on page load — and closing actually stops playback. Focus is moved in and returned. YouTube (via the no-cookie domain), Vimeo, or a self-hosted file.
+* ⏳ **Countdown** — a countdown timer with three presets (Cards, Solid, Minimal). The ticking digits are **hidden from screen readers**, so a screen-reader user isn't read a new number every second, while a text alternative gives the real deadline and the end is announced once. Counts to the same instant for everyone (resolved in your site's timezone).
+* 🔀 **Before / After** — an image comparison you can operate with the **keyboard**, not just the mouse. It's built on a real range slider, so arrow keys move the divider, dragging works, and a screen reader announces the position — and both images are described, so a blind user gets the comparison too. Horizontal or vertical.
+* 📍 **Image Hotspot** — pin clickable spots on an image, each opening a titled tooltip with optional text, an image (with an accessible lightbox), and a link. Every pin is a real **keyboard-operable button** (Escape closes and returns you to the pin), and — optional, on by default — every hotspot is *also* listed as plain text below the image, so the information never depends on a mouse or on seeing the picture. Markers clear the 24px target-size minimum; the optional pulse never runs under reduced motion.
+* 🧭 **Table of Contents** — built automatically from your headings, as a real navigation landmark. Three styles (Card, Bordered, Plain) with an accent colour, bullet/number markers, an optional collapse toggle, and a sticky option. Headings get anchors on their own, the current section is marked as you scroll, and clicking a link **moves focus into that section** — so keyboard users land where they meant to, not back at the list.
+* 💬 **Testimonial** — a testimonial or review in three presets (Card, Review, Quote). Built on a real `<figure>`/`<blockquote>`/`<figcaption>`, with the star rating exposed to screen readers as **"Rated 5 out of 5"** rather than five unlabelled symbols.
+* 🗣️ **Testimonials** — lay out Testimonial items as a grid or carousel: choose how many show per view, with prev/next, dot pagination, and arrows below or on the sides.
+* 🛍️ **Product Card** — a product card in three presets (Standard, Horizontal, Overlay). The title is a real heading, the image has proper alt text, a sale is announced as "Original price … Sale price …", and each button's name includes its product so identical "View product" links stay distinct. Author-populated — no WooCommerce needed.
+* 🎠 **Products** — lay out Product Cards as a **grid** or a **carousel**. Grid wraps into rows (choose how many per view, per breakpoint). Carousel is a genuine scroll region — labelled, keyboard-scrollable, nothing hidden — with prev/next buttons, dot pagination, and arrows below or on the sides.
+
+Both carousels respect `prefers-reduced-motion`, and every dot and arrow meets the WCAG 2.2 24×24px target-size minimum.
+
+---
+
+= 🎛️ Works on Every Block =
+
+These apply to *any* block — ours or WordPress's own.
+
+**👁️ Conditional Display**
+Show or hide any block by login state or user role. Hidden blocks are removed **on the server**, so screen readers, search engines, and feeds all see the same page a visitor does — not content hidden with CSS that assistive tech still reads out.
+
+*A note on Conditional Display:* it controls **presentation, not access**. Hidden text still exists in the post, so it can surface in site search or an export. It's stronger than CSS-hiding and weaker than a membership plugin — please don't use it to protect genuinely private content.
+
+**✨ Motion**
+Entrance animations, parallax, and sticky positioning on any block. Every effect is skipped entirely for visitors who ask their system for reduced motion, and the code loads only on pages that actually use it.
+
+---
+
 = 📋 Accessibility Conformance Reports =
 
 Each block ships a published ACR documenting how it meets each relevant WCAG 2.2 AA success criterion, the testing environment, and any known limitations — including defects found and fixed during screen-reader testing.
@@ -116,16 +116,16 @@ Each block has been tested with a real screen reader (NVDA + Firefox), and its r
 
 ---
 
-= 🧭 What Rayetun Accessible Blocks Will Not Do =
+= 🧭 What RayEtun Accessibility Toolkit Will Not Do =
 
 Worth stating plainly, so you know what to expect:
 
-* ❌ **No overlay or accessibility widget** — no floating toolbar, no "profiles" for blindness or dyslexia. Rayetun Accessible Blocks fixes the underlying markup rather than layering a widget over it
-* ❌ **No compliance claim** — no plugin can make a site ADA or EAA compliant, and Rayetun Accessible Blocks does not claim to
+* ❌ **No overlay or accessibility widget** — no floating toolbar, no "profiles" for blindness or dyslexia. RayEtun Accessibility Toolkit fixes the underlying markup rather than layering a widget over it
+* ❌ **No compliance claim** — no plugin can make a site ADA or EAA compliant, and RayEtun Accessibility Toolkit does not claim to
 * ❌ **No auto-fix of your content** — the inspector suggests; you decide. Silent rewrites hide problems instead of solving them
 * ❌ **No data collection** — no telemetry, no phone-home, no account
 
-**Automated checks are a floor, not a certificate.** They catch a portion of WCAG failures; the rest needs a keyboard and a screen reader. A clean scan does not mean a page is accessible, and Rayetun Accessible Blocks says that on the dashboard itself.
+**Automated checks are a floor, not a certificate.** They catch a portion of WCAG failures; the rest needs a keyboard and a screen reader. A clean scan does not mean a page is accessible, and RayEtun Accessibility Toolkit says that on the dashboard itself.
 
 ---
 
@@ -139,8 +139,8 @@ Worth stating plainly, so you know what to expect:
 == Installation ==
 
 1. Upload the plugin folder to `/wp-content/plugins/rayetun-accessible-blocks/`, or install via **Plugins → Add New**.
-2. Activate Rayetun Accessible Blocks through the **Plugins** screen.
-3. Add any of the plugin's blocks from the inserter — look for the **Rayetun Accessible Blocks** category.
+2. Activate RayEtun Accessibility Toolkit through the **Plugins** screen.
+3. Add any of the plugin's blocks from the inserter — look for the **RayEtun Accessible Blocks** category.
 4. Open the **Accessibility** panel in the block sidebar to see live checks as you build.
 5. Visit **Accessibility** in the admin menu and run a site-wide scan.
 6. Optional: turn on **Email reports** to get a weekly or monthly summary.
@@ -151,7 +151,7 @@ No configuration is required to get started.
 
 = ♿ Does this plugin make my site ADA / EAA compliant? =
 
-No plugin can, and you should be sceptical of any that claims it does. Most of WCAG conformance comes from your content and design decisions — alt text, contrast choices, heading structure, plain language. Rayetun Accessible Blocks handles the part a plugin *can* own: correct markup, keyboard operability, focus management, and accessible defaults for the interactive components on your pages.
+No plugin can, and you should be sceptical of any that claims it does. Most of WCAG conformance comes from your content and design decisions — alt text, contrast choices, heading structure, plain language. RayEtun Accessibility Toolkit handles the part a plugin *can* own: correct markup, keyboard operability, focus management, and accessible defaults for the interactive components on your pages.
 
 = 📏 Which WCAG version do you target? =
 
@@ -159,7 +159,7 @@ WCAG 2.2 Level AA — the version cited by EN 301 549 (European Accessibility Ac
 
 = 🚫 Is this an accessibility overlay or widget? =
 
-No. An overlay adds a floating toolbar that changes what visitors see while leaving the underlying markup unchanged. Rayetun Accessible Blocks works on the markup itself, and its front-end inspector is visible only to logged-in editors — never to visitors.
+No. An overlay adds a floating toolbar that changes what visitors see while leaving the underlying markup unchanged. RayEtun Accessibility Toolkit works on the markup itself, and its front-end inspector is visible only to logged-in editors — never to visitors.
 
 = 🎨 Does it work with my theme? =
 
@@ -169,7 +169,7 @@ Yes. Blocks inherit your theme's colours, spacing, and typography via theme.json
 
 Because a meaningful accessibility check needs a real rendered page — computed colours, actual layout, focus order. That only exists in a browser. It's why the scheduled email reports your last stored scan rather than running a new one, and why the email says so.
 
-= 🔒 Does Rayetun Accessible Blocks send my data anywhere? =
+= 🔒 Does RayEtun Accessibility Toolkit send my data anywhere? =
 
 No. Scan results, findings, dismissals, and settings are stored in your own WordPress database. There is no telemetry and no account. The only outbound requests come from the Video Popup block when a visitor chooses to play an embedded YouTube or Vimeo video — see the External Services section.
 
@@ -185,7 +185,7 @@ No. Product Card and Products are author-populated, so they work on any site wit
 
 No. The in-editor panel checks interactive block *configuration* — the pitfalls only a block author can fix. Full-content checkers like Block Accessibility Checks cover different ground, and the two complement each other.
 
-= ♻️ What happens if I uninstall Rayetun Accessible Blocks? =
+= ♻️ What happens if I uninstall RayEtun Accessibility Toolkit? =
 
 Everything is removed cleanly: the scan table, its schema option, per-post scan meta, and all plugin settings. Your posts, pages, and media are never touched. If you generated an accessibility statement page, that page is your own content and is left in place.
 
@@ -208,7 +208,7 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/r
 
 = 1.0.0 =
 * New: Image Hotspot block — pin accessible spots on an image. Each pin is a real keyboard-operable button with a titled tooltip (Escape closes and returns focus to the pin), and every hotspot is also rendered as a plain text list, so nothing depends on a mouse or on seeing the image. Markers meet the 24px target-size minimum; the pulse animation respects reduced motion.
-* New: Starter patterns — ready-made showcase layouts built from the blocks (an image carousel, a testimonials carousel, a wide three-plan pricing table, a countdown promo banner, a filterable post grid, a navigation bar with a mega menu, and a map with location hotspots), in their own "Rayetun Accessible Blocks" category in the inserter's Patterns tab. Drop one in already filled, then edit. Each is a finished layout — handy as a starting point, and as a template for your own.
+* New: Starter patterns — ready-made showcase layouts built from the blocks (an image carousel, a testimonials carousel, a wide three-plan pricing table, a countdown promo banner, a filterable post grid, a navigation bar with a mega menu, and a map with location hotspots), in their own "RayEtun Accessible Blocks" category in the inserter's Patterns tab. Drop one in already filled, then edit. Each is a finished layout — handy as a starting point, and as a template for your own.
 * New: Blocks tab (dashboard) — turn any of the plugin's blocks on or off in the inserter, so you can ship only the blocks you use. "Off" is the safe kind: the block stays registered, so pages already using it keep rendering — it just won't appear in the inserter. Each block shows how many pages already use it before you switch it off.
 * Improved: Slider — reworked onto the shared collection engine. Each slide now holds any blocks; pick how many slides show per view on desktop, tablet, and mobile; add a slide with one button. It's now a keyboard-scrollable region (nothing hidden), with prev/next, dot pagination, and arrows below or on the sides, matching the Products and Testimonials carousels.
 * New: Accessibility report export — a printable HTML report (overview, findings by WCAG criterion, per-page breakdown) and a CSV of the findings, from the dashboard. It states plainly that it is a coverage report, not a conformance claim.
@@ -249,7 +249,7 @@ First public release of Rayetun Accessible Blocks.
 
 == External Services ==
 
-Rayetun Accessible Blocks itself sends no data anywhere. Scan results, findings, and settings are stored only in your own WordPress database. There is no telemetry, no account, and no phone-home.
+RayEtun Accessibility Toolkit itself sends no data anywhere. Scan results, findings, and settings are stored only in your own WordPress database. There is no telemetry, no account, and no phone-home.
 
 One block can embed third-party video — and only then, and only for a visitor who chooses to watch:
 
@@ -266,7 +266,7 @@ If you use the Video Popup block's optional **"Use video thumbnail"** button in 
 
 == Development ==
 
-Rayetun Accessible Blocks is open source and built with the official [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) toolchain (webpack). The complete, unminified source — every block, the editor checks, and the dashboard — ships in the plugin's `src/` directory; the files in `build/` are compiled from it. Nothing is obfuscated.
+RayEtun Accessibility Toolkit is open source and built with the official [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) toolchain (webpack). The complete, unminified source — every block, the editor checks, and the dashboard — ships in the plugin's `src/` directory; the files in `build/` are compiled from it. Nothing is obfuscated.
 
 To build from source:
 
@@ -276,4 +276,4 @@ That regenerates everything in `build/`. `npm test` runs the unit suite. No buil
 
 == Credits ==
 
-Rayetun Accessible Blocks bundles [axe-core](https://github.com/dequelabs/axe-core) by Deque Systems, Inc., which powers the accessibility scan. axe-core is licensed under the Mozilla Public License 2.0 (MPL-2.0); its copyright and license notice are preserved in `build/axe.min.js`. Everything else is original work under GPL-2.0-or-later.
+RayEtun Accessibility Toolkit bundles [axe-core](https://github.com/dequelabs/axe-core) by Deque Systems, Inc., which powers the accessibility scan. axe-core is licensed under the Mozilla Public License 2.0 (MPL-2.0); its copyright and license notice are preserved in `build/axe.min.js`. Everything else is original work under GPL-2.0-or-later.

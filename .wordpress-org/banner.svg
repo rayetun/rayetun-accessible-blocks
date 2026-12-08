@@ -54,9 +54,9 @@
   </g>
 
   <text x="106" y="126" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="6" fill="#c4b5fd">RAYETUN</text>
-  <text x="104" y="198" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#ffffff">Accessible Blocks</text>
-  <text x="104" y="268" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#c4b5fd">+ Accessibility Toolkit</text>
-  <text x="106" y="310" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="25" font-weight="400" fill="#e9d5ff">Build accessible pages, then check your whole site.</text>
+  <text x="104" y="198" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#ffffff">Accessibility Toolkit</text>
+  <text x="104" y="268" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#c4b5fd">+ Accessible Blocks</text>
+  <text x="106" y="310" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="25" font-weight="400" fill="#e9d5ff">Check your whole site, from the editor to the live page.</text>
 
   <!-- chips -->
   <g font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="600" fill="#ede9fe" text-anchor="middle">

@@ -1,6 +1,6 @@
-# WordPress.org plugin assets
+# WordPress.org plugin assets (sources)
 
-These are the **listing** assets for the plugin directory. They are **not** part
+The **listing** assets in `.wordpress-org/` are for the plugin directory. They are **not** part
 of the plugin zip — on WordPress.org they live in the SVN repo's top-level
 `/assets/` folder (a sibling of `/trunk/` and `/tags/`), not inside `/trunk/`.
 
@@ -18,5 +18,5 @@ Brand: deep violet `#5b21b6` (AAA on white), gradient to `#7c3aed`.
 the `10up/action-wordpress-plugin-asset-update` GitHub Action — this
 `.wordpress-org/` folder is synced automatically on release.
 
-To regenerate from the vectors, re-run the render script (Playwright screenshots
+To regenerate: `ASSETDIR="$PWD/.wordpress-org" node tools/render-assets.js` (Playwright screenshots
 the SVG at each exact pixel size).

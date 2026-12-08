@@ -2,7 +2,7 @@
 	"name": "ableblocks-monorepo",
 	"version": "1.0.0",
 	"private": true,
-	"description": "Rayetun Accessible Blocks — accessible-first interactive blocks for the WordPress block editor (monorepo).",
+	"description": "RayEtun Accessibility Toolkit — WCAG checks, a site scan, a front-end inspector and reports, plus accessible blocks (monorepo).",
 	"license": "GPL-2.0-or-later",
 	"workspaces": [
 		"plugins/*",

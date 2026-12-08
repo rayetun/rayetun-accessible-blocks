@@ -45,7 +45,7 @@ class AbleBlocks_Patterns {
 
 		register_block_pattern_category(
 			self::CATEGORY,
-			array( 'label' => __( 'Rayetun Accessible Blocks', 'rayetun-accessible-blocks' ) )
+			array( 'label' => __( 'RayEtun Accessible Blocks', 'rayetun-accessible-blocks' ) )
 		);
 
 		$files = glob( ABLEBLOCKS_DIR . 'patterns/*.php' );
