@@ -86,7 +86,6 @@ $ab_esc = function ( $text ) {
  */
 
 $ab_photos = array(
-	'hero'         => array( 'https://pd.w.org/2024/02/61365be1f7622bef3.04175582-1536x1152.jpg', 'A monitor showing code on a desk, with a keyboard, a small plant and two candles' ),
 	'chair-view'   => array( 'https://pd.w.org/2026/12/1896b0fae31c41355.67101293-1536x1152.jpg', 'A carved wooden chair on a hilltop, looking out over green hills under a blue sky with white clouds' ),
 	'tea-hills'    => array( 'https://pd.w.org/2026/12/3166b18119d92ee77.24262023-1536x1152.jpg', 'A dirt path running along a ridge between rows of green tea bushes, with mountains in the distance' ),
 	'river'        => array( 'https://pd.w.org/2026/12/8246b16402d865192.46314489-1536x1027.jpg', 'A calm river winding through a dense pine forest under a pale sky' ),
@@ -270,6 +269,10 @@ $ab_attr_html = function ( $classes, $styles, $id = '' ) {
 $ab_p = function ( $html, $o = array() ) use ( $ab_block, $ab_colors, $ab_attr_html ) {
 	$attrs   = array();
 	$classes = array();
+	if ( ! empty( $o['class'] ) ) {
+		$attrs['className'] = $o['class'];
+		$classes[]          = $o['class'];
+	}
 	if ( ! empty( $o['align'] ) ) {
 		$attrs['align'] = $o['align'];
 		$classes[]      = 'has-text-align-' . $o['align'];
@@ -289,6 +292,10 @@ $ab_h = function ( $text, $level = 2, $o = array() ) use ( $ab_block, $ab_colors
 	$classes = array( 'wp-block-heading' );
 	if ( 2 !== $level ) {
 		$attrs['level'] = $level;
+	}
+	if ( ! empty( $o['class'] ) ) {
+		$attrs['className'] = $o['class'];
+		$classes[]          = $o['class'];
 	}
 	if ( ! empty( $o['align'] ) ) {
 		$attrs['textAlign'] = $o['align'];
@@ -327,19 +334,28 @@ $ab_buttons = function ( $items, $o = array() ) use ( $ab_block, $ab_colors, $ab
 		);
 	}
 	$attrs = array();
+	$class = 'wp-block-buttons';
+	if ( ! empty( $o['class'] ) ) {
+		$attrs['className'] = $o['class'];
+		$class             .= ' ' . $o['class'];
+	}
 	if ( ! empty( $o['justify'] ) ) {
 		$attrs['layout'] = array(
 			'type'           => 'flex',
 			'justifyContent' => $o['justify'],
 		);
 	}
-	return $ab_block( 'buttons', $attrs, '<div class="wp-block-buttons">' . implode( "\n\n", $inner ) . '</div>' );
+	return $ab_block( 'buttons', $attrs, '<div class="' . $class . '">' . implode( "\n\n", $inner ) . '</div>' );
 };
 
 // $o: align, bg, text, link, pad, anchor, layout ('constrained'|'flex'|'default'), extra attrs.
 $ab_group = function ( $inner, $o = array() ) use ( $ab_block, $ab_colors, $ab_padding, $ab_attr_html ) {
 	$attrs   = isset( $o['attrs'] ) ? $o['attrs'] : array();
 	$classes = array( 'wp-block-group' );
+	if ( ! empty( $o['class'] ) ) {
+		$attrs['className'] = $o['class'];
+		$classes[]          = $o['class'];
+	}
 	if ( ! empty( $o['align'] ) ) {
 		$attrs['align'] = $o['align'];
 		$classes[]      = 'align' . $o['align'];
@@ -368,9 +384,17 @@ $ab_columns = function ( $cols, $o = array() ) use ( $ab_block, $ab_colors, $ab_
 		$col     = is_array( $col ) ? $col : array( 'inner' => $col );
 		$attrs   = array();
 		$classes = array( 'wp-block-column' );
+		if ( ! empty( $col['class'] ) ) {
+			$attrs['className'] = $col['class'];
+			$classes[]          = $col['class'];
+		}
 		list( $c, $s ) = $ab_colors( $col, $attrs );
 		$classes       = array_merge( $classes, $c );
 		$s             = array_merge( $s, $ab_padding( $col, $attrs ) );
+		if ( ! empty( $col['width'] ) ) {
+			$attrs['width'] = $col['width'];
+			$s[]            = 'flex-basis:' . $col['width'];
+		}
 		if ( ! empty( $col['radius'] ) ) {
 			$attrs['style']['border']['radius'] = $col['radius'];
 			$s[]                                = 'border-radius:' . $col['radius'];
@@ -379,6 +403,10 @@ $ab_columns = function ( $cols, $o = array() ) use ( $ab_block, $ab_colors, $ab_
 	}
 	$attrs   = array();
 	$classes = array( 'wp-block-columns' );
+	if ( ! empty( $o['class'] ) ) {
+		$attrs['className'] = $o['class'];
+		$classes[]          = $o['class'];
+	}
 	if ( ! empty( $o['align'] ) ) {
 		$attrs['align'] = $o['align'];
 		$classes[]      = 'align' . $o['align'];
@@ -411,12 +439,27 @@ $ab_details = function ( $summary, $answer ) use ( $ab_block, $ab_p ) {
 	);
 };
 
+// $items: inline HTML for each list item.
+$ab_list = function ( $items, $o = array() ) use ( $ab_block ) {
+	$inner = array();
+	foreach ( $items as $item ) {
+		$inner[] = $ab_block( 'list-item', array(), '<li>' . $item . '</li>' );
+	}
+	$attrs = array();
+	$class = 'wp-block-list';
+	if ( ! empty( $o['class'] ) ) {
+		$attrs['className'] = $o['class'];
+		$class             .= ' ' . $o['class'];
+	}
+	return $ab_block( 'list', $attrs, '<ul class="' . $class . '">' . implode( "\n\n", $inner ) . '</ul>' );
+};
+
 $ab_html = function ( $raw ) use ( $ab_block ) {
 	return $ab_block( 'html', array(), $raw );
 };
 
 $ab_join = function () {
-	return implode( "\n\n", func_get_args() );
+	return implode( "\n\n", array_filter( func_get_args(), 'strlen' ) );
 };
 
 /*
@@ -425,57 +468,87 @@ $ab_join = function () {
  * ---------------------------------------------------------------------------
  */
 
-$ab_violet_dark = '#2a0f5c';
-$ab_violet      = '#5b21b6';
-$ab_tint        = '#f5f3ff';
-$ab_lilac       = '#c4b5fd';
-$ab_white       = '#ffffff';
+// Ink and night are deep violets rather than black; lavender is the light band.
+// Every pair used for text passes WCAG AA (most pass AAA).
+$ab_ink      = '#1b1340';
+$ab_violet   = '#5b21b6';
+$ab_night    = '#180c3d';
+$ab_lavender = '#f4f1fe';
+$ab_lilac    = '#d8ccff';
+$ab_white    = '#ffffff';
+$ab_side     = 'clamp(1.25rem, 4vw, 3rem)';
 
-$ab_section = function ( $anchor, $title, $lede, $body, $tone = 'white' ) use ( $ab_group, $ab_h, $ab_p, $ab_join, $ab_violet_dark, $ab_tint, $ab_white, $ab_lilac ) {
-	$dark  = 'dark' === $tone;
-	$o     = array(
-		'align'  => 'full',
-		'anchor' => $anchor,
-		'pad'    => array(
-			'top'    => '5rem',
-			'right'  => '1.5rem',
-			'bottom' => '5rem',
-			'left'   => '1.5rem',
+// A full-width band. $tone: '' (white), 'tint' (lavender) or 'night'.
+$ab_band = function ( $inner, $class, $tone = '', $anchor = '' ) use ( $ab_group, $ab_night, $ab_lavender, $ab_lilac, $ab_white, $ab_side ) {
+	$o = array(
+		'align' => 'full',
+		'class' => trim( 'rab-section ' . $class . ( $tone ? ' is-' . $tone : '' ) ),
+		'pad'   => array(
+			'right' => $ab_side,
+			'left'  => $ab_side,
 		),
 	);
-	$texto = array();
-	if ( $dark ) {
-		$o['bg']   = $ab_violet_dark;
+	if ( '' !== $anchor ) {
+		$o['anchor'] = $anchor;
+	}
+	if ( 'night' === $tone ) {
+		$o['bg']   = $ab_night;
 		$o['text'] = $ab_white;
 		$o['link'] = $ab_lilac;
-		$texto     = array( 'text' => '#e9d5ff' );
 	} elseif ( 'tint' === $tone ) {
-		$o['bg'] = $ab_tint;
+		$o['bg'] = $ab_lavender;
 	}
-	$head = $ab_join(
-		$ab_h( $title, 2, array( 'align' => 'center' ) ),
-		$ab_p( $lede, array( 'align' => 'center' ) + $texto )
+	return $ab_group( $inner, $o );
+};
+
+// Section heading row: the title on the left, a short lede on the right.
+$ab_head = function ( $title, $lede ) use ( $ab_group, $ab_h, $ab_p, $ab_join ) {
+	return $ab_group(
+		$ab_join( $ab_h( $title, 2 ), $ab_p( $lede, array( 'class' => 'rab-lede' ) ) ),
+		array(
+			'align'  => 'wide',
+			'class'  => 'rab-head',
+			'layout' => 'default',
+		)
 	);
-	return $ab_group( $head . "\n\n" . $body, $o );
 };
 
-$ab_wide = function ( $inner ) use ( $ab_group ) {
-	return $ab_group( $inner, array( 'align' => 'wide', 'layout' => 'default' ) );
+$ab_section = function ( $anchor, $title, $lede, $body, $tone = '' ) use ( $ab_band, $ab_head, $ab_join ) {
+	return $ab_band( $ab_join( $ab_head( $title, $lede ), $body ), '', $tone, $anchor );
 };
 
-$ab_card = function ( $inner ) {
+$ab_wide = function ( $inner, $class = '' ) use ( $ab_group ) {
+	return $ab_group(
+		$inner,
+		array(
+			'align'  => 'wide',
+			'layout' => 'default',
+			'class'  => $class,
+		)
+	);
+};
+
+// A smaller heading + one line, above a block inside a section.
+$ab_sub = function ( $title, $text ) use ( $ab_group, $ab_h, $ab_p, $ab_join ) {
+	return $ab_group(
+		$ab_join( $ab_h( $title, 3 ), $ab_p( $text ) ),
+		array(
+			'align'  => 'wide',
+			'class'  => 'rab-sub',
+			'layout' => 'default',
+		)
+	);
+};
+
+$ab_card = function ( $inner, $class = 'rab-card' ) {
 	return array(
-		'inner'  => $inner,
-		'bg'     => '#ffffff',
-		'text'   => '#1f1235',
-		'radius' => '16px',
-		'pad'    => array(
-			'top'    => '1.75rem',
-			'right'  => '1.75rem',
-			'bottom' => '1.75rem',
-			'left'   => '1.75rem',
-		),
+		'inner' => $inner,
+		'class' => $class,
 	);
+};
+
+$ab_kbd = function ( $key ) {
+	return '<kbd>' . $key . '</kbd>';
 };
 
 /*
@@ -697,151 +770,230 @@ if ( ! $ab_public ) {
 
 // 1. Hero ------------------------------------------------------------------
 
-$ab_hero_inner = $ab_join(
-	$ab_p(
-		$ab_public ? 'Live demo · Built only with this plugin and core blocks' : 'Live Preview · Everything on this page is editable',
-		array(
-			'align' => 'center',
-			'text'  => $ab_lilac,
-		)
+$ab_on_light = array(
+	'fill'    => array(
+		'bg'   => $ab_violet,
+		'text' => $ab_white,
 	),
-	$ab_h( 'Check your whole site for accessibility. Then build it right.', 1, array( 'align' => 'center' ) ),
-	$ab_p( 'An accessibility toolkit for WordPress, plus 15 blocks that work with a keyboard and a screen reader out of the box.', array( 'align' => 'center' ) ),
-	$ab_buttons(
-		$ab_public
-			? array( array( 'Get it free', $ab_wporg ), array( 'Try it in the Live Preview', $ab_preview, 'outline' ) )
-			: array( array( 'Open the Accessibility dashboard', $ab_dash ), array( 'Edit this page', $ab_edit, 'outline' ) ),
-		array(
-			'justify' => 'center',
-			'fill'    => array(
-				'bg'   => $ab_white,
-				'text' => $ab_violet_dark,
+	'outline' => array( 'text' => $ab_ink ),
+);
+$ab_on_night = array(
+	'fill'    => array(
+		'bg'   => $ab_white,
+		'text' => $ab_night,
+	),
+	'outline' => array( 'text' => $ab_white ),
+);
+
+// The card beside the headline: what a scan of this very page finds.
+$ab_audit = $ab_group(
+	$ab_join(
+		$ab_group(
+			$ab_join(
+				$ab_p( 'Scan of this page', array( 'class' => 'rab-audit__label' ) ),
+				$ab_p( 'WCAG 2.2 AA', array( 'class' => 'rab-pill' ) )
 			),
-			'outline' => array( 'text' => $ab_white ),
-		)
+			array(
+				'class'  => 'rab-audit__top',
+				'layout' => array(
+					'type'           => 'flex',
+					'flexWrap'       => 'nowrap',
+					'justifyContent' => 'space-between',
+				),
+			)
+		),
+		$ab_p( '<strong>0 errors</strong> in an axe-core scan', array( 'class' => 'rab-audit__score' ) ),
+		$ab_list(
+			array(
+				'Every image has alt text, or is marked as decoration',
+				'All text meets 4.5:1 contrast',
+				'Headings run in order from one H1',
+				'Every control works with a keyboard',
+				'Animations follow the reduced-motion setting',
+			),
+			array( 'class' => 'rab-checks' )
+		),
+		$ab_p( 'Try it: ' . $ab_kbd( 'Tab' ) . ' moves, ' . $ab_kbd( 'Enter' ) . ' uses, ' . $ab_kbd( 'Esc' ) . ' closes.', array( 'class' => 'rab-keys' ) )
+	),
+	array(
+		'class'  => 'rab-audit',
+		'layout' => 'default',
 	)
 );
 
-$ab_hero_url = $ab_src( 'hero', 'carousel-1.svg', 'full' );
-$ab_hero_id  = $ab_img['hero'];
-$ab_cover_attrs = array(
-	'dimRatio'           => 80,
-	'customOverlayColor' => $ab_violet_dark,
-	'isUserOverlayColor' => true,
-	'minHeight'          => 600,
-	'align'              => 'full',
-	'layout'             => array( 'type' => 'constrained' ),
-);
-$ab_cover_img = '';
-if ( $ab_hero_id ) {
-	$ab_cover_attrs = array(
-		'url' => $ab_hero_url,
-		'id'  => $ab_hero_id,
-	) + $ab_cover_attrs;
-	$ab_cover_img   = '<img class="wp-block-cover__image-background wp-image-' . $ab_hero_id . '" alt="" src="' . esc_url( $ab_hero_url ) . '" data-object-fit="cover"/>';
-}
-$ab_hero = $ab_block(
-	'cover',
-	$ab_cover_attrs,
-	'<div class="wp-block-cover alignfull" style="min-height:600px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-80 has-background-dim" style="background-color:' . $ab_violet_dark . '"></span>' . $ab_cover_img . '<div class="wp-block-cover__inner-container">' . $ab_hero_inner . '</div></div>'
+$ab_hero_text = $ab_join(
+	$ab_public ? '' : $ab_p( 'This is a private Live Preview in your browser. Change anything you like.', array( 'class' => 'rab-note' ) ),
+	$ab_h( 'Check every page. Build with blocks that pass.', 1 ),
+	$ab_p( 'RayEtun Accessibility Toolkit checks your WordPress site against WCAG 2.2 AA, flags problems while you write, and adds 15 blocks that work with a keyboard and a screen reader.', array( 'class' => 'rab-lede' ) ),
+	$ab_buttons(
+		$ab_public
+			? array( array( 'Get it free', $ab_wporg ), array( 'Try the Live Preview', $ab_preview, 'outline' ) )
+			: array( array( 'Open the Accessibility dashboard', $ab_dash ), array( 'Edit this page', $ab_edit, 'outline' ) ),
+		$ab_on_light
+	),
+	$ab_p( 'Free, with every feature included. No overlay, no account, no tracking.', array( 'class' => 'rab-fine' ) )
 );
 
-// 2. Proof row + table of contents -----------------------------------------
-
-// One paragraph per stat. A bold, large paragraph on its own followed by a
-// normal one reads to axe (and to people) as a heading that isn't marked up.
-$ab_stat = function ( $big, $small ) use ( $ab_p, $ab_violet ) {
-	return $ab_p(
-		'<strong>' . $big . '</strong><br>' . $small,
+$ab_hero = $ab_band(
+	$ab_columns(
 		array(
-			'align' => 'center',
-			'size'  => '1.25rem',
-			'text'  => $ab_violet,
-		)
-	);
-};
-
-$ab_proof = $ab_group(
-	$ab_join(
-		$ab_columns(
 			array(
-				$ab_stat( '15', 'accessible blocks' ),
-				$ab_stat( 'WCAG 2.2 AA', 'the target for every block' ),
-				$ab_stat( '0', 'jQuery or framework runtimes' ),
-				$ab_stat( 'Free', 'every feature, nothing locked' ),
+				'inner' => $ab_hero_text,
+				'width' => '56%',
+				'class' => 'rab-hero__text',
 			),
-			array( 'align' => 'wide' )
+			array(
+				'inner' => $ab_audit,
+				'width' => '44%',
+			),
 		),
+		array(
+			'align' => 'wide',
+			'class' => 'rab-hero__cols',
+		)
+	),
+	'rab-hero',
+	'tint'
+);
+
+// 2. Jump links (the Table of Contents block) -------------------------------
+
+$ab_jump = $ab_band(
+	$ab_wide(
 		$ab_block(
 			'ableblocks/table-of-contents',
 			array(
-				'title'       => 'On this page',
-				'maxLevel'    => 2,
-				'preset'      => 'card',
-				'accentColor' => $ab_violet,
-				'collapsible' => true,
+				'title'    => 'On this page',
+				'maxLevel' => 2,
+				'preset'   => 'minimal',
 			)
 		)
 	),
-	array(
-		'align' => 'full',
-		'pad'   => array(
-			'top'    => '3.5rem',
-			'right'  => '1.5rem',
-			'bottom' => '3.5rem',
-			'left'   => '1.5rem',
-		),
-	)
+	'rab-jump'
 );
 
 // 3. The toolkit ------------------------------------------------------------
 
-$ab_tool = function ( $title, $text ) use ( $ab_h, $ab_p, $ab_join, $ab_card ) {
-	return $ab_card( $ab_join( $ab_h( $title, 3 ), $ab_p( $text ) ) );
+$ab_stat = function ( $big, $small ) use ( $ab_p ) {
+	// One paragraph, not two: a bold paragraph on its own reads as a heading.
+	return $ab_p( '<strong>' . $big . '</strong> ' . $small, array( 'class' => 'rab-stat' ) );
 };
 
-$ab_toolkit_buttons = $ab_public
-	? array( array( 'Try the toolkit in the Live Preview', $ab_preview ) )
-	: array( array( 'Open the Accessibility dashboard', $ab_dash ), array( 'See the example page', $ab_example_url, 'outline' ) );
+$ab_window = $ab_group(
+	$ab_join(
+		$ab_group(
+			$ab_join(
+				$ab_p( 'Accessibility dashboard', array( 'class' => 'rab-window__title' ) ),
+				$ab_p( 'Sample results', array( 'class' => 'rab-pill' ) )
+			),
+			array(
+				'class'  => 'rab-window__bar',
+				'layout' => array(
+					'type'           => 'flex',
+					'flexWrap'       => 'nowrap',
+					'justifyContent' => 'space-between',
+				),
+			)
+		),
+		$ab_group(
+			$ab_join(
+				$ab_group(
+					$ab_join(
+						$ab_stat( '24', 'pages scanned' ),
+						$ab_stat( '7', 'errors' ),
+						$ab_stat( '12', 'warnings' )
+					),
+					array(
+						'class'  => 'rab-stats',
+						'layout' => array(
+							'type'     => 'flex',
+							'flexWrap' => 'wrap',
+						),
+					)
+				),
+				$ab_block(
+					'ableblocks/data-table',
+					array(
+						'caption'    => 'Pages with the most problems',
+						'columns'    => array( 'Page', 'Errors', 'Warnings', 'Most common problem' ),
+						'rows'       => array(
+							array( 'Contact us', '3', '2', 'Form field with no label' ),
+							array( 'Our story', '2', '4', 'Image with no alt text' ),
+							array( 'Shop', '1', '3', 'Low-contrast text' ),
+							array( 'Home', '1', '1', 'Link with no name' ),
+							array( 'Blog', '0', '2', 'Heading level skipped' ),
+						),
+						'sortable'   => true,
+						'rowHeaders' => true,
+					)
+				)
+			),
+			array(
+				'class'  => 'rab-window__body',
+				'layout' => 'default',
+			)
+		)
+	),
+	array(
+		'align'  => 'wide',
+		'class'  => 'rab-window',
+		'layout' => 'default',
+	)
+);
+
+$ab_tool_list = array(
+	array( 'Site-wide scan', 'Scan every published page with axe-core. See totals, a trend over time, and the worst pages first.' ),
+	array( 'Editor checks', 'An Accessibility panel on every block flags what only you can fix, like a table with no caption.' ),
+	array( 'Front-end inspector', 'Outline problems on the live page. For low contrast, it suggests a colour that passes.' ),
+	array( 'Alt text audit', 'Every image with no alt text on one screen, ready for you to describe. It never guesses.' ),
+	array( 'Readability', 'A reading-level estimate as you write, to help you keep the words plain.' ),
+	array( 'Reports', 'Export a report, or get a summary by email on a schedule.' ),
+);
+$ab_tools = array();
+foreach ( $ab_tool_list as $ab_t ) {
+	$ab_tools[] = $ab_group(
+		$ab_join( $ab_h( $ab_t[0], 3 ), $ab_p( $ab_t[1] ) ),
+		array(
+			'class'  => 'rab-tool',
+			'layout' => 'default',
+		)
+	);
+}
 
 $ab_toolkit = $ab_section(
 	'toolkit',
-	'The accessibility toolkit',
-	'Find problems while you write, across every published page, and on the live site.',
+	'Find problems where you work',
+	'While you write, across every published page, and on the live site. Each result says what is wrong and how to fix it.',
 	$ab_join(
-		$ab_columns(
+		$ab_window,
+		$ab_group(
+			implode( "\n\n", $ab_tools ),
 			array(
-				$ab_tool( 'Editor checks', 'An Accessibility panel on every block flags what only you can fix, like a table with no caption or a dialog you can only close with Escape.' ),
-				$ab_tool( 'Site-wide scan', 'Scan your published pages with axe-core against WCAG 2.2 AA. See totals, a trend over time, and the worst pages first.' ),
-				$ab_tool( 'Front-end inspector', 'Outline problems on the live page. For low contrast, it suggests a colour that passes.' ),
-			),
-			array( 'align' => 'wide' )
-		),
-		$ab_columns(
-			array(
-				$ab_tool( 'Alt-text audit', 'List every image with no alt text and write the descriptions on one screen. It never guesses for you.' ),
-				$ab_tool( 'Readability', 'An advisory reading-level estimate as you write, to help you keep the words plain.' ),
-				$ab_tool( 'Reports', 'Export an accessibility report, or get a summary by email on a schedule.' ),
-			),
-			array( 'align' => 'wide' )
-		),
-		$ab_buttons(
-			$ab_toolkit_buttons,
-			array(
-				'justify' => 'center',
-				'fill'    => array(
-					'bg'   => $ab_violet,
-					'text' => $ab_white,
+				'align'  => 'wide',
+				'class'  => 'rab-tools',
+				'layout' => array(
+					'type'        => 'grid',
+					'columnCount' => 3,
 				),
-				'outline' => array( 'text' => $ab_violet ),
 			)
 		),
-		$ab_public
-			? $ab_p( 'The Live Preview opens a private test site in your browser, with the dashboard ready to scan.', array( 'align' => 'center' ) )
-			: $ab_p( 'Tip: press <strong>Scan site</strong> on the dashboard. The example page has problems on purpose, so the scan has something to find.', array( 'align' => 'center' ) )
-	),
-	'tint'
+		$ab_wide(
+			$ab_join(
+				$ab_buttons(
+					$ab_public
+						? array( array( 'Try the toolkit in the Live Preview', $ab_preview ) )
+						: array( array( 'Open the Accessibility dashboard', $ab_dash ), array( 'See the example page', $ab_example_url, 'outline' ) ),
+					$ab_on_light
+				),
+				$ab_public
+					? $ab_p( 'The Live Preview opens a private test site in your browser, with the dashboard ready to scan.', array( 'class' => 'rab-fine' ) )
+					: $ab_p( 'Press <strong>Scan site</strong> on the dashboard. The example page has problems on purpose, so the scan has something to find.', array( 'class' => 'rab-fine' ) )
+			),
+			'rab-actions'
+		)
+	)
 );
+
 
 // 4. Interactive blocks -----------------------------------------------------
 
@@ -930,26 +1082,55 @@ $ab_hotspot = $ab_block(
 	)
 );
 
+// Each block sits on its own stage, with its name, one line, and its keys.
+$ab_specimen = function ( $title, $text, $keys, $block ) use ( $ab_group, $ab_h, $ab_p, $ab_join ) {
+	return $ab_group(
+		$ab_join(
+			$ab_group(
+				$block,
+				array(
+					'class'  => 'rab-stage',
+					'layout' => 'default',
+				)
+			),
+			$ab_h( $title, 3 ),
+			$ab_p( $text ),
+			$ab_p( $keys, array( 'class' => 'rab-keys' ) )
+		),
+		array(
+			'class'  => 'rab-specimen',
+			'layout' => 'default',
+		)
+	);
+};
+
 $ab_interactive = $ab_section(
 	'interactive',
-	'Interactive blocks',
-	'Try them with only a keyboard: Tab to a control, Enter or Space to use it, Escape to close.',
+	'Blocks that work without a mouse',
+	'Every block on this page can be used with a keyboard alone. ' . $ab_kbd( 'Tab' ) . ' to a control, ' . $ab_kbd( 'Enter' ) . ' to use it, ' . $ab_kbd( 'Esc' ) . ' to close.',
 	$ab_join(
 		$ab_columns(
 			array(
-				$ab_join( $ab_h( 'Modal', 3 ), $ab_p( 'Built on the native dialog element, so focus and Escape work the way people expect.' ), $ab_modal ),
-				$ab_join( $ab_h( 'Video Popup', 3 ), $ab_p( 'Nothing loads from YouTube until you press play. Closing the popup stops the video.' ), $ab_video ),
+				$ab_specimen( 'Modal', 'Built on the native dialog element. The page behind it is inert while it is open.', $ab_kbd( 'Enter' ) . ' opens, ' . $ab_kbd( 'Esc' ) . ' closes, and focus goes back to the button.', $ab_modal ),
+				$ab_specimen( 'Video Popup', 'Nothing loads from YouTube until you press play. Closing the popup stops the video.', $ab_kbd( 'Enter' ) . ' plays, ' . $ab_kbd( 'Esc' ) . ' closes and stops it.', $ab_video ),
 			),
-			array( 'align' => 'wide' )
+			array(
+				'align' => 'wide',
+				'class' => 'rab-specimens',
+			)
 		),
 		$ab_columns(
 			array(
-				$ab_join( $ab_h( 'Before / After', 3 ), $ab_p( 'Drag the divider, or focus it and use the arrow keys. Both images are described.' ), $ab_before_after ),
-				$ab_join( $ab_h( 'Image Hotspot', 3 ), $ab_p( 'Every pin is a button, and every location is also listed as text below the map.' ), $ab_hotspot ),
+				$ab_specimen( 'Before / After', 'Drag the divider, or focus it and use the arrow keys. Both images are described.', $ab_kbd( '←' ) . ' ' . $ab_kbd( '→' ) . ' move the divider.', $ab_before_after ),
+				$ab_specimen( 'Image Hotspot', 'Every pin is a button, and every location is also listed as text below the map.', $ab_kbd( 'Tab' ) . ' between pins, ' . $ab_kbd( 'Esc' ) . ' closes a tooltip.', $ab_hotspot ),
 			),
-			array( 'align' => 'wide' )
+			array(
+				'align' => 'wide',
+				'class' => 'rab-specimens',
+			)
 		)
-	)
+	),
+	'tint'
 );
 
 // 5. Carousels --------------------------------------------------------------
@@ -1008,14 +1189,13 @@ $ab_testimonials = $ab_block(
 
 $ab_carousels = $ab_section(
 	'carousels',
-	'Carousels and grids',
-	'Real scroll regions with labelled controls. Nothing moves on its own, and nothing is hidden from screen readers.',
+	'Carousels that wait for you',
+	'Nothing moves on its own. Every control has a name, and every slide can be reached with a keyboard.',
 	$ab_join(
-		$ab_h( 'Slider', 3, array( 'align' => 'center' ) ),
 		$ab_slider,
-		$ab_h( 'Products', 3, array( 'align' => 'center' ) ),
+		$ab_sub( 'Products', 'Product Cards in a carousel. Each card has one link, named after the product.' ),
 		$ab_carousel,
-		$ab_h( 'Testimonials', 3, array( 'align' => 'center' ) ),
+		$ab_sub( 'Testimonials', 'A grid here; the same block also works as a carousel. Ratings are read out as text.' ),
 		$ab_testimonials
 	)
 );
@@ -1069,16 +1249,25 @@ $ab_countdown     = $ab_block(
 
 $ab_content = $ab_section(
 	'content',
-	'Pricing, countdowns and product cards',
-	'Sample plans and products from a fictional shop, Northwind Home.',
+	'A sample shop, built with the blocks',
+	'Northwind Home is made up. The billing switch, the countdown and the cards are the real blocks.',
 	$ab_join(
-		$ab_h( 'Pricing Table', 3, array( 'align' => 'center' ) ),
-		$ab_p( 'Switch between monthly and annual billing. The new prices are announced to screen readers.', array( 'align' => 'center' ) ),
+		$ab_sub( 'Pricing Table', 'Switch between monthly and annual billing. The new prices are announced to screen readers.' ),
 		$ab_pricing,
-		$ab_h( 'Countdown', 3, array( 'align' => 'center' ) ),
-		$ab_p( 'The ticking numbers are hidden from screen readers; the real deadline is given as text instead.', array( 'align' => 'center' ) ),
-		$ab_countdown,
-		$ab_h( 'Product Card and Testimonial styles', 3, array( 'align' => 'center' ) ),
+		$ab_group(
+			$ab_join(
+				$ab_countdown,
+				$ab_p( 'The ticking numbers are hidden from screen readers; the deadline is given as text instead.', array( 'class' => 'rab-fine' ) )
+			),
+			array(
+				'align'  => 'wide',
+				'class'  => 'rab-countdown-band',
+				'bg'     => $ab_night,
+				'text'   => $ab_white,
+				'layout' => 'default',
+			)
+		),
+		$ab_sub( 'Product Card and Testimonial styles', 'Four looks for a product, three for a quote. Pick one per block in the sidebar.' ),
 		$ab_columns(
 			array(
 				$ab_product( $ab_products[2], 'horizontal' ),
@@ -1094,16 +1283,15 @@ $ab_content = $ab_section(
 			),
 			array( 'align' => 'wide' )
 		)
-	),
-	'tint'
+	)
 );
 
 // 7. Query Grid --------------------------------------------------------------
 
 $ab_posts_section = $ab_section(
 	'posts',
-	'Query Grid',
-	'Filter the posts by category. The number of results is announced to screen readers.',
+	'Posts you can filter',
+	'Pick a category. The Query Grid announces how many posts match, so screen-reader users hear the result too.',
 	$ab_block(
 		'ableblocks/query-grid',
 		array(
@@ -1114,15 +1302,16 @@ $ab_posts_section = $ab_section(
 			// looks edited before the visitor has touched anything.
 			'gridId'            => 0,
 		)
-	)
+	),
+	'tint'
 );
 
 // 8. Works on every block ---------------------------------------------------
 
 $ab_every = $ab_section(
 	'every-block',
-	'Works on every block',
-	'Two settings you can add to any block, core blocks included.',
+	'Two settings for any block',
+	'Motion and Conditional Display work on core blocks too, not just these fifteen.',
 	$ab_columns(
 		array(
 			$ab_card(
@@ -1174,9 +1363,12 @@ $ab_every = $ab_section(
 				)
 			),
 		),
-		array( 'align' => 'wide' )
+		array(
+			'align' => 'wide',
+			'class' => 'rab-pair',
+		)
 	),
-	'dark'
+	'night'
 );
 
 // 9. Every block at a glance ------------------------------------------------
@@ -1201,8 +1393,8 @@ $ab_rows = array(
 
 $ab_glance = $ab_section(
 	'all-blocks',
-	'Every block, at a glance',
-	'Sort by any column. Each block also has a published Accessibility Conformance Report.',
+	'All 15 blocks, at a glance',
+	'Sort by any column. Each block has a published Accessibility Conformance Report.',
 	$ab_join(
 		$ab_block(
 			'ableblocks/data-table',
@@ -1215,49 +1407,62 @@ $ab_glance = $ab_section(
 				'align'      => 'wide',
 			)
 		),
-		$ab_p( '<a href="' . esc_url( $ab_acr ) . '">Read the Accessibility Conformance Reports</a>', array( 'align' => 'center' ) )
-	),
-	'tint'
+		$ab_wide( $ab_p( '<a href="' . esc_url( $ab_acr ) . '">Read the Accessibility Conformance Reports</a>' ), 'rab-actions' )
+	)
 );
 
 // 10. FAQ + closing call to action ------------------------------------------
 
-$ab_faq = $ab_section(
-	'faq',
-	'Questions',
-	'Short answers. The plugin page has the long ones.',
-	$ab_group(
-		$ab_join(
-			$ab_details( 'Is this an accessibility overlay?', 'No. It never adds a widget or changes your pages behind your back. It shows you problems so you can fix them in your content and theme.' ),
-			$ab_details( 'Will it make my site compliant?', 'No tool can promise that. Automated checks find some WCAG issues, not all of them. Use the results together with keyboard and screen-reader testing.' ),
-			$ab_details( 'Does it send my data anywhere?', 'No. Scans run in your browser, and the results are stored in your own database.' ),
-			$ab_details( 'Do the product blocks need WooCommerce?', 'No. You type in the product details yourself.' )
-		),
-		array( 'layout' => 'constrained' )
-	)
-);
-
-$ab_cta = $ab_section(
-	'get-started',
-	'Make your next page accessible from the start',
-	$ab_public ? 'Free on WordPress.org. Every feature is included.' : 'This is a private test site in your browser. Change anything you like.',
-	$ab_buttons(
-		$ab_public
-			? array( array( 'Get it free', $ab_wporg ), array( 'Try it in the Live Preview', $ab_preview, 'outline' ) )
-			: array( array( 'Open the Accessibility dashboard', $ab_dash ), array( 'See the live demo', $ab_demo, 'outline' ) ),
+$ab_faq = $ab_band(
+	$ab_columns(
 		array(
-			'justify' => 'center',
-			'fill'    => array(
-				'bg'   => $ab_white,
-				'text' => $ab_violet_dark,
+			array(
+				'width' => '36%',
+				'inner' => $ab_join(
+					$ab_h( 'Questions', 2 ),
+					$ab_p( 'Short answers. The <a href="' . esc_url( $ab_wporg ) . '">plugin page</a> has the long ones.', array( 'class' => 'rab-lede' ) )
+				),
 			),
-			'outline' => array( 'text' => $ab_white ),
+			array(
+				'width' => '64%',
+				'inner' => $ab_join(
+					$ab_details( 'Is this an accessibility overlay?', 'No. It never adds a widget or changes your pages behind your back. It shows you problems so you can fix them in your content and theme.' ),
+					$ab_details( 'Will it make my site compliant?', 'No tool can promise that. Automated checks find some WCAG issues, not all of them. Use the results together with keyboard and screen-reader testing.' ),
+					$ab_details( 'Does it send my data anywhere?', 'No. Scans run in your browser, and the results are stored in your own database.' ),
+					$ab_details( 'Do the product blocks need WooCommerce?', 'No. You type in the product details yourself.' )
+				),
+			),
+		),
+		array(
+			'align' => 'wide',
+			'class' => 'rab-faq',
 		)
 	),
-	'dark'
+	'',
+	'tint',
+	'faq'
 );
 
-$ab_landing = $ab_join( $ab_hero, $ab_proof, $ab_toolkit, $ab_interactive, $ab_carousels, $ab_content, $ab_posts_section, $ab_every, $ab_glance, $ab_faq, $ab_cta );
+$ab_cta = $ab_band(
+	$ab_wide(
+		$ab_join(
+			$ab_h( 'Make your next page accessible from the start', 2 ),
+			$ab_p( $ab_public ? 'Free on WordPress.org, with every feature included.' : 'Everything here is yours to change. Nothing leaves your browser.', array( 'class' => 'rab-lede' ) ),
+			$ab_buttons(
+				$ab_public
+					? array( array( 'Get it free', $ab_wporg ), array( 'Try the Live Preview', $ab_preview, 'outline' ) )
+					: array( array( 'Open the Accessibility dashboard', $ab_dash ), array( 'See the live demo', $ab_demo, 'outline' ) ),
+				$ab_on_night
+			)
+		),
+		'rab-cta__inner'
+	),
+	'rab-cta',
+	'night',
+	'get-started'
+);
+
+$ab_landing = $ab_join( $ab_hero, $ab_jump, $ab_toolkit, $ab_interactive, $ab_carousels, $ab_content, $ab_posts_section, $ab_every, $ab_glance, $ab_faq, $ab_cta );
 
 wp_update_post(
 	array(
@@ -1438,7 +1643,7 @@ if ( ! $ab_nav_id || ! get_post( $ab_nav_id ) ) {
 
 $ab_theme = get_stylesheet();
 
-$ab_part = function ( $slug, $content ) use ( $ab_theme ) {
+$ab_part = function ( $slug, $content, $area = '' ) use ( $ab_theme ) {
 	if ( ! function_exists( 'get_block_template' ) ) {
 		return;
 	}
@@ -1457,7 +1662,7 @@ $ab_part = function ( $slug, $content ) use ( $ab_theme ) {
 	);
 	if ( $id && ! is_wp_error( $id ) ) {
 		wp_set_object_terms( $id, $ab_theme, 'wp_theme' );
-		wp_set_object_terms( $id, $slug, 'wp_template_part_area' );
+		wp_set_object_terms( $id, $area ? $area : $slug, 'wp_template_part_area' );
 	}
 };
 
@@ -1525,11 +1730,12 @@ $ab_header = $ab_group(
 	),
 	array(
 		'align' => 'full',
+		'class' => 'rab-header',
 		'pad'   => array(
-			'top'    => '1rem',
-			'right'  => '1.5rem',
-			'bottom' => '1rem',
-			'left'   => '1.5rem',
+			'top'    => '0.875rem',
+			'right'  => $ab_side,
+			'bottom' => '0.875rem',
+			'left'   => $ab_side,
 		),
 	)
 );
@@ -1547,33 +1753,553 @@ $ab_footer_links = $ab_public
 		'Support forum'      => $ab_support,
 		'Source on GitHub'   => $ab_github,
 	);
-$ab_footer_link_html = array();
+$ab_footer_items = array();
 foreach ( $ab_footer_links as $ab_label => $ab_href ) {
-	$ab_footer_link_html[] = '<a href="' . esc_url( $ab_href ) . '">' . esc_html( $ab_label ) . '</a>';
+	$ab_footer_items[] = '<a href="' . esc_url( $ab_href ) . '">' . esc_html( $ab_label ) . '</a>';
 }
 
 $ab_footer = $ab_group(
 	$ab_join(
-		$ab_p( '<strong>RayEtun Accessibility Toolkit</strong>: WCAG checks for your whole site, plus 15 accessible blocks.' ),
-		$ab_p( implode( ' · ', $ab_footer_link_html ) ),
-		$ab_p( 'The people, products, prices and reviews shown are fictional samples. Photos: WordPress Photo Directory (CC0).', array( 'size' => '0.875rem' ) )
+		$ab_columns(
+			array(
+				array(
+					'width' => '60%',
+					'inner' => $ab_join(
+						$ab_p( '<strong>RayEtun Accessibility Toolkit</strong>', array( 'class' => 'rab-footer__name' ) ),
+						$ab_p( 'WCAG checks for your whole WordPress site, plus 15 blocks that work with a keyboard and a screen reader.' )
+					),
+				),
+				array(
+					'width' => '40%',
+					'inner' => $ab_list( $ab_footer_items, array( 'class' => 'rab-footer__links' ) ),
+				),
+			),
+			array( 'align' => 'wide' )
+		),
+		$ab_wide(
+			$ab_p( 'The people, products, prices and reviews shown are fictional samples. Photos: WordPress Photo Directory (CC0).' ),
+			'rab-footer__note'
+		)
 	),
 	array(
 		'align' => 'full',
-		'bg'    => $ab_violet_dark,
-		'text'  => '#e9d5ff',
+		'class' => 'rab-footer',
+		'bg'    => '#120830',
+		'text'  => $ab_lilac,
 		'link'  => $ab_white,
 		'pad'   => array(
-			'top'    => '3rem',
-			'right'  => '1.5rem',
-			'bottom' => '3rem',
-			'left'   => '1.5rem',
+			'right' => $ab_side,
+			'left'  => $ab_side,
 		),
 	)
 );
 
 $ab_part( 'header', $ab_header );
 $ab_part( 'footer', $ab_footer );
+
+// Some themes (Ipsum, Playground's default) ship a search that is only an icon
+// and expands on click. In WordPress 7.2 that button has no accessible name
+// and its hidden field can still take focus, so every page fails a scan for a
+// reason that has nothing to do with this plugin.
+$ab_icon_search = '/"buttonPosition"\s*:\s*"button-only"/';
+foreach ( array_unique( array( get_stylesheet_directory(), get_template_directory() ) ) as $ab_dir ) {
+	foreach ( (array) glob( $ab_dir . '/parts/*.html' ) as $ab_file ) {
+		$ab_slug = basename( $ab_file, '.html' );
+		$ab_tpl  = function_exists( 'get_block_template' ) ? get_block_template( $ab_theme . '//' . $ab_slug, 'wp_template_part' ) : null;
+		if ( $ab_tpl && 'theme' !== $ab_tpl->source ) {
+			continue; // Already edited on this site.
+		}
+		$ab_part_html = (string) file_get_contents( $ab_file );
+		// Parts often just point at a pattern (Ipsum's does); look inside it.
+		if ( function_exists( 'resolve_pattern_blocks' ) ) {
+			$ab_part_html = serialize_blocks( resolve_pattern_blocks( parse_blocks( $ab_part_html ) ) );
+		}
+		if ( ! preg_match( $ab_icon_search, $ab_part_html ) ) {
+			continue;
+		}
+		// A part that is only a search bar (Ipsum pins one to the bottom of the
+		// screen) is left empty; anywhere else the field is simply shown.
+		$ab_fixed = false !== strpos( $ab_slug, 'search' )
+			? ''
+			: preg_replace( $ab_icon_search, '"buttonPosition":"button-inside"', $ab_part_html );
+		$ab_part( $ab_slug, $ab_fixed, $ab_tpl && $ab_tpl->area ? $ab_tpl->area : 'uncategorized' );
+	}
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Site styles: the typeface and the demo's CSS, saved to the theme's global
+ * styles (Appearance > Editor > Styles > Additional CSS), so they can be
+ * edited or removed like any other site style.
+ * ---------------------------------------------------------------------------
+ */
+
+// Atkinson Hyperlegible Next (SIL Open Font License), from the Braille
+// Institute, made for readers with low vision. One variable file, weights
+// 200 to 800. Saved to the site's fonts folder; if the download fails, the
+// CSS falls back to the system font.
+$ab_font_url = array();
+if ( function_exists( 'wp_get_font_dir' ) ) {
+	$ab_font_dir  = wp_get_font_dir();
+	$ab_font_urls = array();
+	foreach ( array(
+		'normal' => 'https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaPNcYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGseiJn3o.woff2',
+		'italic' => 'https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaPPcYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGseiMr3i-oQ.woff2',
+	) as $ab_style => $ab_src_url ) {
+		$ab_font_file = 'atkinson-hyperlegible-next-' . $ab_style . '-latin.woff2';
+		$ab_font_path = trailingslashit( $ab_font_dir['path'] ) . $ab_font_file;
+		if ( ! file_exists( $ab_font_path ) ) {
+			$ab_tmp = download_url( $ab_src_url, 30 );
+			if ( ! is_wp_error( $ab_tmp ) ) {
+				wp_mkdir_p( $ab_font_dir['path'] );
+				@copy( $ab_tmp, $ab_font_path );
+				@unlink( $ab_tmp );
+			}
+		}
+		if ( file_exists( $ab_font_path ) ) {
+			$ab_font_urls[ $ab_style ] = $ab_https( trailingslashit( $ab_font_dir['url'] ) . $ab_font_file );
+		}
+	}
+	$ab_font_url = $ab_font_urls;
+}
+
+$ab_css = <<<'CSS'
+body {
+	--rab-ink: #1b1340;
+	--rab-ink-2: #4a4366;
+	--rab-violet: #5b21b6;
+	--rab-night: #180c3d;
+	--rab-lavender: #f4f1fe;
+	--rab-line: #e2dcf5;
+	--rab-lilac: #d8ccff;
+	--rab-pass: #0b7a4b;
+	--rab-focus: #ffcf3a;
+	--rab-font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-family: var(--rab-font);
+	color: var(--rab-ink);
+	-webkit-font-smoothing: antialiased;
+}
+body, h1, h2, h3, h4, h5, h6, .wp-element-button, .wp-block-button__link, button, input, select, textarea, .wp-block-site-title, .wp-block-navigation {
+	font-family: var(--rab-font);
+}
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Focus: an ink ring with a yellow halo, visible on light and dark bands. */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+	outline: 3px solid var(--rab-ink);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 6px var(--rab-focus);
+}
+
+/* Bands -------------------------------------------------------------- */
+.rab-section {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	padding-top: clamp(4.5rem, 9vw, 7.5rem);
+	padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+}
+.rab-section:not(.is-night) { color: var(--rab-ink); }
+.rab-section + .rab-section:not(.is-tint):not(.is-night) { border-top: 1px solid var(--rab-line); }
+.rab-section > * + * { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+.rab-section h2, .rab-faq h2 {
+	margin: 0;
+	font-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.5rem);
+	font-weight: 760;
+	line-height: 1.05;
+	letter-spacing: -0.025em;
+}
+.rab-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: 1.25rem clamp(2rem, 6vw, 6rem);
+	align-items: end;
+}
+.rab-head > * { margin: 0 !important; }
+.rab-head h2 { max-width: 16ch; }
+.rab-lede {
+	max-width: 42ch;
+	font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+	line-height: 1.55;
+	color: var(--rab-ink-2);
+}
+.is-night .rab-lede { color: var(--rab-lilac); }
+.rab-fine { margin: 0; font-size: 0.9375rem; color: var(--rab-ink-2); }
+.is-night .rab-fine, .rab-countdown-band .rab-fine { color: var(--rab-lilac); }
+
+/* Keycaps: the keys you press, shown as keys. */
+.rab-section kbd {
+	display: inline-block;
+	min-width: 1.9em;
+	padding: 0.02em 0.5em 0.08em;
+	border: 1px solid #c9bdf0;
+	border-bottom-width: 3px;
+	border-radius: 7px;
+	background: #fff;
+	color: var(--rab-ink);
+	font: inherit;
+	font-size: 0.85em;
+	font-weight: 700;
+	line-height: 1.45;
+	text-align: center;
+	white-space: nowrap;
+}
+.rab-keys { font-size: 0.9375rem; color: var(--rab-ink-2); }
+
+/* Buttons ------------------------------------------------------------- */
+.wp-block-button__link {
+	padding: 0.95rem 1.5rem;
+	border-radius: 12px;
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	padding: calc(0.95rem - 2px) calc(1.5rem - 2px);
+	border: 2px solid currentColor;
+	background: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-button__link { transition: transform 0.15s ease; }
+	.wp-block-button__link:hover { transform: translateY(-1px); }
+}
+
+/* Hero ---------------------------------------------------------------- */
+.rab-hero { padding-top: clamp(3.5rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+.rab-hero__cols { align-items: center !important; gap: clamp(2.5rem, 6vw, 6rem) !important; }
+.rab-hero h1 {
+	max-width: 12ch;
+	margin: 0 0 1.5rem;
+	font-size: clamp(2.75rem, 1.4rem + 4.6vw, 5.25rem);
+	font-weight: 800;
+	line-height: 0.98;
+	letter-spacing: -0.035em;
+}
+.rab-hero .rab-lede { max-width: 36ch; margin: 0 0 2rem; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); }
+.rab-hero .wp-block-buttons { margin: 0 0 1.25rem; }
+.rab-note {
+	display: inline-block;
+	margin: 0 0 1.75rem;
+	padding: 0.4rem 0.9rem;
+	border: 1px solid #cfc3f3;
+	border-radius: 999px;
+	background: #fff;
+	font-size: 0.9375rem;
+	color: var(--rab-ink-2);
+}
+
+/* The audit card is drawn as if it had keyboard focus. */
+.rab-audit {
+	padding: clamp(1.5rem, 3vw, 2.25rem);
+	border-radius: 20px;
+	background: #fff;
+	box-shadow:
+		0 0 0 1px var(--rab-line),
+		0 0 0 9px var(--rab-lavender),
+		0 0 0 12px var(--rab-ink),
+		0 0 0 18px var(--rab-focus),
+		0 40px 70px -30px rgba(40, 16, 110, 0.45);
+}
+.rab-audit > * { margin: 0 !important; }
+.rab-audit > * + * { margin-top: 1.25rem !important; }
+.rab-audit__top { align-items: center !important; }
+.rab-audit__label { font-weight: 700; }
+.rab-pill {
+	padding: 0.2rem 0.7rem;
+	border-radius: 999px;
+	background: var(--rab-lavender);
+	color: var(--rab-violet);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.rab-audit__score { color: var(--rab-ink-2); }
+.rab-audit__score strong {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-size: clamp(2.75rem, 2rem + 2.5vw, 3.75rem);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	color: var(--rab-pass);
+}
+.rab-checks { margin: 0; padding: 0; list-style: none; }
+.rab-checks li {
+	position: relative;
+	margin: 0;
+	padding: 0.7rem 0 0.7rem 2.1rem;
+	border-top: 1px solid var(--rab-line);
+	line-height: 1.4;
+}
+.rab-checks li::before {
+	content: "";
+	position: absolute;
+	top: 0.72rem;
+	left: 0;
+	width: 1.35rem;
+	height: 1.35rem;
+	border-radius: 50%;
+	background: var(--rab-pass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 0.85rem no-repeat;
+}
+
+/* Jump links (Table of Contents) -------------------------------------- */
+.rab-jump { padding-top: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rab-line); }
+
+/* Toolkit ------------------------------------------------------------- */
+.rab-window {
+	overflow: hidden;
+	border: 1px solid var(--rab-line);
+	border-radius: 18px;
+	background: #fff;
+	box-shadow: 0 50px 90px -50px rgba(40, 16, 110, 0.45);
+}
+.rab-window > * { margin: 0 !important; }
+.rab-window__bar { padding: 0.9rem 1.5rem; background: var(--rab-night); color: #fff; align-items: center !important; }
+.rab-window__bar p { margin: 0; }
+.rab-window__title { font-weight: 700; }
+.rab-window__bar .rab-pill { background: rgba(255, 255, 255, 0.12); color: var(--rab-lilac); }
+.rab-window__body { padding: clamp(1.25rem, 3vw, 2.25rem); }
+.rab-window__body > * { margin-top: 0 !important; }
+.rab-stats { gap: 1rem !important; margin-bottom: 1.75rem !important; }
+.rab-stat {
+	flex: 1 1 9rem;
+	margin: 0;
+	padding: 1rem 1.25rem;
+	border-radius: 12px;
+	background: var(--rab-lavender);
+	color: var(--rab-ink-2);
+	font-size: 0.9375rem;
+}
+.rab-stat strong {
+	display: block;
+	font-size: 2.25rem;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	color: var(--rab-ink);
+}
+.rab-tools { gap: 0 clamp(1.5rem, 4vw, 3rem) !important; }
+.rab-tool { margin: 0 !important; padding-top: 1.25rem; border-top: 2px solid var(--rab-ink); }
+.rab-tool h3 { margin: 0 0 0.5rem; font-size: 1.25rem; font-weight: 750; }
+.rab-tool p { margin: 0 0 2.25rem; color: var(--rab-ink-2); }
+.rab-actions > * { margin-top: 0 !important; }
+.rab-actions .wp-block-buttons { margin-bottom: 1rem; }
+
+/* Blocks on stages ---------------------------------------------------- */
+.rab-specimens { gap: clamp(1.5rem, 3vw, 2.5rem) !important; }
+.rab-specimens + .rab-specimens { margin-top: clamp(2.5rem, 5vw, 4rem) !important; }
+.rab-specimen > * { margin: 0 !important; }
+.rab-stage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 16rem;
+	margin-bottom: 1.25rem !important;
+	padding: clamp(1rem, 2.5vw, 1.75rem);
+	border: 1px solid var(--rab-line);
+	border-radius: 18px;
+	background: #fff;
+}
+.rab-stage > * { width: 100%; margin: 0 !important; }
+.rab-specimen h3 { margin: 0 0 0.4rem !important; font-size: 1.375rem; font-weight: 750; }
+.rab-specimen p { margin: 0 0 0.6rem !important; color: var(--rab-ink-2); }
+
+.rab-sub { margin-top: clamp(3.5rem, 7vw, 5.5rem) !important; }
+.rab-sub h3 { margin: 0 0 0.35rem; font-size: 1.5rem; font-weight: 750; }
+.rab-sub p { max-width: 62ch; margin: 0; color: var(--rab-ink-2); }
+.rab-section > .rab-sub + * { margin-top: 1.75rem; }
+
+.rab-countdown-band {
+	margin-top: clamp(3.5rem, 7vw, 5.5rem) !important;
+	padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 3rem);
+	border-radius: 24px;
+	text-align: center;
+}
+.rab-countdown-band .rab-fine { margin-top: 1.5rem; }
+
+/* Night bands --------------------------------------------------------- */
+.is-night .rab-card {
+	padding: clamp(1.5rem, 3vw, 2.25rem);
+	border: 1px solid rgba(216, 204, 255, 0.24);
+	border-radius: 20px;
+	background: rgba(255, 255, 255, 0.05);
+}
+.is-night .rab-card h3 { margin-top: 0; font-size: 1.5rem; }
+.is-night .rab-card p { color: #ebe5ff; }
+.rab-pair { gap: clamp(1.25rem, 3vw, 2rem) !important; }
+
+/* FAQ ----------------------------------------------------------------- */
+.rab-faq { gap: clamp(2rem, 6vw, 6rem) !important; }
+.rab-faq .rab-lede { margin-top: 1.25rem; }
+.rab-faq .wp-block-details { margin: 0; padding: 1.25rem 0; border-top: 1px solid #d6cdf3; }
+.rab-faq .wp-block-details:last-child { border-bottom: 1px solid #d6cdf3; }
+.rab-faq summary {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	font-size: 1.1875rem;
+	font-weight: 700;
+	list-style: none;
+	cursor: pointer;
+}
+.rab-faq summary::-webkit-details-marker { display: none; }
+.rab-faq summary::after { content: "+"; font-size: 1.5rem; font-weight: 400; line-height: 1; color: var(--rab-violet); }
+.rab-faq details[open] > summary::after { content: "\2212"; }
+.rab-faq details p { max-width: 60ch; margin: 0.75rem 0 0; color: var(--rab-ink-2); }
+
+/* Closing call to action ---------------------------------------------- */
+.rab-cta { padding-top: clamp(5rem, 11vw, 9rem); padding-bottom: clamp(5rem, 11vw, 9rem); }
+.rab-cta h2 { max-width: 14ch; margin: 0 0 1.5rem; font-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem); line-height: 1; letter-spacing: -0.035em; }
+.rab-cta .rab-lede { margin: 0 0 2.25rem; }
+
+/* Header and footer --------------------------------------------------- */
+.rab-header { border-bottom: 1px solid var(--rab-line); background: #fff; }
+.rab-header .wp-block-site-title { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.01em; }
+.rab-header .wp-block-site-title a { color: var(--rab-ink); text-decoration: none; }
+.rab-header .wp-block-navigation { font-size: 1rem; font-weight: 600; color: var(--rab-ink); }
+.rab-header .wp-block-button__link { padding: 0.7rem 1.15rem; font-size: 0.9375rem; }
+.rab-footer { padding-top: clamp(3.5rem, 7vw, 5rem); padding-bottom: 2.5rem; }
+.rab-footer__name { font-size: 1.25rem; color: #fff; }
+.rab-footer__links { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.rab-footer__note { margin-top: 3rem !important; padding-top: 1.5rem; border-top: 1px solid rgba(216, 204, 255, 0.2); font-size: 0.875rem; }
+
+.rab-checks li { list-style: none; }
+.rab-checks li::marker { content: none; }
+
+/* Jump links: one quiet row. */
+.rab-jump .ableblocks-toc {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.5rem 1.75rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+.rab-jump .ableblocks-toc__title {
+	margin: 0;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--rab-ink);
+}
+.rab-jump .ableblocks-toc__list { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.rab-jump .ableblocks-toc__item { margin: 0; padding: 0; }
+.rab-jump .ableblocks-toc__item::before { display: none; }
+.rab-jump .ableblocks-toc__link { font-size: 0.9375rem; color: var(--rab-ink-2); text-decoration: none; }
+.rab-jump .ableblocks-toc__link:hover { color: var(--rab-violet); text-decoration: underline; }
+
+/* Stages line up across a row. */
+.rab-specimens > .wp-block-column { display: flex; flex-direction: column; }
+.rab-specimens .rab-specimen { display: flex; flex: 1 1 auto; flex-direction: column; }
+.rab-specimens .rab-stage { flex: 1 1 auto; }
+.rab-stage .ableblocks-modal { display: flex; justify-content: center; }
+
+/* Plugin blocks, in this site's colours. */
+.rab-section .ableblocks-pricing-plan { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 18px; }
+.rab-section .ableblocks-pricing-plan__name { font-size: 1.25rem; font-weight: 750; }
+.rab-section .ableblocks-pricing-plan__price { font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.rab-section .ableblocks-pricing-plan.is-featured { border: 2px solid var(--rab-violet); box-shadow: 0 30px 60px -35px rgba(40, 16, 110, 0.5); }
+.rab-section .ableblocks-pricing-plan__badge { background: var(--rab-violet); color: #fff; }
+
+/* FAQ: question left, plus sign right. */
+.rab-faq summary { text-align: left; }
+.rab-faq summary::before { display: none; content: none; }
+
+/* Closing call to action: headline left, words and buttons right. */
+.rab-cta__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.rab-cta__inner > * { margin: 0 !important; }
+.rab-cta__inner h2 { grid-row: span 2; }
+.rab-cta__inner .rab-lede { align-self: end; }
+.rab-cta__inner .wp-block-buttons { align-self: start; }
+@media (max-width: 781px) { .rab-cta__inner { grid-template-columns: minmax(0, 1fr); } .rab-cta__inner h2 { grid-row: auto; } }
+
+/* Slides share one shape, whatever the photo. */
+.rab-section .ableblocks-slider img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+
+/* Billing switch in the brand colour. */
+.rab-section .ableblocks-pricing-table__option input:checked + span { background: var(--rab-violet); border-color: var(--rab-violet); color: #fff; }
+
+/* Tools: three across, then two, then one. */
+.rab-tools { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (max-width: 1000px) { .rab-tools { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 600px) { .rab-tools { grid-template-columns: minmax(0, 1fr) !important; } }
+
+@media (max-width: 781px) {
+	.rab-head { grid-template-columns: minmax(0, 1fr); }
+	.rab-audit { margin: 18px; }
+}
+CSS;
+
+$ab_styles = function ( $css, $font_url ) {
+	if ( ! class_exists( 'WP_Theme_JSON_Resolver' ) || ! method_exists( 'WP_Theme_JSON_Resolver', 'get_user_data_from_wp_global_styles' ) ) {
+		return;
+	}
+	$post = WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
+	if ( empty( $post['ID'] ) ) {
+		return;
+	}
+	$data = json_decode( (string) $post['post_content'], true );
+	$data = is_array( $data ) ? $data : array();
+
+	$data['version']                     = 3;
+	$data['isGlobalStylesUserThemeJSON'] = true;
+	$data['styles']['css']               = $css;
+
+	// Buttons in the brand violet, including the plugin blocks' own buttons.
+	$data['styles']['elements']['button']['color']['background']       = '#5b21b6';
+	$data['styles']['elements']['button']['color']['text']             = '#ffffff';
+	$data['styles']['elements']['button']['border']['radius']          = '12px';
+	$data['styles']['elements']['button'][':hover']['color']['background'] = '#4c1d95';
+	$data['styles']['elements']['button'][':hover']['color']['text']   = '#ffffff';
+
+	if ( ! empty( $font_url['normal'] ) ) {
+		$faces = array();
+		foreach ( $font_url as $style => $src ) {
+			$faces[] = array(
+				'fontFamily'  => 'Atkinson Hyperlegible Next',
+				'fontStyle'   => $style,
+				'fontWeight'  => '200 800',
+				'fontDisplay' => 'swap',
+				'src'         => $src,
+			);
+		}
+		$family = array(
+			'name'       => 'Atkinson Hyperlegible Next',
+			'slug'       => 'atkinson-hyperlegible-next',
+			'fontFamily' => '"Atkinson Hyperlegible Next", system-ui, sans-serif',
+			'fontFace'   => $faces,
+		);
+		$custom = isset( $data['settings']['typography']['fontFamilies']['custom'] ) ? (array) $data['settings']['typography']['fontFamilies']['custom'] : array();
+		$custom = array_values(
+			array_filter(
+				$custom,
+				function ( $f ) {
+					return ! isset( $f['slug'] ) || 'atkinson-hyperlegible-next' !== $f['slug'];
+				}
+			)
+		);
+		$custom[] = $family;
+		$data['settings']['typography']['fontFamilies']['custom'] = $custom;
+
+		$var = 'var(--wp--preset--font-family--atkinson-hyperlegible-next)';
+		$data['styles']['typography']['fontFamily']                      = $var;
+		$data['styles']['elements']['heading']['typography']['fontFamily'] = $var;
+		$data['styles']['elements']['button']['typography']['fontFamily']  = $var;
+	}
+
+	wp_update_post(
+		array(
+			'ID'           => $post['ID'],
+			'post_content' => wp_slash( wp_json_encode( $data ) ),
+		)
+	);
+};
+$ab_styles( $ab_css, $ab_font_url );
 
 /*
  * ---------------------------------------------------------------------------

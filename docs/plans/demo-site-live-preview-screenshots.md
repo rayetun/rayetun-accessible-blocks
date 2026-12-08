@@ -85,8 +85,19 @@ design/screenshots.html + tools/render.js      ← screenshot layouts in the ban
 landing page, 0 invalid; menu, header, footer, example page and posts all valid. The scan runs inside
 Playground and SQLite returns real totals. With the 1.0.1 build: 0 errors and 0 warnings on the demo
 page and every post (one core skip-link notice); the example page shows its planned axe and block-check
-findings. No sideways scroll at 1440px or 375px. Pending: the AI faces (avatars fall back to the
-plugin's own drawings until then).
+findings. No sideways scroll at 1440px or 375px. Faces: generated and committed; they load once
+pushed to main.
+
+**Redesign (2026-12-09), after the owner found the first version too plain.** Typeface Atkinson
+Hyperlegible Next (Braille Institute, OFL), downloaded once into the site's fonts folder. Deep-violet
+ink and night bands, lavender tint, pass-green only for passes, a yellow-and-ink focus ring that the
+hero's "Scan of this page" card also wears. Keycaps (`<kbd>`) wherever a key is named. Left-aligned
+section heads, a sample dashboard window with a Data Table, blocks shown on stages with their keys,
+a night band for the countdown. All styling lives in the theme's global styles (Additional CSS plus
+button colours and the font), so it is editable and removable like any site style. The seed also
+empties theme parts that are only an icon-only search (Ipsum's sticky search bar), whose WordPress 7.2
+markup fails button-name and aria-hidden-focus on every page. Re-verified in a fresh Playground: 222
+blocks, 0 invalid; header/footer valid; demo page and posts 0 errors, 0 warnings.
 
 One landing page built from the plugin's own blocks (core blocks only for the hero, spacers and FAQ):
 
