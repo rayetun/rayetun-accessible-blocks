@@ -16,6 +16,19 @@
    grouped with their component than reordered by specificity. Same call the
    slider and query-grid stylesheets make. */
 
+/* Atkinson Hyperlegible Next, the Braille Institute's typeface for
+   low-vision readers: distinct letterforms (I l 1, O 0) in a tool full of
+   rule ids and counts. The demo site is set in it too. Variable, weights
+   200 to 800, Latin; other scripts fall back to the system font.
+   SIL OFL 1.1, see fonts/OFL.txt. */
+@font-face {
+	font-family: "Atkinson Hyperlegible Next";
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: url(./fonts/atkinson-hyperlegible-next-latin.woff2) format("woff2");
+}
+
 /* This stylesheet loads only on the AbleBlocks admin page, so it's safe to
    make wp-admin's content area full-bleed for the dashboard shell — removing
    the top/left gap and the page-level horizontal scrollbar the old negative
@@ -67,14 +80,44 @@
 	--ab-chip-bg: #f3f0fb;
 	--ab-support-bg: linear-gradient(120deg, #f6f3fd 0%, #f2f0fb 100%);
 
-	--ab-radius: 10px;
+	// Form fields: recessed on dark, plain white on light.
+	--ab-field-bg: #fff;
+	--ab-field-border: #cdc7dc;
+	--ab-field-border-hover: #a59cbd;
+	--ab-focus: var(--ab-brand);
+
+	--ab-radius: 12px;
 	--ab-gap: 20px;
 
-	// wp-admin injects its own font; keep a clean, deliberate system stack.
-	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	// WordPress components (toggles, checkboxes, sliders, primary buttons) take
+	// their accent from these. Without them they stay WordPress blue.
+	--wp-admin-theme-color: var(--ab-brand);
+	--wp-admin-theme-color--rgb: 91, 33, 182;
+	--wp-admin-theme-color-darker-10: #4c1d95;
+	--wp-admin-theme-color-darker-10--rgb: 76, 29, 149;
+	--wp-admin-theme-color-darker-20: #3b1178;
+	--wp-admin-theme-color-darker-20--rgb: 59, 17, 120;
+	--wp-components-color-accent: var(--wp-admin-theme-color);
+	--wp-components-color-accent-darker-10: var(--wp-admin-theme-color-darker-10);
+	--wp-components-color-accent-darker-20: var(--wp-admin-theme-color-darker-20);
+	// Their neutrals too, so select and number fields follow light and dark.
+	--wp-components-color-background: var(--ab-field-bg);
+	--wp-components-color-foreground: var(--ab-text);
+	--wp-components-color-foreground-inverted: var(--ab-card);
+	--wp-components-color-gray-800: var(--ab-text);
+	--wp-components-color-gray-700: var(--ab-text-dim);
+	--wp-components-color-gray-600: var(--ab-field-border-hover);
+	--wp-components-color-gray-400: var(--ab-field-border);
+	--wp-components-color-gray-300: var(--ab-border);
+	--wp-components-color-gray-200: var(--ab-border);
+	--wp-components-color-gray-100: var(--ab-ground);
+
+	font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
 	color: var(--ab-text);
 	display: grid;
-	grid-template-columns: 186px minmax(0, 1fr);
+	grid-template-columns: 212px minmax(0, 1fr);
 	min-block-size: calc(100vh - 32px);
 	inline-size: 100%;
 	background: var(--ab-ground);
@@ -123,16 +166,17 @@
 		align-items: center;
 		gap: 10px;
 		inline-size: 100%;
-		padding: 9px 12px;
+		padding: 10px 20px;
 		border: 0;
 		border-radius: 0;
 		background: none;
 		color: var(--ab-rail-fg-dim);
 		font: inherit;
-		font-size: 14px;
+		font-size: 15px;
+		font-weight: 500;
 		text-align: start;
 		cursor: pointer;
-		min-block-size: 40px;
+		min-block-size: 44px;
 
 		&:hover {
 			background: rgb(255 255 255 / 8%);
@@ -142,7 +186,7 @@
 		&.is-active {
 			background: rgb(255 255 255 / 14%);
 			color: #fff;
-			font-weight: 600;
+			font-weight: 700;
 			// A flush left accent now that the item spans the full rail width.
 			box-shadow: inset 3px 0 0 #fff;
 		}
@@ -189,14 +233,14 @@
 		// No auto margin here: the theme toggle already carries margin-top:auto,
 		// which pushes it *and* this foot to the bottom as one cluster. A second
 		// auto margin would split the free space and strand the toggle mid-rail.
-		padding-inline: 12px;
-		font-size: 12px;
+		padding-inline: 20px;
+		font-size: 12.5px;
 		color: var(--ab-rail-fg-dim);
 	}
 
 	// --- Main ------------------------------------------------------------
 	&__main {
-		padding: 28px 32px 48px;
+		padding: 32px 40px 56px;
 		min-inline-size: 0;
 	}
 
@@ -210,15 +254,16 @@
 
 	&__title {
 		margin: 0;
-		font-size: 24px;
-		font-weight: 700;
-		letter-spacing: -0.02em;
+		font-size: 30px;
+		font-weight: 800;
+		line-height: 1.15;
+		letter-spacing: -0.025em;
 		color: var(--ab-text);
 	}
 
 	&__subtitle {
-		margin: 4px 0 0;
-		font-size: 14px;
+		margin: 6px 0 0;
+		font-size: 15px;
 		color: var(--ab-text-dim);
 		max-inline-size: 62ch;
 	}
@@ -228,7 +273,7 @@
 		background: var(--ab-card);
 		border: 1px solid var(--ab-border);
 		border-radius: var(--ab-radius);
-		padding: 20px;
+		padding: 22px;
 	}
 
 	&__grid {
@@ -245,19 +290,17 @@
 	}
 
 	&__stat-label {
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--ab-text-faint);
+		color: var(--ab-text-dim);
 	}
 
 	&__stat-value {
-		font-size: 30px;
-		font-weight: 700;
+		font-size: 34px;
+		font-weight: 800;
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
-		letter-spacing: -0.02em;
+		letter-spacing: -0.03em;
 	}
 
 	&__stat--error &__stat-value {
@@ -273,7 +316,7 @@
 	}
 
 	&__stat-sub {
-		font-size: 12px;
+		font-size: 12.5px;
 		color: var(--ab-text-dim);
 	}
 
@@ -361,7 +404,7 @@
 		color: #fff;
 		font: inherit;
 		font-size: 14px;
-		font-weight: 600;
+		font-weight: 700;
 		cursor: pointer;
 		min-block-size: 40px;
 
@@ -375,7 +418,7 @@
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--ab-brand);
+			outline: 2px solid var(--ab-focus);
 			outline-offset: 2px;
 		}
 	}
@@ -430,7 +473,7 @@
 
 	&__table-title {
 		margin: 0;
-		font-size: 15px;
+		font-size: 16px;
 		font-weight: 700;
 		color: var(--ab-text); // else it inherits wp-admin's dark heading colour.
 	}
@@ -495,12 +538,10 @@
 
 	th {
 		text-align: start;
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		color: var(--ab-text-faint);
-		padding: 10px 16px;
+		color: var(--ab-text-dim);
+		padding: 12px 16px;
 		border-block-end: 1px solid var(--ab-border);
 		white-space: nowrap;
 	}
@@ -526,7 +567,7 @@
 	}
 
 	td {
-		padding: 12px 16px;
+		padding: 14px 16px;
 		border-block-end: 1px solid var(--ab-border);
 		vertical-align: middle;
 	}
@@ -752,8 +793,9 @@
 	}
 
 	&__helper-title {
-		font-size: 15px;
+		font-size: 16px;
 		font-weight: 700;
+		letter-spacing: -0.01em;
 	}
 
 	&__helper-wcag {
@@ -769,7 +811,7 @@
 
 	&__helper-desc {
 		margin: 0;
-		font-size: 13px;
+		font-size: 14px;
 		line-height: 1.5;
 		color: var(--ab-text-dim);
 	}
@@ -818,11 +860,9 @@
 		margin: 0;
 
 		legend {
-			font-size: 12px;
+			font-size: 14px;
 			font-weight: 600;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
-			color: var(--ab-text-faint);
+			color: var(--ab-text);
 			padding-inline: 4px;
 		}
 
@@ -901,8 +941,8 @@
 	}
 
 	&__issue-title {
-		font-weight: 600;
-		font-size: 14px;
+		font-weight: 700;
+		font-size: 15px;
 	}
 
 	&__issue-meta {
@@ -944,10 +984,8 @@
 	}
 
 	&__source-tag {
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: 12px;
+		font-weight: 600;
 		color: var(--ab-text-faint);
 	}
 
@@ -1018,7 +1056,7 @@
 	}
 
 	&__support-title {
-		font-size: 15px;
+		font-size: 16px;
 		font-weight: 700;
 	}
 
@@ -1145,6 +1183,12 @@
 	// --- Trend chart -----------------------------------------------------
 	&__trend {
 		margin-block-end: 20px;
+
+		// The card already has padding; its head row only needs the divider.
+		.ableblocks-dash__table-head {
+			padding: 0 0 14px;
+			margin-block-end: 14px;
+		}
 	}
 
 	&__trend-legend {
@@ -1186,6 +1230,217 @@
 		font-size: 12px;
 		color: var(--ab-text-dim);
 	}
+
+	// --- WordPress components --------------------------------------------
+	// The form controls come from @wordpress/components, which paints its own
+	// near-black labels and white fields. Point them at the tokens so they
+	// follow light and dark like the rest of the shell.
+	[class*="components-"] {
+		font-family: inherit;
+	}
+
+	a:not([class]),
+	&__alt-editlink {
+		color: var(--ab-link);
+	}
+
+	.components-base-control__label,
+	.components-input-control__label,
+	.components-toggle-control__label,
+	.components-checkbox-control__label {
+		color: var(--ab-text);
+		font-size: 14px;
+		font-weight: 600;
+		text-transform: none;
+	}
+
+	.components-checkbox-control__label {
+		font-weight: 400;
+	}
+
+	// InputControl labels (select, number) are set in tracked capitals with a
+	// triple-class selector; match the other labels.
+	.components-base-control .components-input-control__label.components-text {
+		color: var(--ab-text);
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.4;
+		text-transform: none;
+		letter-spacing: 0;
+		margin-block-end: 8px;
+	}
+
+	.components-base-control__help {
+		color: var(--ab-text-dim);
+		font-size: 13px;
+		font-style: normal;
+	}
+
+	// Text, email, number and textarea fields.
+	.components-base-control .components-text-control__input,
+	.components-base-control .components-textarea-control__input,
+	&__alt-input input {
+		background: var(--ab-field-bg);
+		color: var(--ab-text);
+		border: 1px solid var(--ab-field-border);
+		border-radius: 8px;
+		box-shadow: none;
+		font-size: 14px;
+		min-block-size: 40px;
+		padding: 8px 12px;
+
+		&::placeholder {
+			color: var(--ab-text-faint);
+			opacity: 1;
+		}
+
+		&:hover {
+			border-color: var(--ab-field-border-hover);
+		}
+
+		&:focus {
+			border-color: var(--ab-focus);
+			box-shadow: 0 0 0 1px var(--ab-focus);
+			outline: 2px solid transparent;
+		}
+	}
+
+	// Select and number fields (InputControl): the visible border is a backdrop.
+	.components-input-control__container {
+		background: var(--ab-field-bg);
+		border-radius: 8px;
+	}
+
+	.components-input-control__backdrop {
+		border-color: var(--ab-field-border);
+		border-radius: 8px;
+	}
+
+	.components-input-control__container:hover .components-input-control__backdrop {
+		border-color: var(--ab-field-border-hover);
+	}
+
+	.components-input-control__container:focus-within .components-input-control__backdrop {
+		border-color: var(--ab-focus);
+		box-shadow: 0 0 0 1px var(--ab-focus);
+	}
+
+	.components-select-control__input,
+	.components-input-control__input {
+		color: var(--ab-text);
+		background: transparent;
+		font-size: 14px;
+	}
+
+	// A disabled select (e.g. "How often" while the email is off) stays legible.
+	// wp-admin's forms.css also gives disabled fields a white text-shadow,
+	// which blurs the text on both themes.
+	.components-input-base:has(select:disabled) {
+		color: var(--ab-text-faint);
+
+		.components-input-control__backdrop {
+			border-color: var(--ab-border);
+		}
+	}
+
+	select:disabled,
+	input:disabled,
+	textarea:disabled {
+		text-shadow: none;
+	}
+
+	.components-select-control__input option {
+		background: var(--ab-card);
+		color: var(--ab-text);
+	}
+
+	.components-input-control__suffix {
+		color: var(--ab-text-dim);
+
+		svg {
+			fill: currentcolor;
+		}
+	}
+
+	// Toggles: an outlined track and thumb that are visible when off.
+	.components-form-toggle__track {
+		border-color: var(--ab-field-border-hover);
+		background: var(--ab-field-bg);
+	}
+
+	.components-form-toggle__thumb {
+		background: var(--ab-text-dim);
+		border-color: var(--ab-text-dim);
+	}
+
+	.components-form-toggle.is-checked {
+
+		.components-form-toggle__track {
+			background: var(--wp-admin-theme-color);
+			border-color: var(--wp-admin-theme-color);
+		}
+
+		.components-form-toggle__thumb {
+			background: #fff;
+			border-color: #fff;
+		}
+	}
+
+	.components-form-toggle__input:focus + .components-form-toggle__track {
+		box-shadow: 0 0 0 2px var(--ab-card), 0 0 0 4px var(--ab-focus);
+	}
+
+	// Checkboxes.
+	.components-checkbox-control__input[type="checkbox"] {
+		background: var(--ab-field-bg);
+		border-color: var(--ab-field-border-hover);
+
+		&:checked {
+			background: var(--wp-admin-theme-color);
+			border-color: var(--wp-admin-theme-color);
+		}
+
+		&:focus {
+			box-shadow: 0 0 0 2px var(--ab-card), 0 0 0 4px var(--ab-focus);
+		}
+	}
+
+	// Range slider: the unfilled rail.
+	.components-range-control__rail {
+		background: var(--ab-border);
+	}
+
+	// Buttons from @wordpress/components.
+	.components-button {
+		font-weight: 700;
+		border-radius: 8px;
+	}
+
+	.components-button.is-secondary,
+	.components-button.is-tertiary {
+		color: var(--ab-link);
+	}
+
+	.components-button.is-secondary {
+		box-shadow: inset 0 0 0 1px var(--ab-field-border-hover);
+		background: transparent;
+
+		&:hover:not(:disabled) {
+			box-shadow: inset 0 0 0 1px var(--ab-link);
+			color: var(--ab-link);
+		}
+	}
+
+	.components-button:focus-visible {
+		box-shadow: 0 0 0 2px var(--ab-card), 0 0 0 4px var(--ab-focus);
+		outline: 2px solid transparent;
+	}
+
+	.components-notice {
+		background: var(--ab-chip-bg);
+		color: var(--ab-text);
+		border-inline-start-color: var(--wp-admin-theme-color);
+	}
 }
 
 /* Dark mode. The dashboard is a full-bleed shell that sits between wp-admin's
@@ -1216,6 +1471,20 @@
 
 	--ab-chip-bg: rgb(196 181 253 / 12%);
 	--ab-support-bg: linear-gradient(120deg, #241f33 0%, #201c2b 100%);
+
+	--ab-field-bg: #15121d;
+	--ab-field-border: #4a4160;
+	--ab-field-border-hover: #6e6390;
+	--ab-focus: #c4b5fd;
+
+	// A lighter violet for filled controls on dark. White on it is 5.7:1.
+	--ab-brand: #7c3aed;
+	--ab-brand-hover: #8b5cf6;
+	--wp-admin-theme-color--rgb: 124, 58, 237;
+	--wp-admin-theme-color-darker-10: #6d28d9;
+	--wp-admin-theme-color-darker-10--rgb: 109, 40, 217;
+	--wp-admin-theme-color-darker-20: #5b21b6;
+	--wp-admin-theme-color-darker-20--rgb: 91, 33, 182;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1229,6 +1498,22 @@
 .ableblocks-dash[data-theme="dark"] {
 
 	@include ableblocks-dash-dark;
+}
+
+/* wp-admin's `.wrap h1, .wrap h2` (23px, weight 400, padding) outranks a
+   single class, so the shell's headings restate their own type here. */
+.wrap .ableblocks-dash__title {
+	padding: 0;
+	font-size: 30px;
+	font-weight: 800;
+	line-height: 1.15;
+}
+
+.wrap .ableblocks-dash__table-title {
+	padding: 0;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.4;
 }
 
 /* Full-bleed shell: hide wp-admin's footer on this page. Its "Thank you for

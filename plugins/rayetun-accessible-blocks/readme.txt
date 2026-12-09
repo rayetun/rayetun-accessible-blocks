@@ -5,7 +5,7 @@ Tags:              accessibility, accessibility audit, accessibility checker, ad
 Requires at least: 6.7
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.1
+Stable tag:        1.0.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -212,6 +212,10 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/r
 
 == Changelog ==
 
+= 1.0.2 =
+* Fixed: in the dashboard's dark mode, toggles, field labels, checkboxes, and select and number fields were hard to see or unreadable. Form fields now follow the dashboard's light and dark themes, and its controls use the dashboard's violet instead of WordPress blue.
+* Improved: the dashboard is set in Atkinson Hyperlegible Next, a typeface designed for low-vision readers, with larger page titles, sentence-case labels and a roomier sidebar.
+
 = 1.0.1 =
 * New name: RayEtun Accessibility Toolkit – WCAG Checker & Accessible Blocks. The slug, blocks and settings are unchanged, so nothing on your site moves.
 * New: a live demo site and a Live Preview, so you can try the toolkit and the blocks before you install.
@@ -261,6 +265,9 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/r
 
 == Upgrade Notice ==
 
+= 1.0.2 =
+Makes the dashboard readable in dark mode and sets it in Atkinson Hyperlegible Next. Includes every 1.0.1 fix.
+
 = 1.0.1 =
 Fixes stale block CSS after updates, colour contrast in four blocks, sideways scrolling in carousels, and the source label on block-check findings. Run a new scan after updating.
 
@@ -296,4 +303,4 @@ That regenerates everything in `build/`. `npm test` runs the unit suite. No buil
 
 == Credits ==
 
-RayEtun Accessibility Toolkit bundles [axe-core](https://github.com/dequelabs/axe-core) by Deque Systems, Inc., which powers the accessibility scan. axe-core is licensed under the Mozilla Public License 2.0 (MPL-2.0); its copyright and license notice are preserved in `build/axe.min.js`. Everything else is original work under GPL-2.0-or-later.
+RayEtun Accessibility Toolkit bundles [axe-core](https://github.com/dequelabs/axe-core) by Deque Systems, Inc., which powers the accessibility scan. axe-core is licensed under the Mozilla Public License 2.0 (MPL-2.0); its copyright and license notice are preserved in `build/axe.min.js`. The dashboard is set in [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) by the Braille Institute of America, licensed under the SIL Open Font License 1.1; the licence travels with the font in `src/admin/dashboard/fonts/OFL.txt`. Everything else is original work under GPL-2.0-or-later.

@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Product Card block
 
-**Block:** `ableblocks/product-card` · **Plugin version:** 1.0.1 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + structural + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/product-card` · **Plugin version:** 1.0.2 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + structural + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > A static, author-populated product card (no WooCommerce dependency in v1). The accessibility work is in the markup.
 

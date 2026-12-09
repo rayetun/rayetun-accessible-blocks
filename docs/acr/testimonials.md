@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Testimonials block (grid / carousel)
 
-**Block:** `ableblocks/testimonials` · **Plugin version:** 1.0.1 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/testimonials` · **Plugin version:** 1.0.2 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > Holds `ableblocks/testimonial` items and lays them out as a grid or carousel. It runs the **same shared collection engine** as the Products block (`src/shared/`), so its container-level accessibility is identical — see docs/acr/product-carousel.md for the full rationale. Each testimonial item's own conformance is in docs/acr/testimonial.md.
 

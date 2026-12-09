@@ -1658,8 +1658,11 @@ $ab_menu_list = function ( $links ) use ( $ab_block ) {
 $ab_mega = $ab_block(
 	'ableblocks/mega-menu',
 	array(
-		'label'      => 'Blocks',
-		'panelWidth' => 'wide',
+		'label'         => 'Blocks',
+		// Sized to its columns, not to the short nav it sits in.
+		'panelWidth'    => 'content',
+		'panelAlign'    => 'center',
+		'panelMaxWidth' => 760,
 	),
 	$ab_columns(
 		array(
@@ -2238,6 +2241,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .rab-header .wp-block-site-title a { color: var(--rab-ink); text-decoration: none; }
 .rab-header .wp-block-navigation { font-size: 1rem; font-weight: 600; color: var(--rab-ink); }
 .rab-header .wp-block-button__link { padding: 0.7rem 1.15rem; font-size: 0.9375rem; }
+/* The Blocks mega menu: three roomy columns, each link a comfortable target. */
+.rab-header .ableblocks-mega-menu__panel { padding: 28px 32px 24px; border-radius: 16px; border: 1px solid var(--rab-line); box-shadow: 0 24px 60px -20px rgb(40 16 110 / 35%); }
+.rab-header .ableblocks-mega-menu__panel .wp-block-columns { gap: 40px; margin: 0; flex-wrap: nowrap; }
+.rab-header .ableblocks-mega-menu__panel .wp-block-column { min-inline-size: 168px; }
+.rab-header .ableblocks-mega-menu__panel p { margin: 0 0 10px; font-size: 0.8125rem; font-weight: 700; color: var(--rab-ink-2); white-space: nowrap; }
+.rab-header .ableblocks-mega-menu__panel ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.rab-header .ableblocks-mega-menu__panel li { margin: 0; }
+.rab-header .ableblocks-mega-menu__panel li a { display: block; margin-inline: -12px; padding: 8px 12px; border-radius: 8px; color: var(--rab-ink); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.rab-header .ableblocks-mega-menu__panel li a:hover { background: var(--rab-lavender); color: var(--rab-violet); }
+.rab-header .ableblocks-mega-menu__panel li a:focus-visible { outline: 3px solid var(--rab-focus); outline-offset: 0; }
 .rab-footer { padding-top: clamp(3.5rem, 7vw, 5rem); padding-bottom: 2.5rem; }
 .rab-footer__name { font-size: 1.25rem; color: #fff; }
 .rab-footer__links { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
