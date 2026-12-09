@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Slider block
 
-**Blocks:** `ableblocks/slider` + `ableblocks/slide` · **Plugin version:** 1.0.1 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + editor + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS), RTL.
+**Blocks:** `ableblocks/slider` + `ableblocks/slide` · **Plugin version:** 1.0.2 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + editor + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS), RTL.
 
 > Covers the blocks' generated markup and behavior. Site-level conformance also depends on the blocks authored into each slide (image alt text, contrast, link quality). The Slider is a thin caller of the shared collection engine (`src/shared/`, `includes/class-ableblocks-collection.php`) — the same engine that powers the Products and Testimonials containers — so the container accessibility here is identical to docs/acr/product-carousel.md. What is unique to the Slider: each `ableblocks/slide` can hold **any** blocks, and the layout is always a carousel.
 

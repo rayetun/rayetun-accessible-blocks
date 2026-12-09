@@ -1,6 +1,6 @@
 {
 	"name": "rayetun-accessible-blocks",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"private": true,
 	"description": "RayEtun Accessibility Toolkit — WCAG checks, a site scan, a front-end inspector and reports, plus 16 accessible blocks.",
 	"license": "GPL-2.0-or-later",

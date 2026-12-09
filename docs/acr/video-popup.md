@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Video Popup block
 
-**Block:** `ableblocks/video-popup` · **Plugin version:** 1.0.1 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/video-popup` · **Plugin version:** 1.0.2 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > Covers the block's generated markup and behaviour. The video content itself (captions, audio description, the provider's own player accessibility) is the video's responsibility, not the block's — the block's job is an accessible trigger, an accessible dialog, and a correctly named player frame.
 

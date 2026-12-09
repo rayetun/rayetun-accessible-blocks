@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Image Hotspot block
 
-**Block:** `ableblocks/image-hotspot` · **Plugin version:** 1.0.1 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated (axe, 0 violations), keyboard/behaviour, and NVDA + Firefox screen-reader passes complete (WP 7.0). Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/image-hotspot` · **Plugin version:** 1.0.2 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated (axe, 0 violations), keyboard/behaviour, and NVDA + Firefox screen-reader passes complete (WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > Image hotspots are one of the least accessible widgets on the web: mouse-only pins whose meaning lives entirely in where they sit on a picture. This block is built the opposite way — every pin is a real button, and every hotspot's content is also plain text — so nothing depends on a mouse or on seeing the image. Site-level conformance still depends on the content authored into each hotspot (image alt text, titles, link quality).
 
