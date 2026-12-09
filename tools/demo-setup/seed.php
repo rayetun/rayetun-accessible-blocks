@@ -69,8 +69,8 @@ $ab_preview = 'https://wordpress.org/plugins/rayetun-accessible-blocks/?preview=
 $ab_demo    = 'https://accessible-blocks.rayetun.com/';
 $ab_support = 'https://wordpress.org/support/plugin/rayetun-accessible-blocks/';
 $ab_github  = 'https://github.com/rayetun/rayetun-accessible-blocks';
-$ab_acr     = 'https://github.com/rayetun/rayetun-accessible-blocks/tree/main/docs/acr';
-$ab_raw     = 'https://raw.githubusercontent.com/rayetun/rayetun-accessible-blocks/main/';
+$ab_acr     = 'https://github.com/rayetun/rayetun-accessible-blocks/tree/trunk/docs/acr';
+$ab_raw     = 'https://raw.githubusercontent.com/rayetun/rayetun-accessible-blocks/trunk/';
 $ab_dash    = $ab_https( admin_url( 'admin.php?page=ableblocks-accessibility' ) );
 $ab_home    = $ab_https( home_url( '/' ) );
 $ab_assets  = $ab_https( ABLEBLOCKS_URL . 'assets/patterns/' );
@@ -997,15 +997,62 @@ $ab_toolkit = $ab_section(
 
 // 4. Interactive blocks -----------------------------------------------------
 
+// The dialog explains itself: a checklist of what just happened, in the same
+// style as the scan card in the hero.
 $ab_modal = $ab_block(
 	'ableblocks/modal',
 	array(
 		'triggerText' => 'Open the modal',
 		'dialogTitle' => 'A dialog that behaves',
+		'className'   => 'rab-dialog',
 	),
 	$ab_join(
-		$ab_p( 'Focus moved into this dialog when it opened, and the page behind it is inert.' ),
-		$ab_p( 'Press Escape, use the close button, or click outside to close it. Focus goes back to the button you used to open it.' )
+		$ab_group(
+			$ab_join(
+				$ab_p( 'Native &lt;dialog&gt; element', array( 'class' => 'rab-pill' ) ),
+				$ab_h( 'A dialog that behaves', 2, array( 'class' => 'rab-dialog__title' ) ),
+				$ab_p( 'All of this happened when you pressed the button. Close it and try again with only the keyboard.', array( 'class' => 'rab-dialog__lede' ) )
+			),
+			array(
+				'class'  => 'rab-dialog__head',
+				'layout' => 'default',
+			)
+		),
+		$ab_group(
+			$ab_list(
+				array(
+					'<strong>Focus moved in.</strong> The close button is ready for your keyboard.',
+					'<strong>Focus stays in.</strong> Tab and Shift+Tab cycle through this dialog, never the page behind it.',
+					'<strong>The page went quiet.</strong> Everything behind the dialog is inert, so a screen reader cannot wander off.',
+					'<strong>Three ways out.</strong> Escape, the close button, or a click on the dimmed page.',
+					'<strong>Focus comes back.</strong> When the dialog closes, you are on the button that opened it.',
+				),
+				array( 'class' => 'rab-checks' )
+			),
+			array(
+				'class'  => 'rab-dialog__body',
+				'layout' => 'default',
+			)
+		),
+		$ab_group(
+			$ab_join(
+				$ab_p( $ab_kbd( 'Tab' ) . ' moves, ' . $ab_kbd( 'Esc' ) . ' closes.', array( 'class' => 'rab-keys' ) ),
+				$ab_buttons(
+					array(
+						array( 'Read its conformance report', 'https://github.com/rayetun/rayetun-accessible-blocks/blob/trunk/docs/acr/modal.md', 'outline' ),
+						$ab_public ? array( 'Get it free', $ab_wporg ) : array( 'Open the dashboard', $ab_dash ),
+					)
+				)
+			),
+			array(
+				'class'  => 'rab-dialog__foot',
+				'layout' => array(
+					'type'           => 'flex',
+					'flexWrap'       => 'wrap',
+					'justifyContent' => 'space-between',
+				),
+			)
+		)
 	)
 );
 
@@ -1554,6 +1601,37 @@ if ( ! $ab_logo ) {
 if ( $ab_logo ) {
 	update_option( 'site_logo', $ab_logo );
 	update_option( 'site_icon', $ab_logo );
+}
+
+// Public site: a real /favicon.ico from the same icon. Some hosts answer that
+// path themselves, before WordPress can redirect it to the site icon. The ICO
+// holds PNG images (16, 32 and 48 px), which every current browser reads.
+if ( $ab_public && $ab_logo && ! file_exists( ABSPATH . 'favicon.ico' ) && wp_is_writable( ABSPATH ) ) {
+	$ab_ico_src  = get_attached_file( $ab_logo );
+	$ab_ico_pngs = array();
+	foreach ( array( 16, 32, 48 ) as $ab_px ) {
+		$ab_editor = $ab_ico_src ? wp_get_image_editor( $ab_ico_src ) : null;
+		if ( ! $ab_editor || is_wp_error( $ab_editor ) || is_wp_error( $ab_editor->resize( $ab_px, $ab_px, true ) ) ) {
+			break;
+		}
+		$ab_saved = $ab_editor->save( get_temp_dir() . 'rab-favicon-' . $ab_px . '.png', 'image/png' );
+		if ( is_wp_error( $ab_saved ) || empty( $ab_saved['path'] ) ) {
+			break;
+		}
+		$ab_ico_pngs[ $ab_px ] = (string) file_get_contents( $ab_saved['path'] );
+		@unlink( $ab_saved['path'] );
+	}
+	if ( 3 === count( array_filter( $ab_ico_pngs, 'strlen' ) ) ) {
+		$ab_ico_head = pack( 'vvv', 0, 1, 3 );
+		$ab_ico_body = '';
+		$ab_ico_off  = 6 + 16 * 3;
+		foreach ( $ab_ico_pngs as $ab_px => $ab_png ) {
+			$ab_ico_head .= pack( 'CCCCvvVV', $ab_px, $ab_px, 0, 0, 1, 32, strlen( $ab_png ), $ab_ico_off );
+			$ab_ico_off  += strlen( $ab_png );
+			$ab_ico_body .= $ab_png;
+		}
+		file_put_contents( ABSPATH . 'favicon.ico', $ab_ico_head . $ab_ico_body );
+	}
 }
 
 $ab_link = function ( $label, $url ) use ( $ab_block ) {
@@ -2198,6 +2276,44 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .rab-specimens .rab-specimen { display: flex; flex: 1 1 auto; flex-direction: column; }
 .rab-specimens .rab-stage { flex: 1 1 auto; }
 .rab-stage .ableblocks-modal { display: flex; justify-content: center; }
+
+/* The demo dialog. */
+.rab-dialog .ableblocks-modal__dialog {
+	max-inline-size: min(36rem, calc(100vw - 2rem));
+	border-radius: 20px;
+	background: #fff;
+	color: var(--rab-ink);
+	box-shadow: 0 0 0 1px var(--rab-line), 0 40px 80px -20px rgba(24, 12, 61, 0.55);
+}
+.rab-dialog .ableblocks-modal__dialog::backdrop { background: rgba(24, 12, 61, 0.62); }
+.rab-dialog .ableblocks-modal__frame { padding: 0; }
+.rab-dialog .ableblocks-modal__close { inset-block-start: 0.75rem; inset-inline-end: 0.75rem; border-radius: 12px; color: var(--rab-ink); }
+.rab-dialog .ableblocks-modal__close:hover { background: rgba(91, 33, 182, 0.1); }
+.rab-dialog__head {
+	padding: 1.75rem 4.5rem 1.5rem 1.75rem;
+	border-bottom: 1px solid var(--rab-line);
+	background: var(--rab-lavender);
+}
+.rab-dialog__head > * { margin: 0 !important; }
+.rab-dialog__head > * + * { margin-top: 0.6rem !important; }
+.rab-dialog__head .rab-pill { display: inline-block; background: #fff; }
+.rab-dialog__title {
+	font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem) !important;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+.rab-dialog__lede { color: var(--rab-ink-2); }
+.rab-dialog__body { padding: 0.5rem 1.75rem; }
+.rab-dialog__body .rab-checks { padding: 0 !important; }
+.rab-dialog__body .rab-checks li:first-child { border-top: 0; }
+.rab-dialog__foot {
+	align-items: center !important;
+	gap: 1rem !important;
+	padding: 1.25rem 1.75rem 1.75rem;
+	border-top: 1px solid var(--rab-line);
+}
+.rab-dialog__foot > * { margin: 0 !important; }
+.rab-dialog__foot .wp-block-buttons { gap: 0.6rem; }
 
 /* Plugin blocks, in this site's colours. */
 .rab-section .ableblocks-pricing-plan { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 18px; }

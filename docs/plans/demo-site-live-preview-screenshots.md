@@ -141,6 +141,20 @@ footer line: *"The people and reviews shown are fictional samples."* No invented
 
 ### Phase 3 — Public demo site on the subdomain · needs your subdomain
 
+**Status (2026-12-09): built.** WordPress 7.2, theme Ipsum (switched from Twenty Twenty-Five to match
+the tested design), toolkit 1.0.0 from WordPress.org, site title "RayEtun Accessibility Toolkit". The setup
+plugin was zipped in the browser from the pushed `release/1.0.1` branch, run once, and is now
+**deactivated** (not deleted, see below). Checks: 220 blocks, 0 invalid; header and footer valid; fonts
+load; the site scan finds only the core skip-link `region` notice on the six posts. Open until 1.0.1:
+- the carousel overflow (page scrolls sideways at 1440 and 375) and one `color-contrast` error on the
+  Image Hotspot list heading are both 1.0.0 bugs fixed in 1.0.1; re-check once the site updates;
+- the testimonial faces load from `main`, so the demo shows the fallback avatars until `release/1.0.1`
+  is merged. Then reactivate the setup plugin, **Run again** with "Rebuild" ticked, deactivate, and delete it;
+- `static.cloudflareinsights.com` loads on every page (Cloudflare Web Analytics on the host), which a
+  page saying "no tracking" should not have. The owner switches it off in Cloudflare.
+
+The readme now links the demo; it goes public with the 1.0.1 release.
+
 1. You: WordPress installed on the subdomain (default block theme is fine) and **you log in in the
    built-in browser pane** — I never type your password.
 2. Install the plugin from WordPress.org via REST; upload and activate the setup plugin; **Build the demo**.

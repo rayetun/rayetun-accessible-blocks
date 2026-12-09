@@ -15,6 +15,8 @@ Check and improve your whole site's accessibility: editor checks, a WCAG 2.2 sit
 
 RayEtun Accessibility Toolkit helps you check and improve the accessibility of your whole site: as you write in the editor, across every published page, and on the live front end. It also adds 15 accessible-by-default blocks.
 
+👉 **[See the live demo](https://accessible-blocks.rayetun.com/)**: a complete landing page built with this plugin's blocks, and checked with its own scanner.
+
 **An accessibility toolkit.** An **accessibility panel in the editor** as you write, a **site-wide axe-core scan** with a dashboard and trend history, a **front-end inspector** that outlines problems on the live page, an **image alt-text audit and bulk editor**, **readability** and **contrast** help, scheduled **email summaries**, and an exportable **accessibility report**.
 
 **Accessible blocks.** Interactive components — modals, sliders, tables, mega menus, carousels, before/after, and more — built to be keyboard-operable and screen-reader-correct against **WCAG 2.2 Level AA**, each with a published Accessibility Conformance Report you can hand to a compliance team.
