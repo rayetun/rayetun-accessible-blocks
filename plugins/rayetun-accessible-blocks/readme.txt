@@ -5,7 +5,7 @@ Tags:              accessibility, accessibility audit, accessibility checker, ad
 Requires at least: 6.7
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -212,6 +212,17 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/r
 
 == Changelog ==
 
+= 1.0.1 =
+* New name: RayEtun Accessibility Toolkit – WCAG Checker & Accessible Blocks. The slug, blocks and settings are unchanged, so nothing on your site moves.
+* New: a live demo site and a Live Preview, so you can try the toolkit and the blocks before you install.
+* Fixed: block-check findings were saved and shown as "axe-core" since 1.0.0. They are labelled as this plugin's own checks again; run a new scan to relabel stored findings.
+* Fixed: block styles are versioned with the plugin, so a browser or CDN no longer serves old CSS after an update.
+* Fixed: the Modal, Video Popup and Image Hotspot lightbox stop the page behind them from scrolling while they are open, without the layout shifting.
+* Fixed: text in the Countdown, Image Hotspot, Mega Menu and Query Grid blocks no longer fails colour contrast (it was faded with opacity).
+* Fixed: Motion entrance animations are revealed before a scan runs, so blocks that wait to be scrolled into view no longer report false contrast errors.
+* Fixed: Product Carousel and Testimonials carousels no longer make the page scroll sideways.
+* Tested up to WordPress 7.2.
+
 = 1.0.0 =
 * New: Image Hotspot block — pin accessible spots on an image. Each pin is a real keyboard-operable button with a titled tooltip (Escape closes and returns focus to the pin), and every hotspot is also rendered as a plain text list, so nothing depends on a mouse or on seeing the image. Markers meet the 24px target-size minimum; the pulse animation respects reduced motion.
 * New: Starter patterns — ready-made showcase layouts built from the blocks (an image carousel, a testimonials carousel, a wide three-plan pricing table, a countdown promo banner, a filterable post grid, a navigation bar with a mega menu, and a map with location hotspots), in their own "RayEtun Accessible Blocks" category in the inserter's Patterns tab. Drop one in already filled, then edit. Each is a finished layout — handy as a starting point, and as a template for your own.
@@ -249,6 +260,9 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/r
 * Published Accessibility Conformance Reports for every block, with honest VERIFIED / PARTIALLY VERIFIED status.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes stale block CSS after updates, colour contrast in four blocks, sideways scrolling in carousels, and the source label on block-check findings. Run a new scan after updating.
 
 = 1.0.0 =
 First public release of Rayetun Accessible Blocks.

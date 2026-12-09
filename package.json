@@ -1,6 +1,6 @@
 {
 	"name": "ableblocks-monorepo",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"private": true,
 	"description": "RayEtun Accessibility Toolkit — WCAG checks, a site scan, a front-end inspector and reports, plus accessible blocks (monorepo).",
 	"license": "GPL-2.0-or-later",

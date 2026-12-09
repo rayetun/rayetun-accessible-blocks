@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Products block (grid / carousel)
 
-**Block:** `ableblocks/product-carousel` (title "Products") · **Plugin version:** 1.0.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/product-carousel` (title "Products") · **Plugin version:** 1.0.1 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + keyboard + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > Holds `ableblocks/product-card` blocks and lays them out as a **grid** or a **carousel**. It contributes the *container* accessibility; each card's own conformance is in docs/acr/product-card.md. The same engine (`src/shared/`) powers the Testimonials container.
 

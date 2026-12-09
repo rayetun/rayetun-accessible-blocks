@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Countdown block
 
-**Block:** `ableblocks/countdown` · **Plugin version:** 1.0.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + behavioural + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/countdown` · **Plugin version:** 1.0.1 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated + behavioural + NVDA + Firefox screen-reader passes complete (Playwright, WP 7.0). Optional follow-up: VoiceOver (macOS).
 
 > Covers the block's generated markup and behaviour. What the countdown counts *toward* (a sale, a launch) is the author's content.
 
