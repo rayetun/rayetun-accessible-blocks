@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Rayetun Accessible Blocks & Accessibility Toolkit
+ * Plugin Name:       RayEtun Accessibility Toolkit – WCAG Checker & Accessible Blocks
  * Plugin URI:        https://wordpress.org/plugins/rayetun-accessible-blocks/
- * Description:       Accessible-by-default blocks plus an accessibility toolkit: editor checks, a site-wide scan, a front-end inspector, and reports.
- * Version:           1.0.0
+ * Description:       Check and improve your whole site's accessibility: editor checks, a WCAG 2.2 site scan, a front-end inspector and reports. Plus 15 accessible blocks.
+ * Version:           1.0.1
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Md Rayhan Uddin
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ABLEBLOCKS_VERSION', '1.0.0' );
+define( 'ABLEBLOCKS_VERSION', '1.0.1' );
 define( 'ABLEBLOCKS_FILE', __FILE__ );
 define( 'ABLEBLOCKS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ABLEBLOCKS_URL', plugin_dir_url( __FILE__ ) );

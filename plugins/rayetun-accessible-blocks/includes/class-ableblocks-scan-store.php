@@ -188,7 +188,9 @@ class AbleBlocks_Scan_Store {
 		$severity = in_array( ( $finding['severity'] ?? '' ), array( 'error', 'warning', 'notice' ), true )
 			? $finding['severity']
 			: 'notice';
-		$source = in_array( ( $finding['source'] ?? '' ), array( 'axe', 'rayetun-accessible-blocks' ), true )
+		// 'ableblocks' is the id the scan runner sends for this plugin's own
+		// block checks (src/admin/findings.js); the column holds 20 characters.
+		$source = in_array( ( $finding['source'] ?? '' ), array( 'axe', 'ableblocks' ), true )
 			? $finding['source']
 			: 'axe';
 

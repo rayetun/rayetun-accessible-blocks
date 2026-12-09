@@ -1,6 +1,6 @@
 # Accessibility Conformance Report — Table of Contents block
 
-**Block:** `ableblocks/table-of-contents` · **Plugin version:** 1.0.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated (axe, 0 violations), keyboard/focus, and NVDA + Firefox screen-reader passes complete. Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/table-of-contents` · **Plugin version:** 1.0.1 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED — automated (axe, 0 violations), keyboard/focus, and NVDA + Firefox screen-reader passes complete. Optional follow-up: VoiceOver (macOS).
 
 > Covers the block's generated markup and behaviour: the navigation landmark, the links, the server-assigned heading anchors, and the click/scroll/active-section behaviour.
 

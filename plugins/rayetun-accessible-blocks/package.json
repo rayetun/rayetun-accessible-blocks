@@ -1,8 +1,8 @@
 {
 	"name": "rayetun-accessible-blocks",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"private": true,
-	"description": "Rayetun Accessible Blocks — interactive blocks built accessible-by-default to WCAG 2.2 AA.",
+	"description": "RayEtun Accessibility Toolkit — WCAG checks, a site scan, a front-end inspector and reports, plus 16 accessible blocks.",
 	"license": "GPL-2.0-or-later",
 	"files": [
 		"ableblocks.php",

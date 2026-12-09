@@ -147,7 +147,7 @@ export default function App() {
 						viewBox="18 18 216 216"
 						role="img"
 						aria-label={ __(
-							'Rayetun Accessible Blocks',
+							'RayEtun Accessibility Toolkit',
 							'rayetun-accessible-blocks'
 						) }
 					>

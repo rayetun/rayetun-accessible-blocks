@@ -335,7 +335,7 @@ export default function AltText() {
 				<span>
 					<strong>
 						{ __(
-							'You write every description — Rayetun Accessible Blocks never guesses alt text.',
+							'You write every description — RayEtun Accessibility Toolkit never guesses alt text.',
 							'rayetun-accessible-blocks'
 						) }
 					</strong>{ ' ' }

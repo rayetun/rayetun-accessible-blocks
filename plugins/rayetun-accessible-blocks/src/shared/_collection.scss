@@ -48,6 +48,10 @@
 		position: relative;
 
 		.ableblocks-collection__viewport {
+			// The containing block for anything absolutely positioned in a card
+			// (screen-reader text, badges). Without it, those escape the scroll
+			// clip from off-screen cards and make the whole page scroll sideways.
+			position: relative;
 			display: flex;
 			gap: var(--ab-col-gap);
 			overflow-x: auto;

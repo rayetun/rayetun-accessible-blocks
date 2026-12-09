@@ -28,13 +28,13 @@ export default function SupportCard() {
 			<div className="ableblocks-dash__support-body">
 				<div className="ableblocks-dash__support-title">
 					{ __(
-						'Enjoying Rayetun Accessible Blocks?',
+						'Enjoying RayEtun Accessibility Toolkit?',
 						'rayetun-accessible-blocks'
 					) }
 				</div>
 				<p className="ableblocks-dash__support-text">
 					{ __(
-						'Rayetun Accessible Blocks is free, in full, and always will be — built to give something back to the community. A quick review, or a small donation toward its upkeep, means a lot. Thank you.',
+						'RayEtun Accessibility Toolkit is free, in full, and always will be — built to give something back to the community. A quick review, or a small donation toward its upkeep, means a lot. Thank you.',
 						'rayetun-accessible-blocks'
 					) }
 				</p>

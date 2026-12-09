@@ -1,5 +1,5 @@
 # Accessibility Conformance Report — Modal block
-**Block:** `ableblocks/modal` · **Plugin version:** 1.0.0 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Background inertness during open is provided by native `<dialog>` `showModal()` (standard) and was not separately browse-tested. Optional follow-up: VoiceOver (macOS).
+**Block:** `ableblocks/modal` · **Plugin version:** 1.0.1 · **Standard:** WCAG 2.2 Level AA · **Status:** VERIFIED (NVDA + Firefox, WP 7.0) — automated, keyboard, and screen-reader passes complete. Background inertness during open is provided by native `<dialog>` `showModal()` (standard) and was not separately browse-tested. Optional follow-up: VoiceOver (macOS).
 
 > This report covers the block's generated markup and behavior. Site-level conformance also depends on content and design decisions outside the block's control (e.g. the contrast of colors the site owner selects).
 

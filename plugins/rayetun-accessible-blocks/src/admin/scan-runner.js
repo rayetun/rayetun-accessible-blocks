@@ -18,6 +18,7 @@ import { parse as parseBlocks } from '@wordpress/block-serialization-default-par
 
 import { runChecks } from '../editor/checks';
 import { axeToFindings, blockChecksToFindings } from './findings';
+import { revealMotion } from '../shared/reveal-motion';
 
 /** How long to wait for one page to load in the iframe before giving up (ms). */
 const PAGE_TIMEOUT = 20000;
@@ -133,6 +134,9 @@ async function runAxe( frame, doc ) {
 		} );
 	}
 	const frameAxe = frame.contentWindow.axe;
+
+	// The frame is never scrolled, so Motion entrances are still hidden.
+	revealMotion( doc );
 
 	// Resolve tag rules to explicit ids, then add the defended best-practice set.
 	const ruleIds = Object.keys(

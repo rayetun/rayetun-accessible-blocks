@@ -1,0 +1,11 @@
+// While an overlay is open, the page behind it stays still. A modal <dialog>
+// makes the page inert, but it can still scroll under the backdrop.
+// scrollbar-gutter keeps the space of the hidden scrollbar, so the layout
+// does not jump sideways when the overlay opens and closes.
+@mixin ableblocks-scroll-lock( $open-overlay ) {
+
+	:root:has(#{$open-overlay}) {
+		overflow: hidden;
+		scrollbar-gutter: stable;
+	}
+}
