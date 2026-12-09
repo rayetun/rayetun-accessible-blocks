@@ -7,6 +7,8 @@
  * any theme.
  */
 
+@import "../../shared/scroll-lock";
+
 .ableblocks-video-popup {
 	// --- Trigger ---------------------------------------------------------
 	&__trigger {
@@ -202,3 +204,5 @@
 		transform: none;
 	}
 }
+
+@include ableblocks-scroll-lock(".ableblocks-video-popup__dialog[open]");

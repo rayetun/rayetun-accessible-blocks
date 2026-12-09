@@ -7,6 +7,8 @@
  * - Transitions collapse to none under prefers-reduced-motion.
  */
 
+@import "../../shared/scroll-lock";
+
 .ableblocks-modal {
 
 	&__trigger {
@@ -94,3 +96,5 @@
 		animation: none;
 	}
 }
+
+@include ableblocks-scroll-lock(".ableblocks-modal__dialog[open]");

@@ -1011,7 +1011,7 @@ $ab_modal = $ab_block(
 			$ab_join(
 				$ab_p( 'Native &lt;dialog&gt; element', array( 'class' => 'rab-pill' ) ),
 				$ab_h( 'A dialog that behaves', 2, array( 'class' => 'rab-dialog__title' ) ),
-				$ab_p( 'All of this happened when you pressed the button. Close it and try again with only the keyboard.', array( 'class' => 'rab-dialog__lede' ) )
+				$ab_p( 'All of this happened when you opened it. Now try it with only the keyboard.', array( 'class' => 'rab-dialog__lede' ) )
 			),
 			array(
 				'class'  => 'rab-dialog__head',
@@ -2279,7 +2279,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 /* The demo dialog. */
 .rab-dialog .ableblocks-modal__dialog {
-	max-inline-size: min(36rem, calc(100vw - 2rem));
+	max-inline-size: min(48rem, calc(100vw - 2rem));
 	border-radius: 20px;
 	background: #fff;
 	color: var(--rab-ink);
@@ -2302,7 +2302,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 	line-height: 1.15;
 	letter-spacing: -0.02em;
 }
-.rab-dialog__lede { color: var(--rab-ink-2); }
+.rab-dialog__lede { color: var(--rab-ink-2); text-wrap: pretty; }
 .rab-dialog__body { padding: 0.5rem 1.75rem; }
 .rab-dialog__body .rab-checks { padding: 0 !important; }
 .rab-dialog__body .rab-checks li:first-child { border-top: 0; }
