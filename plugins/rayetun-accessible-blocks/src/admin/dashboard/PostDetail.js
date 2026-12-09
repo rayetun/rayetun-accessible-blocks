@@ -313,7 +313,10 @@ function Issue( { issue, onDismiss, onRestore } ) {
 				</div>
 				{ issue.element && (
 					<pre className="ableblocks-dash__issue-code">
-						{ issue.element.slice( 0, 300 ) }
+						{ 'axe' === issue.source
+							? issue.element.slice( 0, 300 )
+							: // Block checks store "block/name|{attributes}"; the name is what helps.
+							  issue.element.split( '|' )[ 0 ] }
 					</pre>
 				) }
 				{ issue.ignored && issue.ignoreNote && (

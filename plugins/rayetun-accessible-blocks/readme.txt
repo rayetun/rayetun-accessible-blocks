@@ -197,14 +197,18 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/r
 
 == Screenshots ==
 
-1. Accessibility dashboard — site-wide totals, severity breakdown, and the worst-first page list.
-2. In-editor accessibility panel — live checks on a block as you build, with an all-clear state.
-3. Front-end inspector — accessibility issues outlined in place on the live page, with an explanation popover.
-4. Per-page findings — every finding with its rule, severity, and offending markup.
-5. Email reports — schedule a weekly or monthly summary of your stored scan.
-6. Post Grid — grid view
-7. Countdown — An accessible countdown timer to a date and time (Cards, Solid, Minimal view)
-8. Image Before / After — An accessible before-and-after image comparison.
+1. The live demo, a landing page built with the plugin's own blocks and checked with its own scanner.
+2. The Accessibility dashboard after two scans: totals, the mix of problems, and a trend that shows a fix landing.
+3. The front-end inspector outlines each problem on the live page. For low contrast it suggests a colour that passes.
+4. Editor checks: the Accessibility check sidebar with a heading warning and a reading level, and a block's own Accessibility panel.
+5. Per-page findings, each with its rule, WCAG criterion, the element, and which check found it.
+6. The alt text screen lists every image with no alt text. You write each description; nothing is guessed.
+7. The coverage report, ready to print or save as a PDF.
+8. Slider, Product Carousel and Testimonials. Nothing moves on its own.
+9. The Modal block, built on the native dialog element.
+10. Before / After and Image Hotspot, both usable with a keyboard.
+11. Pricing Table with a billing switch, and a Countdown.
+12. The blocks on a phone.
 
 == Changelog ==
 

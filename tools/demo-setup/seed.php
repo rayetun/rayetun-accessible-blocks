@@ -1280,6 +1280,7 @@ $ab_pricing = $ab_block(
 	)
 );
 
+// A year or more away, so the countdown on the public demo never runs out.
 $ab_deadline_year = (int) gmdate( 'Y' ) + 1;
 $ab_countdown     = $ab_block(
 	'ableblocks/countdown',
@@ -1288,8 +1289,8 @@ $ab_countdown     = $ab_block(
 		'preset'        => 'cards',
 		'size'          => 'large',
 		'accentColor'   => $ab_violet,
-		'heading'       => 'Northwind Home’s year-end sale ends in',
-		'expiryMessage' => 'The sale has ended. Thanks for shopping with us.',
+		'heading'       => 'Northwind Home’s second studio opens in',
+		'expiryMessage' => 'The second studio is open. Come and see us.',
 		'align'         => 'wide',
 	)
 );
@@ -2348,6 +2349,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 @media (max-width: 781px) {
 	.rab-head { grid-template-columns: minmax(0, 1fr); }
 	.rab-audit { margin: 18px; }
+}
+/* Phones: one header row. The hero's own button takes over from the header one. */
+@media (max-width: 600px) {
+	.rab-header > .alignwide { flex-wrap: nowrap; }
+	.rab-header .wp-block-buttons { display: none; }
 }
 CSS;
 
