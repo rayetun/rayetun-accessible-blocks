@@ -1,7 +1,7 @@
 === RayEtun Accessibility Toolkit – WCAG Checker & Accessible Blocks ===
 Contributors:      rayetun
 Donate link:       https://wise.com/pay/me/mdrayhanu2
-Tags:              wcag checker, accessibility checker, contrast checker, accessibility scanner, conformance report
+Tags:              accessibility checker, contrast checker, accessibility audit, accessibility testing, a11y
 Requires at least: 6.7
 Tested up to:      7.2
 Requires PHP:      7.4
